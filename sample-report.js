@@ -58,3 +58,76 @@
     dlg.addEventListener('click', function(e){ if (e.target === dlg) { dlg.close ? dlg.close() : dlg.removeAttribute('open'); } });
   });
 })();
+
+/* THE CART AND THE BARS, as the product's (apps/webapp components/report/
+   cart-plan-bars.tsx and lib/quiz/plan-coverage.ts, 2026-11-27). A report
+   whose button adds to a cart marks the product as added and nothing else:
+   there is no cart behind this page and nothing is sent anywhere. Each bar
+   carries what the live report's bar carries (the diet's share, every shown
+   product's share by its id, and its share of the safe upper limit), and
+   the arithmetic below is the webapp's own, line for line:
+   the bar grows by what the cart adds, in a lighter shade of the colour the
+   new total earns, and stops at 100; the figure shows the new total, capped
+   at 100; and when two or more products in the cart, with food, pass a
+   nutrient's safe upper limit, the bar turns red, the figure says so, and a
+   nutrient that was hidden as on track shows while it is over. One product
+   alone never warns. A second press takes the product back out. */
+(function(){
+  var GOOD = '#6AA84F', SHORT = '#C77E2F', BAD = '#D8614A';
+  var earned = function(total){ return total >= 100 ? GOOD : total >= 70 ? SHORT : BAD; };
+  [].slice.call(document.querySelectorAll('.sr-report')).forEach(function(report){
+    var buttons = [].slice.call(report.querySelectorAll('button.rp-add[data-pid]'));
+    if (!buttons.length) return;
+    var bars = [].slice.call(report.querySelectorAll('[data-cart]')).map(function(bar){
+      var shares = null;
+      try { shares = JSON.parse(bar.getAttribute('data-shares')); } catch (e) { shares = null; }
+      var row = bar.closest('.rp-bd');
+      var label = row ? row.querySelector('.rp-bp') : bar.querySelector('span');
+      return { bar: bar, shares: shares, food: Number(bar.getAttribute('data-food') || 0), over: bar.getAttribute('data-over') || '',
+        fill: bar.querySelector(row ? 'b' : 'i'), grow: bar.querySelector('u'), label: label, text: label ? label.textContent : '',
+        reveal: bar.closest('[data-reveal]') };
+    }).filter(function(x){ return x.shares && x.fill && x.grow; });
+    var added = {};
+    var update = function(){
+      bars.forEach(function(x){
+        var s = x.shares, sum = 0, inCart = 0, limit = s.ul ? s.ul.food : 0;
+        s.ids.forEach(function(id, i){
+          if (!added[id]) return;
+          inCart++;
+          if (s.pcts) sum += s.pcts[i] || 0;
+          if (s.ul) limit += s.ul.shares[i] || 0;
+        });
+        if (!s.pcts) sum = (s.ids.length > 0 && inCart === s.ids.length) ? s.total : 0;
+        var room = Math.max(0, 100 - Math.max(0, Math.min(100, x.food)));
+        var grow = Math.round(Math.max(0, Math.min(sum, s.total, room)));
+        var total = Math.min(100, Math.round(x.food + Math.max(0, Math.min(sum, s.total))));
+        var over = !!s.ul && inCart >= 2 && limit > 100;
+        if (x.reveal) {
+          x.reveal.hidden = !over;
+          var group = x.reveal.closest('[data-reveal-group]');
+          if (group) group.hidden = !group.querySelector('[data-reveal]:not([hidden])');
+        }
+        var colour = over ? BAD : grow > 0 ? earned(total) : '';
+        x.grow.style.width = grow + '%';
+        x.grow.style.background = colour ? 'color-mix(in srgb, ' + colour + ' 45%, transparent)' : '';
+        x.fill.style.background = colour;
+        if (x.label) {
+          x.label.textContent = over ? x.over : grow > 0 ? total + '%' : x.text;
+          x.label.style.color = colour;
+        }
+      });
+    };
+    report.addEventListener('click', function(e){
+      var btn = e.target.closest ? e.target.closest('button.rp-add[data-pid]') : null;
+      if (!btn || !report.contains(btn)) return;
+      var pid = btn.getAttribute('data-pid');
+      added[pid] = !added[pid];
+      buttons.forEach(function(b){
+        if (b.getAttribute('data-pid') !== pid) return;
+        b.setAttribute('data-added', added[pid] ? 'true' : 'false');
+        b.setAttribute('aria-pressed', added[pid] ? 'true' : 'false');
+      });
+      update();
+    });
+  });
+})();

@@ -52,6 +52,18 @@
  * "Why:" prefix, and on 2026-11-20 it read 29 alternatives as picks and no why
  * at all; the guard below refused all three personas, as it should.
  *
+ * AND AS IT STOOD ON 2026-11-27 (webapp #1716 to #1764). The other products
+ * sit under a plain heading, "More from {brand}", the brand's top ten, some of
+ * them behind a "Show more". A card's note is several lines. The boxed notes
+ * after the plan have more than one title and may cite a "Source". The legal
+ * footer opens with the diet statement. And the bars follow the cart: each bar
+ * that can move carries the diet's share, every product's share by its id and
+ * its share of the safe upper limit, each buy control carries its product's id,
+ * and every nutrient that is on track is in the breakdown, hidden, for the cart
+ * that takes it over its limit. All of that is read off the page as it is
+ * served: no button is pressed. The reader of 2026-11-20 refused all three
+ * personas that day, on the hidden rows, which have no sources line.
+ *
  * A PROBE THAT READS NOTHING IS BROKEN. A page with no products, no macros, a
  * bar in a colour this site has no class for, a macro label this tool has never
  * met: each is reported as "not measured" and nothing of that persona is
@@ -61,8 +73,12 @@
  * WHAT IS DRAWN. The chrome of each report (its hero, its headings, the retake
  * line, the disclaimer's place, the wellness-score stand-in) is the site's and
  * stays. The tool rewrites only what the engine said: the number of areas in
- * the intro, the profile and goal chips, the product cards, the macros, the
- * breakdown, the notices. The answer cards' transcripts are rebuilt from the
+ * the intro, the profile and goal chips, the product cards, the other
+ * products and their heading, the macros, the breakdown, the notices, the
+ * legal footer. A report whose button adds to a cart (data-cta="cart" on its
+ * list) gets real buttons and bars that carry their cart shares, and
+ * sample-report.js moves them with the webapp's own arithmetic; one whose
+ * button is a link gets neither. The answer cards' transcripts are rebuilt from the
  * submission as the demo stored it. --redraw from unchanged files must leave
  * the page byte-identical, and CI runs it that way: that is how the drawing
  * code is held honest, and why a card's markup is changed here and nowhere
@@ -292,6 +308,7 @@ function readPage() {
   const health_bg = sg ? (([...sg.querySelectorAll('div[style]')].map(d => d.getAttribute('style') || '').find(st => /width:/.test(st)) || '').match(/background(?:-color)?:\s*([^;]+)/) || [])[1] || null : null;
 
   const isPrice = t => /^(US\$|£|€)\s?\d/.test(t);
+  const LABELLED = /^(caution|note|warning|important)\s*:\s*\S/i;
   const readCard = li => {
     const c = li.cloneNode(true);
     c.querySelectorAll('dialog, button').forEach(x => x.remove());
@@ -305,34 +322,67 @@ function readPage() {
     const useP = ps.find(p => p.querySelector('.sr-only') && /When:|Serving:/.test(T(p)));
     const labelled = {};
     if (useP) for (const sp of useP.querySelectorAll('span')) { const sr = sp.querySelector(':scope > .sr-only'); if (sr) labelled[T(sr).replace(/:$/, '')] = visible(sp); }
-    const body = ps.filter(p => p !== useP && !/^(Your match|Caution|Note)\b/.test(T(p)) && !isPrice(T(p)));
-    const why = visible(body[0]);
-    /* the caution's wording. The row draws it as a <span> (the webapp's CautionNote: an icon, then "Note: ..."); only the
+    /* The reason is the paragraph the EXPANDED card labels "Why:" for a screen reader, and a product with no such
+       paragraph has no reason. The row's first paragraph was taken for it until 2026-11-27, which was right for a
+       pick and wrong for a product the engine did not recommend: that card has no reason, its first paragraph is
+       the brand's description, and the page drew the description, timing and ingredients run together, in the
+       reason's place and colour. */
+    const dlg = li.querySelector('dialog');
+    const dps = dlg ? [...dlg.querySelectorAll('p')] : [];
+    const whyP = dps.find(p => /^Why\s*:/.test(T(p.querySelector('.sr-only'))));
+    const why = whyP ? visible(whyP) : '';
+    /* the note's wording, one entry per line the page draws. The row draws it as a <span> (the webapp's CautionNote: an
+       icon, then a column of lines, the first opening "Note:" unless the engine's line brings its own label); only the
        expanded card, cut from this clone above, has it as a <p>. Reading <p> alone found none on 2026-11-22, when Sam's
-       electrolyte card was the first to carry one. The colon and the words after it keep a bare "Caution" pill out. */
-    const caution = [...c.querySelectorAll('p, span')].map(T).find(t => /^(Caution|Note):\s*\S/.test(t)) || null;
+       electrolyte card was the first to carry one; reading one string ran several lines together once the engine began
+       joining them (webapp #1715). The colon and the words after it keep a bare "Caution" pill out. */
+    const leaf = [...c.querySelectorAll('span')].find(sp => !sp.children.length && LABELLED.test(T(sp)));
+    let note = [];
+    if (leaf) { const sibs = [...leaf.parentElement.children]; note = (sibs.every(x => x.tagName === 'SPAN' && !x.children.length) ? sibs : [leaf]).map(T).filter(Boolean); }
+    else { const one = [...c.querySelectorAll('p, span')].map(T).find(t => /^(Caution|Note):\s*\S/.test(t)); if (one) note = [one]; }
     const price = [...c.querySelectorAll('span, p')].map(T).find(isPrice) || null;
+    /* the buy control: the webapp marks an add-to-cart with the product's own id, which is what the nutrient bars are
+       keyed by (components/report/cart-plan-bars.tsx). A product the brand's catalogue gives no shop link has none. */
+    const addEl = c.querySelector('[data-blend-add-to-cart]');
+    const pid = addEl ? addEl.getAttribute('data-blend-pid') || null : null;
+    const src = (li.querySelector('img') ? li.querySelector('img').getAttribute('src') || '' : '').split('?')[0];
+    const photo = (/\/([a-z]+)(?:_[0-9a-f-]+)?\.(?:jpe?g|png|webp)$/i.exec(src) || [])[1] || null;
     const dots = li.querySelector('[data-match-dots]');
     const ma = dots ? /(\d+)\s*\/\s*(\d+)/.exec(dots.querySelector('[aria-label]')?.getAttribute('aria-label') || '') : null;
     const match = ma ? { score: Number(ma[1]), of: Number(ma[2]) } : (dots ? { score: Number(dots.getAttribute('data-match-dots')), of: 5 } : null);
     /* the full description is on the expanded card; the why there ends in a hidden "Why:" and the use row carries hidden labels, so both are told apart by that */
-    const dlg = li.querySelector('dialog');
-    const dps = dlg ? [...dlg.querySelectorAll('p')] : [];
     const descBlock = dps.filter(p => !p.querySelector('.sr-only') && !p.hasAttribute('data-match-dots')).map(T)
-      .find(t => t !== name && t !== why && !isPrice(t) && !/^(Your match|Caution|Note)\b/.test(t) && t.length > 30) || '';
+      .find(t => t !== name && t !== why && !isPrice(t) && !/^(Your match|Caution|Note|Warning|Important)\b/.test(t) && t.length > 30) || '';
     const m = descBlock.match(/^(.*?)(?:\s+When to take it\.\s+(.*?))?(?:\s+Ingredients\.\s+(.*?))?$/);
-    return { name, tier, tags, subtags, why, timing: labelled.When || '', form: labelled.Serving || '', price, caution, match, description: m ? m[1] : descBlock };
+    return { name, tier, tags, subtags, why, timing: labelled.When || '', form: labelled.Serving || '', price, note, pid, photo, match, description: m ? m[1] : descBlock };
   };
+  const isCard = li => !!li.querySelector('dialog');
   const rec = headed(/^Recommended products|^Your products|^Your plan/);
   /* a card is a list item with its own expanded <dialog>; the pills inside it are list items without one */
-  const cards = rec ? [...rec.sec.querySelectorAll('li')].filter(li => li.querySelector('dialog')) : [];
+  const cards = rec ? [...rec.sec.querySelectorAll('li')].filter(isCard) : [];
   const products = cards.map(readCard);
-  const det = [...document.querySelectorAll('details')].find(d => /Other products/i.test(T(d.querySelector('summary'))));
-  const others = det ? [...det.querySelectorAll('li')].filter(li => li.querySelector('dialog')).map(readCard) : [];
-  const othersCount = det ? (Number((/(\d+)\s+products?/.exec(T(det.querySelector('summary'))) || [])[1]) || others.length) : 0;
+  /* "More from {brand}" (webapp #1718 to #1746): a plain heading, the brand's top ten, the first row open and the
+     rest behind a centred "Show more", which is a <details>. How many are open is read, not assumed: a swiped row
+     shows all ten. */
+  const more = headed(/^More from /);
+  const moreCards = more ? [...more.sec.querySelectorAll('li')].filter(isCard) : [];
+  const others = moreCards.map(readCard);
+  const othersHeading = more ? T(more.h) : null;
+  const othersFirst = moreCards.filter(li => !li.closest('details')).length;
+  const moreSum = more ? more.sec.querySelector('details > summary') : null;
+  const othersMoreLabel = moreSum ? T(moreSum) : null;
 
   const style = el => (el ? el.getAttribute('style') || '' : '');
   const bgOf = el => (style(el).match(/background(?:-color)?:\s*([^;]+)/) || [])[1] || (el ? getComputedStyle(el).backgroundColor : '');
+  /* What a bar grows by when a product goes in the cart: the webapp writes it on the bar (data-food, data-shares,
+     data-over-label) and its own script reads it from there, so this reads the same attributes and no click is made. */
+  const cartOf = scope => {
+    const b = scope ? scope.querySelector('[data-cart-bar]') : null;
+    const raw = b ? b.getAttribute('data-shares') : null;
+    if (!raw) return null;
+    try { return { food: Number(b.getAttribute('data-food')), shares: JSON.parse(raw), over: b.getAttribute('data-over-label') || null }; }
+    catch (e) { return { unread: raw.slice(0, 80) }; }
+  };
   const mac = headed(/^Your macros|Daily intake/i);
   const grid = mac ? [...mac.sec.querySelectorAll('div')].find(d => d.children.length >= 4 && [...d.children].every(ch => ch.querySelector('[style*="width"]'))) : null;
   const macros = grid ? [...grid.children].map(tile => {
@@ -342,34 +392,50 @@ function readPage() {
     const bar = tile.querySelector('[style*="width"]');
     const pctT = bottom ? [...bottom.querySelectorAll('span')].map(T).find(t => /%$/.test(t.replace(/\s/g, ''))) : null;
     const note = [...tile.children].slice(2).map(T).filter(Boolean).join(' ') || null;
-    return { label: T(ps[0]), value: vs[0] || '', unit: vs[1] || '', target: T(ps[2]), pct: pctT ? parseInt(pctT) : NaN, w: (style(bar).match(/width:\s*([^;]+)/) || [])[1] || '', bg: bgOf(bar), note };
+    return { label: T(ps[0]), value: vs[0] || '', unit: vs[1] || '', target: T(ps[2]), pct: pctT ? parseInt(pctT) : NaN, w: (style(bar).match(/width:\s*([^;]+)/) || [])[1] || '', bg: bgOf(bar), note, cart: cartOf(tile) };
   }) : [];
 
+  /* The breakdown draws the nutrients that need attention. Since webapp #1759 it also carries every nutrient that is
+     on track, hidden (a wrapper with `hidden`), so that a cart which takes one over its safe limit can show it; a
+     family with nothing to show is hidden whole. Both are read, and which is which. */
   const bd = headed(/^Full breakdown|breakdown/i);
   const breakdown = [];
   if (bd) for (const h3 of bd.sec.querySelectorAll('h3')) {
     const rows = [];
-    for (const row of h3.nextElementSibling ? [...h3.nextElementSibling.children] : []) {
+    for (const el of h3.nextElementSibling ? [...h3.nextElementSibling.children] : []) {
+      const hidden = el.hasAttribute('data-cart-reveal') && el.hasAttribute('hidden');
+      const row = el.matches('[data-cart-row]') ? el : (el.querySelector('[data-cart-row]') || el);
       const ps = [...row.querySelectorAll('p')].map(p => T(p).replace(/^•\s*/, '').replace(/\s*•$/, ''));
       const pct = ps.map(t => /^(\d{1,3})\s*%$/.exec(t)).find(Boolean);
       const sources = ps.find(t => /^Sources:/.test(t)) || '';
-      rows.push({ name: ps[0] || '', pct: pct ? Number(pct[1]) : NaN, sources, bg: bgOf(row.querySelector('[style*="width"]')) });
+      const fill = row.querySelector('[style*="width"]');
+      rows.push({ name: ps[0] || '', pct: pct ? Number(pct[1]) : NaN, sources, bg: bgOf(fill), w: (style(fill).match(/width:\s*([^;]+)/) || [])[1] || '', hidden, cart: cartOf(row) });
     }
-    breakdown.push({ group: T(h3), rows });
+    breakdown.push({ group: T(h3), hidden: !!h3.closest('[data-cart-reveal-group][hidden]'), rows });
   }
 
+  /* The boxed notes after the plan ("Talk to a professional", "Health advisories"): a title and a list. Found by
+     their shape, a heading whose box holds a list, never by a list of titles, which missed "Health advisories" the day
+     it appeared. A line may open with a lead in its own span and may end in a "Source" disclosure. */
   const notices = [];
-  for (const h of document.querySelectorAll('h2,h3')) {
-    if (!/Talk to a professional|Talk to an expert/i.test(T(h))) continue;
-    const sec = h.closest('section') || h.parentElement;
-    for (const li of sec.querySelectorAll('li')) {
-      const lead = T(li.querySelector('span'));
-      const text = T(li).replace(lead, '').replace(/^\s*:\s*/, '').trim();
-      notices.push({ title: T(h), lead, text });
+  for (const h of document.querySelectorAll('h3')) {
+    const ul = h.parentElement ? h.parentElement.querySelector('ul') : null;
+    if (!ul || (bd && bd.sec.contains(h))) continue;
+    for (const li of ul.children) {
+      const c = li.cloneNode(true);
+      const d = c.querySelector('details');
+      let source = null;
+      if (d) { const sm = d.querySelector('summary'); const label = T(sm); if (sm) sm.remove(); source = { label, text: T(d) }; d.remove(); }
+      const leadEl = c.querySelector(':scope > span');
+      const lead = leadEl ? T(leadEl) : '';
+      const text = T(c).replace(lead, '').replace(/^\s*:\s*/, '').trim();
+      const n = { title: T(h), lead, text };
+      if (source) n.source = source;
+      notices.push(n);
     }
   }
   const disclaimer = T([...document.querySelectorAll('p')].find(x => /effectiveness and suitability/.test(T(x))));
-  return { heading, intro, profile, goals, subgoals, products, others, othersCount, macros, breakdown, notices, disclaimer, health_score, health_band, health_text, health_bg };
+  return { heading, intro, profile, goals, subgoals, products, others, othersHeading, othersFirst, othersMoreLabel, macros, breakdown, notices, disclaimer, health_score, health_band, health_text, health_bg };
 }
 
 async function extract(browser, sid) {
@@ -410,19 +476,39 @@ function shape(raw, old) {
   const ka = /in (\d+) (?:key )?areas/.exec(raw.intro || '');
   need(ka, `the intro names no number of areas: ${JSON.stringify(raw.intro)}`);
   const shapeCard = (p, pick) => {
-    /* a brand's other product carries no tier and may carry no dots (TierBadge and MatchLine draw nothing); a pick carries both */
-    for (const k of ['name', 'why', 'form', 'timing']) need(p[k], `${p.name || 'a product'}: no ${k} read`);
+    /* a product the engine did not recommend may carry no tier and no reason (TierBadge draws nothing); a pick carries both, and its dots */
+    for (const k of ['name', 'form', 'timing']) need(p[k], `${p.name || 'a product'}: no ${k} read`);
+    if (pick) need(p.why, `${p.name || 'a product'}: no why read`);
     if (pick) need(p.tier, `${p.name || 'a product'}: no tier read`);
     if (pick) need(p.match && Number.isFinite(p.match.score), `${p.name || 'a product'}: no match dots read`);
-    const d = { name: p.name, tier: p.tier, tags: p.tags, subtags: p.subtags, why: p.why, form: p.form, timing: p.timing, description: p.description || '', price: p.price, match: p.match && Number.isFinite(p.match.score) ? p.match : null };
-    if (p.caution) d.caution = p.caution.replace(/^(Note|Caution): /, '');
+    /* a photograph the page has no file for would ship as a broken picture, so it is a refusal */
+    need(p.photo && PHOTO[p.photo], `${p.name || 'a product'}: its photograph is "${p.photo}", and the site has ${Object.keys(PHOTO).join(', ')}`);
+    const d = { name: p.name, tier: p.tier, tags: p.tags, subtags: p.subtags, why: p.why, form: p.form, timing: p.timing, description: p.description || '', price: p.price, match: p.match && Number.isFinite(p.match.score) ? p.match : null, photo: p.photo, pid: p.pid || null };
+    if (p.note && p.note.length) d.note = p.note;
     return d;
   };
   const products = raw.products.map(p => shapeCard(p, true));
   need(products.some(p => p.description), 'no product carries a description: the expanded card was not read');
-  /* the alternatives under "Other products in this range": the page says how many, and every card is read like a pick */
+  need(products.some(p => p.pid), 'no product carries a buy control with its id: the bars would have nothing to follow');
+  /* the brand's other products under "More from {brand}": every card is read like a pick, and how many show before "Show more" */
   const others = raw.others.map(p => shapeCard(p, false));
-  need(raw.othersCount === others.length, `the page says ${raw.othersCount} other products and ${others.length} were read`);
+  if (others.length) need(raw.othersHeading, 'other products were read under no heading');
+  need(raw.othersFirst <= others.length, `the page shows ${raw.othersFirst} other products before its "Show more" and ${others.length} were read`);
+  if (others.length > raw.othersFirst) need(raw.othersMoreLabel, `${others.length - raw.othersFirst} other products sit behind a control whose label was not read`);
+  /* every id a bar is keyed by belongs to a product the page shows, or the page could never move that share */
+  const shown = new Set([...products, ...others].map(p => p.pid).filter(Boolean));
+  const shapeCart = (c, what) => {
+    if (!c) return null;
+    if (c.unread) { need(false, `${what}: its cart shares could not be read (${c.unread})`); return null; }
+    const s = c.shares || {};
+    const ok = Array.isArray(s.ids) && (s.pcts === null || (Array.isArray(s.pcts) && s.pcts.length === s.ids.length)) && Number.isFinite(s.total) && Number.isFinite(c.food)
+      && (s.ul == null || (Array.isArray(s.ul.shares) && s.ul.shares.length === s.ids.length && Number.isFinite(s.ul.food)));
+    need(ok, `${what}: its cart shares are not in the shape the webapp's own script reads`);
+    if (!ok) return null;
+    const out = { food: c.food, shares: { ids: s.ids, pcts: s.pcts, total: s.total, ul: s.ul ? { shares: s.ul.shares, food: s.ul.food } : null } };
+    if (c.over) out.over = c.over;
+    return out;
+  };
   const macros = raw.macros.map(m => {
     const key = String(m.label || '').toUpperCase();
     const cls = colourClass(m.bg);
@@ -432,21 +518,40 @@ function shape(raw, old) {
     need(m.value && m.unit && m.target, `${m.label}: value, unit or target not read`);
     const out = { label: LABEL[key] || m.label, value: m.value, unit: m.unit, target: m.target, pct: m.pct, cls };
     if (m.note) out.note = m.note;
+    const cart = shapeCart(m.cart, m.label);
+    if (cart) out.cart = cart;
     return out;
   });
-  const breakdown = raw.breakdown.map(g => ({ group: g.group, rows: g.rows.map(r => {
-    need(r.name, `a breakdown row under ${g.group} has no name`);
-    need(Number.isFinite(r.pct), `breakdown ${r.name}: no percentage read`);
-    need(r.sources, `breakdown ${r.name}: no sources line read`);
-    const cls = colourClass(r.bg);
-    need(cls, `breakdown ${r.name}: bar colour ${JSON.stringify(r.bg)} is none the page draws`);
-    return { name: r.name, pct: r.pct, sources: r.sources, cls };
-  }) }));
+  const breakdown = raw.breakdown.map(g => {
+    const grp = { group: g.group, rows: g.rows.map(r => {
+      need(r.name, `a breakdown row under ${g.group} has no name`);
+      need(Number.isFinite(r.pct), `breakdown ${r.name}: no percentage read`);
+      /* a row that is on track is drawn hidden and carries no sources line; one that shows must */
+      if (!r.hidden) need(r.sources, `breakdown ${r.name}: no sources line read`);
+      const cls = colourClass(r.bg);
+      need(cls, `breakdown ${r.name}: bar colour ${JSON.stringify(r.bg)} is none the page draws`);
+      const out = { name: r.name, pct: r.pct, sources: r.sources, cls };
+      if (r.hidden) { out.hidden = true; need(r.cart, `breakdown ${r.name} is hidden and carries no cart shares, so nothing could ever show it`); }
+      const cart = shapeCart(r.cart, `breakdown ${r.name}`);
+      if (cart) out.cart = cart;
+      return out;
+    }) };
+    need(!g.hidden || grp.rows.every(r => r.hidden), `the ${g.group} family is hidden and one of its rows is not`);
+    return grp;
+  });
+  const carts = [...macros, ...breakdown.flatMap(g => g.rows)].filter(r => r.cart);
+  need(carts.length, 'no bar carries cart shares: the page was read before the report could grow its bars, or the webapp changed how it says so');
+  /* The bars and the buttons must speak of the same products: at least one button's id moves a bar. The reverse does
+     not hold and is not asked: the engine keys a bar by every product it could show, and the page draws the plan and
+     the brand's top ten, so most bars also name products that have no button here (measured 2026-11-27: 11, 5 and 21
+     such ids on the three reports). Those can never be added; the drawing leaves them off the page. */
+  const keyed = [...new Set(carts.flatMap(r => r.cart.shares.ids))];
+  need(!carts.length || keyed.some(id => shown.has(id)), 'no buy control on the page carries an id that moves a bar');
   const report = {
     heading: raw.heading, intro: raw.intro, key_areas: ka ? Number(ka[1]) : null,
     profile: raw.profile.map(c => c.replace(/\*$/, '')), goals: raw.goals, subgoals: raw.subgoals, products, macros,
     macros_note: old.report.macros_note, breakdown, notices: raw.notices, disclaimer: raw.disclaimer,
-    other_products: { count: raw.othersCount, items: others },
+    other_products: { heading: raw.othersHeading, first: raw.othersFirst, more_label: raw.othersMoreLabel, count: others.length, items: others },
   };
   if (raw.health_score != null) {
     report.health_score = raw.health_score;
@@ -471,13 +576,16 @@ function compare(a, b) {
   sets('profile', a.profile, b.profile);
   sets('goals', a.goals, b.goals);
   sets('sub-goals', a.subgoals || [], b.subgoals || []);
+  /* a file written before 2026-11-27 holds a card's note as one string without its "Note:"; today's holds the lines as drawn */
+  const noteOf = p => p.note || (p.caution ? [`Note: ${p.caution}`] : []);
   const A = new Map(a.products.map(p => [p.name, p])), B = new Map(b.products.map(p => [p.name, p]));
   for (const [n, p] of A) if (!B.has(n)) out.push(`product out: ${n} (${p.tier})`);
   for (const [n, p] of B) if (!A.has(n)) out.push(`product in: ${n} (${p.tier})`);
   for (const [n, p] of A) {
     const q = B.get(n);
     if (!q) continue;
-    for (const k of ['tier', 'tags', 'subtags', 'why', 'form', 'timing', 'description', 'caution', 'price', 'match']) if (!same(p[k], q[k])) out.push(`${n}: ${k} ${JSON.stringify(p[k])} -> ${JSON.stringify(q[k])}`);
+    for (const k of ['tier', 'tags', 'subtags', 'why', 'form', 'timing', 'description', 'price', 'match', 'photo']) if (!same(p[k] ?? null, q[k] ?? null)) out.push(`${n}: ${k} ${JSON.stringify(p[k])} -> ${JSON.stringify(q[k])}`);
+    if (!same(noteOf(p), noteOf(q))) out.push(`${n}: note ${JSON.stringify(noteOf(p))} -> ${JSON.stringify(noteOf(q))}`);
   }
   if (A.size === B.size && [...A.keys()].every(n => B.has(n)) && !same([...A.keys()], [...B.keys()])) out.push('products: same picks, new order');
   const MA = new Map(a.macros.map(m => [m.label, m])), MB = new Map(b.macros.map(m => [m.label, m]));
@@ -488,7 +596,12 @@ function compare(a, b) {
     if (ch.length) out.push(`${l}: ${ch.join(', ')}`);
   }
   for (const l of MB.keys()) if (!MA.has(l)) out.push(`macro new: ${l}`);
-  const rows = g => new Map(g.flatMap(x => x.rows.map(r => [r.name, { ...r, group: x.group }])));
+  /* the rows a reader sees; the ones drawn hidden for the cart are counted, not listed */
+  const rows = g => new Map(g.flatMap(x => x.rows.filter(r => !r.hidden).map(r => [r.name, { ...r, group: x.group }])));
+  const hiddenRows = g => g.reduce((n, x) => n + x.rows.filter(r => r.hidden).length, 0);
+  if (hiddenRows(a.breakdown) !== hiddenRows(b.breakdown)) out.push(`breakdown rows on track, drawn hidden for the cart: ${hiddenRows(a.breakdown)} -> ${hiddenRows(b.breakdown)}`);
+  const cartBars = r => [...r.macros, ...r.breakdown.flatMap(x => x.rows)].filter(x => x.cart).length;
+  if (cartBars(a) !== cartBars(b)) out.push(`bars that follow the cart: ${cartBars(a)} -> ${cartBars(b)}`);
   const RA = rows(a.breakdown), RB = rows(b.breakdown);
   for (const [n, r] of RA) {
     const s = RB.get(n);
@@ -500,8 +613,10 @@ function compare(a, b) {
   if (!same(a.notices || [], b.notices || [])) out.push(`notices: ${JSON.stringify(a.notices || [])} -> ${JSON.stringify(b.notices || [])}`);
   if (a.disclaimer !== b.disclaimer) out.push('disclaimer: the wording changed');
   if ((a.health_score ?? null) !== (b.health_score ?? null)) out.push(`wellness score: ${a.health_score ?? 'none'} -> ${b.health_score ?? 'none'}`);
-  if ((a.other_products?.count ?? null) !== (b.other_products?.count ?? null)) out.push(`other products in this range: ${a.other_products?.count ?? 'not recorded'} -> ${b.other_products?.count ?? 'none'}`);
-  else {
+  const headA = a.other_products?.heading || 'Other products in this range', headB = b.other_products?.heading || 'Other products in this range';
+  if (headA !== headB) out.push(`the other products' heading: ${JSON.stringify(headA)} -> ${JSON.stringify(headB)}`);
+  if ((a.other_products?.count ?? null) !== (b.other_products?.count ?? null)) out.push(`other products shown: ${a.other_products?.count ?? 'not recorded'} -> ${b.other_products?.count ?? 'none'}`);
+  {
     const OA = (a.other_products?.items || []).map(p => p.name), OB = (b.other_products?.items || []).map(p => p.name);
     if (OA.length && OB.length) sets('other products', OA, OB);
   }
@@ -555,16 +670,22 @@ const WARN = '<svg viewBox="0 0 16 16" width="12" height="12" fill="none" stroke
 const WARN_PREFIX = 'Note:';
 const EXPAND = '<svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg>';
 const CLOSE = '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>';
-/* The photographs are the site's own, in rotation; the demo's products have none the site may use. */
-const IMGS = ['daily-energy-blend-detail.jpg', 'daily-energy-blend-in-context.jpg', 'daily-energy-blend-front.jpg'];
+/* The photographs are the demo store's own, one per form (a canister with tablets, capsules or softgels, a tub with a
+   scoop, a pair of sachets). The live report has shown them since the Blend Demo catalogue moved onto a shop; they were
+   copied into /images on 2026-11-27 with the founder's word. The live card names its picture <form>_<id>.jpg, every
+   file of one form is the same picture, and the form is what a product's file records (photo). */
+const PHOTO = { capsule: 'demo-capsule.jpg', tablet: 'demo-tablet.jpg', softgel: 'demo-softgel.jpg', scoop: 'demo-scoop.jpg', sachet: 'demo-sachet.jpg' };
+/* The webapp's words for a product in the cart and for a card that carries a note (lib/copy.ts: results.products.cart.added, cautionPill). */
+const ADDED_LABEL = 'Added';
+const CAUTION_PILL = 'Caution';
 
 /* Match dots: the webapp's five shades (lib/quiz/recommendation-view.ts, MATCH_DOT_SHADES) and the soft green behind an empty one. */
 const DOT_SHADES = ['#C0DD97', '#97C459', '#639922', '#3B6D11', '#27500A'];
 const DOT_OFF = 'rgb(99 153 34 / 0.18)';
 const MATCH_LABEL = 'Your match';
 const MATCH_ARIA = 'How well this fits your quiz answers';
-/* The first nine alternatives show; the rest sit behind "Show N more" (wellness-report.tsx OPTIONAL_VISIBLE). */
-const OTHERS_VISIBLE = 9;
+/* Where the other products are not a swiped row, the first row of three shows and the rest sit behind "Show more" (wellness-report.tsx OPTIONAL_FIRST). */
+const MORE_FIRST = 3;
 
 /* A goal pill reads in the brand's accent when it is one of the customer's own goals (BenefitPills, matchesGoal). */
 const tags = (ts, goals) => ts && ts.length ? `<div class="rp-tags">${ts.map(t => `<span${(goals || []).includes(t) ? ' class="is-goal"' : ''}>${esc(t)}</span>`).join('')}</div>` : '';
@@ -579,66 +700,122 @@ const matchLine = m => {
     + [1, 2, 3, 4, 5].map(i => `<i style="background:${i <= n ? shade : DOT_OFF}"></i>`).join('') + '</span></p>';
 };
 const priceLine = p => p.price ? `<p class="rp-price">${esc(p.price)}</p>` : '';
+const attr = s => esc(s).replace(/"/g, '&quot;');
+
+/* The buy control (wellness-report.tsx ProductCta). Where the brand's button adds to a cart it is a real button that
+   carries the product's id and two labels, the brand's and "Added": pressing it marks the product as in the cart on
+   this page and nothing else, and sample-report.js grows the bars from that, as the webapp's cart-plan-bars does.
+   Where the brand's button is a link to the product page it stays the label it was. A product the catalogue gives no
+   shop link has no control at all, as on the live page. */
+const buyControl = (p, add, cta) => {
+  if (!p.pid) return '';
+  if (cta !== 'cart') return `<span class="rp-add">${add}</span>`;
+  return `<button type="button" class="rp-add" data-pid="${attr(p.pid)}" data-added="false" aria-pressed="false"><span>${add}</span><span>${ADDED_LABEL}</span></button>`;
+};
 
 /* The pieces every face of a card shares (wellness-report.tsx ProductCardFace, ProductRows). */
-function cardParts(p, i, add, w, goals) {
+function cardParts(p, add, w, goals, cta) {
   const name = esc(p.name);
-  const img = `<img src="/images/${IMGS[i % IMGS.length]}" alt="" loading="lazy" decoding="async">`;
+  if (!PHOTO[p.photo]) throw new Error(`${cap(w)}'s report: ${p.name} records the photograph "${p.photo}", and the site has ${Object.keys(PHOTO).join(', ')}`);
+  const img = `<img src="/images/${PHOTO[p.photo]}" alt="" loading="lazy" decoding="async">`;
   const badge = p.tier ? `<span class="${p.tier === 'Recommended' ? 'rp-badge is-rec' : 'rp-badge'}">${esc(p.tier)}</span>` : '';
   const why = p.why ? `<p class="rp-why"><span class="sr-only">Why: </span>${esc(p.why)}</p>` : '';
-  const warn = p.caution ? `<p class="sr-warn">${WARN}<span>${WARN_PREFIX} ${esc(p.caution)}</span></p>` : '';
+  /* The note, every line the engine joined on a line of its own (CautionLines). A row draws it with the sign; a card
+     draws a "Caution" pill in its head and the wording plain in its body and on its expanded floor (CautionPill, note). */
+  const lines = p.note && p.note.length ? `<span class="sr-warn-l">${p.note.map(l => `<span>${esc(l)}</span>`).join('')}</span>` : '';
+  const warn = lines ? `<p class="sr-warn">${WARN}${lines}</p>` : '';
+  const warnPlain = lines ? `<p class="sr-warn is-plain">${lines}</p>` : '';
+  const pill = lines ? `<span class="rp-caution">${WARN}${CAUTION_PILL}</span>` : '';
   const desc = p.description ? `<p class="rp-desc">${esc(p.description)}</p>` : '';
   const use = `<p class="rp-use"><span>${glyph(iconName(p.timing, TIMING, 'clock'), `${w}: ${p.name}, timing "${p.timing}"`)}<span class="sr-only">When </span>${esc(p.timing)}</span>`
     + `<i aria-hidden="true">&#183;</i><span>${glyph(iconName(p.form, SERVING, 'pill'), `${w}: ${p.name}, serving "${p.form}"`)}<span class="sr-only">Serving </span>${esc(p.form)}</span></p>`;
-  const buy = `${matchLine(p.match)}${priceLine(p)}<span class="rp-add">${add}</span>`;
+  const buy = `${matchLine(p.match)}${priceLine(p)}${buyControl(p, add, cta)}`;
   const expand = `<button type="button" class="rp-ex" aria-label="See everything about ${name}">${EXPAND}</button>`;
-  /* the expanded face: photograph with the tier on it, the head, a scrolling middle, a pinned floor */
+  /* the expanded face: photograph with the tier on it, the head (name, pill, pills), a scrolling middle, a pinned floor */
   const dialog = `<dialog class="rp-dialog" aria-label="${name}"><div class="rp-x"><button type="button" class="rp-x-close" aria-label="Close ${name}">${CLOSE}</button>`
-    + `<div class="rp-x-media">${badge}${img}</div><div class="rp-x-body"><div class="rp-x-head"><p class="rp-x-name">${name}</p>${tags(p.tags, goals)}${subtags(p.subtags)}</div>`
-    + `<div class="rp-x-main">${desc}${why}${use}</div><div class="rp-x-floor">${warn}${buy}</div></div></div></dialog>`;
-  return { name, img, badge, why, warn, desc, use, buy, expand, dialog };
+    + `<div class="rp-x-media">${badge}${img}</div><div class="rp-x-body"><div class="rp-x-head"><p class="rp-x-name">${name}</p>${pill}${tags(p.tags, goals)}${subtags(p.subtags)}</div>`
+    + `<div class="rp-x-main">${desc}${why}${use}</div><div class="rp-x-floor">${warnPlain}${buy}</div></div></div></dialog>`;
+  return { name, img, badge, why, warn, warnPlain, pill, desc, use, buy, expand, dialog };
 }
 
 /* The compact card of the cards presentation: square photograph with the tier on it, a fixed-height body whose
    middle fades, and a floor with the dots, the price and the button. */
-function cardCompact(p, i, add, w, goals, alt) {
-  const c = cardParts(p, i, add, w, goals);
+function cardCompact(p, add, w, goals, alt, cta) {
+  const c = cardParts(p, add, w, goals, cta);
   return `<div class="rp-card${alt ? ' is-alt' : ''}"><div class="rp-ph">${c.badge}${c.expand}${c.img}</div>`
-    + `<div class="rp-body"><div class="rp-head"><p class="rp-name">${c.name}</p></div>`
-    + `<div class="rp-main">${tags(p.tags, goals)}${subtags(p.subtags)}${c.why}${c.desc}${c.use}${c.warn}<i class="rp-fade" aria-hidden="true"></i></div>`
+    + `<div class="rp-body"><div class="rp-head"><p class="rp-name">${c.name}</p>${c.pill}</div>`
+    + `<div class="rp-main">${tags(p.tags, goals)}${subtags(p.subtags)}${c.why}${c.desc}${c.use}${c.warnPlain}<i class="rp-fade" aria-hidden="true"></i></div>`
     + `<div class="rp-floor">${c.buy}</div></div>${c.dialog}</div>`;
 }
 
 /* A row of the rows presentation: thumbnail, the words held to its height and faded, a side column with the dots,
    the price, the button and the expand. */
-function cardRow(p, i, add, w, goals, alt) {
-  const c = cardParts(p, i, add, w, goals);
+function cardRow(p, add, w, goals, alt, cta) {
+  const c = cardParts(p, add, w, goals, cta);
   return `<div class="rp-card rp-row${alt ? ' is-alt' : ''}"><div class="rp-thumb">${c.img}</div>`
     + `<div class="rp-row-body"><div class="rp-row-head"><p class="rp-name">${c.name}</p>${c.badge}${tags(p.tags, goals)}</div>${subtags(p.subtags)}`
     + `<div class="rp-prose">${c.warn}${c.why}${c.desc}${c.use}</div></div>`
     + `<div class="rp-row-side"><div class="rp-row-buy">${c.buy}</div>${c.expand}</div>${c.dialog}</div>`;
 }
 
-const cardsOf = (ps, add, w, goals, pres, alt, offset) => ps.map((p, i) => (pres === 'rows' ? cardRow : cardCompact)(p, i + offset, add, w, goals, alt)).join('');
+const cardsOf = (ps, add, w, goals, pres, alt, cta) => ps.map(p => (pres === 'rows' ? cardRow : cardCompact)(p, add, w, goals, alt, cta)).join('');
 
 /* A list of cards in a presentation: a swipe row with its dots (the carousel), or rows. */
 const list = (cards, pres, label) => pres === 'rows'
   ? `<div class="rp-rows">${cards}</div>`
   : `<div class="sr-row" aria-label="${esc(label)}, scroll sideways">${cards}</div><div class="sr-dots" aria-label="${esc(label)}, pages"></div>`;
 
-const macro = m => `<div class="rp-mac"><p class="rp-ml">${esc(m.label)}</p><p class="rp-mv">${m.value}<em>${m.unit}</em></p>`
-  + `<p class="rp-mt">${esc(m.target)}</p><div class="rp-mb ${m.cls}"><i style="width:${Math.min(m.pct, 100)}%"></i><span>${m.pct}%</span></div>`
-  + `${m.note ? `<p class="rp-mn">${esc(m.note)}</p>` : ''}</div>`;
+/* What a bar needs to follow the cart, as the webapp writes it on the bar: the diet's share, each shown product's
+   share by its id, and the words for a cart that passes the safe upper limit. Only on a report whose button adds to
+   a cart; a brand that links to its product pages has no cart for a bar to follow. */
+/* The file keeps a bar's shares as the live page carried them: the engine keys a bar by every product it could show.
+   The page draws the shares of the products it draws a button for and no others, since nothing else can ever be
+   added here; `total`, the engine's cap, stays whole. Without per-product shares the webapp counts a bar's products
+   only once all of them are in, so a bar that names one this page does not draw could never move and is left plain. */
+const cartFor = (x, ctx) => {
+  if (!x.cart || ctx.cta !== 'cart') return null;
+  const s = x.cart.shares;
+  const keep = s.ids.map((id, i) => i).filter(i => ctx.pids.has(s.ids[i]));
+  if (!keep.length || (!s.pcts && keep.length !== s.ids.length)) return null;
+  return { food: x.cart.food, over: x.cart.over || null,
+    shares: { ids: keep.map(i => s.ids[i]), pcts: s.pcts ? keep.map(i => s.pcts[i]) : null, total: s.total, ul: s.ul ? { shares: keep.map(i => s.ul.shares[i]), food: s.ul.food } : null } };
+};
+const cartAttrs = c => c ? ` data-cart data-food="${c.food}" data-shares="${attr(JSON.stringify(c.shares))}"${c.over ? ` data-over="${attr(c.over)}"` : ''}` : '';
+/* whether any cart on this page could take the nutrient over its limit: two or more of its products, and with food more than the whole limit */
+const canGoOver = c => !!c && !!c.shares.ul && c.shares.ids.length >= 2 && c.shares.ul.food + c.shares.ul.shares.reduce((a, v) => a + (v || 0), 0) > 100;
 
-const group = g => `<p class="rp-grp">${esc(g.group)}</p>` + g.rows.map(r => `<div class="rp-bd"><span class="rp-bn">${esc(r.name)}</span><div><i class="rp-bt${r.cls ? ` ${r.cls}` : ''}"><b style="width:${Math.min(r.pct, 100)}%"></b></i>`
-  + `<p>${esc(r.sources)}</p></div><span class="rp-bp${r.cls ? ` ${r.cls}` : ''}">${r.pct}%</span></div>`).join('');
+const macro = (m, ctx) => { const c = cartFor(m, ctx); return `<div class="rp-mac"><p class="rp-ml">${esc(m.label)}</p><p class="rp-mv">${m.value}<em>${m.unit}</em></p>`
+  + `<p class="rp-mt">${esc(m.target)}</p><div class="rp-mb ${m.cls}"${cartAttrs(c)}><b><i style="width:${Math.min(m.pct, 100)}%"></i>${c ? '<u></u>' : ''}</b><span>${m.pct}%</span></div>`
+  + `${m.note ? `<p class="rp-mn">${esc(m.note)}</p>` : ''}</div>`; };
 
-/* The safety briefing as the webapp boxes it after the products: a title and one line per note, the lead in medium weight. */
+/* A breakdown row. One that is on track is drawn inside a wrapper with `hidden` and without a sources line, as the
+   webapp draws it, so that a cart which takes it over its limit can show it. Where no cart on this page could ever
+   do that (a report whose button is a link, or a nutrient no two drawn products carry enough of) it is left out:
+   a row nothing can show is weight and nothing else. */
+const bdRow = (r, ctx, ruled) => {
+  const c = cartFor(r, ctx);
+  if (r.hidden && !canGoOver(c)) return '';
+  const row = `<div class="rp-bd${ruled ? ' is-ruled' : ''}"><span class="rp-bn">${esc(r.name)}</span><div><i class="rp-bt${r.cls ? ` ${r.cls}` : ''}"${cartAttrs(c)}><b style="width:${Math.min(r.pct, 100)}%"></b>${c ? '<u></u>' : ''}</i>`
+    + `${r.sources ? `<p>${esc(r.sources)}</p>` : ''}</div><span class="rp-bp${r.cls ? ` ${r.cls}` : ''}">${r.pct}%</span></div>`;
+  return r.hidden ? `<div hidden data-reveal>${row}</div>` : row;
+};
+/* A family of rows under its name. One with nothing to show is hidden whole and shows with its first revealed row.
+   A row that shows has a hairline under it unless it is the family's last, counting the hidden ones, which is what
+   the webapp's `last:border-b-0` comes to: there a row hidden as on track is still a sibling. */
+const group = (g, ctx) => {
+  const rows = g.rows.map((r, i) => bdRow(r, ctx, !r.hidden && i < g.rows.length - 1)).join('');
+  if (!rows) return '';
+  return `<div${g.rows.some(r => !r.hidden) ? '' : ' hidden data-reveal-group'}><p class="rp-grp">${esc(g.group)}</p>${rows}</div>`;
+};
+
+/* The boxed notes as the webapp draws them after the products: a title and one line per note, the lead in medium
+   weight, and the "Source" a line cites behind a disclosure that opens under it. */
 function noticeSections(notices) {
   const byTitle = new Map();
   for (const n of notices) { if (!byTitle.has(n.title)) byTitle.set(n.title, []); byTitle.get(n.title).push(n); }
   return [...byTitle].map(([title, ns]) => `<div class="rp-s rp-s-notice"><div class="rp-brief"><h5>${esc(title)}</h5><ul>`
-    + ns.map(n => `<li>${n.lead ? `<b>${esc(n.lead)}</b>: ` : ''}${esc(n.text)}</li>`).join('') + '</ul></div></div>').join('');
+    + ns.map(n => `<li>${n.lead ? `<b>${esc(n.lead)}</b>: ` : ''}${esc(n.text)}`
+      + `${n.source ? `<details class="rp-src"><summary>${esc(n.source.label)}</summary><span>${esc(n.source.text)}</span></details>` : ''}</li>`).join('') + '</ul></div></div>').join('');
 }
 
 const scoreBox = rep => `<div class="rp-score"><p><b>${rep.health_score}</b><em>/100</em></p><i class="${rep.health_cls || ''}"><b style="width:${Math.max(0, Math.min(100, rep.health_score))}%"></b></i>`
@@ -663,33 +840,46 @@ function redrawBlock(blk, rep, w) {
   /* the picks: between the products section's list marker and its end; the button's label is the brand's, on the marker */
   const ps = at(blk, '<div class="rp-s rp-s-products">', 0, 'the products section');
   const pm = at(blk, '<div class="rp-list"', ps, 'the products list');
-  const pa = /<div class="rp-list" data-add="([^"]*)" data-label="([^"]*)">/.exec(blk.slice(pm));
-  if (!pa) throw new Error(`${cap(w)}'s report: the products list names no button label`);
-  const add = pa[1], label = pa[2];
+  /* data-cta is the brand's choice for its button (the webapp's productCta): "cart" adds to a cart on the page, and
+     only then do the bars follow it; anything else is a link to the product page. */
+  const pa = /<div class="rp-list" data-add="([^"]*)" data-label="([^"]*)" data-cta="(cart|link)">/.exec(blk.slice(pm));
+  if (!pa) throw new Error(`${cap(w)}'s report: the products list names no button label and kind (data-add, data-label, data-cta)`);
+  const add = pa[1], label = pa[2], cta = pa[3];
   const pe = at(blk, '<!--/list-->', pm, 'the end of the products list');
-  blk = blk.slice(0, pm + pa[0].length) + list(cardsOf(rep.products, add, w, goals, pres, false, 0), pres, label) + blk.slice(pe);
+  blk = blk.slice(0, pm + pa[0].length) + list(cardsOf(rep.products, add, w, goals, pres, false, cta), pres, label) + blk.slice(pe);
 
-  /* the alternatives: the first nine open, the rest behind "Show N more" */
-  const items = rep.other_products?.items || [];
-  const count = rep.other_products?.count ?? items.length;
+  /* "More from {brand}": the heading the page showed, then as many cards as it showed before its "Show more" and
+     the rest behind that. The webapp cuts by layout (a swiped row shows them all, a grid or rows the first three),
+     and this page draws the cards presentation as a swipe row, so it applies the webapp's rule to its own layout
+     rather than copying the count the demo's layout produced. */
+  const op = rep.other_products || {};
+  const items = op.items || [];
+  const swipe = pres !== 'rows' && !/data-layout="grid"/.test(open);
+  const cut = swipe ? items.length : Math.min(items.length, MORE_FIRST);
+  const first = items.slice(0, cut), rest = items.slice(cut);
+  blk = once(blk, /<div class="rp-s rp-s-others"( hidden)?><h5 class="rp-wide">[^<]*<\/h5>/, () => `<div class="rp-s rp-s-others"${items.length ? '' : ' hidden'}><h5 class="rp-wide">${esc(op.heading || '')}</h5>`, 'the heading over the other products');
   const o0 = at(blk, '<div class="rp-others-list">', 0, 'the list of other products') + '<div class="rp-others-list">'.length;
   const o1 = at(blk, '<!--/others-->', o0, 'the end of the list of other products');
-  const first = items.slice(0, OTHERS_VISIBLE), rest = items.slice(OTHERS_VISIBLE);
-  const others = list(cardsOf(first, add, w, goals, pres, true, rep.products.length), pres, 'Other products')
-    + (rest.length ? `<details class="rp-more"><summary>Show ${rest.length} more</summary>${list(cardsOf(rest, add, w, goals, pres, true, rep.products.length + first.length), pres, 'More products')}</details>` : '');
+  if (rest.length && !op.more_label) throw new Error(`${cap(w)}'s report: ${rest.length} other products sit behind a control and the file records no label for it`);
+  const others = (first.length ? list(cardsOf(first, add, w, goals, pres, true, cta), pres, op.heading || 'More products') : '')
+    + (rest.length ? `<details class="rp-more"><summary>${esc(op.more_label)}</summary>${list(cardsOf(rest, add, w, goals, pres, true, cta), pres, op.heading || 'More products')}</details>` : '');
   blk = blk.slice(0, o0) + others + blk.slice(o1);
-  blk = once(blk, /<span class="rp-count">[^<]*<\/span>/, () => `<span class="rp-count">${count === 1 ? '1 product' : `${count} products`}</span>`, 'the count of other products');
 
+  /* the products this report draws a cart button for: the plan's and the other products', whichever side of "Show more" */
+  const ctx = { cta, pids: new Set([...rep.products, ...items].map(p => p.pid).filter(Boolean)) };
   const m0 = at(blk, '<div class="rp-macs">', 0, 'the macros');
   const m1 = at(blk, '<p class="rp-foot">', m0, 'the note under the macros');
-  blk = blk.slice(0, m0) + `<div class="rp-macs">${rep.macros.map(macro).join('')}</div>` + blk.slice(m1);
+  blk = blk.slice(0, m0) + `<div class="rp-macs">${rep.macros.map(m => macro(m, ctx)).join('')}</div>` + blk.slice(m1);
 
   /* the breakdown: everything after its heading row, up to the foot */
   const foot = at(blk, '<p class="rp-foot">', m0, 'the note under the macros');
   const d0 = at(blk, '<div class="rp-d">', foot, 'the breakdown');
   const h0 = at(blk, '</div>', d0 + 1, 'the breakdown heading') + '</div>'.length;
   const f0 = at(blk, '<div class="rp-s rp-s-foot"', h0, 'the disclaimer');
-  blk = blk.slice(0, h0) + rep.breakdown.map(group).join('') + '</div></div>' + blk.slice(f0);
+  blk = blk.slice(0, h0) + rep.breakdown.map(g => group(g, ctx)).join('') + '</div></div>' + blk.slice(f0);
+
+  /* the legal footer is the webapp's own paragraph, the diet statement first (webapp #1716, #1731) */
+  blk = once(blk, /(<div class="rp-s rp-s-foot"[^>]*><div class="sr-hr"><\/div><p class="rp-foot">)[^<]*(<\/p>)/, m => m[1] + esc(rep.disclaimer) + m[2], 'the legal footer');
 
   blk = blk.replace(/<div class="rp-s rp-s-notice">.*?<\/ul><\/div><\/div>/gs, '');
   const r0 = at(blk, '<div class="rp-s rp-s-retake">', 0, 'the retake line');
@@ -744,8 +934,9 @@ function how(w, n, run, rep) {
     + `The figures below were read from that submission's rendered results page by tools/replay-sample-report.mjs (a headless browser over the live page), and each macro's colour is the bar colour it drew. `
     + `The submission's country is whatever the server read from the request's origin; the embed API does not return it. ${score} `
     + `The brand's description for each product is the first paragraph its expanded card shows; the claim, the timing sentence and the ingredients that follow it are not drawn here, as before. `
-    + `The page's goal pills, sub-goal pills and "Your match" dots are recorded for each product (tags, subtags, match) and the goal pills under the heading (goals, subgoals), and drawn as the webapp draws them on 2026-11-20. `
-    + `The products under "Other products in this range" are recorded in full under other_products.items and drawn the same way, the first nine open and the rest behind "Show N more", as the webapp does. `
+    + `The page's goal pills, sub-goal pills and "Your match" dots are recorded for each product (tags, subtags, match) and the goal pills under the heading (goals, subgoals), with the lines of its note as drawn (note), the form its photograph shows (photo) and the id its buy control carries (pid; none where the catalogue gives the product no shop link), and drawn as the webapp draws them on 2026-11-27. `
+    + `The brand's other products are recorded in full under other_products (the heading the page gave them, the ten it showed, how many it showed before its "Show more") and drawn the same way. `
+    + `Each macro and breakdown row that follows the cart records what the page wrote on its bar (cart: the diet's share, each product's share by id, each one's share of the safe upper limit, the words for a cart over it), and a breakdown row the page drew hidden because it is on track is recorded as hidden. `
     + `To refresh: node tools/replay-sample-report.mjs --write ${w}.`;
 }
 

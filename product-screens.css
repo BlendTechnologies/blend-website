@@ -825,6 +825,10 @@
 .wx-pv .rp h4{font-size:36px}
 .wx-pv .rp h5{margin-top:34px}
 .wx-pv .rp .rp-hrow h5{margin:0}
+/* a section's note sits under its heading, never beside it (webapp #1739, 2026-11-27). The row is 22px taller
+   for it, and its top margin gives those 22px back, so everything under the heading stays where the film's scroll
+   stops (films.css, --y) expect it; only the last stop moved, by the 19px the longer legal footer added. */
+.wx-pv .rp-hrow{flex-direction:column;align-items:flex-start;justify-content:flex-start;gap:4px;margin-top:32px}
 .wx-pg{max-height:240px;overflow:hidden}
 .wx-mb{max-height:1200px;overflow:hidden}
 .wx-pv .rp-grid{overflow:hidden}

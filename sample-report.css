@@ -245,17 +245,18 @@
 /* sub-goals under the goal chips */
 .sr-report .rp-chips-sub{gap:6px;margin-top:6px}
 .sr-report .rp-chips-sub .rp-chip{height:22px;padding:0 8px;font-size:12px;border-color:color-mix(in srgb,var(--rp-line,#C5BCAF) 50%,transparent);color:color-mix(in srgb,var(--rp-text,#403B34) 55%,transparent)}
-/* "Other products in this range" */
-.sr-report .rp-s-others{margin-top:40px}
-.sr-report .rp-others > summary{display:flex;align-items:center;gap:8px;min-height:44px;width:fit-content;cursor:pointer;list-style:none;font-size:14px;font-weight:600;color:var(--rp-heading,#3D3A34)}
-.sr-report .rp-others > summary::-webkit-details-marker,.sr-report .rp-more > summary::-webkit-details-marker{display:none}
-.sr-report .rp-others > summary i{font-style:normal;color:color-mix(in srgb,var(--rp-text,#403B34) 50%,transparent);transition:transform .2s ease}
-.sr-report .rp-others[open] > summary i{transform:rotate(90deg)}
-.sr-report .rp-count{font-size:12px;font-weight:400;color:color-mix(in srgb,var(--rp-text,#403B34) 50%,transparent)}
+/* "More from {brand}" (webapp #1718 to #1746): a plain section heading, the brand's top ten, and where the list is
+   not a swiped row the first three, then a centred "Show more" in the brand's button shape, outlined on the card
+   colour, which goes once pressed. It is a <details>, as the product's is, so it needs no script. */
 .sr-report .rp-others-list{display:flex;flex-direction:column;gap:16px;margin-top:16px}
 .sr-report .rp-others-list .sr-row,.sr-report .rp-others-list .rp-rows{margin-top:0}
-.sr-report .rp-more > summary{display:flex;align-items:center;min-height:44px;width:fit-content;cursor:pointer;list-style:none;font-size:12px;font-weight:500;text-decoration:underline;text-underline-offset:4px;color:color-mix(in srgb,var(--rp-text,#403B34) 70%,transparent)}
+.sr-report .rp-more > summary::-webkit-details-marker{display:none}
+.sr-report .rp-more > summary{display:flex;align-items:center;width:fit-content;margin:0 auto;padding:8px 20px;border-radius:var(--rp-radius,8px);cursor:pointer;list-style:none;
+  background:var(--rp-card,#FFFFFF);box-shadow:0 0 0 1px var(--rp-line,#D9D9D9);font-size:14px;font-weight:600;line-height:20px;color:var(--rp-strong,#000)}
+.sr-report .rp-more > summary:hover{background:color-mix(in srgb,var(--rp-strong,#000) 5%,var(--rp-card,#FFFFFF))}
+.sr-report .rp-more > summary:focus-visible{outline:2px solid var(--rp-accent,#93652F);outline-offset:2px}
 .sr-report .rp-more[open] > summary{display:none}
+.sr-report .rp-more > .sr-row,.sr-report .rp-more > .rp-rows{margin-top:0}
 /* the score, with its band and sentence; the bar in the score's own colour */
 .sr-report .rp-score{padding:20px;border-radius:var(--rp-radius,8px)}
 .sr-report .rp-score i{height:8px;margin-top:12px;border-radius:999px;background:color-mix(in srgb,var(--rp-track,#F0F0F0) 100%,transparent)}
@@ -301,3 +302,65 @@
 .sr-report[data-template="storefront"] .rp-s-retake{order:6}
 .sr-report[data-template="storefront"] .rp-s-goals{order:7}
 .sr-report[data-template="storefront"] .rp-s-profile{order:8}
+
+/* ============================================================
+   THE REPORT OF 2026-11-27 (founder: "bring them fully up to date"). What
+   the live report changed between 25 and 27 November, measured on the live
+   page at 1440 that day: one size for every pill and badge; the row's buy
+   column with more room and its button at its own width; a section's note
+   under its heading; a card's note line by line, with a "Caution" pill on a
+   card; a "Source" behind a boxed note; the breakdown's figure column wide
+   enough for "Over limit"; and bars in two parts, the diet's and the
+   cart's (sample-report.js). Scoped to .sr-report like everything above.
+   ============================================================ */
+/* one size for every pill (founder, 2026-11-26: "all the pills the same size"): 11px, medium, 20px high */
+.sr-report .rp-badge{height:20px;padding:0 8px;font-size:11px;font-weight:500}
+.sr-report .rp-sub span{padding:0 8px;font-weight:500}
+/* the row's buy column: 12px between the dots, the price and the button; the button its own width in a 128px box */
+.sr-report .rp-row-buy{gap:12px;width:128px;min-width:128px}
+.sr-report .rp-row-buy .rp-add{display:inline-block;width:fit-content;height:auto;margin:-6px 0;padding:8px 12px;line-height:17px;white-space:nowrap}
+/* the button: a real one where the brand's adds to a cart. In the cart it takes the card's colour and an outline,
+   and reads "Added" (the webapp's data-[added=true] look). */
+.sr-report button.rp-add{border:0;font-family:inherit;cursor:pointer;-webkit-appearance:none;appearance:none}
+.sr-report button.rp-add:focus-visible{outline:2px solid var(--rp-accent,#93652F);outline-offset:2px}
+.sr-report button.rp-add > span + span,.sr-report button.rp-add[data-added="true"] > span:first-child{display:none}
+.sr-report button.rp-add[data-added="true"] > span + span{display:inline}
+.sr-report button.rp-add[data-added="true"]{background:var(--rp-card,#FFFFFF);color:var(--rp-strong,#000);box-shadow:0 0 0 1px var(--rp-line,#D9D9D9)}
+.sr-report .rp-x-body button.rp-add{cursor:pointer}
+/* a section's note sits under its heading, never beside it (webapp #1739) */
+.sr-report .rp-hrow{flex-direction:column;align-items:flex-start;justify-content:flex-start;gap:4px}
+.sr-report .rp-hrow span{font-size:12px;line-height:16px;color:color-mix(in srgb,var(--rp-text,#403B34) 60%,transparent)}
+/* a card's note: each line the engine joined on a line of its own; the sign on a row, a pill and plain wording on a card */
+.sr-report .sr-warn{color:var(--rp-note,#B54708)}
+.sr-report .sr-warn-l{display:flex;flex-direction:column;gap:4px;min-width:0}
+.sr-report .rp-caution{display:inline-flex;align-items:center;gap:4px;width:fit-content;height:20px;padding:0 8px;border:1px solid var(--rp-note-line,#FEDF89);border-radius:999px;
+  background:var(--rp-note-bg,#FFFAEB);font-size:11px;font-weight:500;line-height:14px;color:var(--rp-note,#B54708)}
+.sr-report .rp-caution svg{flex:0 0 auto;width:12px;height:12px}
+.sr-report .rp-head{display:flex;flex-direction:column;gap:8px}
+/* the "Source" a boxed note cites, behind a disclosure that opens under the line */
+.sr-report .rp-src{display:inline}
+.sr-report .rp-src > summary{display:inline;margin-left:4px;cursor:pointer;list-style:none;text-decoration:underline dotted;text-underline-offset:2px;color:color-mix(in srgb,var(--rp-strong,#000) 45%,transparent)}
+.sr-report .rp-src > summary::-webkit-details-marker{display:none}
+.sr-report .rp-src > summary:hover{color:color-mix(in srgb,var(--rp-strong,#000) 70%,transparent)}
+.sr-report .rp-src > span{display:block;margin-top:4px;font-size:11px;line-height:1.6;color:color-mix(in srgb,var(--rp-strong,#000) 50%,transparent)}
+/* the bars: 5px, the diet's part solid and what the cart adds after it in a lighter shade of the same colour */
+.sr-report .rp-mb::before{height:5px;border-radius:3px}
+.sr-report .rp-mb > b{grid-area:1/1;display:flex;height:5px;border-radius:3px;overflow:hidden}
+.sr-report .rp-mb > b > i{grid-area:auto;display:block;flex:0 0 auto;height:100%;border-radius:0;transition:background-color .5s}
+.sr-report .rp-mb > span{font-size:12px;font-weight:600;white-space:nowrap;font-variant-numeric:tabular-nums}
+.sr-report .rp-bt{display:flex;overflow:hidden}
+.sr-report .rp-bt b{flex:0 0 auto;border-radius:0;transition:background-color .5s}
+.sr-report .rp-mb u,.sr-report .rp-bt u{display:block;flex:0 0 auto;width:0;height:100%;text-decoration:none;transition:width .5s ease-out,background-color .5s}
+@media(prefers-reduced-motion:reduce){.sr-report .rp-mb u,.sr-report .rp-bt u,.sr-report .rp-mb > b > i,.sr-report .rp-bt b{transition:none}}
+/* the breakdown's figure column: 64px (60 on a phone) on every row, so "Over limit" stays on one line (webapp #1756) */
+.sr-report .rp-bd{grid-template-columns:150px minmax(0,1fr) 64px}
+.sr-report[data-template="storefront"] .rp-bd{grid-template-columns:120px minmax(0,1fr) 64px}
+@media(max-width:560px){.sr-report .rp-bd,.sr-report[data-template="storefront"] .rp-bd{grid-template-columns:minmax(0,1fr) 60px}}
+.sr-report .rp-bp{font-size:12px;font-weight:600;line-height:20px;white-space:nowrap}
+/* a row: its name, bar and figure on one centre line, 10px above and below, and a hairline under every row but a family's last */
+.sr-report .rp-bd{padding:10px 0}
+.sr-report .rp-bd.is-ruled{border-bottom:1px solid var(--rp-line,#DCDADB)}
+.sr-report .rp-bn{font-size:14px;line-height:20px}
+.sr-report .rp-bt{margin-top:8px}
+.sr-report .rp-bd p{margin-top:8px !important;line-height:1.4}
+.sr-report .rp-grp{margin:20px 0 6px !important;font-size:14px;font-weight:600}

@@ -203,7 +203,7 @@
     {
       "id": "sample-report-alex",
       "page": "sample-report.html",
-      "what": "Alex's report, drawn on the page from the engine's own output for her 44 answers: seven picks with tiers, reasons, forms and the one caution, nine macros, the gaps, the food sources. Her answers are demo-answers.json.",
+      "what": "Alex's report, drawn on the page from the engine's own output for her 44 answers: the picks with their tiers, reasons, forms and notes, the brand's other products under \"More from\", nine macros, the gaps and their food sources, and what each bar gains when a product goes in the cart. Her answers are demo-answers.json.",
       "ui": "drawn",
       "data": "replayed",
       "anchors": [
@@ -225,16 +225,19 @@
         "apps/webapp/components/wellness-report.tsx",
         "apps/webapp/components/report",
         "apps/webapp/lib/report",
-        "apps/webapp/lib/copy.ts"
+        "apps/webapp/lib/copy.ts",
+        "apps/webapp/lib/quiz/plan-coverage.ts",
+        "apps/webapp/lib/quiz/caution-lines.ts",
+        "apps/webapp/lib/nutrients/status.ts"
       ],
       "source_note": "The figures come from the Blend Demo tenant on app.blend-technologies.com through the public embed API, replayed exactly as the quiz runtime does. The demo catalogue and the engine behind it are live state, not files; the webapp paths above are what decides how a report is shown.",
       "refresh": "node tools/replay-sample-report.mjs --write alex",
       "refresh_note": "Replayed by tools/replay-sample-report.mjs: --plan says whether her 44 recorded answers still fit the live quiz, --extract reads her recorded submission's page again, --report replays and compares, --write replays, writes this file, redraws her report and transcript and stamps this entry. Each replay is a real submission on the demo tenant. --redraw draws the page from the file with no network, and CI refuses a page that is not what the files draw.",
       "checked_by": "node tools/check-sample-report.mjs (the page may show nothing the file does not) and node tools/replay-sample-report.mjs --redraw --check (the report is what the file draws), both in CI.",
       "last_refreshed": {
-        "date": "2026-11-21",
+        "date": "2026-11-27",
         "workspace_commit": null,
-        "note": "Submission 677fed25-b2c6-4b66-8e57-afccec12f02f."
+        "note": "Submission 2bc00a32-12c3-435f-836f-08684ccd8d52."
       }
     },
     {
@@ -258,15 +261,18 @@
         "apps/webapp/components/wellness-report.tsx",
         "apps/webapp/components/report",
         "apps/webapp/lib/report",
-        "apps/webapp/lib/copy.ts"
+        "apps/webapp/lib/copy.ts",
+        "apps/webapp/lib/quiz/plan-coverage.ts",
+        "apps/webapp/lib/quiz/caution-lines.ts",
+        "apps/webapp/lib/nutrients/status.ts"
       ],
       "refresh": "node tools/replay-sample-report.mjs --write sam",
       "refresh_note": "As for Alex: tools/replay-sample-report.mjs, with his 30 answers.",
       "checked_by": "node tools/check-sample-report.mjs (the page may show nothing the file does not) and node tools/replay-sample-report.mjs --redraw --check (the report is what the file draws), both in CI.",
       "last_refreshed": {
-        "date": "2026-11-22",
+        "date": "2026-11-27",
         "workspace_commit": null,
-        "note": "Submission 488cb211-5987-4cb3-ad86-721a1b1ecc57."
+        "note": "Submission 00e74032-e7f9-4be0-bc76-0f2230ec58a9."
       }
     },
     {
@@ -290,15 +296,18 @@
         "apps/webapp/components/wellness-report.tsx",
         "apps/webapp/components/report",
         "apps/webapp/lib/report",
-        "apps/webapp/lib/copy.ts"
+        "apps/webapp/lib/copy.ts",
+        "apps/webapp/lib/quiz/plan-coverage.ts",
+        "apps/webapp/lib/quiz/caution-lines.ts",
+        "apps/webapp/lib/nutrients/status.ts"
       ],
       "refresh": "node tools/replay-sample-report.mjs --write helen",
       "refresh_note": "As for Alex: tools/replay-sample-report.mjs, with her 51 answers.",
       "checked_by": "node tools/check-sample-report.mjs (the page may show nothing the file does not) and node tools/replay-sample-report.mjs --redraw --check (the report is what the file draws), both in CI.",
       "last_refreshed": {
-        "date": "2026-11-21",
+        "date": "2026-11-27",
         "workspace_commit": null,
-        "note": "Submission a129de96-fed5-4a63-8fab-ceceebcaa0bb."
+        "note": "Submission 70442afb-bb96-4804-b7f9-04003972792b."
       }
     },
     {
