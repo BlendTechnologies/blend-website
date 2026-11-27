@@ -49,6 +49,10 @@
    twice the frame's width, so the window says nothing about the room it
    has: the scroller is a size container and the same two numbers are
    container queries. Opened full size, the container is the window.
+   The upper one is 1000 here, not 1024: the frame lays the report out at
+   1029px on every desktop window, which is 5px of margin, and a scrollbar
+   that takes room (Windows, or macOS set to always show them) is 11px. At
+   1024 those visitors would have been handed the tablet layout.
 
    Colours are the brand's, --rp-* on the frame. Sizes are the live page's,
    measured at 1440 on 2026-11-20 and again on 2026-11-27.
@@ -111,7 +115,7 @@
 .sr-report .rp-s-others[data-empty]{display:none}
 .sr-report .rp-others-list{display:flex;flex-direction:column;gap:16px}
 .sr-report .rp-s-detail{display:flex;flex-direction:column;gap:40px}
-@container report (min-width:1024px){
+@container report (min-width:1000px){
   .sr-report[data-detail-columns="2"] .rp-s-detail{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:40px;align-items:start}
 }
 /* Essentials: plan and products only. A brand's own section switches after it
@@ -127,8 +131,8 @@
 
 /* ---- products as cards -------------------------------------------------- */
 /* A swiped row: a card is the whole width on a phone, 46% from 640 and 31%
-   from 1024, fractions that leave the next card's edge showing (ProductGrid).
-   A grid (the product's default) is two across from 640 and three from 1024,
+   from 1000, fractions that leave the next card's edge showing (ProductGrid).
+   A grid (the product's default) is two across from 640 and three from 1000,
    left-aligned, the lone last card accepted; below 640 it is a swipe too. */
 .sr-row{display:flex;gap:12px;margin:0;padding-bottom:8px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;
   overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch}
@@ -140,7 +144,7 @@
   .sr-report[data-layout="grid"] .sr-row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));padding-bottom:0;overflow:visible;scroll-snap-type:none}
   .sr-report[data-layout="grid"] .sr-row .rp-card{flex:none}
 }
-@container report (min-width:1024px){
+@container report (min-width:1000px){
   .sr-row .rp-card{flex-basis:31%}
   .sr-report[data-layout="grid"] .sr-row{grid-template-columns:repeat(3,minmax(0,1fr))}
 }
@@ -352,13 +356,13 @@
 .sr-report .rp-sn{margin:0 !important;font-size:13px;line-height:1.625;color:color-mix(in srgb,var(--rp-strong,#000) 70%,transparent)}
 
 /* ---- the macro tiles (MacroCard) ------------------------------------------ */
-/* Two across, three across at 1024 where the detail runs full width, in
+/* Two across, three across at 1000 where the detail runs full width, in
    rows of a fixed 144px. In a tile the label, the figure, the target and
    any note sit in a part that scrolls when the height runs out (the note is
    what runs on, never the figures: webapp #1768), and the bar stays under
    it, always in view. */
 .sr-report .rp-macs{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:144px;gap:12px;margin:0}
-@container report (min-width:1024px){.sr-report[data-detail-columns="1"] .rp-macs{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@container report (min-width:1000px){.sr-report[data-detail-columns="1"] .rp-macs{grid-template-columns:repeat(3,minmax(0,1fr))}}
 .sr-report .rp-mac{display:flex;flex-direction:column;gap:6px;min-height:0;overflow:hidden;padding:16px;border-radius:var(--rp-radius,8px)}
 .sr-report .rp-mi{display:flex;flex:1 1 auto;flex-direction:column;gap:6px;min-height:0;overflow-y:auto;scrollbar-width:thin}
 .sr-report .rp-ml{font-size:12px;font-weight:600;letter-spacing:.025em;line-height:16px;color:color-mix(in srgb,var(--rp-strong,#000) 60%,transparent)}
