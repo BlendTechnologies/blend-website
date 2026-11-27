@@ -18,6 +18,8 @@
  *   node tools/replay-sample-report.mjs --write   [who ...]    replay, extract, write the files, redraw the page, stamp sources.json
  *   node tools/replay-sample-report.mjs --redraw [--check]     draw the page from the files here, no network; --check only says whether it would change
  *     --keep <dir>   save every results page, submission transcript and extract there
+ *     --runs <dir>   with a named submission: the folder an earlier --keep left run-<persona>.json in, so the file
+ *                    records the publication and the time of the replay that made that submission
  *     alex=<submission id>[:<recommendation id>]   with --extract, --report or --write: read THAT
  *                    submission's page instead of making one. For the day the reader breaks
  *                    after the results page is redesigned and the submissions already exist.
@@ -121,6 +123,10 @@ for (const a of argv) {
 const personas = WHO.filter(w => argv.includes(w) || GIVEN[w]);
 if (!personas.length) personas.push(...WHO);
 const keep = after('--keep');
+/* --runs <dir>: where an earlier run of this tool kept run-<persona>.json (--keep). A submission named on the command
+   line is read back with the record of the replay that made it (its publication, when it completed), which the
+   embed API does not return; without it the file would say "not recorded" of a run that was. */
+const runsDir = after('--runs');
 const today = new Date().toISOString().slice(0, 10);
 
 const read = f => readFileSync(f, 'utf8');
@@ -353,8 +359,15 @@ function readPage() {
     /* the full description is on the expanded card; the why there ends in a hidden "Why:" and the use row carries hidden labels, so both are told apart by that */
     const descBlock = dps.filter(p => !p.querySelector('.sr-only') && !p.hasAttribute('data-match-dots')).map(T)
       .find(t => t !== name && t !== why && !isPrice(t) && !/^(Your match|Caution|Note|Warning|Important)\b/.test(t) && t.length > 30) || '';
-    const m = descBlock.match(/^(.*?)(?:\s+When to take it\.\s+(.*?))?(?:\s+Ingredients\.\s+(.*?))?$/);
-    return { name, tier, tags, subtags, why, timing: labelled.When || '', form: labelled.Serving || '', price, note, pid, photo, match, description: m ? m[1] : descBlock };
+    /* the brand's description, whole. Until 2026-11-27 only its first sentences were kept (up to "When to take it."),
+       so a row here said less than the live row, which runs on into the serving and the ingredients and fades. */
+    /* The expanded card has pills of its own: every goal and sub-goal is loaded there, five of each show and a
+       "+N" chip stands for the rest (EXPANDED_CHIPS), in an order that is not the row's. Read as drawn. */
+    const xuls = dlg ? [...dlg.querySelectorAll('ul')] : [];
+    const chips = ul => { const items = ul ? [...ul.children].map(T).filter(Boolean) : []; const more = items.map(t => /^\+(\d+)$/.exec(t)).find(Boolean); return { shown: items.filter(t => !/^\+\d+$/.test(t)), more: more ? Number(more[1]) : 0 }; };
+    const xt = chips(xuls[0]), xs = chips(xuls[1]);
+    return { name, tier, tags, subtags, why, timing: labelled.When || '', form: labelled.Serving || '', price, note, pid, photo, match, description: descBlock,
+      expanded: { tags: xt.shown, more_tags: xt.more, subtags: xs.shown, more_subtags: xs.more } };
   };
   const isCard = li => !!li.querySelector('dialog');
   const rec = headed(/^Recommended products|^Your products|^Your plan/);
@@ -391,8 +404,10 @@ function readPage() {
     const vs = ps[1] ? [...ps[1].querySelectorAll('span')].map(T) : [];
     const bar = tile.querySelector('[style*="width"]');
     const pctT = bottom ? [...bottom.querySelectorAll('span')].map(T).find(t => /%$/.test(t.replace(/\s/g, ''))) : null;
-    const note = [...tile.children].slice(2).map(T).filter(Boolean).join(' ') || null;
-    return { label: T(ps[0]), value: vs[0] || '', unit: vs[1] || '', target: T(ps[2]), pct: pctT ? parseInt(pctT) : NaN, w: (style(bar).match(/width:\s*([^;]+)/) || [])[1] || '', bg: bgOf(bar), note, cart: cartOf(tile) };
+    /* a tile's note: the fourth paragraph of its figures since webapp #1768, a block of its own under the bar before */
+    const note = ps.slice(3).map(T).filter(Boolean).join(' ') || [...tile.children].slice(2).map(T).filter(Boolean).join(' ') || null;
+    /* a third word beside the figure: water's "from food" (webapp #1699) */
+    return { label: T(ps[0]), value: vs[0] || '', unit: vs[1] || '', suffix: vs[2] || '', target: T(ps[2]), pct: pctT ? parseInt(pctT) : NaN, w: (style(bar).match(/width:\s*([^;]+)/) || [])[1] || '', bg: bgOf(bar), note, cart: cartOf(tile) };
   }) : [];
 
   /* The breakdown draws the nutrients that need attention. Since webapp #1759 it also carries every nutrient that is
@@ -485,6 +500,14 @@ function shape(raw, old) {
     need(p.photo && PHOTO[p.photo], `${p.name || 'a product'}: its photograph is "${p.photo}", and the site has ${Object.keys(PHOTO).join(', ')}`);
     const d = { name: p.name, tier: p.tier, tags: p.tags, subtags: p.subtags, why: p.why, form: p.form, timing: p.timing, description: p.description || '', price: p.price, match: p.match && Number.isFinite(p.match.score) ? p.match : null, photo: p.photo, pid: p.pid || null };
     if (p.note && p.note.length) d.note = p.note;
+    /* the expanded card's pills, kept where they say more than the row's own */
+    const x = p.expanded;
+    if (x && (x.more_tags || x.more_subtags || !same(x.tags, p.tags) || !same(x.subtags, p.subtags))) {
+      need(p.tags.every(t => x.tags.includes(t)) || x.more_tags > 0, `${p.name || 'a product'}: its expanded card does not show a goal its row shows`);
+      d.expanded = { tags: x.tags, subtags: x.subtags };
+      if (x.more_tags) d.expanded.more_tags = x.more_tags;
+      if (x.more_subtags) d.expanded.more_subtags = x.more_subtags;
+    }
     return d;
   };
   const products = raw.products.map(p => shapeCard(p, true));
@@ -517,6 +540,7 @@ function shape(raw, old) {
     need(Number.isFinite(m.pct), `${m.label}: no percentage read`);
     need(m.value && m.unit && m.target, `${m.label}: value, unit or target not read`);
     const out = { label: LABEL[key] || m.label, value: m.value, unit: m.unit, target: m.target, pct: m.pct, cls };
+    if (m.suffix) out.suffix = m.suffix;
     if (m.note) out.note = m.note;
     const cart = shapeCart(m.cart, m.label);
     if (cart) out.cart = cart;
@@ -550,7 +574,7 @@ function shape(raw, old) {
   const report = {
     heading: raw.heading, intro: raw.intro, key_areas: ka ? Number(ka[1]) : null,
     profile: raw.profile.map(c => c.replace(/\*$/, '')), goals: raw.goals, subgoals: raw.subgoals, products, macros,
-    macros_note: old.report.macros_note, breakdown, notices: raw.notices, disclaimer: raw.disclaimer,
+    breakdown, notices: raw.notices, disclaimer: raw.disclaimer,
     other_products: { heading: raw.othersHeading, first: raw.othersFirst, more_label: raw.othersMoreLabel, count: others.length, items: others },
   };
   if (raw.health_score != null) {
@@ -592,7 +616,7 @@ function compare(a, b) {
   for (const [l, m] of MA) {
     const n = MB.get(l);
     if (!n) { out.push(`macro gone: ${l}`); continue; }
-    const ch = ['value', 'unit', 'target', 'pct', 'cls', 'note'].filter(k => !same(m[k], n[k])).map(k => `${k} ${m[k]} -> ${n[k]}`);
+    const ch = ['value', 'unit', 'suffix', 'target', 'pct', 'cls', 'note'].filter(k => !same(m[k], n[k])).map(k => `${k} ${m[k]} -> ${n[k]}`);
     if (ch.length) out.push(`${l}: ${ch.join(', ')}`);
   }
   for (const l of MB.keys()) if (!MA.has(l)) out.push(`macro new: ${l}`);
@@ -692,6 +716,18 @@ const tags = (ts, goals) => ts && ts.length ? `<div class="rp-tags">${ts.map(t =
 const subtags = ss => ss && ss.length ? `<div class="rp-sub">${ss.map(t => `<span>${esc(t)}</span>`).join('')}</div>` : '';
 const chips = xs => `<div class="rp-chips">${xs.map(x => `<span class="rp-chip">${esc(x)}</span>`).join('')}</div>`;
 const subchips = xs => xs && xs.length ? `<div class="rp-chips rp-chips-sub">${xs.map(x => `<span class="rp-chip">${esc(x)}</span>`).join('')}</div>` : '';
+/* A card's pills: the goals, then the sub-goals, in ONE wrapping line (founder, 2026-11-25: "would be nice to have
+   goals and subgoals on same line"; wellness-report.tsx, `pills`). A compact card shows two goals and three
+   sub-goals and no "+N" (ProductCardFace: orderedBenefits(..., 2), orderedSubGoals(..., 3)); a row shows three of
+   each, which is what a product's file records from the live page, in the same order. The expanded card has its
+   own lists, up to five of each and a "+N" for the rest, recorded as the live expanded card drew them. */
+const CARD_GOALS = 2, CARD_SUBGOALS = 3;
+const pillRow = (p, goals, expanded) => {
+  const x = expanded ? (p.expanded || { tags: p.tags, subtags: p.subtags }) : { tags: (p.tags || []).slice(0, CARD_GOALS), subtags: (p.subtags || []).slice(0, CARD_SUBGOALS) };
+  const more = n => (n ? `<span class="rp-more-chip">+${n}</span>` : '');
+  const t = tags(x.tags, goals), sg = subtags(x.subtags);
+  return t || sg ? `<div class="rp-pills">${t}${more(x.more_tags)}${sg}${more(x.more_subtags)}</div>` : '';
+};
 const matchLine = m => {
   if (!m || !Number.isFinite(m.score)) return '';
   const n = Math.max(0, Math.min(5, m.score));
@@ -733,8 +769,8 @@ function cardParts(p, add, w, goals, cta) {
   const expand = `<button type="button" class="rp-ex" aria-label="See everything about ${name}">${EXPAND}</button>`;
   /* the expanded face: photograph with the tier on it, the head (name, pill, pills), a scrolling middle, a pinned floor */
   const dialog = `<dialog class="rp-dialog" aria-label="${name}"><div class="rp-x"><button type="button" class="rp-x-close" aria-label="Close ${name}">${CLOSE}</button>`
-    + `<div class="rp-x-media">${badge}${img}</div><div class="rp-x-body"><div class="rp-x-head"><p class="rp-x-name">${name}</p>${pill}${tags(p.tags, goals)}${subtags(p.subtags)}</div>`
-    + `<div class="rp-x-main">${desc}${why}${use}</div><div class="rp-x-floor">${warnPlain}${buy}</div></div></div></dialog>`;
+    + `<div class="rp-x-media">${badge}${img}</div><div class="rp-x-body"><div class="rp-x-head"><p class="rp-x-name">${name}</p>${pill}${pillRow(p, goals, true)}</div>`
+    + `<div class="rp-x-main">${desc}<div class="rp-x-det">${why}${use}</div></div><div class="rp-x-floor">${warnPlain}${buy}</div></div></div></dialog>`;
   return { name, img, badge, why, warn, warnPlain, pill, desc, use, buy, expand, dialog };
 }
 
@@ -744,18 +780,18 @@ function cardCompact(p, add, w, goals, alt, cta) {
   const c = cardParts(p, add, w, goals, cta);
   return `<div class="rp-card${alt ? ' is-alt' : ''}"><div class="rp-ph">${c.badge}${c.expand}${c.img}</div>`
     + `<div class="rp-body"><div class="rp-head"><p class="rp-name">${c.name}</p>${c.pill}</div>`
-    + `<div class="rp-main">${tags(p.tags, goals)}${subtags(p.subtags)}${c.why}${c.desc}${c.use}${c.warnPlain}<i class="rp-fade" aria-hidden="true"></i></div>`
+    + `<div class="rp-main">${pillRow(p, goals, false)}${c.why}${c.desc}${c.use}${c.warnPlain}<i class="rp-fade" aria-hidden="true"></i></div>`
     + `<div class="rp-floor">${c.buy}</div></div>${c.dialog}</div>`;
 }
 
 /* A row of the rows presentation: thumbnail, the words held to its height and faded, a side column with the dots,
-   the price, the button and the expand. */
+   the price, the button and the expand. The note sits above the block that fades, never inside it (ProductRows). */
 function cardRow(p, add, w, goals, alt, cta) {
   const c = cardParts(p, add, w, goals, cta);
   return `<div class="rp-card rp-row${alt ? ' is-alt' : ''}"><div class="rp-thumb">${c.img}</div>`
-    + `<div class="rp-row-body"><div class="rp-row-head"><p class="rp-name">${c.name}</p>${c.badge}${tags(p.tags, goals)}</div>${subtags(p.subtags)}`
-    + `<div class="rp-prose">${c.warn}${c.why}${c.desc}${c.use}</div></div>`
-    + `<div class="rp-row-side"><div class="rp-row-buy">${c.buy}</div>${c.expand}</div>${c.dialog}</div>`;
+    + `<div class="rp-row-body"><div class="rp-row-head"><p class="rp-name">${c.name}</p>${c.badge}${tags(p.tags, goals)}${subtags(p.subtags)}</div>`
+    + `<div class="rp-prose">${c.warn}<div class="rp-fadeb">${c.why}${c.desc}${c.use}</div></div></div>`
+    + `<div class="rp-row-side"><div class="rp-row-buy">${c.buy}${p.pid ? '' : '<i class="rp-noadd" aria-hidden="true"></i>'}</div>${c.expand}</div>${c.dialog}</div>`;
 }
 
 const cardsOf = (ps, add, w, goals, pres, alt, cta) => ps.map(p => (pres === 'rows' ? cardRow : cardCompact)(p, add, w, goals, alt, cta)).join('');
@@ -763,7 +799,7 @@ const cardsOf = (ps, add, w, goals, pres, alt, cta) => ps.map(p => (pres === 'ro
 /* A list of cards in a presentation: a swipe row with its dots (the carousel), or rows. */
 const list = (cards, pres, label) => pres === 'rows'
   ? `<div class="rp-rows">${cards}</div>`
-  : `<div class="sr-row" aria-label="${esc(label)}, scroll sideways">${cards}</div><div class="sr-dots" aria-label="${esc(label)}, pages"></div>`;
+  : `<div class="sr-car"><div class="sr-row" aria-label="${esc(label)}, scroll sideways">${cards}</div><div class="sr-dots" aria-label="${esc(label)}, pages"></div></div>`;
 
 /* What a bar needs to follow the cart, as the webapp writes it on the bar: the diet's share, each shown product's
    share by its id, and the words for a cart that passes the safe upper limit. Only on a report whose button adds to
@@ -784,9 +820,11 @@ const cartAttrs = c => c ? ` data-cart data-food="${c.food}" data-shares="${attr
 /* whether any cart on this page could take the nutrient over its limit: two or more of its products, and with food more than the whole limit */
 const canGoOver = c => !!c && !!c.shares.ul && c.shares.ids.length >= 2 && c.shares.ul.food + c.shares.ul.shares.reduce((a, v) => a + (v || 0), 0) > 100;
 
-const macro = (m, ctx) => { const c = cartFor(m, ctx); return `<div class="rp-mac"><p class="rp-ml">${esc(m.label)}</p><p class="rp-mv">${m.value}<em>${m.unit}</em></p>`
-  + `<p class="rp-mt">${esc(m.target)}</p><div class="rp-mb ${m.cls}"${cartAttrs(c)}><b><i style="width:${Math.min(m.pct, 100)}%"></i>${c ? '<u></u>' : ''}</b><span>${m.pct}%</span></div>`
-  + `${m.note ? `<p class="rp-mn">${esc(m.note)}</p>` : ''}</div>`; };
+/* A macro tile, as MacroCard: the label, the figure, the target and any note in a part that scrolls when the tile's
+   fixed height runs out, and the bar under it, always in view (the note joined the figures in webapp #1768). */
+const macro = (m, ctx) => { const c = cartFor(m, ctx); return `<div class="rp-mac"><div class="rp-mi"><p class="rp-ml">${esc(m.label)}</p><p class="rp-mv">${m.value}<em>${m.unit}</em>${m.suffix ? `<small>${esc(m.suffix)}</small>` : ''}</p>`
+  + `<p class="rp-mt">${esc(m.target)}</p>${m.note ? `<p class="rp-mn">${esc(m.note)}</p>` : ''}</div>`
+  + `<div class="rp-mb ${m.cls}"${cartAttrs(c)}><b><i style="width:${Math.min(m.pct, 100)}%"></i>${c ? '<u></u>' : ''}</b><span>${m.pct}%</span></div></div>`; };
 
 /* A breakdown row. One that is on track is drawn inside a wrapper with `hidden` and without a sources line, as the
    webapp draws it, so that a cart which takes it over its limit can show it. Where no cart on this page could ever
@@ -795,8 +833,8 @@ const macro = (m, ctx) => { const c = cartFor(m, ctx); return `<div class="rp-ma
 const bdRow = (r, ctx, ruled) => {
   const c = cartFor(r, ctx);
   if (r.hidden && !canGoOver(c)) return '';
-  const row = `<div class="rp-bd${ruled ? ' is-ruled' : ''}"><span class="rp-bn">${esc(r.name)}</span><div><i class="rp-bt${r.cls ? ` ${r.cls}` : ''}"${cartAttrs(c)}><b style="width:${Math.min(r.pct, 100)}%"></b>${c ? '<u></u>' : ''}</i>`
-    + `${r.sources ? `<p>${esc(r.sources)}</p>` : ''}</div><span class="rp-bp${r.cls ? ` ${r.cls}` : ''}">${r.pct}%</span></div>`;
+  const row = `<div class="rp-bd${ruled ? ' is-ruled' : ''}"><span class="rp-bn">${esc(r.name)}</span><i class="rp-bt${r.cls ? ` ${r.cls}` : ''}"${cartAttrs(c)}><b style="width:${Math.min(r.pct, 100)}%"></b>${c ? '<u></u>' : ''}</i>`
+    + `<span class="rp-bp${r.cls ? ` ${r.cls}` : ''}">${r.pct}%</span>${r.sources ? `<p><span aria-hidden="true">&#8226;</span> ${esc(r.sources)}</p>` : ''}</div>`;
   return r.hidden ? `<div hidden data-reveal>${row}</div>` : row;
 };
 /* A family of rows under its name. One with nothing to show is hidden whole and shows with its first revealed row.
@@ -813,9 +851,10 @@ const group = (g, ctx) => {
 function noticeSections(notices) {
   const byTitle = new Map();
   for (const n of notices) { if (!byTitle.has(n.title)) byTitle.set(n.title, []); byTitle.get(n.title).push(n); }
-  return [...byTitle].map(([title, ns]) => `<div class="rp-s rp-s-notice"><div class="rp-brief"><h5>${esc(title)}</h5><ul>`
+  if (!byTitle.size) return '';
+  return '<div class="rp-s rp-s-notice"><div class="rp-brief">' + [...byTitle].map(([title, ns]) => `<div class="rp-brief-g"><h5>${esc(title)}</h5><ul>`
     + ns.map(n => `<li>${n.lead ? `<b>${esc(n.lead)}</b>: ` : ''}${esc(n.text)}`
-      + `${n.source ? `<details class="rp-src"><summary>${esc(n.source.label)}</summary><span>${esc(n.source.text)}</span></details>` : ''}</li>`).join('') + '</ul></div></div>').join('');
+      + `${n.source ? `<details class="rp-src"><summary>${esc(n.source.label)}</summary><span>${esc(n.source.text)}</span></details>` : ''}</li>`).join('') + '</ul></div>').join('') + '</div></div><!--/notice-->';
 }
 
 const scoreBox = rep => `<div class="rp-score"><p><b>${rep.health_score}</b><em>/100</em></p><i class="${rep.health_cls || ''}"><b style="width:${Math.max(0, Math.min(100, rep.health_score))}%"></b></i>`
@@ -854,10 +893,10 @@ function redrawBlock(blk, rep, w) {
      rather than copying the count the demo's layout produced. */
   const op = rep.other_products || {};
   const items = op.items || [];
-  const swipe = pres !== 'rows' && !/data-layout="grid"/.test(open);
+  const swipe = pres !== 'rows' && /data-layout="swipe"/.test(open);
   const cut = swipe ? items.length : Math.min(items.length, MORE_FIRST);
   const first = items.slice(0, cut), rest = items.slice(cut);
-  blk = once(blk, /<div class="rp-s rp-s-others"( hidden)?><h5 class="rp-wide">[^<]*<\/h5>/, () => `<div class="rp-s rp-s-others"${items.length ? '' : ' hidden'}><h5 class="rp-wide">${esc(op.heading || '')}</h5>`, 'the heading over the other products');
+  blk = once(blk, /<div class="rp-s rp-s-others"( data-empty)?><h5 class="rp-wide">[^<]*<\/h5>/, () => `<div class="rp-s rp-s-others"${items.length ? '' : ' data-empty'}><h5 class="rp-wide">${esc(op.heading || '')}</h5>`, 'the heading over the other products');
   const o0 = at(blk, '<div class="rp-others-list">', 0, 'the list of other products') + '<div class="rp-others-list">'.length;
   const o1 = at(blk, '<!--/others-->', o0, 'the end of the list of other products');
   if (rest.length && !op.more_label) throw new Error(`${cap(w)}'s report: ${rest.length} other products sit behind a control and the file records no label for it`);
@@ -868,21 +907,20 @@ function redrawBlock(blk, rep, w) {
   /* the products this report draws a cart button for: the plan's and the other products', whichever side of "Show more" */
   const ctx = { cta, pids: new Set([...rep.products, ...items].map(p => p.pid).filter(Boolean)) };
   const m0 = at(blk, '<div class="rp-macs">', 0, 'the macros');
-  const m1 = at(blk, '<p class="rp-foot">', m0, 'the note under the macros');
+  const m1 = at(blk, '<!--/macs-->', m0, 'the end of the macros');
   blk = blk.slice(0, m0) + `<div class="rp-macs">${rep.macros.map(m => macro(m, ctx)).join('')}</div>` + blk.slice(m1);
 
-  /* the breakdown: everything after its heading row, up to the foot */
-  const foot = at(blk, '<p class="rp-foot">', m0, 'the note under the macros');
-  const d0 = at(blk, '<div class="rp-d">', foot, 'the breakdown');
-  const h0 = at(blk, '</div>', d0 + 1, 'the breakdown heading') + '</div>'.length;
-  const f0 = at(blk, '<div class="rp-s rp-s-foot"', h0, 'the disclaimer');
-  blk = blk.slice(0, h0) + rep.breakdown.map(g => group(g, ctx)).join('') + '</div></div>' + blk.slice(f0);
+  /* the breakdown: its families, between its own markers */
+  const d0 = at(blk, '<div class="rp-bds">', m0, 'the breakdown');
+  const d1 = at(blk, '<!--/bds-->', d0, 'the end of the breakdown');
+  blk = blk.slice(0, d0) + `<div class="rp-bds">${rep.breakdown.map(g => group(g, ctx)).join('')}</div>` + blk.slice(d1);
 
   /* the legal footer is the webapp's own paragraph, the diet statement first (webapp #1716, #1731) */
   blk = once(blk, /(<div class="rp-s rp-s-foot"[^>]*><div class="sr-hr"><\/div><p class="rp-foot">)[^<]*(<\/p>)/, m => m[1] + esc(rep.disclaimer) + m[2], 'the legal footer');
 
-  blk = blk.replace(/<div class="rp-s rp-s-notice">.*?<\/ul><\/div><\/div>/gs, '');
-  const r0 = at(blk, '<div class="rp-s rp-s-retake">', 0, 'the retake line');
+  /* the boxed notes sit straight after the plan, before the brand's other products, as the webapp places them */
+  blk = blk.replace(/<div class="rp-s rp-s-notice">.*?<\/ul><\/div><\/div>(?:<\/div><!--\/notice-->)?/gs, '');
+  const r0 = at(blk, '<!--/list--></div></div>', 0, 'the end of the products section') + '<!--/list--></div></div>'.length;
   blk = blk.slice(0, r0) + noticeSections(rep.notices || []) + blk.slice(r0);
 
   /* a score the engine supplied replaces the stand-in; a block without a score section draws none */
@@ -933,7 +971,7 @@ function how(w, n, run, rep) {
     + `Submission ${run.submission_id}, recommendation ${run.recommendation_id || 'not recorded'}, HTTP 200, ${rep.products.length} products from the demo catalogue. `
     + `The figures below were read from that submission's rendered results page by tools/replay-sample-report.mjs (a headless browser over the live page), and each macro's colour is the bar colour it drew. `
     + `The submission's country is whatever the server read from the request's origin; the embed API does not return it. ${score} `
-    + `The brand's description for each product is the first paragraph its expanded card shows; the claim, the timing sentence and the ingredients that follow it are not drawn here, as before. `
+    + `The brand's description for each product is the whole paragraph its expanded card shows, the serving and the ingredients included, as the live card draws it. `
     + `The page's goal pills, sub-goal pills and "Your match" dots are recorded for each product (tags, subtags, match) and the goal pills under the heading (goals, subgoals), with the lines of its note as drawn (note), the form its photograph shows (photo) and the id its buy control carries (pid; none where the catalogue gives the product no shop link), and drawn as the webapp draws them on 2026-11-27. `
     + `The brand's other products are recorded in full under other_products (the heading the page gave them, the ten it showed, how many it showed before its "Show more") and drawn the same way. `
     + `Each macro and breakdown row that follows the cart records what the page wrote on its bar (cart: the diet's share, each product's share by id, each one's share of the safe upper limit, the words for a cart over it), and a breakdown row the page drew hidden because it is on track is recorded as hidden. `
@@ -1078,9 +1116,14 @@ async function main() {
           const sub = await submission(r.run.submission_id);
           keepFile(`submission-${w}.json`, JSON.stringify(sub, null, 1));
           if (r.given) {
-            /* the submission's own record of when and against which publication, where the API says; else today and unrecorded */
-            r.run.publication_id = sub.publicationId ?? sub.publication_id ?? null;
-            r.run.completed = sub.completedAt ?? sub.completed_at ?? new Date().toISOString().replace(/\.\d+Z$/, 'Z');
+            /* the submission's own record of when and against which publication: the kept record of the replay that
+               made it, where there is one for this very submission; else what the API says; else today and unrecorded */
+            let kept = null;
+            if (runsDir && existsSync(join(runsDir, `run-${w}.json`))) { try { kept = JSON.parse(read(join(runsDir, `run-${w}.json`))); } catch { kept = null; } }
+            if (kept && kept.submission_id !== r.run.submission_id) kept = null;
+            r.run.publication_id = (kept && kept.publication_id) ?? sub.publicationId ?? sub.publication_id ?? null;
+            r.run.completed = (kept && kept.completed) ?? sub.completedAt ?? sub.completed_at ?? new Date().toISOString().replace(/\.\d+Z$/, 'Z');
+            if (kept && kept.recommendation_id && !r.run.recommendation_id) r.run.recommendation_id = kept.recommendation_id;
           }
           keepFile(`run-${w}.json`, JSON.stringify(r.run, null, 1));
           const { report, problems } = shape(raw, files[w]);

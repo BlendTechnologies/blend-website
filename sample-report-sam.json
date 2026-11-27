@@ -1,6 +1,6 @@
 {
  "_": "The report /sample-report draws for Sam, from the engine's own output. tools/check-sample-report.mjs holds that report to this file.",
- "_how": "POST .../complete on the live demo (app.blend-technologies.com, the Blend Demo tenant, embed 928d8ad4333a4dc4b13e7d86f7557526, publication not recorded), 2026-11-27, replaying the request below through the public embed API exactly as the quiz runtime does: 30 answers by their stable ids, one PUT per question, then complete. Submission 00e74032-e7f9-4be0-bc76-0f2230ec58a9, recommendation 3adf1129-b232-4d7d-b594-6f6560f169bb, HTTP 200, 6 products from the demo catalogue. The figures below were read from that submission's rendered results page by tools/replay-sample-report.mjs (a headless browser over the live page), and each macro's colour is the bar colour it drew. The submission's country is whatever the server read from the request's origin; the embed API does not return it. The results page showed a wellness score of 72, recorded as health_score. The brand's description for each product is the first paragraph its expanded card shows; the claim, the timing sentence and the ingredients that follow it are not drawn here, as before. The page's goal pills, sub-goal pills and \"Your match\" dots are recorded for each product (tags, subtags, match) and the goal pills under the heading (goals, subgoals), with the lines of its note as drawn (note), the form its photograph shows (photo) and the id its buy control carries (pid; none where the catalogue gives the product no shop link), and drawn as the webapp draws them on 2026-11-27. The brand's other products are recorded in full under other_products (the heading the page gave them, the ten it showed, how many it showed before its \"Show more\") and drawn the same way. Each macro and breakdown row that follows the cart records what the page wrote on its bar (cart: the diet's share, each product's share by id, each one's share of the safe upper limit, the words for a cart over it), and a breakdown row the page drew hidden because it is on track is recorded as hidden. To refresh: node tools/replay-sample-report.mjs --write sam.",
+ "_how": "POST .../complete on the live demo (app.blend-technologies.com, the Blend Demo tenant, embed 928d8ad4333a4dc4b13e7d86f7557526, publication b1dc64e2-c3d1-4eb6-ab38-f0f3807de6d8), 2026-11-27, replaying the request below through the public embed API exactly as the quiz runtime does: 30 answers by their stable ids, one PUT per question, then complete. Submission 00e74032-e7f9-4be0-bc76-0f2230ec58a9, recommendation 3adf1129-b232-4d7d-b594-6f6560f169bb, HTTP 200, 6 products from the demo catalogue. The figures below were read from that submission's rendered results page by tools/replay-sample-report.mjs (a headless browser over the live page), and each macro's colour is the bar colour it drew. The submission's country is whatever the server read from the request's origin; the embed API does not return it. The results page showed a wellness score of 72, recorded as health_score. The brand's description for each product is the whole paragraph its expanded card shows, the serving and the ingredients included, as the live card draws it. The page's goal pills, sub-goal pills and \"Your match\" dots are recorded for each product (tags, subtags, match) and the goal pills under the heading (goals, subgoals), with the lines of its note as drawn (note), the form its photograph shows (photo) and the id its buy control carries (pid; none where the catalogue gives the product no shop link), and drawn as the webapp draws them on 2026-11-27. The brand's other products are recorded in full under other_products (the heading the page gave them, the ten it showed, how many it showed before its \"Show more\") and drawn the same way. Each macro and breakdown row that follows the cart records what the page wrote on its bar (cart: the diet's share, each product's share by id, each one's share of the safe upper limit, the words for a cart over it), and a breakdown row the page drew hidden because it is on track is recorded as hidden. To refresh: node tools/replay-sample-report.mjs --write sam.",
  "_display": "Three changes for the site's rules, not the engine's: the profile chip 'Healthy Weight*' loses its asterisk (the webapp's BMI footnote is not drawn here); the 'Caution' tag the demo puts on Core Vitamin D is drawn as the card's caution line instead of a tag; and no price is shown, as before (the demo lists US dollar prices; the sample report has no price slot). The photographs on the cards are the site's own.",
  "persona": "sam",
  "request": {
@@ -201,8 +201,8 @@
  "run": {
   "submission_id": "00e74032-e7f9-4be0-bc76-0f2230ec58a9",
   "recommendation_id": "3adf1129-b232-4d7d-b594-6f6560f169bb",
-  "publication_id": null,
-  "completed": "2026-11-27T19:00:57Z"
+  "publication_id": "b1dc64e2-c3d1-4eb6-ab38-f0f3807de6d8",
+  "completed": "2026-11-27T18:42:29Z"
  },
  "report": {
   "heading": "Your wellness plan",
@@ -246,14 +246,32 @@
     "why": "Your answers suggest your omega-3 intake is below your target, and you told us you train 7 times a week. This one is an omega-3 source.",
     "form": "Softgel",
     "timing": "With meal",
-    "description": "The long chain fats EPA and DHA, concentrated from oily fish. The body converts very little of either from plant sources. EPA and DHA contribute to the normal function of the heart. The beneficial effect is obtained with a daily intake of 250mg of EPA and DHA.",
+    "description": "The long chain fats EPA and DHA, concentrated from oily fish. The body converts very little of either from plant sources. EPA and DHA contribute to the normal function of the heart. The beneficial effect is obtained with a daily intake of 250mg of EPA and DHA. When to take it. With a meal. Serving size: 2 softgels a day. 60 softgels per pack. Supplement facts per daily serving (2 softgels): EPA 660 mg; DHA 440 mg. Ingredients. Fish Oil (providing EPA and DHA).",
     "price": "€13.90",
     "match": {
      "score": 5,
      "of": 5
     },
     "photo": "softgel",
-    "pid": "5038ec81-7133-4055-a1d9-b048f73f03d7"
+    "pid": "5038ec81-7133-4055-a1d9-b048f73f03d7",
+    "expanded": {
+     "tags": [
+      "Heart Health",
+      "Cognitive Health",
+      "Eye Health",
+      "Healthy Ageing & Longevity",
+      "Mood & Emotions"
+     ],
+     "subtags": [
+      "Difficulty concentrating",
+      "Reduced mental clarity",
+      "Aches after activity",
+      "Forgetfulness or memory lapses",
+      "Brain fog"
+     ],
+     "more_tags": 5,
+     "more_subtags": 17
+    }
    },
    {
     "name": "Core Recovery Shake",
@@ -268,7 +286,7 @@
     "why": "Shown because you chose recovery & repair as a goal. It contains protein, which contributes to the maintenance of muscle mass. This one is a protein powder.",
     "form": "Sachet",
     "timing": "After activity",
-    "description": "Carbohydrate and whey in one tin, the pairing normally reached for after long or hard training.",
+    "description": "Carbohydrate and whey in one tin, the pairing normally reached for after long or hard training. When to take it. After activity. Serving size: 1 scoop (30 g) a day. 30 servings per pack. Supplement facts per daily serving (1 scoop): Protein 20 g. Ingredients. Maltodextrin, Whey Protein Concentrate (Milk), Waxy Maize Starch, L-Leucine, L-Glutamine, HMB, Electrolyte Blend.",
     "price": "€17.99",
     "match": {
      "score": 5,
@@ -292,7 +310,7 @@
     "why": "You told us you train 7 times a week. Creatine increases physical performance in successive bursts of short-term, high intensity exercise. The beneficial effect is obtained with a daily intake of 3 g of creatine.",
     "form": "Scoop",
     "timing": "With meal",
-    "description": "A compound muscles store naturally and red meat supplies in small amounts. Monohydrate is the form nearly every study has used. Creatine increases physical performance in successive bursts of short-term, high-intensity exercise. The beneficial effect is obtained with a daily intake of 3g of creatine.",
+    "description": "A compound muscles store naturally and red meat supplies in small amounts. Monohydrate is the form nearly every study has used. Creatine increases physical performance in successive bursts of short-term, high-intensity exercise. The beneficial effect is obtained with a daily intake of 3g of creatine. When to take it. With a meal. Serving size: 1 scoop (5 g) a day. 60 servings per pack. Ingredients. Creatine Monohydrate.",
     "price": "€5.99",
     "match": {
      "score": 5,
@@ -313,7 +331,7 @@
     "why": "Included because you picked hydration & electrolytes as a goal. It contains magnesium, which contributes to electrolyte balance. This one is a multi-nutrient blend.",
     "form": "Sachet",
     "timing": "During activity",
-    "description": "Sodium, potassium, magnesium and calcium in an effervescent tablet that dissolves in a bottle of water, made for long sessions and hot days. Magnesium contributes to a reduction of tiredness and fatigue, and to normal muscle function.",
+    "description": "Sodium, potassium, magnesium and calcium in an effervescent tablet that dissolves in a bottle of water, made for long sessions and hot days. Magnesium contributes to a reduction of tiredness and fatigue, and to normal muscle function. When to take it. During activity. Serving size: 1 tablet a day. 60 tablets per pack. Supplement facts per daily serving (1 tablet): Calcium 200 mg, 25% NRV; Magnesium 100 mg, 27% NRV; Potassium 200 mg, 10% NRV; Sodium 200 mg. Ingredients. Sodium; Potassium; Magnesium; Calcium.",
     "price": "€12.99",
     "match": {
      "score": 5,
@@ -341,14 +359,28 @@
     "why": "We estimate your vitamin D intake is below your target. You chose hydration & electrolytes as a goal. It contains magnesium, which contributes to electrolyte balance.",
     "form": "Tablet",
     "timing": "With meal",
-    "description": "A higher strength multivitamin, for someone already eating well who wants the remaining gaps closed rather than the basics covered.",
+    "description": "A higher strength multivitamin, for someone already eating well who wants the remaining gaps closed rather than the basics covered. When to take it. With a meal. Serving size: 1 tablet a day. 60 tablets per pack. Supplement facts per daily serving (1 tablet): Vitamin A 800 µg, 100% NRV; Vitamin C 80 mg, 100% NRV; Vitamin D3 10 µg, 200% NRV; Vitamin E 12 mg, 100% NRV; Vitamin K2 75 µg, 100% NRV; Thiamin (vitamin B1) 1.1 mg, 100% NRV; Riboflavin (vitamin B2) 1.4 mg, 100% NRV; Niacin (vitamin B3) 16 mg, 100% NRV; Pantothenic acid (vitamin B5) 6 mg, 100% NRV; Vitamin B6 1.4 mg, 100% NRV; Biotin (vitamin B7) 50 µg, 100% NRV; Vitamin B12 2.5 µg, 100% NRV; Folic acid (vitamin B9) 200 µg, 100% NRV; Calcium 200 mg, 25% NRV; Magnesium 100 mg, 27% NRV; Zinc 10 mg, 100% NRV; Copper 1 mg, 100% NRV; Selenium 55 µg, 100% NRV; Iodine 150 µg, 100% NRV. Ingredients. Vitamins A, C, D3, E, K, B1, B2, B3, B5, B6, B7 and B12; Folic Acid; Calcium; Magnesium; Zinc; Selenium; Iodine; Copper.",
     "price": "€23.90",
     "match": {
      "score": 4,
      "of": 5
     },
     "photo": "tablet",
-    "pid": "12a6d2b7-f9b4-46bd-8833-decbd5b7d7b6"
+    "pid": "12a6d2b7-f9b4-46bd-8833-decbd5b7d7b6",
+    "expanded": {
+     "tags": [
+      "Immunity",
+      "Energy & Tiredness",
+      "Bone & Joint Health",
+      "Thyroid & Metabolism Support",
+      "General Health Support"
+     ],
+     "subtags": [
+      "Ongoing tiredness",
+      "Run-down",
+      "Frequent colds or sniffles"
+     ]
+    }
    },
    {
     "name": "Peak Glutamine",
@@ -360,7 +392,7 @@
     "why": "Part of the plan built from your answers.",
     "form": "Scoop",
     "timing": "With meal",
-    "description": "The most abundant amino acid in blood, and one the body makes for itself in ordinary conditions.",
+    "description": "The most abundant amino acid in blood, and one the body makes for itself in ordinary conditions. When to take it. After activity. Serving size: 1 scoop (5 g) a day. 60 servings per pack. Ingredients. L-Glutamine.",
     "price": "€18.90",
     "match": {
      "score": 4,
@@ -428,7 +460,8 @@
     "unit": "ml",
     "target": "Drink 3296 ml",
     "pct": 70,
-    "cls": "m-b"
+    "cls": "m-b",
+    "suffix": "from food"
    },
    {
     "label": "Omega-3",
@@ -480,7 +513,6 @@
     "cls": "m-r"
    }
   ],
-  "macros_note": "Your intake is estimated from your height, weight, age and activity, then adjusted for your portion sizes and how often you skip meals. It is an estimate of a typical day, not a record of what you ate.",
   "breakdown": [
    {
     "group": "Vitamins",
@@ -928,14 +960,29 @@
      "why": "From your answers, your omega-3 intake looks lower than your target, and you told us you train 7 times a week. This one is an omega-3 source.",
      "form": "Softgel",
      "timing": "With meal",
-     "description": "Fish oil standardised for EPA and DHA separately rather than for total omega 3, which is what varies most between brands. EPA and DHA contribute to the normal function of the heart. The beneficial effect is obtained with a daily intake of 250mg of EPA and DHA.",
+     "description": "Fish oil standardised for EPA and DHA separately rather than for total omega 3, which is what varies most between brands. EPA and DHA contribute to the normal function of the heart. The beneficial effect is obtained with a daily intake of 250mg of EPA and DHA. When to take it. With a meal. Serving size: 2 softgels a day. 60 softgels per pack. Supplement facts per daily serving (2 softgels): EPA 660 mg; DHA 440 mg. Ingredients. Fish Oil, standardised for EPA and DHA separately.",
      "price": "€17.90",
      "match": {
       "score": 5,
       "of": 5
      },
      "photo": "softgel",
-     "pid": "5e9a2232-6a8e-4b32-8149-def85f7e739a"
+     "pid": "5e9a2232-6a8e-4b32-8149-def85f7e739a",
+     "expanded": {
+      "tags": [
+       "Heart Health",
+       "Cognitive Health",
+       "Eye Health"
+      ],
+      "subtags": [
+       "Difficulty concentrating",
+       "Reduced mental clarity",
+       "Forgetfulness or memory lapses",
+       "Brain fog",
+       "Dry or tired eyes"
+      ],
+      "more_subtags": 5
+     }
     },
     {
      "name": "Core Super Strength Omega 3",
@@ -953,14 +1000,32 @@
      "why": "Your omega-3 intake looks low against your target, based on your answers, and you told us you train 7 times a week. This one is an omega-3 source.",
      "form": "Softgel",
      "timing": "With meal",
-     "description": "Fish oil concentrated so fewer softgels are needed, with a tocopherol extract to stop the oil oxidising. EPA and DHA contribute to the normal function of the heart. The beneficial effect is obtained with a daily intake of 250mg of EPA and DHA.",
+     "description": "Fish oil concentrated so fewer softgels are needed, with a tocopherol extract to stop the oil oxidising. EPA and DHA contribute to the normal function of the heart. The beneficial effect is obtained with a daily intake of 250mg of EPA and DHA. When to take it. With a meal. Serving size: 2 softgels a day. 60 softgels per pack. Supplement facts per daily serving (2 softgels): EPA 1000 mg; DHA 400 mg. Ingredients. Omega 3 Fish Oil (providing EPA and DHA), Softgel (Bovine Gelatin, Glycerin), Tocopherol-Rich Extract.",
      "price": "€19.90",
      "match": {
       "score": 5,
       "of": 5
      },
      "photo": "softgel",
-     "pid": "15d30e76-0a4f-4105-a699-6af54ae5b86e"
+     "pid": "15d30e76-0a4f-4105-a699-6af54ae5b86e",
+     "expanded": {
+      "tags": [
+       "Heart Health",
+       "Cognitive Health",
+       "Eye Health",
+       "Healthy Ageing & Longevity",
+       "Mood & Emotions"
+      ],
+      "subtags": [
+       "Difficulty concentrating",
+       "Reduced mental clarity",
+       "Aches after activity",
+       "Forgetfulness or memory lapses",
+       "Brain fog"
+      ],
+      "more_tags": 5,
+      "more_subtags": 17
+     }
     },
     {
      "name": "Peak Electrolyte Complex",
@@ -974,7 +1039,7 @@
      "why": "Here because hydration & electrolytes is one of the goals you chose. It contains magnesium, which contributes to electrolyte balance. This one is a multi-nutrient blend.",
      "form": "Sachet",
      "timing": "During activity",
-     "description": "The salts that leave the body in sweat: sodium, potassium, calcium and magnesium, blended to be drunk rather than swallowed. Magnesium contributes to a reduction of tiredness and fatigue, and to normal muscle function.",
+     "description": "The salts that leave the body in sweat: sodium, potassium, calcium and magnesium, blended to be drunk rather than swallowed. Magnesium contributes to a reduction of tiredness and fatigue, and to normal muscle function. When to take it. During activity. Serving size: 1 sachet a day. 20 sachets per pack. Supplement facts per daily serving (1 sachet): Vitamin C 80 mg, 100% NRV; Calcium 200 mg, 25% NRV; Magnesium 100 mg, 27% NRV; Potassium 200 mg, 10% NRV; Sodium 200 mg. Ingredients. Sodium; Potassium; Calcium; Magnesium; Vitamin C.",
      "price": "€10.99",
      "match": {
       "score": 5,
@@ -996,7 +1061,7 @@
      "why": "Shown because you chose recovery & repair as a goal. It contains protein, which contributes to the maintenance of muscle mass. This one is a protein powder.",
      "form": "Scoop",
      "timing": "After activity",
-     "description": "Hydrolysed beef protein, a non-dairy alternative to whey for people who avoid milk. Protein contributes to a growth in muscle mass and to the maintenance of normal bones.",
+     "description": "Hydrolysed beef protein, a non-dairy alternative to whey for people who avoid milk. Protein contributes to a growth in muscle mass and to the maintenance of normal bones. When to take it. After activity. Serving size: 1 scoop (30 g) a day. 30 servings per pack. Supplement facts per daily serving (1 scoop): Protein 27 g. Ingredients. Hydrolysed Beef Protein Isolate.",
      "price": "€32.99",
      "match": {
       "score": 4,
@@ -1015,7 +1080,7 @@
      "why": "Included because you picked recovery & repair as a goal. It contains protein, which contributes to the maintenance of muscle mass. This one is a protein powder.",
      "form": "Scoop",
      "timing": "After activity",
-     "description": "Oats with whey and milk protein, and creatine, for people who find eating enough harder than training enough.",
+     "description": "Oats with whey and milk protein, and creatine, for people who find eating enough harder than training enough. When to take it. After activity. Serving size: 1 scoop (75 g) a day. 30 servings per pack. Supplement facts per daily serving (1 scoop): Protein 30 g. Ingredients. Ultra Fine Oats, Whey Protein Concentrate (Milk), Milk Protein Concentrate, Cocoa, Creatine Monohydrate.",
      "price": "€51.90",
      "match": {
       "score": 4,
@@ -1040,11 +1105,29 @@
      "why": "",
      "form": "Softgel",
      "timing": "With meal",
-     "description": "Made in skin from sunlight, which is why northern winters are a problem for it. D3 is the form animals produce. Vitamin D contributes to the normal function of the immune system and to the maintenance of normal bones.",
+     "description": "Made in skin from sunlight, which is why northern winters are a problem for it. D3 is the form animals produce. Vitamin D contributes to the normal function of the immune system and to the maintenance of normal bones. When to take it. With a meal. Serving size: 1 softgel a day. 90 softgels per pack. Supplement facts per daily serving (1 softgel): Vitamin D3 25 µg, 500% NRV; Calcium 200 mg, 25% NRV. Ingredients. Calcium Carbonate, Vitamin D3 Preparation (Cholecalciferol).",
      "price": "€7.90",
      "match": null,
      "photo": "softgel",
-     "pid": "283e7186-5fbb-41ff-87a4-3940097772f3"
+     "pid": "283e7186-5fbb-41ff-87a4-3940097772f3",
+     "expanded": {
+      "tags": [
+       "Immunity",
+       "Bone & Joint Health",
+       "General Health Support",
+       "Healthy Ageing & Longevity",
+       "Mood & Emotions"
+      ],
+      "subtags": [
+       "Bone strength",
+       "Joint stiffness or discomfort",
+       "Bone density with age",
+       "Cartilage and joint support",
+       "Trying to conceive"
+      ],
+      "more_tags": 5,
+      "more_subtags": 17
+     }
     },
     {
      "name": "Peak Joint Collagen",
@@ -1056,7 +1139,7 @@
      "why": "",
      "form": "Scoop",
      "timing": "Morning",
-     "description": "Bovine and marine collagen with black pepper extract, aimed at tendon and joint recovery rather than at skin.",
+     "description": "Bovine and marine collagen with black pepper extract, aimed at tendon and joint recovery rather than at skin. When to take it. In the morning. Serving size: 1 scoop (10 g) a day. 30 servings per pack. Ingredients. Collagen; Marine Collagen; Black Pepper.",
      "price": "€15.90",
      "match": null,
      "photo": "scoop",
@@ -1077,7 +1160,7 @@
      "why": "",
      "form": "Capsule",
      "timing": "Morning",
-     "description": "A trace element taken up by plants from soil and found in fruit, nuts and pulses.",
+     "description": "A trace element taken up by plants from soil and found in fruit, nuts and pulses. When to take it. In the morning. Serving size: 2 capsules a day. 60 capsules per pack. Supplement facts per daily serving (2 capsules): Boron 4 mg. Ingredients. Boron.",
      "price": "€11.99",
      "match": null,
      "photo": "capsule",
@@ -1093,7 +1176,7 @@
      "why": "",
      "form": "Tablet",
      "timing": "Before bed",
-     "description": "A mineral found in leafy greens, nuts, pulses and wholegrains, and one of the first things lost in sweat. Magnesium contributes to a reduction of tiredness and fatigue, and to normal muscle function.",
+     "description": "A mineral found in leafy greens, nuts, pulses and wholegrains, and one of the first things lost in sweat. Magnesium contributes to a reduction of tiredness and fatigue, and to normal muscle function. When to take it. Before bed. Serving size: 1 tablet a day. 60 tablets per pack. Supplement facts per daily serving (1 tablet): Magnesium 250 mg, 67% NRV. Ingredients. Magnesium Citrate.",
      "price": "€11.99",
      "match": null,
      "photo": "tablet",
@@ -1116,11 +1199,22 @@
      "why": "",
      "form": "Softgel",
      "timing": "With meal",
-     "description": "Pressed from the seed of a North American wildflower that opens its petals at dusk. Vitamin E contributes to the protection of cells from oxidative stress.",
+     "description": "Pressed from the seed of a North American wildflower that opens its petals at dusk. Vitamin E contributes to the protection of cells from oxidative stress. When to take it. With a meal. Serving size: 1 softgel a day. 90 softgels per pack. Supplement facts per daily serving (1 softgel): Vitamin B6 1.4 mg, 100% NRV; Vitamin E 10 mg, 83% NRV. Ingredients. Evening Primrose Oil; Vitamin E; Vitamin B6.",
      "price": "€11.99",
      "match": null,
      "photo": "softgel",
-     "pid": "1ae5bb51-00e5-4ffe-a3af-c8042f2c2968"
+     "pid": "1ae5bb51-00e5-4ffe-a3af-c8042f2c2968",
+     "expanded": {
+      "tags": [
+       "Hormonal Balance",
+       "Healthy Ageing & Longevity",
+       "Cycle Support",
+       "Skin Health"
+      ],
+      "subtags": [
+       "Everyday antioxidant support"
+      ]
+     }
     }
    ]
   },

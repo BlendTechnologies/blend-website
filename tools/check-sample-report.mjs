@@ -58,6 +58,7 @@ reports.forEach((r, i) => {
   (R.subgoals || []).forEach(g => need('sub-goal', g));
 
   const cart = /<div class="rp-list"[^>]* data-cta="cart">/.test(r);
+  const rowsLayout = /^[^>]*data-presentation="rows"/.test(r);
   const cards = (r.match(/<div class="rp-card(?: rp-row)?">/g) || []).length;
   if (cards !== R.products.length) failures.push(`${who}'s report: the page draws ${cards} cards, the engine returned ${R.products.length}`);
   const card = (p, what) => {
@@ -71,8 +72,11 @@ reports.forEach((r, i) => {
     if (p.photo && !r.includes(`/images/demo-${p.photo}.jpg`)) failures.push(`${who}'s report: ${p.name}'s photograph (${p.photo}) is not drawn`);
     /* a report whose button adds to a cart draws a button carrying the product's own id, which is what its bars are keyed by */
     if (cart && p.pid && !r.includes(`data-pid="${p.pid}"`)) failures.push(`${who}'s report: ${p.name} has no cart button carrying its id`);
-    p.tags.forEach(t => need(`${p.name}'s tag`, t));
-    (p.subtags || []).forEach(t => need(`${p.name}'s sub-goal`, t));
+    /* a row shows the three goals and three sub-goals the live row showed; a compact card the first two and three,
+       and the expanded card its own lists (wellness-report.tsx: orderedBenefits, orderedSubGoals, EXPANDED_CHIPS) */
+    const x = p.expanded || { tags: p.tags, subtags: p.subtags || [] };
+    [...(rowsLayout ? p.tags : p.tags.slice(0, 2)), ...x.tags].forEach(t => need(`${p.name}'s tag`, t));
+    [...(rowsLayout ? (p.subtags || []) : (p.subtags || []).slice(0, 3)), ...x.subtags].forEach(t => need(`${p.name}'s sub-goal`, t));
     if (p.match && !r.includes(`data-match="${p.match.score}"`)) failures.push(`${who}'s report: ${p.name}'s match dots (${p.match.score}) are not drawn`);
   };
   R.products.forEach(p => card(p, 'product'));
