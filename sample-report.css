@@ -66,14 +66,19 @@
 /* ---- the opening band ------------------------------------------------- */
 .sr-report .rp-band{display:flex;flex-direction:column;gap:20px}
 .sr-report .rp-s-hero{display:flex;flex-direction:column;gap:12px;text-align:var(--rp-hero-align,left)}
-.sr-report .rp-top{align-items:center;gap:16px;justify-content:var(--rp-hero-justify,flex-start)}
+/* On a phone the mark sits above the title, 48px tall; from 640 it is beside
+   it, as tall as the title's line (ReportHero: `flex-col gap-3 sm:flex-row
+   sm:gap-4`, `h-12` then the heading's line box). */
+.sr-report .rp-top{flex-direction:column;align-items:var(--rp-hero-justify,flex-start);gap:12px}
+@container report (min-width:640px){.sr-report .rp-top{flex-direction:row;align-items:center;gap:16px;justify-content:var(--rp-hero-justify,flex-start)}}
 .sr-report h4{font-size:var(--rp-h4-size,32px);line-height:1.25}
 .sr-report .rp-intro{width:100%;max-width:var(--rp-intro-max,none);margin:0 auto !important;font-size:16px;line-height:1.55}
 /* The brand's mark beside the heading, where the product draws a logo
    (config.showLogo): as tall as the heading's line. The homepage's drawing
    of the same report uses the same B. */
-.sr-report .rp-logo{display:grid;place-items:center;flex:0 0 auto;width:40px;height:40px;border-radius:10px;
-  background:var(--rp-accent-soft,#F1E3CE);color:var(--rp-heading,#2E2A25);font-weight:700;font-size:22px;letter-spacing:-.04em;line-height:1}
+.sr-report .rp-logo{display:grid;place-items:center;flex:0 0 auto;width:48px;height:48px;border-radius:12px;
+  background:var(--rp-accent-soft,#F1E3CE);color:var(--rp-heading,#2E2A25);font-weight:700;font-size:26px;letter-spacing:-.04em;line-height:1}
+@container report (min-width:640px){.sr-report .rp-logo{width:40px;height:40px;border-radius:10px;font-size:22px}}
 /* the pills on the left, the score in a 288px column on the right, level with them */
 .sr-report .rp-band-row{display:flex;flex-direction:column;gap:24px}
 .sr-report .rp-band-pills{display:flex;flex:1 1 0;flex-direction:column;gap:20px;min-width:0}
@@ -88,7 +93,7 @@
 .sr-report[data-header="centred"] .rp-band{align-items:center;gap:24px}
 .sr-report[data-header="centred"] .rp-band > *{width:100%}
 .sr-report[data-header="centred"] .rp-s-hero{text-align:center}
-.sr-report[data-header="centred"] .rp-top{justify-content:center}
+.sr-report[data-header="centred"] .rp-top{align-items:center;justify-content:center}
 .sr-report[data-header="centred"] .rp-band .rp-chips{justify-content:center}
 .sr-report[data-header="centred"] .rp-band h5{text-align:center}
 
@@ -189,8 +194,15 @@
    and the caution. On a card the goals and the sub-goals share ONE wrapping
    line (2026-11-25: "goals and subgoals on same line"); a goal the customer
    chose reads in the brand's accent, a sub-goal quieter than either. */
-.sr-report .rp-badge{height:20px;padding:0 8px;font-size:11px;font-weight:500;line-height:14px;background:color-mix(in srgb,var(--rp-accent,#96682A) 15%,transparent);color:var(--rp-accent,#96682A)}
-.sr-report .rp-badge.is-rec{background:color-mix(in srgb,var(--rp-text,#403B34) 10%,transparent);color:color-mix(in srgb,var(--rp-text,#403B34) 70%,transparent)}
+/* 9px a side for the tier: the product's 8px and its 1px transparent border,
+   which is what decides whether a goal fits beside it on a phone's row. */
+.sr-report .rp-badge{--rp-tint:color-mix(in srgb,var(--rp-accent,#96682A) 15%,transparent);height:20px;padding:0 9px;font-size:11px;font-weight:500;line-height:14px;background:var(--rp-tint);color:var(--rp-accent,#96682A)}
+.sr-report .rp-badge.is-rec{--rp-tint:color-mix(in srgb,var(--rp-text,#403B34) 10%,transparent);color:color-mix(in srgb,var(--rp-text,#403B34) 70%,transparent)}
+/* On the photograph the tier sits on the card's own colour, so its tint and
+   its text read as they do on the card: a dark theme's light text on a light
+   photograph disappeared (webapp #1769, 2026-11-28). The compact card and
+   the expanded one share the product's media block, so both. */
+.sr-report .rp-ph .rp-badge,.sr-report .rp-x-media .rp-badge{background:linear-gradient(var(--rp-tint),var(--rp-tint)) var(--rp-card,#FFFFFF)}
 .sr-report .rp-pills{display:flex;flex:0 0 auto;flex-wrap:wrap;align-items:center;gap:6px}
 .sr-report .rp-pills .rp-tags,.sr-report .rp-pills .rp-sub{display:contents}
 .sr-report .rp-tags{margin:0;padding:0;border:0;gap:6px}
@@ -360,8 +372,11 @@
    rows of a fixed 144px. In a tile the label, the figure, the target and
    any note sit in a part that scrolls when the height runs out (the note is
    what runs on, never the figures: webapp #1768), and the bar stays under
-   it, always in view. */
+   it, always in view. When any tile carries a note, EVERY tile is 192px:
+   the tiles stay one height and the note is seen rather than left below
+   the fold of a box nobody scrolls (webapp #1769, 2026-11-28). */
 .sr-report .rp-macs{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:144px;gap:12px;margin:0}
+.sr-report .rp-macs:has(.rp-mn){grid-auto-rows:192px}
 @container report (min-width:1000px){.sr-report[data-detail-columns="1"] .rp-macs{grid-template-columns:repeat(3,minmax(0,1fr))}}
 .sr-report .rp-mac{display:flex;flex-direction:column;gap:6px;min-height:0;overflow:hidden;padding:16px;border-radius:var(--rp-radius,8px)}
 .sr-report .rp-mi{display:flex;flex:1 1 auto;flex-direction:column;gap:6px;min-height:0;overflow-y:auto;scrollbar-width:thin}
