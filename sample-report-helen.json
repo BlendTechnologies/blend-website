@@ -1,6 +1,6 @@
 {
  "_": "The report /sample-report draws for Helen, from the engine's own output. tools/check-sample-report.mjs holds that report to this file.",
- "_how": "POST .../complete on the live demo (app.blend-technologies.com, the Blend Demo tenant, embed 928d8ad4333a4dc4b13e7d86f7557526, publication a2fc5b0e-8d6d-4c68-8537-cd266d67de52), 2026-11-21, replaying the request below through the public embed API exactly as the quiz runtime does: 51 answers by their stable ids, one PUT per question, then complete. Submission a129de96-fed5-4a63-8fab-ceceebcaa0bb, recommendation ec12a57c-85c7-48fe-9e21-a23d3afe81f9, HTTP 200, 10 products from the demo catalogue. The figures below were read from that submission's rendered results page by tools/replay-sample-report.mjs (a headless browser over the live page), and each macro's colour is the bar colour it drew. The submission's country is whatever the server read from the request's origin; the embed API does not return it. The results page showed a wellness score of 98, recorded as health_score. The brand's description for each product is the first paragraph its expanded card shows; the claim, the timing sentence and the ingredients that follow it are not drawn here, as before. The page's goal pills, sub-goal pills and \"Your match\" dots are recorded for each product (tags, subtags, match) and the goal pills under the heading (goals, subgoals), and drawn as the webapp draws them on 2026-11-20. The products under \"Other products in this range\" are recorded in full under other_products.items and drawn the same way, the first nine open and the rest behind \"Show N more\", as the webapp does. To refresh: node tools/replay-sample-report.mjs --write helen.",
+ "_how": "POST .../complete on the live demo (app.blend-technologies.com, the Blend Demo tenant, embed 928d8ad4333a4dc4b13e7d86f7557526, publication b1dc64e2-c3d1-4eb6-ab38-f0f3807de6d8), 2026-11-27, replaying the request below through the public embed API exactly as the quiz runtime does: 51 answers by their stable ids, one PUT per question, then complete. Submission 70442afb-bb96-4804-b7f9-04003972792b, recommendation bb3cbc24-db03-48c2-9c03-7f9b9c8132dc, HTTP 200, 8 products from the demo catalogue. The figures below were read from that submission's rendered results page by tools/replay-sample-report.mjs (a headless browser over the live page), and each macro's colour is the bar colour it drew. The submission's country is whatever the server read from the request's origin; the embed API does not return it. The results page showed a wellness score of 98, recorded as health_score. The brand's description for each product is the whole paragraph its expanded card shows, the serving and the ingredients included, as the live card draws it. The page's goal pills, sub-goal pills and \"Your match\" dots are recorded for each product (tags, subtags, match) and the goal pills under the heading (goals, subgoals), with the lines of its note as drawn (note), the form its photograph shows (photo) and the id its buy control carries (pid; none where the catalogue gives the product no shop link), and drawn as the webapp draws them on 2026-11-27. The brand's other products are recorded in full under other_products (the heading the page gave them, the ten it showed, how many it showed before its \"Show more\") and drawn the same way. Each macro and breakdown row that follows the cart records what the page wrote on its bar (cart: the diet's share, each product's share by id, each one's share of the safe upper limit, the words for a cart over it), and a breakdown row the page drew hidden because it is on track is recorded as hidden. To refresh: node tools/replay-sample-report.mjs --write helen.",
  "_display": "Three changes for the site's rules, not the engine's: the profile chip 'Healthy Weight*' loses its asterisk (the webapp's BMI footnote is not drawn here); the 'Caution' tag the demo puts on Core Vitamin D is drawn as the card's caution line instead of a tag; and no price is shown, as before (the demo lists US dollar prices; the sample report has no price slot). The photographs on the cards are the site's own.",
  "persona": "helen",
  "request": {
@@ -328,15 +328,15 @@
   ]
  },
  "run": {
-  "submission_id": "a129de96-fed5-4a63-8fab-ceceebcaa0bb",
-  "recommendation_id": "ec12a57c-85c7-48fe-9e21-a23d3afe81f9",
-  "publication_id": "a2fc5b0e-8d6d-4c68-8537-cd266d67de52",
-  "completed": "2026-11-21T15:10:13Z"
+  "submission_id": "70442afb-bb96-4804-b7f9-04003972792b",
+  "recommendation_id": "bb3cbc24-db03-48c2-9c03-7f9b9c8132dc",
+  "publication_id": "b1dc64e2-c3d1-4eb6-ab38-f0f3807de6d8",
+  "completed": "2026-11-27T18:42:57Z"
  },
  "report": {
   "heading": "Your wellness plan",
-  "intro": "Based on your answers, your body needs extra support in 10 key areas. Your full plan is below, with the breakdown at the end.",
-  "key_areas": 10,
+  "intro": "Based on your answers, your body needs extra support in 8 key areas. Your full plan is below, with the breakdown at the end.",
+  "key_areas": 8,
   "profile": [
    "58 years old",
    "165 cm",
@@ -360,23 +360,6 @@
   ],
   "products": [
    {
-    "name": "Core Potassium Complex",
-    "tier": "Essential",
-    "tags": [
-     "Bone & Joint Health"
-    ],
-    "subtags": [],
-    "why": "Your answers suggest your vitamin D intake is below your target, and you told us you get little sun. This one is a mineral.",
-    "form": "Tablet",
-    "timing": "After activity",
-    "description": "A mineral carried in potatoes, bananas, pulses and leafy greens, and the most abundant one inside the body's own cells. Potassium contributes to normal muscle function and to the maintenance of normal blood pressure.",
-    "price": "€16.90",
-    "match": {
-     "score": 5,
-     "of": 5
-    }
-   },
-   {
     "name": "Core Advanced Multivitamins",
     "tier": "Recommended",
     "tags": [
@@ -386,15 +369,17 @@
     "subtags": [
      "Frequent colds or sniffles"
     ],
-    "why": "We estimate your vitamin D intake is below your target, and you told us you get little sun. This one is a multi-nutrient blend.",
+    "why": "Your answers suggest your vitamin D intake is below your target, and you told us you get little sun. You chose bone & joint health as a goal. It contains zinc, vitamin D and vitamin K, which contribute to the maintenance of normal bones. You also chose immunity as a goal. It contains vitamin A, zinc and vitamin B6, which contribute to the normal function of the immune system.",
     "form": "Tablet",
     "timing": "With meal",
-    "description": "A higher strength multivitamin, for someone already eating well who wants the remaining gaps closed rather than the basics covered.",
+    "description": "A higher strength multivitamin, for someone already eating well who wants the remaining gaps closed rather than the basics covered. When to take it. With a meal. Serving size: 1 tablet a day. 60 tablets per pack. Supplement facts per daily serving (1 tablet): Vitamin A 800 µg, 100% NRV; Vitamin C 80 mg, 100% NRV; Vitamin D3 10 µg, 200% NRV; Vitamin E 12 mg, 100% NRV; Vitamin K2 75 µg, 100% NRV; Thiamin (vitamin B1) 1.1 mg, 100% NRV; Riboflavin (vitamin B2) 1.4 mg, 100% NRV; Niacin (vitamin B3) 16 mg, 100% NRV; Pantothenic acid (vitamin B5) 6 mg, 100% NRV; Vitamin B6 1.4 mg, 100% NRV; Biotin (vitamin B7) 50 µg, 100% NRV; Vitamin B12 2.5 µg, 100% NRV; Folic acid (vitamin B9) 200 µg, 100% NRV; Calcium 200 mg, 25% NRV; Magnesium 100 mg, 27% NRV; Zinc 10 mg, 100% NRV; Copper 1 mg, 100% NRV; Selenium 55 µg, 100% NRV; Iodine 150 µg, 100% NRV. Ingredients. Vitamins A, C, D3, E, K, B1, B2, B3, B5, B6, B7 and B12; Folic Acid; Calcium; Magnesium; Zinc; Selenium; Iodine; Copper.",
     "price": "€23.90",
     "match": {
      "score": 5,
      "of": 5
-    }
+    },
+    "photo": "tablet",
+    "pid": "12a6d2b7-f9b4-46bd-8833-decbd5b7d7b6"
    },
    {
     "name": "Renew Curcumin Complex",
@@ -409,12 +394,17 @@
     "why": "Part of the plan built from your answers. This one is a herbal extract.",
     "form": "Capsule",
     "timing": "Morning",
-    "description": "The yellow pigment in turmeric root, and the reason curry stains. It absorbs poorly alone, so black pepper extract usually travels with it.",
+    "description": "The yellow pigment in turmeric root, and the reason curry stains. It absorbs poorly alone, so black pepper extract usually travels with it. When to take it. In the morning. Serving size: 2 capsules a day. 60 capsules per pack. Ingredients. Curcumin Extract; Black Pepper Extract (Piperine).",
     "price": "€28.90",
     "match": {
      "score": 5,
      "of": 5
-    }
+    },
+    "photo": "capsule",
+    "pid": "f7cc9a60-1905-4b08-b1ea-744d67f74c20",
+    "note": [
+     "Note: Turmeric and curcumin supplements have, in rare cases, been linked to liver problems. If you have a liver condition, or take medicines that affect the liver, please check with your GP or pharmacist before taking this."
+    ]
    },
    {
     "name": "Renew Daily Marine Collagen",
@@ -430,12 +420,14 @@
     "why": "Shown because you chose bone & joint health as a goal. It contains protein, which contributes to the maintenance of normal bones.",
     "form": "Scoop",
     "timing": "Morning",
-    "description": "Collagen taken from fish skin rather than cattle hide. Type I, the kind most abundant in human skin.",
+    "description": "Collagen taken from fish skin rather than cattle hide. Type I, the kind most abundant in human skin. When to take it. In the morning. Serving size: 1 scoop (10 g) a day. 30 servings per pack. Ingredients. Marine Collagen.",
     "price": "€16.90",
     "match": {
      "score": 5,
      "of": 5
-    }
+    },
+    "photo": "scoop",
+    "pid": "8ccaa20c-953b-43f4-90cb-59feb97dcb99"
    },
    {
     "name": "Core Alpha Lipoic Acid",
@@ -444,15 +436,17 @@
      "Healthy Ageing & Longevity"
     ],
     "subtags": [],
-    "why": "Included in the plan your answers built. This one is an antioxidant.",
+    "why": "Included in the plan your answers built. This one is a compound your body also makes.",
     "form": "Capsule",
     "timing": "Empty stomach",
-    "description": "A fatty acid the body makes in small amounts, also found in spinach, broccoli and offal.",
+    "description": "A fatty acid the body makes in small amounts, also found in spinach, broccoli and offal. When to take it. On an empty stomach. Serving size: 2 capsules a day. 60 capsules per pack. Ingredients. Alpha Lipoic Acid.",
     "price": "€23.90",
     "match": {
      "score": 4,
      "of": 5
-    }
+    },
+    "photo": "capsule",
+    "pid": "4ad1bb08-18c2-4e80-b46a-3cd789d20132"
    },
    {
     "name": "Core Garlic",
@@ -464,12 +458,14 @@
     "why": "Also part of the plan built from your answers. This one is a herbal extract.",
     "form": "Capsule",
     "timing": "With meal",
-    "description": "Aged garlic oil, concentrated from Allium sativum and deodorised.",
+    "description": "Aged garlic oil, concentrated from Allium sativum and deodorised. When to take it. With a meal. Serving size: 2 capsules a day. 60 capsules per pack. Ingredients. Aged Garlic Oil.",
     "price": "€16.90",
     "match": {
      "score": 4,
      "of": 5
-    }
+    },
+    "photo": "capsule",
+    "pid": "7f770efe-7d7e-4057-b6df-47729e3243b4"
    },
    {
     "name": "Core Lycopene",
@@ -478,57 +474,37 @@
      "Healthy Ageing & Longevity"
     ],
     "subtags": [],
-    "why": "Part of the plan built from your answers. This one is a carotenoid.",
+    "why": "Part of the plan built from your answers. This one is a pigment found in some foods.",
     "form": "Softgel",
     "timing": "Empty stomach",
-    "description": "The red pigment of the tomato, which the body takes up more readily once the fruit has been cooked.",
+    "description": "The red pigment of the tomato, which the body takes up more readily once the fruit has been cooked. When to take it. With a meal. Serving size: 1 softgel a day. 90 softgels per pack. Ingredients. Lycopene (from tomato).",
     "price": "€10.90",
     "match": {
      "score": 4,
      "of": 5
-    }
+    },
+    "photo": "softgel",
+    "pid": "c3e28355-f07d-4473-a33d-9eb562b1851c"
    },
    {
     "name": "Focus Quercetin Complex",
     "tier": "Recommended",
     "tags": [
-     "Healthy Ageing & Longevity",
-     "Immunity"
+     "Immunity",
+     "Healthy Ageing & Longevity"
     ],
-    "subtags": [
-     "Frequent colds or sniffles",
-     "Seasonal sensitivities"
-    ],
-    "why": "Included in the plan your answers built. This one is a plant extract.",
+    "subtags": [],
+    "why": "Included because you picked immunity as a goal. It contains vitamin C, which contributes to the normal function of the immune system.",
     "form": "Capsule",
     "timing": "Morning",
-    "description": "A plant pigment found in onion skin, capers and apple peel, paired here with the vitamin C it is usually taken alongside.",
+    "description": "A plant pigment found in onion skin, capers and apple peel, paired here with the vitamin C it is usually taken alongside. When to take it. In the morning. Serving size: 2 capsules a day. 60 capsules per pack. Supplement facts per daily serving (2 capsules): Vitamin C 80 mg, 100% NRV. Ingredients. Quercetin; Vitamin C.",
     "price": "€21.90",
     "match": {
      "score": 4,
      "of": 5
-    }
-   },
-   {
-    "name": "Renew Glucosamine Complex",
-    "tier": "Recommended",
-    "tags": [
-     "Bone & Joint Health",
-     "Healthy Ageing & Longevity"
-    ],
-    "subtags": [
-     "Joint stiffness or discomfort",
-     "Bone density with age"
-    ],
-    "why": "Also part of the plan built from your answers. This one is a multi-nutrient blend.",
-    "form": "Tablet",
-    "timing": "With meal",
-    "description": "A compound found in cartilage, usually made from the shells of shellfish.",
-    "price": "€19.90",
-    "match": {
-     "score": 4,
-     "of": 5
-    }
+    },
+    "photo": "capsule",
+    "pid": "820686cf-6cff-4c6d-84ca-adf586af5d7d"
    },
    {
     "name": "Renew Hyaluronic Acid",
@@ -540,21 +516,23 @@
     "subtags": [
      "Joint stiffness or discomfort"
     ],
-    "why": "Part of the plan built from your answers.",
+    "why": "Included in the plan your answers built.",
     "form": "Capsule",
     "timing": "Morning",
-    "description": "A molecule the body makes that holds many times its own weight in water, concentrated in skin, joints and the eye.",
+    "description": "A molecule the body makes that holds many times its own weight in water, concentrated in skin, joints and the eye. When to take it. In the morning. Serving size: 2 capsules a day. 60 capsules per pack. Ingredients. Hyaluronic Acid.",
     "price": "€9.90",
     "match": {
      "score": 4,
      "of": 5
-    }
+    },
+    "photo": "capsule",
+    "pid": "e366b7e4-f106-4f76-8b72-d8f420e171a3"
    }
   ],
   "macros": [
    {
     "label": "Calories",
-    "value": "1954",
+    "value": "1965",
     "unit": "kcal",
     "target": "Target 2150 kcal",
     "pct": 91,
@@ -566,13 +544,46 @@
     "unit": "g",
     "target": "Target 88 g",
     "pct": 111,
-    "cls": "m-gr"
+    "cls": "m-gr",
+    "cart": {
+     "food": 100,
+     "shares": {
+      "ids": [
+       "686a376c-ae23-40b4-b14e-1debbbb999de",
+       "97de09c7-99fb-4313-a5f7-66571bdd88ce",
+       "2b913888-f045-4fc5-a299-377dacb9948d",
+       "e8de1812-1490-442c-92de-8f7071f71449",
+       "2a089425-6bea-4ace-a45c-241c277825ae",
+       "0985e078-7bc8-4534-a904-8005ca8733f1",
+       "5c377afd-65ce-4301-9760-517422987ba1",
+       "8d6d0107-990c-4291-abd5-a8a74a04c160",
+       "ad77ed1c-585d-4e3f-b977-c99a84d9a50c",
+       "9dba630b-df4d-41f5-bfec-e35ee4597b4d",
+       "8ccaa20c-953b-43f4-90cb-59feb97dcb99"
+      ],
+      "pcts": [
+       34.1,
+       27.3,
+       27.3,
+       27.3,
+       27.3,
+       27.3,
+       27.3,
+       22.7,
+       22.7,
+       22.7,
+       11.4
+      ],
+      "total": 277.4,
+      "ul": null
+     }
+    }
    },
    {
     "label": "Carbs",
     "value": "201",
     "unit": "g",
-    "target": "Target 299 g",
+    "target": "Target 300 g",
     "pct": 67,
     "cls": "m-g"
    },
@@ -580,25 +591,39 @@
     "label": "Fat",
     "value": "71",
     "unit": "g",
-    "target": "Target 67 g",
-    "pct": 106,
+    "target": "Target 66 g",
+    "pct": 108,
     "cls": "m-g"
    },
    {
     "label": "Water",
-    "value": "1002",
+    "value": "1014",
     "unit": "ml",
-    "target": "Drink 2250 ml",
+    "target": "Drink 2251 ml",
     "pct": 45,
-    "cls": "m-b"
+    "cls": "m-b",
+    "suffix": "from food"
    },
    {
     "label": "Omega-3",
-    "value": "0.83",
+    "value": "0.85",
     "unit": "g",
     "target": "Target 0.25 g",
-    "pct": 332,
-    "cls": "m-gr"
+    "pct": 340,
+    "cls": "m-gr",
+    "cart": {
+     "food": 100,
+     "shares": {
+      "ids": [
+       "a8f0ce57-90e5-48a8-9973-a1ac163a0983"
+      ],
+      "pcts": [
+       68
+      ],
+      "total": 68,
+      "ul": null
+     }
+    }
    },
    {
     "label": "Fibre",
@@ -610,10 +635,10 @@
    },
    {
     "label": "Free sugars",
-    "value": "13",
+    "value": "14",
     "unit": "g",
     "target": "Limit 27 g",
-    "pct": 48,
+    "pct": 52,
     "cls": "m-gr"
    },
    {
@@ -625,16 +650,514 @@
     "cls": "m-o"
    }
   ],
-  "macros_note": "Your intake is estimated from your height, weight, age and activity, then adjusted for your portion sizes and how often you skip meals. It is an estimate of a typical day, not a record of what you ate.",
   "breakdown": [
    {
     "group": "Vitamins",
     "rows": [
      {
-      "name": "Vitamin D3",
-      "pct": 53,
+      "name": "Vitamin D",
+      "pct": 59,
       "sources": "Sources: eggs, vitamin-D-fortified foods and UV-exposed mushrooms. Food alone rarely covers vitamin D, particularly in winter.",
-      "cls": "m-r"
+      "cls": "m-r",
+      "cart": {
+       "food": 59,
+       "shares": {
+        "ids": [
+         "283e7186-5fbb-41ff-87a4-3940097772f3",
+         "a8f0ce57-90e5-48a8-9973-a1ac163a0983",
+         "12a6d2b7-f9b4-46bd-8833-decbd5b7d7b6",
+         "b7cfb8fc-1881-42f8-84f9-ab1a1785c93d",
+         "d6b45dff-b81b-4b87-a6f4-80e0a667f59c"
+        ],
+        "pcts": [
+         250,
+         115,
+         100,
+         100,
+         50
+        ],
+        "total": 615,
+        "ul": {
+         "shares": [
+          25,
+          11.5,
+          10,
+          10,
+          5
+         ],
+         "food": 6
+        }
+       },
+       "over": "Over limit"
+      }
+     },
+     {
+      "name": "Vitamin A",
+      "pct": 100,
+      "sources": "",
+      "cls": "m-gr",
+      "hidden": true,
+      "cart": {
+       "food": 100,
+       "shares": {
+        "ids": [
+         "a8f0ce57-90e5-48a8-9973-a1ac163a0983",
+         "12a6d2b7-f9b4-46bd-8833-decbd5b7d7b6",
+         "d6b45dff-b81b-4b87-a6f4-80e0a667f59c"
+        ],
+        "pcts": [
+         230,
+         133.3,
+         133.3
+        ],
+        "total": 496.6,
+        "ul": {
+         "shares": [
+          46,
+          26.7,
+          26.7
+         ],
+         "food": 28.9
+        }
+       },
+       "over": "Over limit"
+      }
+     },
+     {
+      "name": "Vitamin B3 (Niacin)",
+      "pct": 100,
+      "sources": "",
+      "cls": "m-gr",
+      "hidden": true,
+      "cart": {
+       "food": 100,
+       "shares": {
+        "ids": [
+         "12a6d2b7-f9b4-46bd-8833-decbd5b7d7b6"
+        ],
+        "pcts": [
+         115
+        ],
+        "total": 115,
+        "ul": {
+         "shares": [
+          1.8
+         ],
+         "food": 0
+        }
+       },
+       "over": "Over limit"
+      }
+     },
+     {
+      "name": "Vitamin B6",
+      "pct": 100,
+      "sources": "",
+      "cls": "m-gr",
+      "hidden": true,
+      "cart": {
+       "food": 100,
+       "shares": {
+        "ids": [
+         "a3e5ea65-84f4-45ef-b098-9310e657fdf3",
+         "12a6d2b7-f9b4-46bd-8833-decbd5b7d7b6",
+         "1ae5bb51-00e5-4ffe-a3af-c8042f2c2968"
+        ],
+        "pcts": [
+         343.6,
+         111.9,
+         111.9
+        ],
+        "total": 567.4,
+        "ul": {
+         "shares": [
+          35.9,
+          11.7,
+          11.7
+         ],
+         "food": 15.4
+        }
+       },
+       "over": "Over limit"
+      }
+     },
+     {
+      "name": "Vitamin B9 (Folate)",
+      "pct": 100,
+      "sources": "",
+      "cls": "m-gr",
+      "hidden": true,
+      "cart": {
+       "food": 100,
+       "shares": {
+        "ids": [
+         "12a6d2b7-f9b4-46bd-8833-decbd5b7d7b6",
+         "d6b45dff-b81b-4b87-a6f4-80e0a667f59c"
+        ],
+        "pcts": [
+         170,
+         170
+        ],
+        "total": 340,
+        "ul": {
+         "shares": [
+          20,
+          20
+         ],
+         "food": 0
+        }
+       },
+       "over": "Over limit"
+      }
+     },
+     {
+      "name": "Vitamin C",
+      "pct": 100,
+      "sources": "",
+      "cls": "m-gr",
+      "hidden": true,
+      "cart": {
+       "food": 100,
+       "shares": {
+        "ids": [
+         "e6086305-53a3-4d3f-9e00-f497590d1fc1",
+         "12a6d2b7-f9b4-46bd-8833-decbd5b7d7b6",
+         "820686cf-6cff-4c6d-84ca-adf586af5d7d",
+         "d6b45dff-b81b-4b87-a6f4-80e0a667f59c",
+         "adb4f3a4-850b-4a6f-885b-20b838954b55",
+         "7910b67e-c4e5-4ed4-b080-b7c0645895e6",
+         "e4b23ebf-c6c9-4450-9e3c-973609623a66"
+        ],
+        "pcts": [
+         1236.8,
+         197.9,
+         197.9,
+         197.9,
+         197.9,
+         197.9,
+         123.7
+        ],
+        "total": 2350,
+        "ul": {
+         "shares": [
+          25,
+          4,
+          4,
+          4,
+          4,
+          4,
+          2.5
+         ],
+         "food": 11.3
+        }
+       },
+       "over": "Over limit"
+      }
+     },
+     {
+      "name": "Vitamin E",
+      "pct": 100,
+      "sources": "",
+      "cls": "m-gr",
+      "hidden": true,
+      "cart": {
+       "food": 100,
+       "shares": {
+        "ids": [
+         "12a6d2b7-f9b4-46bd-8833-decbd5b7d7b6",
+         "d6b45dff-b81b-4b87-a6f4-80e0a667f59c",
+         "adb4f3a4-850b-4a6f-885b-20b838954b55",
+         "1ae5bb51-00e5-4ffe-a3af-c8042f2c2968"
+        ],
+        "pcts": [
+         109.1,
+         109.1,
+         109.1,
+         90.9
+        ],
+        "total": 418.19999999999993,
+        "ul": {
+         "shares": [
+          4,
+          4,
+          4,
+          3.4
+         ],
+         "food": 5
+        }
+       },
+       "over": "Over limit"
+      }
+     }
+    ]
+   },
+   {
+    "group": "Minerals",
+    "rows": [
+     {
+      "name": "Calcium",
+      "pct": 100,
+      "sources": "",
+      "cls": "m-gr",
+      "hidden": true,
+      "cart": {
+       "food": 100,
+       "shares": {
+        "ids": [
+         "12a6d2b7-f9b4-46bd-8833-decbd5b7d7b6",
+         "7910b67e-c4e5-4ed4-b080-b7c0645895e6",
+         "489e6a9d-cdf8-4a9e-8748-55c6e15078a7",
+         "283e7186-5fbb-41ff-87a4-3940097772f3",
+         "8815b27b-b21e-4378-9a8d-df50a384ff3f"
+        ],
+        "pcts": [
+         28.6,
+         28.6,
+         28.6,
+         28.6,
+         28.6
+        ],
+        "total": 143,
+        "ul": {
+         "shares": [
+          8,
+          8,
+          8,
+          8,
+          8
+         ],
+         "food": 47.6
+        }
+       },
+       "over": "Over limit"
+      }
+     },
+     {
+      "name": "Copper",
+      "pct": 100,
+      "sources": "",
+      "cls": "m-gr",
+      "hidden": true,
+      "cart": {
+       "food": 100,
+       "shares": {
+        "ids": [
+         "12a6d2b7-f9b4-46bd-8833-decbd5b7d7b6"
+        ],
+        "pcts": [
+         83.3
+        ],
+        "total": 83.3,
+        "ul": {
+         "shares": [
+          20
+         ],
+         "food": 47.8
+        }
+       },
+       "over": "Over limit"
+      }
+     },
+     {
+      "name": "Iodine",
+      "pct": 100,
+      "sources": "",
+      "cls": "m-gr",
+      "hidden": true,
+      "cart": {
+       "food": 100,
+       "shares": {
+        "ids": [
+         "97cd80cf-ff7d-4ede-943b-250d1613f6b1",
+         "12a6d2b7-f9b4-46bd-8833-decbd5b7d7b6"
+        ],
+        "pcts": [
+         310.7,
+         107.1
+        ],
+        "total": 417.79999999999995,
+        "ul": {
+         "shares": [
+          72.5,
+          25
+         ],
+         "food": 23.7
+        }
+       },
+       "over": "Over limit"
+      }
+     },
+     {
+      "name": "Iron",
+      "pct": 100,
+      "sources": "",
+      "cls": "m-gr",
+      "hidden": true,
+      "cart": {
+       "food": 100,
+       "shares": {
+        "ids": [
+         "7910b67e-c4e5-4ed4-b080-b7c0645895e6"
+        ],
+        "pcts": [
+         157.5
+        ],
+        "total": 157.5,
+        "ul": {
+         "shares": [
+          35
+         ],
+         "food": 49.4
+        }
+       },
+       "over": "Over limit"
+      }
+     },
+     {
+      "name": "Magnesium",
+      "pct": 100,
+      "sources": "",
+      "cls": "m-gr",
+      "hidden": true,
+      "cart": {
+       "food": 100,
+       "shares": {
+        "ids": [
+         "16b349df-61f7-4093-9ec7-51c8a7f4f658",
+         "b77fa460-8e16-4ed6-91ed-2738ea158ae9",
+         "d737446d-4bec-4177-bc6a-094760ae0244",
+         "0acc135d-ef06-4a2c-b7e1-d8e764c7188d",
+         "a3e5ea65-84f4-45ef-b098-9310e657fdf3",
+         "12a6d2b7-f9b4-46bd-8833-decbd5b7d7b6",
+         "7910b67e-c4e5-4ed4-b080-b7c0645895e6",
+         "489e6a9d-cdf8-4a9e-8748-55c6e15078a7"
+        ],
+        "pcts": [
+         143.5,
+         107.7,
+         89.7,
+         89.7,
+         66.7,
+         35.9,
+         35.9,
+         35.9
+        ],
+        "total": 604.9999999999999,
+        "ul": {
+         "shares": [
+          160,
+          120,
+          100,
+          100,
+          74.4,
+          40,
+          40,
+          40
+         ],
+         "food": 0
+        }
+       },
+       "over": "Over limit"
+      }
+     },
+     {
+      "name": "Potassium",
+      "pct": 100,
+      "sources": "",
+      "cls": "m-gr",
+      "hidden": true,
+      "cart": {
+       "food": 100,
+       "shares": {
+        "ids": [
+         "489e6a9d-cdf8-4a9e-8748-55c6e15078a7"
+        ],
+        "pcts": [
+         5.6
+        ],
+        "total": 5.6,
+        "ul": {
+         "shares": [
+          2
+         ],
+         "food": 35.4
+        }
+       },
+       "over": "Over limit"
+      }
+     },
+     {
+      "name": "Selenium",
+      "pct": 100,
+      "sources": "",
+      "cls": "m-gr",
+      "hidden": true,
+      "cart": {
+       "food": 100,
+       "shares": {
+        "ids": [
+         "12a6d2b7-f9b4-46bd-8833-decbd5b7d7b6",
+         "1ffb2a6d-f47e-4c72-9cdf-3302780060fa"
+        ],
+        "pcts": [
+         91.7,
+         91.7
+        ],
+        "total": 183.4,
+        "ul": {
+         "shares": [
+          21.6,
+          21.6
+         ],
+         "food": 35.7
+        }
+       },
+       "over": "Over limit"
+      }
+     },
+     {
+      "name": "Zinc",
+      "pct": 100,
+      "sources": "",
+      "cls": "m-gr",
+      "hidden": true,
+      "cart": {
+       "food": 100,
+       "shares": {
+        "ids": [
+         "0acc135d-ef06-4a2c-b7e1-d8e764c7188d",
+         "a3e5ea65-84f4-45ef-b098-9310e657fdf3",
+         "12a6d2b7-f9b4-46bd-8833-decbd5b7d7b6",
+         "adb4f3a4-850b-4a6f-885b-20b838954b55",
+         "7910b67e-c4e5-4ed4-b080-b7c0645895e6",
+         "1ffb2a6d-f47e-4c72-9cdf-3302780060fa",
+         "b7cfb8fc-1881-42f8-84f9-ab1a1785c93d"
+        ],
+        "pcts": [
+         203.4,
+         162.7,
+         135.6,
+         135.6,
+         135.6,
+         135.6,
+         135.6
+        ],
+        "total": 1044.1000000000001,
+        "ul": {
+         "shares": [
+          60,
+          48,
+          40,
+          40,
+          40,
+          40,
+          40
+         ],
+         "food": 55.6
+        }
+       },
+       "over": "Over limit"
+      }
      }
     ]
    }
@@ -646,64 +1169,13 @@
     "text": "Joint swelling with stiffness that lasts into the morning is worth seeing your GP about, as it can mean something other than ordinary wear. (If a joint is swollen or red, or stiffness lasts over an hour in the morning)"
    }
   ],
-  "disclaimer": "The effectiveness and suitability of these recommendations depend on the accuracy of the information you submitted. Product information and health claims are supplied by the brand whose products appear in this report. Dosages are based on publicly available clinical and nutritional data. This report is intended for general wellness guidance only and does not constitute medical advice, clinical diagnosis, or treatment guidance of any kind. Always consult a qualified healthcare professional before making changes to your supplement routine. Blend Technologies acts solely as a technology platform and accepts no liability for the accuracy of third-party product data or for any health outcomes resulting from its use.",
+  "disclaimer": "A varied and balanced diet and a healthy lifestyle are important. The effectiveness and suitability of these recommendations depend on the accuracy of the information you submitted. Product information is supplied by the brand whose products appear in this report. Health claims shown are drawn from the authorised health claims registers and are subject to the dose and conditions of use for each claim. Dosages are based on publicly available clinical and nutritional data. This report is intended for general wellness guidance only and does not constitute medical advice, clinical diagnosis, or treatment guidance of any kind. Always consult a qualified healthcare professional before making changes to your supplement routine. Blend Technologies acts solely as a technology platform and accepts no liability for the accuracy of third-party product data or for any health outcomes resulting from its use.",
   "other_products": {
-   "count": 33,
+   "heading": "More from Blend Demo",
+   "first": 3,
+   "more_label": "Show more",
+   "count": 10,
    "items": [
-    {
-     "name": "Core Daily Multivitamin",
-     "tier": "Recommended",
-     "tags": [
-      "Bone & Joint Health",
-      "Immunity"
-     ],
-     "subtags": [],
-     "why": "Included because you picked immunity as a goal. It contains vitamin C, which contributes to the normal function of the immune system. This one is a multi-nutrient blend.",
-     "form": "Tablet",
-     "timing": "With meal",
-     "description": "A broad spread of vitamins and minerals in a single tablet, for people who would rather not keep a shelf of bottles. Vitamin C contributes to the normal function of the immune system and to the reduction of tiredness and fatigue.",
-     "price": "€15.99",
-     "match": {
-      "score": 4,
-      "of": 5
-     }
-    },
-    {
-     "name": "Core Multivitamin Gummies",
-     "tier": "Recommended",
-     "tags": [
-      "Healthy Ageing & Longevity",
-      "Immunity"
-     ],
-     "subtags": [],
-     "why": "Here because immunity is one of the goals you chose. It contains vitamin C, which contributes to the normal function of the immune system. This one is a multi-nutrient blend.",
-     "form": "Tablet",
-     "timing": "With meal",
-     "description": "A chewable multivitamin, set in pectin rather than gelatin, for anyone who would rather not swallow a capsule. Vitamin C contributes to the normal function of the immune system and to the reduction of tiredness and fatigue.",
-     "price": "€17.99",
-     "match": {
-      "score": 4,
-      "of": 5
-     }
-    },
-    {
-     "name": "Renew Marine Collagen & Vitamin C",
-     "tier": "Recommended",
-     "tags": [
-      "Healthy Ageing & Longevity",
-      "Immunity"
-     ],
-     "subtags": [],
-     "why": "Included in the plan your answers built. This one is a collagen.",
-     "form": "Scoop",
-     "timing": "Morning",
-     "description": "Marine collagen and vitamin C in one capsule, since the body cannot form collagen without the vitamin. Vitamin C contributes to the normal function of the immune system and to the reduction of tiredness and fatigue.",
-     "price": "€9.90",
-     "match": {
-      "score": 4,
-      "of": 5
-     }
-    },
     {
      "name": "Renew Multivitamins Complex",
      "tier": "Recommended",
@@ -713,15 +1185,128 @@
      "subtags": [
       "Slow to bounce back"
      ],
-     "why": "From your answers, your vitamin D intake looks lower than your target, and you told us you get little sun. This one is a multi-nutrient blend.",
+     "why": "Here because immunity is one of the goals you chose. It contains vitamin A, folate and vitamin C, which contribute to the normal function of the immune system. You also chose bone & joint health as a goal. It contains vitamin D and vitamin K, which contribute to the maintenance of normal bones.",
      "form": "Tablet",
      "timing": "With meal",
-     "description": "A multivitamin built around what skin, hair and nails draw on: vitamins A and E, biotin and folate, alongside the everyday basics. Biotin contributes to the maintenance of normal hair and skin and to normal psychological function.",
+     "description": "A multivitamin built around what skin, hair and nails draw on: vitamins A and E, biotin and folate, alongside the everyday basics. Biotin contributes to the maintenance of normal hair and skin and to normal psychological function. When to take it. With a meal. Serving size: 1 tablet a day. 60 tablets per pack. Supplement facts per daily serving (1 tablet): Vitamin A 800 µg, 100% NRV; Thiamin (vitamin B1) 1.1 mg, 100% NRV; Biotin (vitamin B7) 50 µg, 100% NRV; Folic acid (vitamin B9) 200 µg, 100% NRV; Vitamin C 80 mg, 100% NRV; Vitamin D3 5 µg, 100% NRV; Vitamin E 12 mg, 100% NRV; Vitamin K2 75 µg, 100% NRV. Ingredients. Vitamin A; Vitamin D3; Vitamin E; Vitamin K; Vitamin C; Vitamin B1; Folic Acid; Biotin.",
      "price": "€11.99",
      "match": {
       "score": 4,
       "of": 5
-     }
+     },
+     "photo": "tablet",
+     "pid": "d6b45dff-b81b-4b87-a6f4-80e0a667f59c",
+     "note": [
+      "Note: Take this instead of Core Advanced Multivitamins, not alongside it. Both are multivitamins."
+     ]
+    },
+    {
+     "name": "Core Multivitamin Gummies",
+     "tier": "Recommended",
+     "tags": [
+      "Immunity",
+      "Healthy Ageing & Longevity"
+     ],
+     "subtags": [],
+     "why": "Shown because you chose immunity as a goal. It contains vitamin C, which contributes to the normal function of the immune system. You also chose bone & joint health as a goal. It contains zinc, which contributes to the maintenance of normal bones.",
+     "form": "Tablet",
+     "timing": "With meal",
+     "description": "A chewable multivitamin, set in pectin rather than gelatin, for anyone who would rather not swallow a capsule. Vitamin C contributes to the normal function of the immune system and to the reduction of tiredness and fatigue. When to take it. With a meal. Serving size: 2 gummies a day. 60 gummies per pack. Supplement facts per daily serving (2 gummies): Vitamin C 80 mg, 100% NRV; Vitamin E 12 mg, 100% NRV; Zinc 10 mg, 100% NRV. Ingredients. Glucose Syrup, Sucrose, Citric Acid, Vitamin C, Pectin, Zinc Citrate, Vitamin E.",
+     "price": "€17.99",
+     "match": {
+      "score": 4,
+      "of": 5
+     },
+     "photo": "tablet",
+     "pid": "adb4f3a4-850b-4a6f-885b-20b838954b55",
+     "note": [
+      "Note: Choose one or the other, not both. This one does not contain vitamin D, so if you switch, you may need to cover it separately."
+     ]
+    },
+    {
+     "name": "Renew Marine Collagen & Vitamin C",
+     "tier": "Recommended",
+     "tags": [
+      "Healthy Ageing & Longevity",
+      "Immunity"
+     ],
+     "subtags": [],
+     "why": "Also part of the plan built from your answers. This one is a collagen.",
+     "form": "Scoop",
+     "timing": "Morning",
+     "description": "Marine collagen and vitamin C in one capsule, since the body cannot form collagen without the vitamin. Vitamin C contributes to the normal function of the immune system and to the reduction of tiredness and fatigue. When to take it. In the morning. Serving size: 2 capsules a day. 60 capsules per pack. Supplement facts per daily serving (2 capsules): Vitamin C 500 mg, 625% NRV. Ingredients. Fish Collagen, Capsule Shell (HPMC), Microcrystalline Cellulose, Vitamin C (Ascorbic Acid).",
+     "price": "€9.90",
+     "match": {
+      "score": 4,
+      "of": 5
+     },
+     "photo": "capsule",
+     "pid": "e6086305-53a3-4d3f-9e00-f497590d1fc1"
+    },
+    {
+     "name": "Renew Glucosamine Complex",
+     "tier": "Recommended",
+     "tags": [
+      "Bone & Joint Health",
+      "Healthy Ageing & Longevity"
+     ],
+     "subtags": [
+      "Joint stiffness or discomfort",
+      "Bone density with age"
+     ],
+     "why": "Included because you picked bone & joint health as a goal. It contains vitamin C, which contributes to normal collagen formation for the normal function of cartilage.",
+     "form": "Tablet",
+     "timing": "With meal",
+     "description": "A compound found in cartilage, usually made from the shells of shellfish. When to take it. With a meal. Serving size: 1 tablet a day. 60 tablets per pack. Supplement facts per daily serving (1 tablet): Vitamin C 50 mg, 63% NRV. Ingredients. Glucosamine; Chondroitin; Vitamin C; Collagen; Ginger.",
+     "price": "€19.90",
+     "match": {
+      "score": 4,
+      "of": 5
+     },
+     "photo": "tablet",
+     "pid": "e4b23ebf-c6c9-4450-9e3c-973609623a66"
+    },
+    {
+     "name": "Core Daily Multivitamin",
+     "tier": "Recommended",
+     "tags": [
+      "Immunity",
+      "Bone & Joint Health"
+     ],
+     "subtags": [],
+     "why": "Here because immunity is one of the goals you chose. It contains vitamin C, which contributes to the normal function of the immune system. You also chose bone & joint health as a goal. It contains zinc and magnesium, which contribute to the maintenance of normal bones.",
+     "form": "Tablet",
+     "timing": "With meal",
+     "description": "A broad spread of vitamins and minerals in a single tablet, for people who would rather not keep a shelf of bottles. Vitamin C contributes to the normal function of the immune system and to the reduction of tiredness and fatigue. When to take it. With a meal. Serving size: 1 tablet a day. 60 tablets per pack. Supplement facts per daily serving (1 tablet): Vitamin C 80 mg, 100% NRV; Calcium 200 mg, 25% NRV; Magnesium 100 mg, 27% NRV; Zinc 10 mg, 100% NRV; Iron 14 mg, 100% NRV. Ingredients. Calcium Citrate, HPMC Capsule, Magnesium Citrate, Vitamin C, Ferrous Bisglycinate, Zinc Bisglycinate.",
+     "price": "€15.99",
+     "match": {
+      "score": 4,
+      "of": 5
+     },
+     "photo": "tablet",
+     "pid": "7910b67e-c4e5-4ed4-b080-b7c0645895e6",
+     "note": [
+      "Note: Choose one or the other, not both. This one does not contain vitamin D, so if you switch, you may need to cover it separately."
+     ]
+    },
+    {
+     "name": "Peak Endurance Electrolyte Complex",
+     "tier": "Recommended",
+     "tags": [
+      "Bone & Joint Health"
+     ],
+     "subtags": [],
+     "why": "Shown because you chose bone & joint health as a goal. It contains magnesium, which contributes to the maintenance of normal bones.",
+     "form": "Sachet",
+     "timing": "During activity",
+     "description": "Sodium, potassium, magnesium and calcium in an effervescent tablet that dissolves in a bottle of water, made for long sessions and hot days. Magnesium contributes to a reduction of tiredness and fatigue, and to normal muscle function. When to take it. During activity. Serving size: 1 tablet a day. 60 tablets per pack. Supplement facts per daily serving (1 tablet): Calcium 200 mg, 25% NRV; Magnesium 100 mg, 27% NRV; Potassium 200 mg, 10% NRV; Sodium 200 mg. Ingredients. Sodium; Potassium; Magnesium; Calcium.",
+     "price": "€12.99",
+     "match": {
+      "score": 4,
+      "of": 5
+     },
+     "photo": "tablet",
+     "pid": "489e6a9d-cdf8-4a9e-8748-55c6e15078a7"
     },
     {
      "name": "Renew Turmeric Complex",
@@ -733,494 +1318,87 @@
       "Joint stiffness or discomfort",
       "Bone density with age"
      ],
-     "why": "Also part of the plan built from your answers. This one is a spice extract.",
+     "why": "Part of the plan built from your answers. This one is a spice extract.",
      "form": "Capsule",
      "timing": "With meal",
-     "description": "Whole turmeric root with ginger and black pepper, the combination most kitchens already use together.",
+     "description": "Whole turmeric root with ginger and black pepper, the combination most kitchens already use together. When to take it. With a meal. Serving size: 2 capsules a day. 60 capsules per pack. Ingredients. Turmeric Root; Ginger; Black Pepper Extract.",
      "price": "€8.90",
      "match": {
       "score": 4,
       "of": 5
-     }
+     },
+     "photo": "capsule",
+     "pid": "2b57a456-2fd4-4a63-88f5-60c3501662ee",
+     "note": [
+      "Note: Turmeric and curcumin supplements have, in rare cases, been linked to liver problems. If you have a liver condition, or take medicines that affect the liver, please check with your GP or pharmacist before taking this."
+     ]
     },
     {
-     "name": "Core All In One",
+     "name": "Core Pure Vitamin D3",
      "tier": "",
      "tags": [
-      "Build Muscle",
-      "Strength & Power",
-      "Recovery & Repair"
-     ],
-     "subtags": [],
-     "why": "Protein, creatine and amino acids in a single shake, for people who would rather not measure out three. When to take it. After activity. Serving size: 1 scoop (30 g) a day. 30 servings per pack. Supplement facts per daily serving (1 scoop): Protein 24 g. Ingredients. V+ Protein Blend (Pea Protein Isolate, Brown Rice Protein, Pumpkin Seed Protein, Flaxseed, Quinoa), Creatine Monohydrate, Vegan BCAA.",
-     "form": "Scoop",
-     "timing": "With meal",
-     "description": "",
-     "price": "€34.90",
-     "match": null
-    },
-    {
-     "name": "Peak Brown Rice Protein",
-     "tier": "",
-     "tags": [
+      "Immunity",
       "Bone & Joint Health",
       "Healthy Ageing & Longevity"
-     ],
-     "subtags": [
-      "Slower recovery",
-      "Maintaining muscle"
-     ],
-     "why": "Protein separated from whole brown rice, usually blended with pea to round out its amino acids. Protein contributes to a growth in muscle mass and to the maintenance of normal bones. When to take it. After activity. Serving size: 1 scoop (30 g) a day. 30 servings per pack. Supplement facts per daily serving (1 scoop): Protein 24 g. Ingredients. Brown Rice Protein, Flavouring.",
-     "form": "Scoop",
-     "timing": "With meal",
-     "description": "",
-     "price": "€18.99",
-     "match": null
-    },
-    {
-     "name": "Peak Mass Gainer",
-     "tier": "",
-     "tags": [
-      "Build Muscle",
-      "Mass Gain",
-      "Plant-Based Nutrition"
-     ],
-     "subtags": [
-      "Following a vegan or vegetarian diet"
-     ],
-     "why": "Oats with a pea, rice and seed protein blend: the same idea without the dairy. When to take it. After activity. Serving size: 1 scoop (75 g) a day. 30 servings per pack. Supplement facts per daily serving (1 scoop): Protein 30 g. Ingredients. Ultra Fine Oats, V+ Protein Blend (Pea, Brown Rice, Pumpkin Seed, Flaxseed, Quinoa), Cocoa, Maca Powder.",
-     "form": "Scoop",
-     "timing": "With meal",
-     "description": "",
-     "price": "€35.90",
-     "match": null
-    },
-    {
-     "name": "Peak Pea Protein Isolate",
-     "tier": "",
-     "tags": [
-      "Bone & Joint Health",
-      "Healthy Ageing & Longevity"
-     ],
-     "subtags": [
-      "Slower recovery",
-      "Maintaining muscle"
-     ],
-     "why": "Milled and filtered from yellow split peas, the most neutral tasting of the plant proteins. Protein contributes to a growth in muscle mass and to the maintenance of normal bones. When to take it. After activity. Serving size: 1 scoop (30 g) a day. 30 servings per pack. Supplement facts per daily serving (1 scoop): Protein 24 g. Ingredients. Pea Protein Isolate, Flavouring.",
-     "form": "Scoop",
-     "timing": "With meal",
-     "description": "",
-     "price": "€9.90",
-     "match": null
-    },
-    {
-     "name": "Peak Plant-Based Protein",
-     "tier": "",
-     "tags": [
-      "Bone & Joint Health",
-      "Healthy Ageing & Longevity"
-     ],
-     "subtags": [
-      "Slower recovery",
-      "Maintaining muscle"
-     ],
-     "why": "Pea, soya, pumpkin seed, quinoa and flaxseed protein blended, since no single plant covers all nine essential amino acids well. Protein contributes to a growth in muscle mass and to the maintenance of normal bones. When to take it. After activity. Serving size: 1 scoop (30 g) a day. 30 servings per pack. Supplement facts per daily serving (1 scoop): Protein 24 g. Ingredients. Pea, Soy, Pumpkin, Quinoa and Flaxseed protein blend.",
-     "form": "Scoop",
-     "timing": "With meal",
-     "description": "",
-     "price": "€12.99",
-     "match": null
-    },
-    {
-     "name": "Peak Soya Protein Isolate",
-     "tier": "",
-     "tags": [
-      "Bone & Joint Health",
-      "Healthy Ageing & Longevity"
-     ],
-     "subtags": [
-      "Slower recovery",
-      "Maintaining muscle"
-     ],
-     "why": "Protein isolated from the soya bean, one of the few plant sources that carries all nine essential amino acids. Protein contributes to a growth in muscle mass and to the maintenance of normal bones. When to take it. After activity. Serving size: 1 scoop (30 g) a day. 30 servings per pack. Supplement facts per daily serving (1 scoop): Protein 24 g. Ingredients. Soya Protein Isolate, Flavouring, Sucralose.",
-     "form": "Scoop",
-     "timing": "With meal",
-     "description": "",
-     "price": "€17.99",
-     "match": null
-    },
-    {
-     "name": "Peak Clear Protein",
-     "tier": "",
-     "tags": [
-      "Bone & Joint Health"
-     ],
-     "subtags": [
-      "Bone strength"
-     ],
-     "why": "Hydrolysed collagen and whey together, cut short enough to dissolve clear rather than cloudy. Protein contributes to a growth in muscle mass and to the maintenance of normal bones. When to take it. After activity. Serving size: 1 scoop (30 g) a day. 30 servings per pack. Supplement facts per daily serving (1 scoop): Protein 20 g. Ingredients. Clear Protein Blend (Hydrolysed Collagen (Bovine), Whey Protein Hydrolysate (Milk)), Flavourings, Citric Acid, Sucralose.",
-     "form": "Scoop",
-     "timing": "After activity",
-     "description": "",
-     "price": "€22.90",
-     "match": null
-    },
-    {
-     "name": "Peak Clear Whey All In One",
-     "tier": "",
-     "tags": [
-      "Build Muscle",
-      "Strength & Power",
-      "Recovery & Repair"
-     ],
-     "subtags": [
-      "Difficulty building muscle",
-      "Slow recovery",
-      "Plateau"
-     ],
-     "why": "Clear whey with creatine, glutamine and the branched chain amino acids already in it, so one scoop replaces four tubs. When to take it. After activity. Serving size: 1 scoop (30 g) a day. 30 servings per pack. Supplement facts per daily serving (1 scoop): Protein 20 g. Ingredients. Hydrolysed Whey Protein Isolate (Milk), Maltodextrin, Creatine Monohydrate, L-Glutamine, BCAA (Leucine, Isoleucine, Valine).",
-     "form": "Scoop",
-     "timing": "After activity",
-     "description": "",
-     "price": "€26.90",
-     "match": null
-    },
-    {
-     "name": "Peak Clear Whey Isolate",
-     "tier": "",
-     "tags": [
-      "Bone & Joint Health",
-      "Healthy Ageing & Longevity"
-     ],
-     "subtags": [
-      "Maintaining muscle"
-     ],
-     "why": "Whey hydrolysed into shorter chains, which is what lets it dissolve clear and taste like a cordial rather than a shake. When to take it. After activity. Serving size: 1 scoop (30 g) a day. 30 servings per pack. Supplement facts per daily serving (1 scoop): Protein 20 g. Ingredients. Whey Protein Hydrolysate (Milk), Flavouring, Polydimethylsiloxane, Silicon Dioxide, Sucralose, Citric Acid, Beetroot Red.",
-     "form": "Scoop",
-     "timing": "After activity",
-     "description": "",
-     "price": "€30.90",
-     "match": null
-    },
-    {
-     "name": "Peak Whey Protein Isolate",
-     "tier": "",
-     "tags": [
-      "Bone & Joint Health",
-      "Healthy Ageing & Longevity"
-     ],
-     "subtags": [
-      "Maintaining muscle"
-     ],
-     "why": "Whey filtered further than concentrate, so most of the lactose and the fat is gone and what is left is close to pure protein. Protein contributes to a growth in muscle mass and to the maintenance of normal bones. When to take it. After activity. Serving size: 1 scoop (30 g) a day. 30 servings per pack. Supplement facts per daily serving (1 scoop): Protein 24 g. Ingredients. Whey Protein Isolate, Flavouring.",
-     "form": "Scoop",
-     "timing": "After activity",
-     "description": "",
-     "price": "€38.90",
-     "match": null
-    },
-    {
-     "name": "Core Boron",
-     "tier": "",
-     "tags": [
-      "Bone & Joint Health"
      ],
      "subtags": [
       "Joint stiffness or discomfort",
-      "Bone density with age"
+      "Bone density with age",
+      "Maintaining muscle"
      ],
-     "why": "A trace element taken up by plants from soil and found in fruit, nuts and pulses. When to take it. In the morning. Serving size: 2 capsules a day. 60 capsules per pack. Supplement facts per daily serving (2 capsules): Boron 4 mg. Ingredients. Boron.",
-     "form": "Capsule",
-     "timing": "Morning",
-     "description": "",
-     "price": "€11.99",
-     "match": null
-    },
-    {
-     "name": "Core Cod Liver Oil Complex",
-     "tier": "",
-     "tags": [
-      "Heart Health",
-      "Cognitive Health",
-      "Eye Health"
-     ],
-     "subtags": [
-      "Difficulty concentrating",
-      "Reduced mental clarity",
-      "Forgetfulness or memory lapses"
-     ],
-     "why": "Pressed from the livers of cod, a Northern European winter staple long before anyone knew what was in it. EPA and DHA contribute to the normal function of the heart. The beneficial effect is obtained with a daily intake of 250mg of EPA and DHA. When to take it. With a meal. Serving size: 2 capsules a day. 60 capsules per pack. Supplement facts per daily serving (2 capsules): EPA 80 mg; DHA 90 mg. Ingredients. Cod Liver Oil; EPA; DHA; Omega-3.",
+     "why": "",
      "form": "Softgel",
      "timing": "With meal",
-     "description": "",
-     "price": "€21.90",
-     "match": null
+     "description": "Made in skin from sunlight, which is why northern winters are a problem for it. D3 is the form animals produce. Vitamin D contributes to the normal function of the immune system and to the maintenance of normal bones. When to take it. With a meal. Serving size: 1 softgel a day. 90 softgels per pack. Supplement facts per daily serving (1 softgel): Vitamin D3 25 µg, 500% NRV; Calcium 200 mg, 25% NRV. Ingredients. Calcium Carbonate, Vitamin D3 Preparation (Cholecalciferol).",
+     "price": "€7.90",
+     "match": null,
+     "photo": "softgel",
+     "pid": "283e7186-5fbb-41ff-87a4-3940097772f3",
+     "expanded": {
+      "tags": [
+       "Immunity",
+       "Bone & Joint Health",
+       "Healthy Ageing & Longevity"
+      ],
+      "subtags": [
+       "Joint stiffness or discomfort",
+       "Bone density with age",
+       "Maintaining muscle",
+       "Slow to bounce back"
+      ]
+     }
     },
     {
-     "name": "Core Daily Magnesium",
-     "tier": "",
-     "tags": [
-      "Bone & Joint Health"
-     ],
-     "subtags": [
-      "Bone density with age"
-     ],
-     "why": "A mineral found in leafy greens, nuts, pulses and wholegrains, and one of the first things lost in sweat. Magnesium contributes to a reduction of tiredness and fatigue, and to normal muscle function. When to take it. Before bed. Serving size: 1 tablet a day. 60 tablets per pack. Supplement facts per daily serving (1 tablet): Magnesium 250 mg, 67% NRV. Ingredients. Magnesium Citrate.",
-     "form": "Tablet",
-     "timing": "Before bed",
-     "description": "",
-     "price": "€11.99",
-     "match": null
-    },
-    {
-     "name": "Core Daily ZMA",
-     "tier": "",
-     "tags": [
-      "Immunity"
-     ],
-     "subtags": [
-      "Slow to bounce back"
-     ],
-     "why": "Zinc, magnesium and vitamin B6 in one capsule, a combination first put together for athletes in the 1990s. Zinc contributes to the normal function of the immune system and to normal testosterone levels in the blood. When to take it. Before bed. Serving size: 2 capsules a day. 60 capsules per pack. Supplement facts per daily serving (2 capsules): Vitamin B6 4.3 mg, 307% NRV; Magnesium 186 mg, 50% NRV; Zinc 12 mg, 120% NRV. Ingredients. Zinc; Magnesium; Vitamin B6.",
-     "form": "Tablet",
-     "timing": "With meal",
-     "description": "",
-     "price": "€8.90",
-     "match": null
-    },
-    {
-     "name": "Core Evening Primrose Oil Complex",
+     "name": "Flora Coenzyme Q10",
      "tier": "",
      "tags": [
       "Healthy Ageing & Longevity"
      ],
-     "subtags": [
-      "Everyday antioxidant support"
-     ],
-     "why": "Pressed from the seed of a North American wildflower that opens its petals at dusk. Vitamin E contributes to the protection of cells from oxidative stress. When to take it. With a meal. Serving size: 1 softgel a day. 90 softgels per pack. Supplement facts per daily serving (1 softgel): Vitamin B6 1.4 mg, 100% NRV; Vitamin E 10 mg, 83% NRV. Ingredients. Evening Primrose Oil; Vitamin E; Vitamin B6.",
+     "subtags": [],
+     "why": "",
      "form": "Softgel",
      "timing": "With meal",
-     "description": "",
-     "price": "€11.99",
-     "match": null
-    },
-    {
-     "name": "Core Magnesium Bisglycinate",
-     "tier": "",
-     "tags": [
-      "Bone & Joint Health"
-     ],
-     "subtags": [
-      "Bone density with age"
-     ],
-     "why": "Magnesium chelated to glycine and buffered with oxide, which holds a higher dose per tablet than glycinate alone. The mineral itself comes from leafy greens, nuts and wholegrains. Magnesium contributes to a reduction of tiredness and fatigue, and to normal muscle function. When to take it. Before bed. Serving size: 1 tablet a day. 60 tablets per pack. Supplement facts per daily serving (1 tablet): Magnesium 300 mg, 80% NRV. Ingredients. Buffered Magnesium Bisglycinate (Magnesium Bisglycinate, Magnesium Oxide).",
-     "form": "Capsule",
-     "timing": "Before bed",
-     "description": "",
-     "price": "€12.90",
-     "match": null
-    },
-    {
-     "name": "Core Magnesium Complex",
-     "tier": "",
-     "tags": [
-      "Bone & Joint Health"
-     ],
-     "subtags": [],
-     "why": "Three magnesium forms in one tablet, for people who find a single form sits poorly. Magnesium contributes to a reduction of tiredness and fatigue, and to normal muscle function. When to take it. Before bed. Serving size: 1 tablet a day. 60 tablets per pack. Supplement facts per daily serving (1 tablet): Magnesium 400 mg, 107% NRV. Ingredients. Magnesium Oxide; Magnesium Bisglycinate; Magnesium Glycinate.",
-     "form": "Tablet",
-     "timing": "Before bed",
-     "description": "",
-     "price": "€23.90",
-     "match": null
-    },
-    {
-     "name": "Core Minerals Complex",
-     "tier": "",
-     "tags": [
-      "Bone & Joint Health",
-      "Immunity"
-     ],
-     "subtags": [
-      "Bone strength"
-     ],
-     "why": "Minerals with vitamin D3: calcium, magnesium, zinc and the trace elements most diets run short of. Calcium contributes to the maintenance of normal bones and to normal muscle function. When to take it. With a meal. Serving size: 2 tablets a day. 120 tablets per pack. Supplement facts per daily serving (2 tablets): Vitamin D3 25 µg, 500% NRV; Calcium 800 mg, 100% NRV; Magnesium 360 mg, 96% NRV; Zinc 5 mg, 50% NRV; Copper 1 mg, 100% NRV; Selenium 100 µg, 182% NRV; Manganese 1 mg, 50% NRV; Boron 0.6 mg. Ingredients. Calcium; Magnesium; Zinc; Vitamin D3; Copper; Selenium; Boron; Manganese.",
-     "form": "Capsule",
-     "timing": "With meal",
-     "description": "",
+     "description": "A compound every cell makes in order to release energy. The body's own output falls with age. When to take it. With a meal. Serving size: 1 softgel a day. 90 softgels per pack. Ingredients. Coenzyme Q10.",
      "price": "€9.90",
-     "match": null
+     "match": null,
+     "photo": "softgel",
+     "pid": "f1a8c1f9-b891-4db3-a619-3efe8408f62d"
     },
     {
-     "name": "Core Red Clover Extract",
+     "name": "Focus N-Acetyl L-Cysteine (NAC)",
      "tier": "",
      "tags": [
-      "Menopause",
-      "Hormonal Balance"
-     ],
-     "subtags": [
-      "Night sweats"
-     ],
-     "why": "A meadow flower whose extract carries isoflavones, the same family of plant compounds found in soy. When to take it. With a meal. Serving size: 1 tablet a day. 60 tablets per pack. Ingredients. Red Clover extract.",
-     "form": "Tablet",
-     "timing": "With meal",
-     "description": "",
-     "price": "€13.90",
-     "match": null
-    },
-    {
-     "name": "Core Sea Kelp",
-     "tier": "",
-     "tags": [
-      "Thyroid & Metabolism Support",
-      "Energy & Tiredness",
-      "Cognitive Health"
+      "Healthy Ageing & Longevity"
      ],
      "subtags": [],
-     "why": "A brown seaweed cut from cold coastal water, and one of the few foods naturally dense in iodine. When to take it. In the morning. Serving size: 1 tablet a day. 60 tablets per pack. Supplement facts per daily serving (1 tablet): Iodine 435 µg, 290% NRV. Ingredients. Sea Kelp (providing Iodine).",
-     "form": "Tablet",
-     "timing": "Evening",
-     "description": "",
-     "price": "€11.99",
-     "match": null
-    },
-    {
-     "name": "Core Sea Moss",
-     "tier": "",
-     "tags": [
-      "Bone & Joint Health"
-     ],
-     "subtags": [
-      "Bloating",
-      "Indigestion",
-      "Constipation"
-     ],
-     "why": "A red seaweed prised off Atlantic rocks, harvested traditionally in Ireland and the Caribbean. When to take it. In the morning. Serving size: 1 tablet a day. 60 tablets per pack. Supplement facts per daily serving (1 tablet): Calcium 200 mg, 25% NRV. Ingredients. Sea Moss; Calcium.",
+     "why": "",
      "form": "Capsule",
      "timing": "Morning",
-     "description": "",
+     "description": "N-acetylcysteine, a more stable form of the amino acid cysteine. When to take it. In the morning. Serving size: 2 capsules a day. 60 capsules per pack. Ingredients. N-Acetyl L-Cysteine.",
      "price": "€23.90",
-     "match": null
-    },
-    {
-     "name": "Core Zinc & Magnesium",
-     "tier": "",
-     "tags": [
-      "Bone & Joint Health",
-      "Immunity"
-     ],
-     "subtags": [],
-     "why": "Two minerals taken together: zinc from shellfish and red meat, magnesium from leafy greens, nuts and wholegrains. Magnesium contributes to a reduction of tiredness and fatigue, and to normal muscle function. When to take it. Before bed. Serving size: 1 tablet a day. 60 tablets per pack. Supplement facts per daily serving (1 tablet): Magnesium 250 mg, 67% NRV; Zinc 15 mg, 150% NRV. Ingredients. Magnesium Salt of Citric Acid, Zinc Mono-L-Methionine Sulphate.",
-     "form": "Tablet",
-     "timing": "Before bed",
-     "description": "",
-     "price": "€9.90",
-     "match": null
-    },
-    {
-     "name": "Flora Apple Cider Vinegar",
-     "tier": "",
-     "tags": [
-      "Gut Health",
-      "Lose Weight",
-      "Blood Sugar Support"
-     ],
-     "subtags": [
-      "Bloating",
-      "Indigestion",
-      "Occasional gas"
-     ],
-     "why": "Fermented apple juice, dried onto a carrier so that it can be put in a capsule instead of a spoon. When to take it. Before a meal. Serving size: 2 capsules a day. 60 capsules per pack. Ingredients. Apple Cider Vinegar Powder.",
-     "form": "Other",
-     "timing": "Before meal",
-     "description": "",
-     "price": "€11.99",
-     "match": null
-    },
-    {
-     "name": "Focus Ginkgo Biloba Extract",
-     "tier": "",
-     "tags": [
-      "Cognitive Health",
-      "Energy & Tiredness",
-      "Heart Health"
-     ],
-     "subtags": [],
-     "why": "An extract of the fan-shaped leaf of Ginkgo biloba, a tree older than the dinosaurs and now found mostly in cultivation. When to take it. In the morning. Serving size: 1 tablet a day. 60 tablets per pack. Supplement facts per daily serving (1 tablet): Pantothenic acid (vitamin B5) 6 mg, 100% NRV. Ingredients. Ginkgo Biloba Extract; Pantothenic Acid (Vitamin B5).",
-     "form": "Tablet",
-     "timing": "Morning",
-     "description": "",
-     "price": "€19.99",
-     "match": null
-    },
-    {
-     "name": "Peak Conjugated Linoleic Acid",
-     "tier": "",
-     "tags": [
-      "Lose Weight",
-      "Tone & Definition"
-     ],
-     "subtags": [],
-     "why": "A fatty acid found naturally in beef and dairy fat, and pressed for supplements from safflower oil. When to take it. With a meal. Serving size: 1 softgel a day. 90 softgels per pack. Ingredients. Conjugated Linoleic Acid (CLA) from safflower oil.",
-     "form": "Softgel",
-     "timing": "With meal",
-     "description": "",
-     "price": "€14.90",
-     "match": null
-    },
-    {
-     "name": "Peak Guarana",
-     "tier": "",
-     "tags": [
-      "Energy & Tiredness",
-      "Cognitive Health",
-      "Lose Weight"
-     ],
-     "subtags": [
-      "Ongoing tiredness"
-     ],
-     "why": "The seed of an Amazonian climbing plant, roasted and ground, and naturally richer in caffeine than coffee. When to take it. With a meal. Serving size: 2 capsules a day. 60 capsules per pack. Ingredients. Guarana seed extract.",
-     "form": "Capsule",
-     "timing": "With meal",
-     "description": "",
-     "price": "€7.90",
-     "match": null
-    },
-    {
-     "name": "Renew MSM Complex",
-     "tier": "",
-     "tags": [
-      "Bone & Joint Health"
-     ],
-     "subtags": [
-      "Joint stiffness or discomfort"
-     ],
-     "why": "An organic sulphur compound present in small amounts in fresh vegetables, milk and grains. The initials stand for methylsulphonylmethane. When to take it. With a meal. Serving size: 3 tablets a day. 180 tablets per pack. Supplement facts per daily serving (3 tablets): Vitamin C 120 mg, 150% NRV. Ingredients. MSM; Vitamin C; Collagen.",
-     "form": "Tablet",
-     "timing": "With meal",
-     "description": "",
-     "price": "€17.99",
-     "match": null
-    },
-    {
-     "name": "Renew Silica",
-     "tier": "",
-     "tags": [
-      "Hair Health",
-      "Nail Health",
-      "Skin Health"
-     ],
-     "subtags": [
-      "Slow hair growth",
-      "Brittle or weak nails",
-      "Peeling or splitting nails"
-     ],
-     "why": "A mineral drawn from horsetail, and found in hair, nails and the connective tissue under the skin. When to take it. With a meal. Serving size: 2 capsules a day. 60 capsules per pack. Ingredients. Horsetail Extract (providing Silica).",
-     "form": "Capsule",
-     "timing": "With meal",
-     "description": "",
-     "price": "€11.90",
-     "match": null
+     "match": null,
+     "photo": "capsule",
+     "pid": "920a062c-a625-48b1-ac71-6b535faac778"
     }
    ]
   },

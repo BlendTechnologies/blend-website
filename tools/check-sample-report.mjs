@@ -57,6 +57,8 @@ reports.forEach((r, i) => {
 
   (R.subgoals || []).forEach(g => need('sub-goal', g));
 
+  const cart = /<div class="rp-list"[^>]* data-cta="cart">/.test(r);
+  const rowsLayout = /^[^>]*data-presentation="rows"/.test(r);
   const cards = (r.match(/<div class="rp-card(?: rp-row)?">/g) || []).length;
   if (cards !== R.products.length) failures.push(`${who}'s report: the page draws ${cards} cards, the engine returned ${R.products.length}`);
   const card = (p, what) => {
@@ -65,28 +67,50 @@ reports.forEach((r, i) => {
     need(`${p.name}'s form`, p.form);
     need(`${p.name}'s timing`, p.timing);
     if (p.description) need(`${p.name}'s description`, p.description);
-    if (p.caution) need(`${p.name}'s caution`, p.caution);
+    (p.note || []).forEach(l => need(`${p.name}'s note`, l));
     if (p.price) need(`${p.name}'s price`, p.price);
-    p.tags.forEach(t => need(`${p.name}'s tag`, t));
-    (p.subtags || []).forEach(t => need(`${p.name}'s sub-goal`, t));
+    if (p.photo && !r.includes(`/images/demo-${p.photo}.jpg`)) failures.push(`${who}'s report: ${p.name}'s photograph (${p.photo}) is not drawn`);
+    /* a report whose button adds to a cart draws a button carrying the product's own id, which is what its bars are keyed by */
+    if (cart && p.pid && !r.includes(`data-pid="${p.pid}"`)) failures.push(`${who}'s report: ${p.name} has no cart button carrying its id`);
+    /* a row shows the three goals and three sub-goals the live row showed; a compact card the first two and three,
+       and the expanded card its own lists (wellness-report.tsx: orderedBenefits, orderedSubGoals, EXPANDED_CHIPS) */
+    const x = p.expanded || { tags: p.tags, subtags: p.subtags || [] };
+    [...(rowsLayout ? p.tags : p.tags.slice(0, 2)), ...x.tags].forEach(t => need(`${p.name}'s tag`, t));
+    [...(rowsLayout ? (p.subtags || []) : (p.subtags || []).slice(0, 3)), ...x.subtags].forEach(t => need(`${p.name}'s sub-goal`, t));
     if (p.match && !r.includes(`data-match="${p.match.score}"`)) failures.push(`${who}'s report: ${p.name}'s match dots (${p.match.score}) are not drawn`);
   };
   R.products.forEach(p => card(p, 'product'));
 
-  /* the alternatives under "Other products in this range", drawn the same way */
+  /* the brand's other products under "More from {brand}", drawn the same way, under the heading the live page gave them */
   const others = R.other_products?.items || [];
   const alts = (r.match(/<div class="rp-card(?: rp-row)? is-alt">/g) || []).length;
   if (alts !== others.length) failures.push(`${who}'s report: the page draws ${alts} other products, the engine returned ${others.length}`);
   others.forEach(p => card(p, 'other product'));
-  if (R.other_products && !r.includes(`<span class="rp-count">${R.other_products.count === 1 ? '1 product' : `${R.other_products.count} products`}</span>`)) failures.push(`${who}'s report: the count of other products is not ${R.other_products.count}`);
+  if (others.length) need("the other products' heading", R.other_products.heading);
+  if (others.length && !R.other_products.heading) failures.push(`${who}'s report: sample-report-${who}.json records other products and no heading for them`);
+
+  /* THE CART. Every button's id is a product of this report, and every share a bar carries belongs to a product
+     this report draws a button for: a share nothing on the page can add is a figure the page could never show. */
+  const known = new Set([...R.products, ...others].map(p => p.pid).filter(Boolean));
+  const drawn = new Set([...r.matchAll(/data-pid="([^"]+)"/g)].map(m => m[1]));
+  for (const id of drawn) if (!known.has(id)) failures.push(`${who}'s report: a cart button carries the id ${id}, which is no product of this report`);
+  for (const m of r.matchAll(/data-shares="([^"]*)"/g)) {
+    let s = null;
+    try { s = JSON.parse(m[1].replace(/&quot;/g, '"').replace(/&amp;/g, '&')); } catch { s = null; }
+    if (!s || !Array.isArray(s.ids)) { failures.push(`${who}'s report: a bar carries cart shares that do not parse`); continue; }
+    for (const id of s.ids) if (!drawn.has(id)) failures.push(`${who}'s report: a bar carries a share for ${id}, and no button on the report can add it`);
+  }
+  if (!cart && (drawn.size || /data-shares=/.test(r))) failures.push(`${who}'s report: its button is a link, and it draws cart buttons or cart shares`);
+  if (cart && known.size && !/data-shares=/.test(r)) failures.push(`${who}'s report: its button adds to a cart and no bar follows it`);
   R.macros.forEach(m => {
     need(m.label, `${m.value}${m.unit}`.replace(/(\d)([a-z])/, '$1 $2'));
     need(`${m.label}'s target`, m.target);
     need(`${m.label}'s share`, `${m.pct}%`);
     if (!r.includes(`rp-mb ${m.cls}"`)) failures.push(`${who}'s report: ${m.label} has no bar in its colour (${m.cls})`);
   });
-  R.breakdown.forEach(g => g.rows.forEach(b => { need(b.name, `${b.pct}%`); need(`${b.name}'s sources`, b.sources); }));
-  (R.notices || []).forEach(n => { need('notice', n.title); need(`${n.title}'s text`, n.text); });
+  /* the rows that need attention; one the live page drew hidden, as on track, is drawn only where a cart could show it */
+  R.breakdown.forEach(g => g.rows.filter(b => !b.hidden).forEach(b => { need(b.name, `${b.pct}%`); need(`${b.name}'s sources`, b.sources); }));
+  (R.notices || []).forEach(n => { need('notice', n.title); need(`${n.title}'s text`, n.text); if (n.source) need(`${n.title}'s source`, n.source.text); });
   need('disclaimer', R.disclaimer);
 
   /* A drawn score is a figure like any other. While a report draws one and the

@@ -66,7 +66,7 @@
 .hw-screen[data-demo="recommend"] .wx-pv .rp{transition:transform .9s cubic-bezier(.45,0,.2,1) .15s}
 .hw-screen[data-demo="recommend"].is-p2 .wx-pv .rp{--y:400px}
 .hw-screen[data-demo="recommend"].is-p3 .wx-pv .rp{--y:1127px}
-.hw-screen[data-demo="recommend"].is-p4 .wx-pv .rp{--y:1603px}
+.hw-screen[data-demo="recommend"].is-p4 .wx-pv .rp{--y:1566px}
 .hw-screen[data-demo="recommend"].is-p5 .wx-pv .rp{--y:0px}
 .hw-screen[data-demo="recommend"].is-p6 .wx-pv .rp{--y:240px}
 .hw-screen[data-demo="recommend"].is-p10 .wx-pv .rp{--y:303px}

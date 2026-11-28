@@ -15,289 +15,421 @@
   unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
 
 /* ============================================================
-   /sample-report (2026-10-22)
+   /sample-report
    ------------------------------------------------------------
-   It used to embed one live demo result from the webapp in an iframe.
-   That result was deleted with the demo account's data, and the page
-   showed "Page not found" inside its frame. So the report is drawn on the
-   page, with the report's own rules (product-screens.css, .rp), from the
-   engine's output for the same customer (sample-report.json), and nothing
-   outside this site can take it down. The page around it, the one-pager
-   it always was, is styled in sample-report.html.
+   The report is drawn on the page (2026-10-22: it used to embed one live
+   demo result in an iframe, that result was deleted with the demo account's
+   data, and the page showed "Page not found" inside its frame). Its figures
+   are the engine's, vendored per persona and drawn by
+   tools/replay-sample-report.mjs. The page around it, the one-pager it
+   always was, is styled in sample-report.html.
+
+   THE LAYOUT IS THE PRODUCT'S, PORTED (2026-11-27; founder, of the first
+   redraw that day: "it doesn't respect the new layouts of the editor, cards
+   are larger, pills same size"). Until then this sheet read a template as an
+   order of sections. In the product (apps/webapp components/wellness-report.tsx,
+   lib/report/report-templates.ts, report-layout.ts) a report is:
+   - one width, capped at 1280, with a 32px gutter (20 on a phone);
+   - an opening band: the title and its sentence, then the profile and goal
+     pills with the score beside them (headerLayout "stacked"), or all of it
+     on one centre line ("centred");
+   - then the sections in the brand's order, 40px apart, each a heading with
+     a hairline under it ("flow") or with none ("plain");
+   - products as cards, three across or a swiped row at 31% a card, or as rows;
+   - the nutrition detail full width or in two columns (detailColumns).
+   Each of those is an attribute on .sr-report here, with the product's own
+   values: data-header, data-section-style, data-presentation, data-layout,
+   data-detail-columns. The three brands are three templates as the product
+   defines them: Storefront (cards, stacked, plain, two columns), Essentials
+   (rows, centred, flow) and Classic (cards, stacked, flow).
+
+   BREAKPOINTS ARE THE REPORT'S WIDTH, NOT THE WINDOW'S. The product's are
+   Tailwind's sm (640) and lg (1024) on the viewport, and its report is the
+   whole page. Here the report sits in a frame at half scale, laid out at
+   twice the frame's width, so the window says nothing about the room it
+   has: the scroller is a size container and the same two numbers are
+   container queries. Opened full size, the container is the window.
+   The upper one is 1000 here, not 1024: the frame lays the report out at
+   1029px on every desktop window, which is 5px of margin, and a scrollbar
+   that takes room (Windows, or macOS set to always show them) is 11px. At
+   1024 those visitors would have been handed the tablet layout.
+
+   Colours are the brand's, --rp-* on the frame. Sizes are the live page's,
+   measured at 1440 on 2026-11-20 and again on 2026-11-27.
    ============================================================ */
-
-/* ---- the report ------------------------------------------------------- */
-.sr-report{padding:40px clamp(18px, 4vw, 44px) 36px;transform:none}
+.report-doc{container:report / inline-size}
+.sr-report{display:flex;flex-direction:column;gap:40px;box-sizing:border-box;width:100%;max-width:1280px;margin:0 auto;padding:20px;transform:none;font-size:14px;line-height:1.5}
+@container report (min-width:640px){.sr-report{padding:32px}}
 .sr-report p,.sr-report h4,.sr-report h5{margin:0}
-.sr-report h4{font-size:var(--rp-h4-size,clamp(26px, 3vw, 34px))}
-.sr-report h5{margin-top:30px}
-.sr-report .rp-hrow h5{margin:0}
-.sr-report .rp-wide{margin-top:44px !important}
-.sr-report .rp-add,.sr-report .rp-retake span{background:var(--rp-btn,#96682A);color:var(--rp-btn-text,#fff)}
-.sr-report .rp-badge:not(.is-rec){background:var(--rp-accent-soft,#F1E3CE);color:var(--rp-accent,#93652F)}
-.sr-report .rp-hrow{flex-wrap:wrap;gap:4px 16px}
-.sr-row{display:flex;gap:14px;margin-top:16px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;
-  overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch}
-.sr-row::-webkit-scrollbar{display:none}
-.sr-row:focus-visible{outline:2px solid var(--gold-active);outline-offset:4px;border-radius:6px}
-.sr-row .rp-card{flex:0 0 clamp(236px, 30%, 276px);scroll-snap-align:start;display:flex;flex-direction:column}
-.sr-row .rp-ph{height:220px}
-.sr-row .rp-body{display:flex;flex-direction:column;flex:1}
-.sr-row .rp-why{min-height:0}
-.sr-row .rp-add{margin-top:auto}
-/* The engine's reason at full strength and the brand's description lighter
-   (founder, 2026-11-05), then the usage line: an icon and the brand's words
-   for when and for the form, a middle dot between, the labels read out and
-   not drawn. */
-.sr-report .rp-why{display:block;margin-top:12px !important;font-size:13.5px;line-height:19px;color:var(--rp-text,#403B34);min-height:0}
-.rp-desc{margin:8px 0 0 !important;font-size:12.5px;line-height:18px;color:var(--rp-muted,#6B6B6B);white-space:pre-line}
-.rp-use{display:flex;flex-wrap:wrap;align-items:center;gap:2px 6px;margin:12px 0 14px !important;font-size:12.5px;color:var(--rp-muted,#78716C)}
-.rp-use > span{display:inline-flex;align-items:center;gap:4px}
-.rp-use > i{font-style:normal;opacity:.5}
-.rp-use svg{flex:0 0 auto}
-/* The expand control is a button now, and the larger card it opens. A
-   <dialog> in the top layer escapes the frame's half-scale transform, so
-   it opens at full size over the page, as the product's does inside its
-   builder preview; it stays inside the card in the DOM, so the brand's
-   --rp-* still reach it. */
-.rp-ex{border:0;padding:0;cursor:pointer;font:inherit}
-.rp-ex:focus-visible{outline:2px solid var(--rp-accent,#93652F);outline-offset:2px}
-/* margin:auto is what centres a <dialog> in the top layer, and this page's
-   reset (*{margin:0}) had taken it away: the card opened in the top-left
-   corner. max-height and overflow for a short window. */
-.rp-dialog{border:0;padding:0;margin:auto;background:transparent;max-width:min(880px,92vw);width:100%;max-height:92vh;overflow:auto;color:var(--rp-text,#403B34);font-family:var(--rp-font-body,inherit)}
-.rp-dialog::backdrop{background:rgba(10,10,10,.55)}
-.rp-x{position:relative;display:grid;grid-template-columns:minmax(0,42%) minmax(0,1fr);background:var(--rp-card,#FFFFFF);border:1px solid var(--rp-line,#DEDEDE);border-radius:14px;overflow:hidden}
-.rp-x-media{position:relative;min-height:340px;background:var(--rp-ph,#E0E0E0)}
-.rp-x-media img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.rp-x-body{padding:26px 28px 28px;display:flex;flex-direction:column}
-.rp-x-name{margin:0 0 4px !important;font-size:21px;font-weight:700;line-height:1.25;color:var(--rp-strong,#111)}
-.rp-x-body .rp-tags{margin-top:10px}
-.rp-x-body .rp-why{font-size:14.5px;line-height:21px}
-.rp-x-body .rp-desc{font-size:13.5px;line-height:20px}
-.rp-x-body .rp-use{font-size:13.5px;margin-top:14px !important}
-.rp-x-body .rp-add{margin-top:auto;height:40px;cursor:default}
-.rp-x-close{position:absolute;right:12px;top:12px;z-index:1;display:grid;place-items:center;width:34px;height:34px;border:0;border-radius:50%;background:var(--rp-ex,#FFFFFF);color:var(--rp-ex-text,#1A1A1A);cursor:pointer;box-shadow:0 1px 3px rgba(0,0,0,.18)}
-.rp-x-close:focus-visible{outline:2px solid var(--rp-accent,#93652F);outline-offset:2px}
-@media(max-width:640px){.rp-x{grid-template-columns:minmax(0,1fr)}.rp-x-media{min-height:220px}.rp-x-body{padding:20px}}
-/* The brand's mark beside the heading, where the product draws a logo
-   (config.showLogo). The homepage's drawing of the same report uses the
-   same B. */
-.sr-report .rp-logo{display:grid;place-items:center;flex:0 0 auto;width:40px;height:40px;border-radius:10px;
-  background:var(--rp-accent-soft,#F1E3CE);color:var(--rp-heading,#2E2A25);font-weight:700;font-size:22px;letter-spacing:-.04em;line-height:1}
-.sr-warn{display:flex;align-items:center;gap:6px;margin-top:10px !important;font-size:12.5px;font-weight:500;color:var(--rp-warn,#9A3412)}
-/* Dots as the product draws them: one a PAGE the row can scroll to, not
-   one a card, each a 24px button round a 6px dot, the active one wider
-   rather than only darker (card-carousel.tsx). Built by sample-report.js
-   from the row's measured travel; none when the row does not scroll. */
-.sr-dots{display:flex;justify-content:center;gap:2px;margin-top:12px;min-height:24px}
-.sr-dots:empty{display:none}
-.sr-dot{display:grid;place-items:center;width:24px;height:24px;border:0;padding:0;background:none;border-radius:50%;cursor:pointer}
-.sr-dot:focus-visible{outline:2px solid var(--rp-accent,#93652F)}
-.sr-dot i{display:block;width:6px;height:6px;border-radius:999px;background:var(--rp-track,#D6D3D1);transition:width .2s ease,background-color .2s ease}
-.sr-dot[aria-current="true"] i{width:16px;background:var(--rp-btn,#96682A)}
-.sr-report .rp-macs{grid-template-columns:repeat(3,minmax(0,1fr))}
-@media(max-width:700px){.sr-report .rp-macs{grid-template-columns:repeat(2,minmax(0,1fr))}}
-.sr-report .rp-bd{grid-template-columns:150px minmax(0,1fr) 48px}
-@media(max-width:560px){.sr-report .rp-bd{grid-template-columns:minmax(0,1fr) 44px}.sr-report .rp-bd > div{grid-column:1/-1;grid-row:2}}
-.sr-hr{margin-top:36px;border-top:1px solid var(--rp-line,#DCDADB)}
-.sr-rev{margin-top:14px !important;font-size:14px;color:var(--rp-text,#44403C);text-decoration:underline;text-underline-offset:3px}
-
-/* THE TEMPLATE IS AN ORDER, NOT A SKIN. In the product (apps/webapp
-   lib/report/report-templates.ts) a report template sets which sections
-   show, in what order, and whether the nutrition detail runs one column or
-   two; colours come from the brand's theme. So the report is drawn once,
-   its sections wrapped (.rp-s-*), and data-template orders them. Three of
-   the six templates are drawn here, the three that leave the health score
-   off: Classic (the full report), Storefront (products first, detail in two
-   columns), Essentials (plan and products, nothing else). The brand's
-   colours are --rp-* on the frame, read by product-screens.css. */
-.sr-report{display:flex;flex-direction:column}
 .rp-s,.rp-d{min-width:0}
-.sr-report .rp-s-hero{order:1}
-/* The score, where a brand that turns it on drags it: straight after the
-   opening, which is where the Clinical template puts it. */
-.sr-report .rp-s-score{order:2}
-.sr-report .rp-s-profile{order:3}
-.sr-report .rp-s-goals{order:4}
-.sr-report .rp-s-products{order:5}
-.sr-report .rp-s-retake{order:6}
-/* The engine's safety notice sits after the products, where the product
-   draws it: the same order as the products, so source order places it
-   just under them on every layout, before the retake (6) and, on the
-   layout that sends the retake last, before the detail (7). */
-.sr-report .rp-s-notice{order:5}
-.sr-report .rp-s-detail{order:7}
-.sr-report .rp-s-foot{order:9}
-/* The retake is its own section in the product, and a brand drags it where
-   it wants it: the clinic's goes after everything (founder, 2026-11-10,
-   "put retake all the way down"). */
-.sr-report[data-retake="last"] .rp-s-retake{order:8}
-/* Storefront: leads with what to buy, then who they are, detail in two. */
-.sr-report[data-template="storefront"] .rp-s-products{order:3}
-.sr-report[data-template="storefront"] .rp-s-retake{order:4}
-.sr-report[data-template="storefront"] .rp-s-goals{order:5}
-.sr-report[data-template="storefront"] .rp-s-profile{order:6}
-.sr-report[data-template="storefront"] .rp-s-detail{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 32px;align-items:start}
-.sr-report[data-template="storefront"] .rp-macs{grid-template-columns:repeat(2,minmax(0,1fr))}
-.sr-report[data-template="storefront"] .rp-bd{grid-template-columns:120px minmax(0,1fr) 44px}
-@media(max-width:700px){.sr-report[data-template="storefront"] .rp-s-detail{grid-template-columns:minmax(0,1fr)}}
-/* Essentials: plan and products only. */
-.sr-report[data-template="essentials"] .rp-s-profile,
-.sr-report[data-template="essentials"] .rp-s-goals,
-.sr-report[data-template="essentials"] .rp-s-detail{display:none}
 
-/* The brand's other levers, read off the frame's --rp-* like the colours:
-   the hero's alignment (a centred heading and intro is the theme's text
-   alignment), a measure for a centred intro, a grid of products where the
-   brand chose one over the swipe row (productLayout), and the retake block
-   off for Essentials, which is the one template that hides it. */
-.sr-report .rp-s-hero{text-align:var(--rp-hero-align,left)}
-.sr-report .rp-top{justify-content:var(--rp-hero-justify,flex-start)}
-.sr-report .rp-intro{max-width:var(--rp-intro-max,none);margin-left:auto !important;margin-right:auto !important}
-.sr-report[data-layout="grid"] .sr-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;overflow:visible;scroll-snap-type:none}
-.sr-report[data-layout="grid"] .sr-row .rp-card{flex:none;width:auto}
-.sr-report[data-layout="grid"] .sr-dots{display:none}
-@media(max-width:700px){.sr-report[data-layout="grid"] .sr-row{grid-template-columns:minmax(0,1fr)}}
-.sr-report[data-template="essentials"] .rp-s-retake{display:none}
-/* A brand's section toggles, after the template: the keys it switched off
+/* ---- the opening band ------------------------------------------------- */
+.sr-report .rp-band{display:flex;flex-direction:column;gap:20px}
+.sr-report .rp-s-hero{display:flex;flex-direction:column;gap:12px;text-align:var(--rp-hero-align,left)}
+/* On a phone the mark sits above the title, 48px tall; from 640 it is beside
+   it, as tall as the title's line (ReportHero: `flex-col gap-3 sm:flex-row
+   sm:gap-4`, `h-12` then the heading's line box). */
+.sr-report .rp-top{flex-direction:column;align-items:var(--rp-hero-justify,flex-start);gap:12px}
+@container report (min-width:640px){.sr-report .rp-top{flex-direction:row;align-items:center;gap:16px;justify-content:var(--rp-hero-justify,flex-start)}}
+.sr-report h4{font-size:var(--rp-h4-size,32px);line-height:1.25}
+.sr-report .rp-intro{width:100%;max-width:var(--rp-intro-max,none);margin:0 auto !important;font-size:16px;line-height:1.55}
+/* The brand's mark beside the heading, where the product draws a logo
+   (config.showLogo): as tall as the heading's line. The homepage's drawing
+   of the same report uses the same B. */
+.sr-report .rp-logo{display:grid;place-items:center;flex:0 0 auto;width:48px;height:48px;border-radius:12px;
+  background:var(--rp-accent-soft,#F1E3CE);color:var(--rp-heading,#2E2A25);font-weight:700;font-size:26px;letter-spacing:-.04em;line-height:1}
+@container report (min-width:640px){.sr-report .rp-logo{width:40px;height:40px;border-radius:10px;font-size:22px}}
+/* the pills on the left, the score in a 288px column on the right, level with them */
+.sr-report .rp-band-row{display:flex;flex-direction:column;gap:24px}
+.sr-report .rp-band-pills{display:flex;flex:1 1 0;flex-direction:column;gap:20px;min-width:0}
+.sr-report .rp-s-profile,.sr-report .rp-s-goals,.sr-report .rp-s-score{display:flex;flex-direction:column;gap:8px}
+@container report (min-width:640px){
+  .sr-report .rp-band-row{flex-direction:row;align-items:stretch;justify-content:space-between}
+  .sr-report .rp-band-row > .rp-s-score{flex:0 0 288px;width:288px}
+}
+/* a band with no pills and no score is its title alone */
+.sr-report[data-band="hero"] .rp-band-row{display:none}
+/* headerLayout "centred": one centre line, for a report that is two sections long */
+.sr-report[data-header="centred"] .rp-band{align-items:center;gap:24px}
+.sr-report[data-header="centred"] .rp-band > *{width:100%}
+.sr-report[data-header="centred"] .rp-s-hero{text-align:center}
+.sr-report[data-header="centred"] .rp-top{align-items:center;justify-content:center}
+.sr-report[data-header="centred"] .rp-band .rp-chips{justify-content:center}
+.sr-report[data-header="centred"] .rp-band h5{text-align:center}
+
+/* ---- headings --------------------------------------------------------- */
+/* a real heading at reading size, a hairline under it, and its note under it, never beside (webapp #1739) */
+.sr-report h5{margin:0;padding-bottom:8px;font-size:var(--rp-h5-size,19px);line-height:1.25}
+.sr-report .rp-wide{margin-top:0 !important}
+.sr-report .rp-hrow{flex-direction:column;align-items:flex-start;justify-content:flex-start;gap:4px;margin:0;padding-bottom:8px}
+.sr-report .rp-hrow h5{margin:0;padding:0}
+.sr-report .rp-hrow span{font-size:12px;line-height:16px;color:color-mix(in srgb,var(--rp-text,#403B34) 60%,transparent)}
+/* sectionStyle "plain": nothing drawn around or between the sections, not even the rule */
+.sr-report[data-section-style="plain"] h5,.sr-report[data-section-style="plain"] .rp-hrow{border-bottom:0}
+
+/* ---- the pills under "Your profile" and "What you told us matters" ----- */
+/* one size for both lines: the sub-goals are the goals' size, and softer (GoalPillsSection) */
+.sr-report .rp-chips{gap:8px;margin:0}
+.sr-report .rp-chip{height:auto;padding:4px 12px;font-size:14px;line-height:20px;background:var(--rp-card,#FFFFFF)}
+.sr-report .rp-chips-sub{gap:6px}
+.sr-report .rp-chips-sub .rp-chip{background:none;border-color:color-mix(in srgb,var(--rp-line,#C5BCAF) 50%,transparent);color:color-mix(in srgb,var(--rp-text,#403B34) 55%,transparent)}
+
+/* ---- the sections ------------------------------------------------------ */
+.sr-report .rp-sections{display:flex;flex-direction:column;gap:40px}
+.sr-report .rp-s-products,.sr-report .rp-s-others,.sr-report .rp-d{display:flex;flex-direction:column;gap:16px}
+.sr-report .rp-s-others[data-empty]{display:none}
+.sr-report .rp-others-list{display:flex;flex-direction:column;gap:16px}
+.sr-report .rp-s-detail{display:flex;flex-direction:column;gap:40px}
+@container report (min-width:1000px){
+  .sr-report[data-detail-columns="2"] .rp-s-detail{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:40px;align-items:start}
+}
+/* Essentials: plan and products only. A brand's own section switches after it
    (founder, 2026-11-10, for the shop: "remove what you told us matters and
-   your profile"). The markup stays, as the engine's data, and the check
-   still reads it; the section is not drawn, which is what the toggle does. */
+   your profile"): the markup stays, as the engine's data, and the check
+   still reads it; the section is not drawn, which is what the switch does. */
+.sr-report[data-template="essentials"] .rp-s-detail,
+.sr-report[data-template="essentials"] .rp-s-retake,
 .sr-report[data-off~="profile"] .rp-s-profile,
 .sr-report[data-off~="goals"] .rp-s-goals,
 .sr-report[data-off~="score"] .rp-s-score,
 .sr-report[data-off~="detail"] .rp-s-detail{display:none}
 
+/* ---- products as cards -------------------------------------------------- */
+/* A swiped row: a card is the whole width on a phone, 46% from 640 and 31%
+   from 1000, fractions that leave the next card's edge showing (ProductGrid).
+   A grid (the product's default) is two across from 640 and three from 1000,
+   left-aligned, the lone last card accepted; below 640 it is a swipe too. */
+.sr-row{display:flex;gap:12px;margin:0;padding-bottom:8px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;
+  overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch}
+.sr-row::-webkit-scrollbar{display:none}
+.sr-row:focus-visible{outline:2px solid var(--gold-active);outline-offset:4px;border-radius:6px}
+.sr-row .rp-card{flex:0 0 100%;scroll-snap-align:start}
+@container report (min-width:640px){
+  .sr-row .rp-card{flex-basis:46%}
+  .sr-report[data-layout="grid"] .sr-row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));padding-bottom:0;overflow:visible;scroll-snap-type:none}
+  .sr-report[data-layout="grid"] .sr-row .rp-card{flex:none}
+}
+@container report (min-width:1000px){
+  .sr-row .rp-card{flex-basis:31%}
+  .sr-report[data-layout="grid"] .sr-row{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+/* Dots as the product draws them: one a PAGE the row can scroll to, not
+   one a card, each a 24px button round a 6px dot, the active one wider
+   rather than only darker (card-carousel.tsx). Built by sample-report.js
+   from the row's measured travel; none when the row does not scroll. */
+.sr-car{display:flex;flex-direction:column;gap:12px;min-width:0}
+.sr-dots{display:flex;justify-content:center;gap:8px;min-height:24px}
+.sr-dots:empty{display:none}
+.sr-dot{display:grid;place-items:center;width:24px;height:24px;border:0;padding:0;background:none;border-radius:50%;cursor:pointer}
+.sr-dot:focus-visible{outline:2px solid var(--rp-accent,#93652F)}
+.sr-dot i{display:block;width:6px;height:6px;border-radius:999px;background:color-mix(in srgb,var(--rp-text,#403B34) 25%,transparent);transition:width .2s ease,background-color .2s ease}
+.sr-dot[aria-current="true"] i{width:16px;background:var(--rp-accent,#96682A)}
 
-/* ============================================================
-   TODAY'S CARD, TODAY'S PAGE (2026-11-20; founder: "the drawing needs to be
-   today's version of the webapp"). The report component as it stands on
-   main (apps/webapp/components/wellness-report.tsx, 2026-11-19/20): a
-   compact card is a square photograph with the tier on it, a fixed-height
-   body whose middle fades out, and a floor with "Your match" dots, the
-   price and the button; a row (the Essentials presentation) is a 160px
-   thumbnail, the words held to its height and faded, and a side column with
-   the same three things and the expand. Goal pills in the brand's accent
-   when they are the customer's own goals, sub-goal pills under them.
-   "Other products in this range" after the plan, open, nine then "Show N
-   more". The score with its band and sentence. A note under a macro tile.
-   Breakdown bars in the row's colour. The safety briefing boxed. "Request
-   human review" under the disclaimer. Every rule here is scoped to
-   .sr-report so the homepage's drawing of the plan (product-screens.css)
-   does not move. Sizes are the live page's at 1440, measured 2026-11-20.
-   ============================================================ */
-.sr-report .rp-card{display:flex;flex-direction:column;border-radius:var(--rp-radius,8px)}
-.sr-report .rp-ph{height:auto;aspect-ratio:1/1}
+/* THE COMPACT CARD (ProductCardFace): a square photograph with the tier on
+   it and the expand control over its corner; a fixed 250px box under it,
+   so every card in a row is one height; in the box a head that never gives
+   way (the name, a "Caution" pill), a body that fades (pills, the reason,
+   the description, when and how, the note) and a floor that never fades
+   (the match dots, the price, the button). */
+.sr-report .rp-card{position:relative;display:flex;flex-direction:column;min-width:0;border-radius:var(--rp-radius,8px)}
+.sr-report .rp-ph{display:flex;align-items:center;justify-content:center;width:100%;height:auto;aspect-ratio:1/1;
+  background:color-mix(in srgb,var(--rp-accent,#96682A) 12%,transparent)}
+.sr-report .rp-ph img{position:static;width:100%;height:100%;object-fit:contain}
+.sr-report .rp-ph .rp-badge{position:absolute;left:12px;top:12px}
 .sr-report .rp-ex{right:12px;top:12px;width:32px;height:32px;border:1px solid var(--rp-line,#D9D9D9);background:var(--rp-card,#FFFFFF);color:var(--rp-strong,#111)}
-.sr-report .rp-body{display:flex;flex-direction:column;flex:0 0 auto;height:250px;min-height:0;padding:0}
-.sr-report .rp-head{flex:0 0 auto;padding:12px 16px 0}
-.sr-report .rp-name{margin:0 !important;font-size:14px;font-weight:600;line-height:1.35;overflow-wrap:anywhere}
+.rp-ex{border:0;padding:0;cursor:pointer;font:inherit}
+.rp-ex:focus-visible{outline:2px solid var(--rp-accent,#93652F);outline-offset:2px}
+.sr-report .rp-body{display:flex;flex:0 0 auto;flex-direction:column;height:250px;min-height:0;padding:0}
+.sr-report .rp-head{display:flex;flex:0 0 auto;flex-direction:column;gap:8px;padding:12px 16px 0}
+.sr-report .rp-name{margin:0 !important;font-size:14px;font-weight:600;line-height:1.375;overflow-wrap:anywhere}
 .sr-report .rp-main{position:relative;display:flex;flex:1 1 auto;flex-direction:column;gap:10px;min-height:0;overflow:hidden;padding:10px 16px 0}
 .sr-report .rp-fade{position:absolute;left:0;right:0;bottom:0;height:48px;pointer-events:none;
   background:linear-gradient(to top,var(--rp-card,#FFFFFF),color-mix(in srgb,var(--rp-card,#FFFFFF) 80%,transparent),transparent)}
 .sr-report .rp-floor{display:flex;flex:0 0 auto;flex-direction:column;gap:6px;padding:8px 16px 16px}
+/* Nothing inside the faded block gives way but the block itself: a paragraph that shrank to nothing drew the description over the reason (2026-11-20). */
+.sr-report .rp-main > *,.sr-report .rp-fadeb > *,.sr-report .rp-x-main > *,.sr-report .rp-prose > .sr-warn{flex:0 0 auto}
+
+/* PILLS, one size everywhere (founder, 2026-11-26: "all the pills the same
+   size"): 11px, medium, 20px high, for the tier, the goals, the sub-goals
+   and the caution. On a card the goals and the sub-goals share ONE wrapping
+   line (2026-11-25: "goals and subgoals on same line"); a goal the customer
+   chose reads in the brand's accent, a sub-goal quieter than either. */
+/* 9px a side for the tier: the product's 8px and its 1px transparent border,
+   which is what decides whether a goal fits beside it on a phone's row. */
+.sr-report .rp-badge{--rp-tint:color-mix(in srgb,var(--rp-accent,#96682A) 15%,transparent);height:20px;padding:0 9px;font-size:11px;font-weight:500;line-height:14px;background:var(--rp-tint);color:var(--rp-accent,#96682A)}
+.sr-report .rp-badge.is-rec{--rp-tint:color-mix(in srgb,var(--rp-text,#403B34) 10%,transparent);color:color-mix(in srgb,var(--rp-text,#403B34) 70%,transparent)}
+/* On the photograph the tier sits on the card's own colour, so its tint and
+   its text read as they do on the card: a dark theme's light text on a light
+   photograph disappeared (webapp #1769, 2026-11-28). The compact card and
+   the expanded one share the product's media block, so both. */
+.sr-report .rp-ph .rp-badge,.sr-report .rp-x-media .rp-badge{background:linear-gradient(var(--rp-tint),var(--rp-tint)) var(--rp-card,#FFFFFF)}
+.sr-report .rp-pills{display:flex;flex:0 0 auto;flex-wrap:wrap;align-items:center;gap:6px}
+.sr-report .rp-pills .rp-tags,.sr-report .rp-pills .rp-sub{display:contents}
 .sr-report .rp-tags{margin:0;padding:0;border:0;gap:6px}
 .sr-report .rp-tags span{height:20px;padding:0 8px;border:1px solid var(--rp-line,#D9D9D9);font-size:11px;font-weight:500;color:color-mix(in srgb,var(--rp-strong,#000) 60%,transparent)}
 .sr-report .rp-tags span.is-goal{border-color:color-mix(in srgb,var(--rp-accent,#96682A) 50%,transparent);color:var(--rp-accent,#96682A)}
 .sr-report .rp-sub{display:flex;flex-wrap:wrap;gap:4px}
-.sr-report .rp-sub span{display:inline-flex;align-items:center;height:20px;padding:0 6px;border:1px solid color-mix(in srgb,var(--rp-line,#D9D9D9) 50%,transparent);border-radius:999px;
-  font-size:11px;color:color-mix(in srgb,var(--rp-strong,#000) 40%,transparent)}
-.sr-report .rp-why{display:block;margin:0 !important;font-size:13px;line-height:1.6;color:var(--rp-strong,#000);min-height:auto}
-/* Nothing inside the faded block gives way but the block itself: a paragraph that shrank to nothing drew the description over the reason (2026-11-20). */
-.sr-report .rp-main > *,.sr-report .rp-prose > *,.sr-report .rp-x-main > *{flex:0 0 auto}
-.sr-report .rp-desc{margin:0 !important;font-size:13px;line-height:1.6;color:color-mix(in srgb,var(--rp-strong,#000) 60%,transparent)}
-.sr-report .rp-use{margin:0 !important;font-size:13px;color:color-mix(in srgb,var(--rp-strong,#000) 60%,transparent)}
-/* A card's note as the webapp's CautionNote draws it: a 12px sign held at the top of the first line, then the wording, in the warning colour. */
-.sr-report .sr-warn{margin:0 !important;align-items:flex-start;font-size:13px;font-weight:400;line-height:1.625;color:#B54708}
+.sr-report .rp-sub span,.sr-report .rp-more-chip{display:inline-flex;align-items:center;height:20px;padding:0 8px;border:1px solid color-mix(in srgb,var(--rp-line,#D9D9D9) 50%,transparent);border-radius:999px;
+  font-size:11px;font-weight:500;color:color-mix(in srgb,var(--rp-strong,#000) 40%,transparent)}
+.sr-report .rp-caution{display:inline-flex;align-items:center;gap:4px;width:fit-content;height:20px;padding:0 8px;border:1px solid #FEDF89;border-radius:999px;
+  background:#FFFAEB;font-size:11px;font-weight:500;line-height:14px;color:#B54708}
+.sr-report .rp-caution svg{flex:0 0 auto;width:12px;height:12px}
+
+/* The engine's reason at full strength and the brand's description lighter
+   (founder, 2026-11-05), then the usage line: an icon and the brand's words
+   for when and for the form, a middle dot between, the labels read out and
+   not drawn. All 13px. */
+.sr-report .rp-why{display:block;margin:0 !important;font-size:13px;line-height:1.625;color:var(--rp-strong,#000);min-height:auto}
+.rp-desc{white-space:pre-line}
+.sr-report .rp-desc{margin:0 !important;font-size:13px;line-height:1.625;color:color-mix(in srgb,var(--rp-strong,#000) 60%,transparent)}
+.rp-use{display:flex;flex-wrap:wrap;align-items:center;gap:2px 6px}
+.rp-use > span{display:inline-flex;align-items:center;gap:4px}
+.rp-use > i{font-style:normal;opacity:.5}
+.rp-use svg{flex:0 0 auto}
+.sr-report .rp-use{margin:0 !important;font-size:13px;line-height:18px;color:color-mix(in srgb,var(--rp-strong,#000) 60%,transparent)}
+/* A product's note: each line the engine joined on a line of its own
+   (CautionLines). A row draws it with the sign, held at the top of the
+   first line; a card draws the wording plain in its body and on its
+   expanded floor, under the pill in its head. The pill is the product's own
+   light one on every theme (customers never get its dark pair); the wording
+   is the brand's warning colour (text-quiz-warning, webapp #1768). */
+.sr-warn{display:flex;align-items:flex-start;gap:6px}
+.sr-report .sr-warn{margin:0 !important;font-size:13px;font-weight:400;line-height:1.625;color:var(--rp-warn,#B13C2E)}
 .sr-report .sr-warn svg{flex:0 0 auto;width:12px;height:12px;margin-top:2px}
-.sr-report .rp-match{display:flex;align-items:center;gap:8px;margin:0 !important;font-size:12px;font-weight:500;white-space:nowrap;color:var(--rp-strong,#000)}
+.sr-report .sr-warn-l{display:flex;flex-direction:column;gap:4px;min-width:0}
+.sr-report .rp-match{display:flex;align-items:center;gap:8px;margin:0 !important;font-size:12px;font-weight:500;line-height:16px;white-space:nowrap;color:var(--rp-strong,#000)}
 .sr-report .rp-dots{display:inline-flex;align-items:center;gap:4px}
 .sr-report .rp-dots i{display:block;width:8px;height:8px;border-radius:50%}
-.sr-report .rp-price{margin:0 !important;font-size:14px;font-weight:600;font-variant-numeric:tabular-nums;color:var(--rp-strong,#000)}
+.sr-report .rp-price{margin:0 !important;font-size:14px;font-weight:600;line-height:21px;font-variant-numeric:tabular-nums;color:var(--rp-strong,#000)}
+/* THE BUTTON. The brand's own colour and words. Where it adds to a cart it
+   is a real button: pressed, it takes the card's colour and an outline and
+   reads "Added" (the webapp's data-[added=true] look), and
+   sample-report.js moves the bars. */
+.sr-report .rp-add,.sr-report .rp-retake span{background:var(--rp-btn,#96682A);color:var(--rp-btn-text,#fff)}
 .sr-report .rp-add{margin:0;height:36px;border-radius:var(--rp-radius,8px);font-size:14px;font-weight:600}
-.sr-row .rp-add{margin-top:0}
-.sr-row .rp-body{flex:0 0 auto}
-/* the rows presentation */
-.sr-report .rp-rows{display:flex;flex-direction:column;gap:12px;margin-top:16px}
-.sr-report .rp-row{flex-direction:row;align-items:flex-start;gap:12px;padding:16px;height:auto}
-.sr-report .rp-thumb{flex:0 0 160px;width:160px;height:160px;overflow:hidden;border-radius:var(--rp-radius,8px);background:var(--rp-ph,#E0E0E0)}
-.sr-report .rp-thumb img{display:block;width:100%;height:100%;object-fit:cover}
-.sr-report .rp-row-body{display:flex;flex:1 1 auto;flex-direction:column;gap:6px;min-width:0;max-height:160px;overflow:hidden}
-.sr-report .rp-row-head{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px}
+.sr-report button.rp-add{border:0;font-family:inherit;cursor:pointer;-webkit-appearance:none;appearance:none}
+.sr-report button.rp-add:focus-visible{outline:2px solid var(--rp-accent,#93652F);outline-offset:2px}
+.sr-report button.rp-add > span + span,.sr-report button.rp-add[data-added="true"] > span:first-child{display:none}
+.sr-report button.rp-add[data-added="true"] > span + span{display:inline}
+.sr-report button.rp-add[data-added="true"]{background:var(--rp-card,#FFFFFF);color:var(--rp-strong,#000);box-shadow:0 0 0 1px var(--rp-line,#D9D9D9)}
+
+/* ---- products as rows (ProductRows) -------------------------------------- */
+/* One full-width row a product. From 640: a 160px picture, the words held
+   to its height and faded, then a side column behind a hairline with the
+   dots, the price, the button at its own width in a 128px box, and the
+   expand beside them. Below 640 the picture is 64px, the words run free and
+   the price and the button take a line of their own under them. */
+.sr-report .rp-rows{display:flex;flex-direction:column;gap:12px}
+.sr-report .rp-row{flex-direction:row;flex-wrap:wrap;align-items:flex-start;gap:12px;padding:16px;height:auto}
+.sr-report .rp-thumb{flex:0 0 64px;width:64px;height:64px;overflow:hidden;border-radius:var(--rp-radius,8px);background:color-mix(in srgb,var(--rp-accent,#96682A) 10%,transparent)}
+.sr-report .rp-thumb img{display:block;width:100%;height:100%;object-fit:contain}
+.sr-report .rp-row-body{display:flex;flex:1 1 0;flex-direction:column;gap:6px;min-width:0}
+.sr-report .rp-row-head{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;padding-right:32px}
 .sr-report .rp-row .rp-badge{position:static}
-.sr-report .rp-prose{display:flex;flex:1 1 auto;flex-direction:column;gap:4px;min-height:0;max-width:640px;overflow:hidden;padding-bottom:24px;
+.sr-report .rp-prose{display:flex;flex:1 1 auto;flex-direction:column;gap:4px;min-height:0;max-width:640px}
+/* the block that fades: the reason, the description and the usage line; 120px of it on a phone, the picture's height from 640 */
+.sr-report .rp-fadeb{display:flex;flex:1 1 auto;flex-direction:column;gap:4px;min-height:0;max-height:120px;overflow:hidden;padding-bottom:24px;
   -webkit-mask-image:linear-gradient(to bottom,#000 calc(100% - 24px),transparent);mask-image:linear-gradient(to bottom,#000 calc(100% - 24px),transparent)}
-.sr-report .rp-row .rp-why{font-size:14px;line-height:1.625}
-.sr-report .rp-row-side{display:flex;align-items:center;gap:12px;align-self:stretch;padding-left:16px;border-left:1px solid color-mix(in srgb,var(--rp-line,#D9D9D9) 70%,transparent)}
-.sr-report .rp-row-buy{display:flex;flex-direction:column;gap:6px;min-width:128px}
-.sr-report .rp-row .rp-ex{position:static;flex:0 0 auto}
-/* the expanded card */
+.sr-report .rp-row .rp-why,.sr-report .rp-row .rp-desc{font-size:14px;line-height:1.625}
+.sr-report .rp-row-side{display:flex;flex:0 0 100%;align-items:center;gap:12px}
+.sr-report .rp-row-buy{display:flex;flex:1 1 auto;flex-wrap:wrap;align-items:center;gap:12px;min-width:0}
+.sr-report .rp-row-buy .rp-match{flex:0 0 100%}
+.sr-report .rp-row-buy .rp-add{flex:1 1 auto}
+.sr-report .rp-row .rp-ex{position:absolute;right:12px;top:12px;flex:0 0 auto}
+.sr-report .rp-noadd{display:block;height:0}
+@container report (min-width:640px){
+  .sr-report .rp-row{flex-wrap:nowrap;align-items:stretch}
+  .sr-report .rp-thumb{flex-basis:160px;width:160px;height:160px}
+  .sr-report .rp-row-body{max-height:160px;overflow:hidden}
+  .sr-report .rp-row-head{padding-right:0}
+  .sr-report .rp-fadeb{max-height:none}
+  .sr-report .rp-row-side{flex:0 0 auto;align-self:stretch;padding-left:16px;border-left:1px solid color-mix(in srgb,var(--rp-line,#D9D9D9) 70%,transparent)}
+  .sr-report .rp-row-buy{flex:0 0 auto;flex-direction:column;flex-wrap:nowrap;align-items:stretch;justify-content:center;min-width:128px}
+  .sr-report .rp-row-buy .rp-match{flex:0 0 auto}
+  .sr-report .rp-row-buy .rp-add{display:inline-block;flex:0 0 auto;width:fit-content;height:auto;margin:-6px 0;padding:8px 12px;line-height:17px;white-space:nowrap}
+  .sr-report .rp-row .rp-ex{position:static}
+}
+
+/* ---- the expanded card ---------------------------------------------------- */
+/* The expand control opens the larger card in a <dialog>. In the top layer
+   it escapes the frame's half scale, so it opens at full size over the page,
+   as the product's does; it stays inside the card in the DOM, so the brand's
+   --rp-* still reach it. It answers to the WINDOW, not to the report's
+   container. It is never taller than 88% of the window: its middle scrolls
+   and its floor, with the price and the button, stays in view. margin:auto is what centres a <dialog>, and this page's reset
+   (*{margin:0}) had taken it away. */
+.rp-dialog{border:0;padding:0;margin:auto;background:transparent;max-width:min(736px,92vw);width:100%;max-height:88vh;overflow:hidden;color:var(--rp-text,#403B34);font-family:var(--rp-font-body,inherit)}
+.rp-dialog::backdrop{background:rgba(0,0,0,.5)}
+.rp-x{position:relative;display:grid;grid-template-columns:minmax(0,40%) minmax(0,1fr);grid-template-rows:minmax(0,1fr);max-height:88vh;background:var(--rp-card,#FFFFFF);border:1px solid var(--rp-line,#DEDEDE);border-radius:var(--rp-radius,8px);overflow:hidden}
+.rp-x-media{position:relative;min-height:352px;background:color-mix(in srgb,var(--rp-accent,#96682A) 12%,var(--rp-card,#FFFFFF))}
+.rp-x-media img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+.rp-x-body{display:flex;flex-direction:column;min-height:0}
+.rp-x-close{position:absolute;right:12px;top:12px;z-index:1;display:grid;place-items:center;width:32px;height:32px;border:1px solid var(--rp-line,#D9D9D9);border-radius:50%;background:var(--rp-card,#FFFFFF);color:var(--rp-strong,#111);cursor:pointer}
+.rp-x-close:focus-visible{outline:2px solid var(--rp-accent,#93652F);outline-offset:2px}
+@media(max-width:640px){.rp-x{grid-template-columns:minmax(0,1fr);grid-template-rows:208px minmax(0,1fr)}.rp-x-media{min-height:208px}}
 .sr-report .rp-x-media .rp-badge{position:absolute;left:12px;top:12px;z-index:1}
 .sr-report .rp-x-body{padding:0}
 .sr-report .rp-x-head{display:flex;flex:0 0 auto;flex-direction:column;gap:8px;padding:20px 56px 0 20px}
-.sr-report .rp-x-head .rp-tags{margin:0}
-.sr-report .rp-x-main{display:flex;flex:1 1 auto;flex-direction:column;gap:8px;min-height:0;overflow:auto;padding:12px 20px}
-.sr-report .rp-x-floor{display:flex;flex:0 0 auto;flex-direction:column;gap:6px;padding:16px 20px;border-top:1px solid var(--rp-line,#DEDEDE)}
-.sr-report .rp-x-name{margin:0 !important;font-size:20px}
-.sr-report .rp-x-body .rp-why,.sr-report .rp-x-body .rp-desc,.sr-report .rp-x-body .rp-use{font-size:13px;line-height:1.6}
-.sr-report .rp-x-body .rp-add{margin-top:0;height:40px}
-/* sub-goals under the goal chips */
-.sr-report .rp-chips-sub{gap:6px;margin-top:6px}
-.sr-report .rp-chips-sub .rp-chip{height:22px;padding:0 8px;font-size:12px;border-color:color-mix(in srgb,var(--rp-line,#C5BCAF) 50%,transparent);color:color-mix(in srgb,var(--rp-text,#403B34) 55%,transparent)}
-/* "Other products in this range" */
-.sr-report .rp-s-others{margin-top:40px}
-.sr-report .rp-others > summary{display:flex;align-items:center;gap:8px;min-height:44px;width:fit-content;cursor:pointer;list-style:none;font-size:14px;font-weight:600;color:var(--rp-heading,#3D3A34)}
-.sr-report .rp-others > summary::-webkit-details-marker,.sr-report .rp-more > summary::-webkit-details-marker{display:none}
-.sr-report .rp-others > summary i{font-style:normal;color:color-mix(in srgb,var(--rp-text,#403B34) 50%,transparent);transition:transform .2s ease}
-.sr-report .rp-others[open] > summary i{transform:rotate(90deg)}
-.sr-report .rp-count{font-size:12px;font-weight:400;color:color-mix(in srgb,var(--rp-text,#403B34) 50%,transparent)}
-.sr-report .rp-others-list{display:flex;flex-direction:column;gap:16px;margin-top:16px}
-.sr-report .rp-others-list .sr-row,.sr-report .rp-others-list .rp-rows{margin-top:0}
-.sr-report .rp-more > summary{display:flex;align-items:center;min-height:44px;width:fit-content;cursor:pointer;list-style:none;font-size:12px;font-weight:500;text-decoration:underline;text-underline-offset:4px;color:color-mix(in srgb,var(--rp-text,#403B34) 70%,transparent)}
+.sr-report .rp-x-name{margin:0 !important;font-size:20px;font-weight:600;line-height:1.375;color:var(--rp-strong,#111)}
+.sr-report .rp-x-main{display:flex;flex:1 1 auto;flex-direction:column;gap:12px;min-height:0;overflow:auto;padding:20px}
+.sr-report .rp-x-det{display:flex;flex-direction:column;gap:8px}
+.sr-report .rp-x-floor{display:flex;flex:0 0 auto;flex-direction:column;gap:6px;padding:20px;border-top:1px solid var(--rp-line,#DEDEDE)}
+.sr-report .rp-x-floor .rp-price{font-size:18px;line-height:28px}
+.sr-report .rp-x-body .rp-add{height:36px}
+
+/* ---- "More from {brand}" -------------------------------------------------- */
+/* (webapp #1718 to #1746) A plain section heading, the brand's top ten, and
+   where the list is not a swiped row the first three, then a centred "Show
+   more" in the brand's button shape, outlined on the card colour, which
+   goes once pressed. It is a <details>, as the product's is. */
+.sr-report .rp-more{display:flex;flex-direction:column;gap:16px}
+.sr-report .rp-more > summary::-webkit-details-marker{display:none}
+.sr-report .rp-more > summary{display:flex;align-items:center;width:fit-content;margin:0 auto;padding:8px 20px;border-radius:var(--rp-radius,8px);cursor:pointer;list-style:none;
+  background:var(--rp-card,#FFFFFF);box-shadow:0 0 0 1px var(--rp-line,#D9D9D9);font-size:14px;font-weight:600;line-height:20px;color:var(--rp-strong,#000)}
+.sr-report .rp-more > summary:hover{background:color-mix(in srgb,var(--rp-strong,#000) 5%,var(--rp-card,#FFFFFF))}
+.sr-report .rp-more > summary:focus-visible{outline:2px solid var(--rp-accent,#93652F);outline-offset:2px}
 .sr-report .rp-more[open] > summary{display:none}
-/* the score, with its band and sentence; the bar in the score's own colour */
-.sr-report .rp-score{padding:20px;border-radius:var(--rp-radius,8px)}
-.sr-report .rp-score i{height:8px;margin-top:12px;border-radius:999px;background:color-mix(in srgb,var(--rp-track,#F0F0F0) 100%,transparent)}
+
+/* ---- the boxed notes after the plan --------------------------------------- */
+/* "Talk to a professional", "Health advisories": a title and one line a note,
+   the lead in medium weight, and the "Source" a line cites behind a
+   disclosure that opens under it. */
+.sr-report .rp-brief{border:1px solid var(--rp-line,#DEDEDE);border-radius:var(--rp-radius,8px);background:var(--rp-card,#FFFFFF)}
+.sr-report .rp-brief-g{padding:14px 16px}
+.sr-report .rp-brief-g + .rp-brief-g{border-top:1px solid var(--rp-line,#DEDEDE)}
+.sr-report .rp-brief h5{margin:0;padding:0;border:0;font-size:13px;font-weight:600;line-height:18px;color:var(--rp-strong,#000);font-family:inherit;text-transform:none;letter-spacing:normal;text-align:left}
+.sr-report .rp-brief ul{display:flex;flex-direction:column;gap:10px;margin:8px 0 0;padding:0;list-style:none}
+.sr-report .rp-brief li{font-size:13px;line-height:1.625;color:color-mix(in srgb,var(--rp-strong,#000) 75%,transparent)}
+.sr-report .rp-brief li b{font-weight:500}
+.sr-report .rp-src{display:inline}
+.sr-report .rp-src > summary{display:inline;margin-left:4px;cursor:pointer;list-style:none;text-decoration:underline dotted;text-underline-offset:2px;color:color-mix(in srgb,var(--rp-strong,#000) 45%,transparent)}
+.sr-report .rp-src > summary::-webkit-details-marker{display:none}
+.sr-report .rp-src > summary:hover{color:color-mix(in srgb,var(--rp-strong,#000) 70%,transparent)}
+.sr-report .rp-src > span{display:block;margin-top:4px;font-size:11px;line-height:1.625;color:color-mix(in srgb,var(--rp-strong,#000) 50%,transparent)}
+
+/* ---- the retake ----------------------------------------------------------- */
+.sr-report .rp-retake{gap:6px;margin:0}
+.sr-report .rp-retake span{height:auto;padding:10px 20px;border:1px solid var(--rp-btn-text,#fff);border-radius:var(--rp-radius,8px);font-size:14px;font-weight:600;line-height:20px}
+.sr-report .rp-retake p{font-size:12px;line-height:16px;color:color-mix(in srgb,var(--rp-text,#403B34) 60%,transparent)}
+
+/* ---- the score ------------------------------------------------------------ */
+/* with its band and sentence; the bar in the score's own colour */
+.sr-report .rp-score{display:flex;flex:1 1 auto;flex-direction:column;gap:12px;margin:0;padding:20px;border-radius:var(--rp-radius,8px)}
+.sr-report .rp-score p:first-child{display:flex;align-items:baseline;gap:6px;line-height:1}
+.sr-report .rp-score p:first-child b{line-height:1}
+.sr-report .rp-score p:first-child em{margin:0;font-size:14px;line-height:21px}
+.sr-report .rp-score i{height:8px;margin:0;border-radius:999px;background:color-mix(in srgb,var(--rp-track,#F0F0F0) 100%,transparent)}
 .sr-report .rp-score i.m-gr{background:rgba(106,168,79,.14)}.sr-report .rp-score i.m-gr b{background:#6AA84F}
 .sr-report .rp-score i.m-o{background:rgba(199,126,47,.14)}.sr-report .rp-score i.m-o b{background:#C77E2F}
 .sr-report .rp-score i.m-r{background:rgba(216,97,74,.14)}.sr-report .rp-score i.m-r b{background:#D8614A}
 .sr-report .rp-score i.m-b{background:rgba(74,114,172,.14)}.sr-report .rp-score i.m-b b{background:#4A72AC}
 .sr-report .rp-score i.m-g{background:color-mix(in srgb,var(--rp-text,#403B34) 10%,transparent)}.sr-report .rp-score i.m-g b{background:color-mix(in srgb,var(--rp-text,#403B34) 35%,transparent)}
-.sr-report .rp-good{margin-top:12px !important;font-size:14px;font-weight:600;color:var(--rp-strong,#000)}
-.sr-report .rp-sn{margin-top:6px !important;font-size:13px;line-height:1.6;color:color-mix(in srgb,var(--rp-strong,#000) 70%,transparent)}
-/* a note under a macro tile */
-.sr-report .rp-mn{margin-top:6px !important;font-size:12px;line-height:1.4;color:color-mix(in srgb,var(--rp-text,#403B34) 80%,transparent)}
-/* the bar colours exactly as the webapp paints them (lib/nutrients/status), replacing the approximations the first drawing used.
-   The neutral one (calories, carbs, fat: a reading the webapp declines to judge) is the report's own text colour at 35%, as the
-   webapp's is; written as a fixed dark ink it vanished on a dark report. */
+.sr-report .rp-good{margin:0 !important;font-size:14px;font-weight:600;line-height:20px;color:var(--rp-strong,#000)}
+.sr-report .rp-sn{margin:0 !important;font-size:13px;line-height:1.625;color:color-mix(in srgb,var(--rp-strong,#000) 70%,transparent)}
+
+/* ---- the macro tiles (MacroCard) ------------------------------------------ */
+/* Two across, three across at 1000 where the detail runs full width, in
+   rows of a fixed 144px. In a tile the label, the figure, the target and
+   any note sit in a part that scrolls when the height runs out (the note is
+   what runs on, never the figures: webapp #1768), and the bar stays under
+   it, always in view. When any tile carries a note, EVERY tile is 192px:
+   the tiles stay one height and the note is seen rather than left below
+   the fold of a box nobody scrolls (webapp #1769, 2026-11-28). */
+.sr-report .rp-macs{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:144px;gap:12px;margin:0}
+.sr-report .rp-macs:has(.rp-mn){grid-auto-rows:192px}
+@container report (min-width:1000px){.sr-report[data-detail-columns="1"] .rp-macs{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.sr-report .rp-mac{display:flex;flex-direction:column;gap:6px;min-height:0;overflow:hidden;padding:16px;border-radius:var(--rp-radius,8px)}
+.sr-report .rp-mi{display:flex;flex:1 1 auto;flex-direction:column;gap:6px;min-height:0;overflow-y:auto;scrollbar-width:thin}
+.sr-report .rp-ml{font-size:12px;font-weight:600;letter-spacing:.025em;line-height:16px;color:color-mix(in srgb,var(--rp-strong,#000) 60%,transparent)}
+.sr-report .rp-mv{display:flex;align-items:baseline;gap:4px;margin:0 !important;font-size:24px;font-weight:700;line-height:32px}
+.sr-report .rp-mv em{margin:0;font-size:12px;font-weight:600;line-height:16px;color:color-mix(in srgb,var(--rp-strong,#000) 70%,transparent)}
+.sr-report .rp-mv small{font-size:12px;font-weight:400;line-height:16px;color:color-mix(in srgb,var(--rp-strong,#000) 60%,transparent)}
+.sr-report .rp-mt{margin:0 !important;font-size:12px;line-height:16px;color:color-mix(in srgb,var(--rp-strong,#000) 60%,transparent)}
+.sr-report .rp-mn{margin:0 !important;padding-top:4px;font-size:12px;line-height:1.375;color:color-mix(in srgb,var(--rp-strong,#000) 80%,transparent)}
+
+/* ---- the bars -------------------------------------------------------------- */
+/* 5px, in the colours the webapp paints (lib/nutrients/status). The neutral
+   one (calories, carbs, fat: a reading the webapp declines to judge) is the
+   report's own text colour at 35%, as the webapp's is; written as a fixed
+   dark ink it vanished on a dark report. A bar that follows the cart is in
+   two parts: what the diet gives, solid, and after it what the cart adds,
+   in a lighter shade of the same colour (sample-report.js). */
+.sr-report .rp-mb{flex:0 0 auto;gap:8px;margin-top:auto;padding-top:4px}
+.sr-report .rp-mb::before{height:5px;border-radius:3px;background:color-mix(in srgb,var(--rp-text,#403B34) 10%,transparent)}
+.sr-report .rp-mb > b{grid-area:1/1;display:flex;height:5px;border-radius:3px;overflow:hidden}
+.sr-report .rp-mb > b > i{grid-area:auto;display:block;flex:0 0 auto;height:100%;border-radius:0;transition:background-color .5s}
+.sr-report .rp-mb > span{font-size:12px;font-weight:600;line-height:16px;white-space:nowrap;font-variant-numeric:tabular-nums}
 .sr-report .m-gr i{background:#6AA84F}.sr-report .m-gr span{color:#6AA84F}
 .sr-report .m-o i{background:#C77E2F}.sr-report .m-o span{color:#C77E2F}
 .sr-report .m-r i{background:#D8614A}.sr-report .m-r span{color:#D8614A}
 .sr-report .m-b i{background:#4A72AC}.sr-report .m-b span{color:#4A72AC}
 .sr-report .m-g i{background:color-mix(in srgb,var(--rp-text,#403B34) 35%,transparent)}.sr-report .m-g span{color:color-mix(in srgb,var(--rp-text,#403B34) 35%,transparent)}
-/* the breakdown bars in the row's colour */
+.sr-report .rp-bt{display:flex;overflow:hidden;margin:0;background:color-mix(in srgb,var(--rp-text,#403B34) 10%,transparent)}
+.sr-report .rp-bt b{flex:0 0 auto;border-radius:0;transition:background-color .5s}
 .sr-report .rp-bt.m-gr b{background:#6AA84F}.sr-report .rp-bp.m-gr{color:#6AA84F}
 .sr-report .rp-bt.m-o b{background:#C77E2F}.sr-report .rp-bp.m-o{color:#C77E2F}
 .sr-report .rp-bt.m-r b{background:#D8614A}.sr-report .rp-bp.m-r{color:#D8614A}
 .sr-report .rp-bt.m-b b{background:#4A72AC}.sr-report .rp-bp.m-b{color:#4A72AC}
-.sr-report .rp-bt.m-g b{background:color-mix(in srgb,var(--rp-text,#403B34) 35%,transparent)}.sr-report .rp-bp.m-g{color:color-mix(in srgb,var(--rp-text,#403B34) 35%,transparent)}
-/* the safety briefing, boxed as the webapp boxes it after the products */
-.sr-report .rp-brief{margin-top:16px;padding:16px 20px;border:1px solid var(--rp-line,#DEDEDE);border-radius:var(--rp-radius,8px);background:var(--rp-card,#FFFFFF)}
-.sr-report .rp-brief h5{margin:0;padding:0;border:0;font-size:13px;font-weight:600;color:var(--rp-strong,#000)}
-.sr-report .rp-brief ul{display:flex;flex-direction:column;gap:6px;margin:8px 0 0;padding:0;list-style:none}
-.sr-report .rp-brief li{font-size:13px;line-height:1.6;color:color-mix(in srgb,var(--rp-strong,#000) 75%,transparent)}
-.sr-report .rp-brief li b{font-weight:500}
-/* the sections' order, with the alternatives and the briefing after the products */
-.sr-report .rp-s-notice{order:6}
-.sr-report .rp-s-others{order:7}
-.sr-report .rp-s-retake{order:8}
-.sr-report .rp-s-detail{order:9}
-.sr-report .rp-s-foot{order:12}
-.sr-report[data-retake="last"] .rp-s-retake{order:11}
-.sr-report[data-template="storefront"] .rp-s-products{order:3}
-.sr-report[data-template="storefront"] .rp-s-notice{order:4}
-.sr-report[data-template="storefront"] .rp-s-others{order:5}
-.sr-report[data-template="storefront"] .rp-s-retake{order:6}
-.sr-report[data-template="storefront"] .rp-s-goals{order:7}
-.sr-report[data-template="storefront"] .rp-s-profile{order:8}
+.sr-report .rp-bt.m-g b{background:color-mix(in srgb,var(--rp-text,#403B34) 25%,transparent)}.sr-report .rp-bp.m-g{color:color-mix(in srgb,var(--rp-text,#403B34) 25%,transparent)}
+.sr-report .rp-mb u,.sr-report .rp-bt u{display:block;flex:0 0 auto;width:0;height:100%;text-decoration:none;transition:width .5s ease-out,background-color .5s}
+@media(prefers-reduced-motion:reduce){.sr-report .rp-mb u,.sr-report .rp-bt u,.sr-report .rp-mb > b > i,.sr-report .rp-bt b{transition:none}}
+
+/* ---- the breakdown (the nutrient table) ------------------------------------ */
+/* A family's name, then a row a nutrient: its name in 200px (110 under 640),
+   its bar, and its figure in 64px (60), which is what keeps "Over limit" on
+   one line (webapp #1756); the sources under the bar. Ten pixels above and
+   below a row and a hairline under every row but a family's last. */
+.sr-report .rp-bds{display:flex;flex-direction:column;gap:20px}
+.sr-report .rp-grp{margin:0 0 8px !important;font-size:14px;font-weight:600;line-height:20px}
+.sr-report .rp-bd{grid-template-columns:110px minmax(0,1fr) 60px;column-gap:8px;align-items:center;padding:10px 0}
+@container report (min-width:640px){.sr-report .rp-bd{grid-template-columns:200px minmax(0,1fr) 64px;column-gap:14px}}
+.sr-report .rp-bd.is-ruled{border-bottom:1px solid var(--rp-line,#DCDADB)}
+.sr-report .rp-bn{overflow:hidden;font-size:14px;line-height:20px;text-overflow:ellipsis;white-space:nowrap}
+.sr-report .rp-bd p{grid-column:2 / -1;margin:0 !important;padding-top:4px;font-size:12px;line-height:1.375;color:color-mix(in srgb,var(--rp-text,#403B34) 60%,transparent)}
+.sr-report .rp-bp{font-size:12px;font-weight:600;line-height:16px;white-space:nowrap}
+
+/* ---- the legal footer ------------------------------------------------------- */
+.sr-report .rp-s-foot{padding-top:20px;border-top:1px solid var(--rp-line,#DCDADB)}
+.sr-report .rp-s-foot .rp-foot{margin:0 !important;font-size:12px;line-height:1.625;color:color-mix(in srgb,var(--rp-text,#403B34) 60%,transparent)}
+.sr-hr{display:none}
+.sr-rev{margin-top:12px !important;font-size:12px;line-height:21px;color:color-mix(in srgb,var(--rp-text,#403B34) 70%,transparent)}
