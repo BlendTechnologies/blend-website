@@ -389,7 +389,8 @@
         "apps/webapp/app/dashboard/quiz-builder/editor/editor-shell.tsx",
         "apps/webapp/app/dashboard/quiz-builder/editor/setup-modal.tsx",
         "apps/webapp/app/dashboard/analytics/page.tsx",
-        "apps/webapp/components/wellness-report.tsx"
+        "apps/webapp/components/wellness-report.tsx",
+        "apps/webapp/supabase/seed/quiz-demo.json"
       ],
       "facts": [
         {
@@ -421,7 +422,29 @@
             "Which product is this",
             "Publish quiz",
             "Build my quiz",
-            "Open editor"
+            "Open editor",
+            "Back to quiz",
+            "Unsaved changes",
+            "Discard changes",
+            "Save draft",
+            "Used across the whole quiz",
+            "How the page is arranged, and how wide the content runs",
+            "How the quiz moves from one question to the next",
+            "Answer option style",
+            "Answer arrangement",
+            "Corner roundness",
+            "Border thickness",
+            "Button position",
+            "One per line",
+            "never see these, whichever you pick",
+            "Same as theme",
+            "Card background",
+            "Secondary text",
+            "Input background",
+            "Input border",
+            "Buttons text",
+            "Radio and label",
+            "Soft fill"
           ],
           "site": "labels across the tour and the films"
         },
@@ -431,7 +454,9 @@
           "texts": [
             "Brand essentials",
             "Layout & spacing",
-            "Answers & buttons"
+            "Answers & buttons",
+            "Size, font and alignment, per role",
+            "How the options are drawn, and where the navigation sits"
           ],
           "site": "the design panel's section names"
         },
@@ -440,7 +465,9 @@
           "file": "apps/webapp/app/dashboard/quiz-builder/editor/editor-shell.tsx",
           "texts": [
             "Brand design",
-            "Quiz setup"
+            "Quiz setup",
+            "One brand, every screen",
+            "Applies across the quiz"
           ],
           "site": "the editor's tabs"
         },
@@ -472,6 +499,17 @@
             "Your wellness plan"
           ],
           "site": "the recommend film and the results builder"
+        },
+        {
+          "kind": "contains",
+          "file": "apps/webapp/supabase/seed/quiz-demo.json",
+          "texts": [
+            "Here are some popular goals. Which resonate with you?",
+            "Each goal selects a different evidence base",
+            "Energy & Tiredness",
+            "Healthy Weight Gain"
+          ],
+          "site": "the question on the quiz builder screen in the tour"
         }
       ],
       "refresh": "By hand, on the screen that shows the word.",
@@ -573,7 +611,7 @@
     {
       "id": "tour-quiz-builder",
       "page": "index.html",
-      "what": "Tour screen 01, the quiz builder (.bx): the editor's rail, canvas and panel rebuilt at 2000px from the founder's screenshots and scaled into the frame.",
+      "what": "Tour screen 01, the quiz builder (.bx > .ed): the editor as the product runs today, with its own bar, rail, canvas and one right panel per rail item, drawn at the product’s own pixel sizes (1486 x 836) and scaled into the frame. The brand (Alder & Vale), its colours and its logo are invented; the icons and the layout, answer and transition thumbnails are the product’s own markup.",
       "ui": "drawn",
       "data": "invented",
       "anchors": [
@@ -588,12 +626,12 @@
         "apps/webapp/components/dashboard/quiz-console.tsx",
         "apps/webapp/lib/copy.ts"
       ],
-      "refresh": "Redraw from fresh screenshots; the rules are in product-screens.css under 01.",
-      "checked_by": "node tools/check-screens.mjs holds copies to the homepage; nothing holds the homepage to the product",
+      "refresh": "Run the webapp locally from main against the development database, signed in as the seeded test account with every write refused, put the invented theme into an unsaved draft, and measure: boxes, sizes, colours, icons and thumbnails come from the browser, never by eye. The rules are in product-screens.css under ‘01, redrawn’.",
+      "checked_by": "node tools/check-screens.mjs holds copies to the homepage; the labels are held to the product by the webapp-words piece; nothing holds the layout to the product between redraws",
       "last_refreshed": {
-        "date": "2026-10-21",
-        "workspace_commit": null,
-        "note": "website #134."
+        "date": "2026-11-30",
+        "workspace_commit": "ec5c0b9d63313fde1d625bb0671ac8ccd9cd4dcc",
+        "note": "Redrawn from the product run locally from main, with an invented brand; first drawn in website #134 (2026-10-21)."
       }
     },
     {

@@ -87,7 +87,24 @@ What keeps them honest:
   full erasure goes to contact@blend-technologies.com. The site must not
   promise more than that.
 - **When the dashboard's look changes, the copies are stale.** Nothing here
-  can notice. Ask the founder for fresh screenshots and redraw.
+  can notice. Ask the founder for fresh screenshots and redraw, or measure
+  the running product as 01 was.
+- **01 was redrawn on 2026-11-30 from the running product, not from
+  screenshots** (founder: "the editor has changed", then "just do it
+  locally", then "with fake products, pictures, and different name", "other
+  colours"). The webapp was run locally from main against the development
+  database, signed in as the seeded test account with every write refused in
+  the browser, and an invented brand's theme (Alder & Vale: its colours, a
+  Playfair Display heading, a logo) put into an unsaved draft. Boxes, sizes,
+  colours, icons and the thumbnails in the Layout, Answers and Transitions
+  panels are what the browser reported, never judged by eye. `.ed` inside
+  `.bx` is that editor at the product's own 1486 x 836, scaled by
+  2000 / 1486; `data-s` on it tells the tour's script the factor, because
+  its cards measure where they detach from with offsets. The right panel
+  follows the rail item, as the product's does: five panels, stacked, shown
+  by opacity. 02 still wears the October shell (the `.bx-*` rules) and wants
+  the same redraw; so do the films. The rig that measured it is not in this
+  repository yet.
 
 The lesson from before still holds: a copy of the product UI drifts from
 the product, and nobody who would notice reads this repository. The fragment
