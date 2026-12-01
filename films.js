@@ -27,7 +27,7 @@
         if(f < 1) requestAnimationFrame(run);
       });
     } },
-    launch: { ms: [1600, 2000, 2200, 2200, 2800, 2800, 2200, 2600, 2200], n: 9, rest: 7, step: function(){} },
+    launch: { ms: [1600, 2000, 2200, 2400, 2200, 2600, 3000, 2400, 2600, 2200], n: 10, rest: 8, step: function(){} },
     recommend: { ms: [1600, 2000, 2200, 2400, 2600, 3000, 3000, 3200, 2400, 3000, 2800, 2200], n: 12, rest: 1, step: function(){} },
     design: { ms: [1600, 2000, 1800, 2800, 2400, 2600, 2200, 2600, 2400, 2200, 2800, 3000, 1800, 2400, 2600, 1800, 3000, 2200], n: 18, rest: 7, step: function(){} },
     /* the scan's percentage in beat 4, and Apply's count in beat 7 */

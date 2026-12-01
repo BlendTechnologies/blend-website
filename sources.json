@@ -505,7 +505,7 @@
           "file": "apps/webapp/supabase/seed/quiz-demo.json",
           "texts": [
             "Here are some popular goals. Which resonate with you?",
-            "Each goal selects a different evidence base",
+            "Each goal decides which nutrients are assessed",
             "Energy & Tiredness",
             "Healthy Weight Gain"
           ],
