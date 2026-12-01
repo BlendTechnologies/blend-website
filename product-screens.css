@@ -514,6 +514,7 @@
 .fz .fz-w{white-space:pre-wrap;overflow-wrap:break-word;overflow:hidden}
 .fz .fz-s{left:0;width:100%}
 .fz .fz-page,.fz .fz-fix{left:0;top:0}
+.kx.fz{contain:strict}
 /* the bar and the rail */
 .kx-top{position:absolute;left:0;top:0;z-index:1;display:flex;align-items:center;justify-content:space-between;width:2000px;height:59px;padding:0 22px 0 24px;
   border-bottom:1px solid #E7E5E4;background:#FFFFFF}

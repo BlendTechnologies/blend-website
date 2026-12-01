@@ -276,8 +276,8 @@
 .fz .zc1s{font-size:16px;line-height:20px;color:#18181B;text-decoration:underline #18181B;text-underline-offset:2px}
 .fz .zc1t{background-color:#EFEFEF;border:2px outset #000000}
 .fz .zc1u{font-size:14px;line-height:20px;color:#000000}
-.hw-screen[data-demo="catalogue"] .fz-f{left:0;top:0;width:2000px;height:1125px;opacity:0;transition:opacity .35s ease}
-.hw-screen[data-demo="catalogue"] .fz-fa{opacity:1}
+.hw-screen[data-demo="catalogue"] .fz-f{left:0;top:0;width:2000px;height:1125px;opacity:0;visibility:hidden;transition:opacity .35s ease,visibility 0s linear .35s}
+.hw-screen[data-demo="catalogue"] .fz-fa{opacity:1;visibility:visible;transition:opacity .35s ease,visibility 0s}
 .hw-screen[data-demo="catalogue"] .fz-fa > .fz-page{width:2000px;height:1125px;transform:translateY(calc(var(--sy-a,0px) * -1));transition:transform 1.2s cubic-bezier(.65,0,.25,1)}
 .hw-screen[data-demo="catalogue"] .fz-fb > .fz-page{width:2000px;height:1835px;transform:translateY(calc(var(--sy-b,0px) * -1));transition:transform 1.2s cubic-bezier(.65,0,.25,1)}
 .hw-screen[data-demo="catalogue"] .fz-fc > .fz-page{width:2000px;height:1500px;transform:translateY(calc(var(--sy-c,0px) * -1));transition:transform 1.2s cubic-bezier(.65,0,.25,1)}
@@ -310,8 +310,8 @@
 .hw-screen[data-demo="catalogue"].is-p2 .kx-cam{--cx:-657.6px;--cy:0px;--cs:1.6;--sy-a:0px;--sy-b:0px;--sy-c:0px;--sy-e:0px}
 .hw-screen[data-demo="catalogue"].is-p2 .fz-fa [data-fz="shop"] .fz-ph{opacity:0;transition-delay:1s}
 .hw-screen[data-demo="catalogue"].is-p2 .fz-fa [data-fz="shop"] .fz-tv{clip-path:none;animation:kx-type 1s steps(20,end) 1s backwards}
-.hw-screen[data-demo="catalogue"].is-p3 .fz-f{opacity:0;transition-delay:0.6s}
-.hw-screen[data-demo="catalogue"].is-p3 .fz-fb{opacity:1;transition-delay:0.6s}
+.hw-screen[data-demo="catalogue"].is-p3 .fz-f{opacity:0;visibility:hidden;transition:opacity .35s ease 0.6s,visibility 0s linear 1s}
+.hw-screen[data-demo="catalogue"].is-p3 .fz-fb{opacity:1;visibility:visible;transition:opacity .35s ease 0.6s,visibility 0s linear 0.6s}
 .hw-screen[data-demo="catalogue"].is-p3 .fz-fa [data-fz="connect"]{animation:kx-press .45s cubic-bezier(.3,.8,.3,1) 0.15s forwards}
 .hw-screen[data-demo="catalogue"].is-p4 .kx-cam{--cx:-471.1px;--cy:-39.6px;--cs:1.42;--sy-a:0px;--sy-b:0px;--sy-c:0px;--sy-e:0px}
 .hw-screen[data-demo="catalogue"].is-p4 .fz-fb [data-fz="ban1"]{opacity:1;transition-delay:0.8s}
@@ -329,8 +329,8 @@
 .hw-screen[data-demo="catalogue"].is-p6 .kx-cam{--cx:-1377.8px;--cy:0px;--cs:1.76;--sy-a:0px;--sy-b:0px;--sy-c:0px;--sy-e:0px}
 .hw-screen[data-demo="catalogue"].is-p6 .fz-fb [data-fz="add"]{animation:kx-press .45s cubic-bezier(.3,.8,.3,1) 1.25s forwards}
 .hw-screen[data-demo="catalogue"].is-p7 .kx-cam{--cx:-864.8px;--cy:-96.1px;--cs:1.8;--sy-a:0px;--sy-b:0px;--sy-c:0px;--sy-e:0px}
-.hw-screen[data-demo="catalogue"].is-p7 .fz-f{opacity:0;transition-delay:0.1s}
-.hw-screen[data-demo="catalogue"].is-p7 .fz-fc{opacity:1;transition-delay:0.1s}
+.hw-screen[data-demo="catalogue"].is-p7 .fz-f{opacity:0;visibility:hidden;transition:opacity .35s ease 0.1s,visibility 0s linear 0.5s}
+.hw-screen[data-demo="catalogue"].is-p7 .fz-fc{opacity:1;visibility:visible;transition:opacity .35s ease 0.1s,visibility 0s linear 0.1s}
 .hw-screen[data-demo="catalogue"].is-p7 .fz-fc [data-fz="name"] .fz-ph{opacity:0;transition-delay:1s}
 .hw-screen[data-demo="catalogue"].is-p7 .fz-fc [data-fz="name"] .fz-tv{clip-path:none;animation:kx-type 1s steps(20,end) 1s backwards}
 .hw-screen[data-demo="catalogue"].is-p7 .fz-fb [data-fz="ban1"]{opacity:0;transition-delay:0.5s}
@@ -344,21 +344,21 @@
 .hw-screen[data-demo="catalogue"].is-p8 .fz-fc [data-fz="more"]{opacity:1;transition-delay:1.15s}
 .hw-screen[data-demo="catalogue"].is-p8 .fz-fc [data-fz="save"]{opacity:1;transition-delay:1.15s}
 .hw-screen[data-demo="catalogue"].is-p9 .kx-cam{--cx:-1377.8px;--cy:0px;--cs:1.76;--sy-a:0px;--sy-b:0px;--sy-c:100px;--sy-e:0px}
-.hw-screen[data-demo="catalogue"].is-p9 .fz-f{opacity:0;transition-delay:0.15s}
-.hw-screen[data-demo="catalogue"].is-p9 .fz-fb{opacity:1;transition-delay:0.15s}
+.hw-screen[data-demo="catalogue"].is-p9 .fz-f{opacity:0;visibility:hidden;transition:opacity .35s ease 0.15s,visibility 0s linear 0.5s}
+.hw-screen[data-demo="catalogue"].is-p9 .fz-fb{opacity:1;visibility:visible;transition:opacity .35s ease 0.15s,visibility 0s linear 0.15s}
 .hw-screen[data-demo="catalogue"].is-p9 .fz-fb [data-fz="more"]{animation:kx-press .45s cubic-bezier(.3,.8,.3,1) 0.75s forwards}
 .hw-screen[data-demo="catalogue"].is-p9 .fz-fb [data-fz="menu"]{opacity:1;transition-delay:0.95s}
 .hw-screen[data-demo="catalogue"].is-p9 .fz-fb [data-fz="menu"]{transform:none}
 .hw-screen[data-demo="catalogue"].is-p9 .fz-fb [data-fz="menu-import"]{animation:kx-pick .5s ease 1.7s forwards}
 .hw-screen[data-demo="catalogue"].is-p10 .kx-cam{--cx:-968.4px;--cy:-155.7px;--cs:1.9;--sy-a:0px;--sy-b:0px;--sy-c:100px;--sy-e:0px}
-.hw-screen[data-demo="catalogue"].is-p10 .fz-f{opacity:0;transition-delay:0.15s}
-.hw-screen[data-demo="catalogue"].is-p10 .fz-fe{opacity:1;transition-delay:0.15s}
+.hw-screen[data-demo="catalogue"].is-p10 .fz-f{opacity:0;visibility:hidden;transition:opacity .35s ease 0.15s,visibility 0s linear 0.5s}
+.hw-screen[data-demo="catalogue"].is-p10 .fz-fe{opacity:1;visibility:visible;transition:opacity .35s ease 0.15s,visibility 0s linear 0.15s}
 .hw-screen[data-demo="catalogue"].is-p10 .fz-fe [data-fz="upload"]{animation:kx-press .45s cubic-bezier(.3,.8,.3,1) 2s forwards}
 .hw-screen[data-demo="catalogue"].is-p10 .fz-fb [data-fz="menu"]{opacity:0;transition-delay:0.5s}
 .hw-screen[data-demo="catalogue"].is-p10 .fz-fe [data-fz="file"] .fz-fn{opacity:1;transition-delay:1s}
 .hw-screen[data-demo="catalogue"].is-p11 .kx-cam{--cx:0px;--cy:0px;--cs:1;--sy-a:0px;--sy-b:0px;--sy-c:100px;--sy-e:0px}
-.hw-screen[data-demo="catalogue"].is-p11 .fz-f{opacity:0;transition-delay:0.15s}
-.hw-screen[data-demo="catalogue"].is-p11 .fz-fb{opacity:1;transition-delay:0.15s}
+.hw-screen[data-demo="catalogue"].is-p11 .fz-f{opacity:0;visibility:hidden;transition:opacity .35s ease 0.15s,visibility 0s linear 0.5s}
+.hw-screen[data-demo="catalogue"].is-p11 .fz-fb{opacity:1;visibility:visible;transition:opacity .35s ease 0.15s,visibility 0s linear 0.15s}
 /* film:catalogue:end */
 @keyframes kx-type{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
 @keyframes kx-press{35%{transform:scale(.94);filter:brightness(.92)}100%{transform:none;filter:none}}
