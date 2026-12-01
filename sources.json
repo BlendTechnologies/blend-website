@@ -235,9 +235,9 @@
       "refresh_note": "Replayed by tools/replay-sample-report.mjs: --plan says whether her 44 recorded answers still fit the live quiz, --extract reads her recorded submission's page again, --report replays and compares, --write replays, writes this file, redraws her report and transcript and stamps this entry. Each replay is a real submission on the demo tenant. --redraw draws the page from the file with no network, and CI refuses a page that is not what the files draw.",
       "checked_by": "node tools/check-sample-report.mjs (the page may show nothing the file does not) and node tools/replay-sample-report.mjs --redraw --check (the report is what the file draws), both in CI.",
       "last_refreshed": {
-        "date": "2026-11-27",
+        "date": "2026-12-01",
         "workspace_commit": null,
-        "note": "Submission 2bc00a32-12c3-435f-836f-08684ccd8d52."
+        "note": "Submission 2bc00a32-12c3-435f-836f-08684ccd8d52 (completed 2026-11-27). Its results page was read again on 2026-12-01; no new submission."
       }
     },
     {
@@ -270,9 +270,9 @@
       "refresh_note": "As for Alex: tools/replay-sample-report.mjs, with his 30 answers.",
       "checked_by": "node tools/check-sample-report.mjs (the page may show nothing the file does not) and node tools/replay-sample-report.mjs --redraw --check (the report is what the file draws), both in CI.",
       "last_refreshed": {
-        "date": "2026-11-27",
+        "date": "2026-12-01",
         "workspace_commit": null,
-        "note": "Submission 00e74032-e7f9-4be0-bc76-0f2230ec58a9."
+        "note": "Submission 00e74032-e7f9-4be0-bc76-0f2230ec58a9 (completed 2026-11-27). Its results page was read again on 2026-12-01; no new submission."
       }
     },
     {
@@ -305,9 +305,9 @@
       "refresh_note": "As for Alex: tools/replay-sample-report.mjs, with her 51 answers.",
       "checked_by": "node tools/check-sample-report.mjs (the page may show nothing the file does not) and node tools/replay-sample-report.mjs --redraw --check (the report is what the file draws), both in CI.",
       "last_refreshed": {
-        "date": "2026-11-27",
+        "date": "2026-12-01",
         "workspace_commit": null,
-        "note": "Submission 70442afb-bb96-4804-b7f9-04003972792b."
+        "note": "Submission 70442afb-bb96-4804-b7f9-04003972792b (completed 2026-11-27). Its results page was read again on 2026-12-01; no new submission."
       }
     },
     {

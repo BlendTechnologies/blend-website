@@ -1,6 +1,6 @@
 {
  "_": "The report /sample-report draws for Alex, from the engine's own output. tools/check-sample-report.mjs holds that report to this file.",
- "_how": "POST .../complete on the live demo (app.blend-technologies.com, the Blend Demo tenant, embed 928d8ad4333a4dc4b13e7d86f7557526, publication b1dc64e2-c3d1-4eb6-ab38-f0f3807de6d8), 2026-11-27, replaying the request below through the public embed API exactly as the quiz runtime does: 44 answers by their stable ids, one PUT per question, then complete. Submission 2bc00a32-12c3-435f-836f-08684ccd8d52, recommendation 8fe97273-d398-4cc3-be50-a2e54f73f20e, HTTP 200, 4 products from the demo catalogue. The figures below were read from that submission's rendered results page by tools/replay-sample-report.mjs (a headless browser over the live page), and each macro's colour is the bar colour it drew. The submission's country is whatever the server read from the request's origin; the embed API does not return it. The results page showed a wellness score of 83, recorded as health_score. The brand's description for each product is the whole paragraph its expanded card shows, the serving and the ingredients included, as the live card draws it. The page's goal pills, sub-goal pills and \"Your match\" dots are recorded for each product (tags, subtags, match) and the goal pills under the heading (goals, subgoals), with the lines of its note as drawn (note), the form its photograph shows (photo) and the id its buy control carries (pid; none where the catalogue gives the product no shop link), and drawn as the webapp draws them on 2026-11-27. The brand's other products are recorded in full under other_products (the heading the page gave them, the ten it showed, how many it showed before its \"Show more\") and drawn the same way. Each macro and breakdown row that follows the cart records what the page wrote on its bar (cart: the diet's share, each product's share by id, each one's share of the safe upper limit, the words for a cart over it), and a breakdown row the page drew hidden because it is on track is recorded as hidden. To refresh: node tools/replay-sample-report.mjs --write alex.",
+ "_how": "POST .../complete on the live demo (app.blend-technologies.com, the Blend Demo tenant, embed 928d8ad4333a4dc4b13e7d86f7557526, publication b1dc64e2-c3d1-4eb6-ab38-f0f3807de6d8), 2026-11-27, replaying the request below through the public embed API exactly as the quiz runtime does: 44 answers by their stable ids, one PUT per question, then complete. Submission 2bc00a32-12c3-435f-836f-08684ccd8d52, recommendation 8fe97273-d398-4cc3-be50-a2e54f73f20e, HTTP 200, 4 products from the demo catalogue. The figures below were read from that submission's rendered results page by tools/replay-sample-report.mjs (a headless browser over the live page), and each macro's colour is the bar colour it drew. The submission's country is whatever the server read from the request's origin; the embed API does not return it. The results page showed a wellness score of 83, recorded as health_score. The brand's description for each product is the whole paragraph its expanded card shows, the serving and the ingredients included, as the live card draws it. The page's goal pills, sub-goal pills and \"Your match\" dots are recorded for each product (tags, subtags, match) and the goal pills under the heading (goals, subgoals), with the lines of its note as drawn (note), the form its photograph shows (photo) and the id its buy control carries (pid; none where the catalogue gives the product no shop link), and drawn as the webapp draws them on 2026-11-27. The brand's other products are recorded in full under other_products (the heading the page gave them, the ten it showed, how many it showed before its \"Show more\") and drawn the same way. Each macro and breakdown row that follows the cart records what the page wrote on its bar (cart: the diet's share, each product's share by id, each one's share of the safe upper limit, the words for a cart over it), and a breakdown row the page drew hidden because it is on track is recorded as hidden. To refresh: node tools/replay-sample-report.mjs --write alex. The results page of the same submission was read again on 2026-12-01, with no new submission, and the report redrawn from what it shows now.",
  "_display": "Three changes for the site's rules, not the engine's: the profile chip 'Healthy Weight*' loses its asterisk (the webapp's BMI footnote is not drawn here); the 'Caution' tag the demo puts on Core Vitamin D is drawn as the card's caution line instead of a tag; and no price is shown, as before (the demo lists US dollar prices; the sample report has no price slot). The photographs on the cards are the site's own.",
  "persona": "alex",
  "request": {
@@ -328,7 +328,7 @@
     "why": "Part of the plan built from your answers. This one is a herbal extract.",
     "form": "Capsule",
     "timing": "Before bed",
-    "description": "The flower behind the evening tea, concentrated into a capsule so there is nothing to brew. When to take it. Before bed. Serving size: 2 capsules a day. 60 capsules per pack. Ingredients. Chamomile Extract.",
+    "description": "The flower behind the evening tea, concentrated into a capsule so there is nothing to brew.",
     "price": "€10.90",
     "match": {
      "score": 5,
@@ -347,7 +347,7 @@
     "why": "Your answers suggest your vitamin D intake is below your target, and you told us you get little sun. You chose energy & tiredness as a goal. It contains riboflavin, vitamin B6 and vitamin B12, which contribute to the reduction of tiredness and fatigue. You also chose plant-based nutrition as a goal. Vitamin B12 is found naturally in animal foods, and iodine intake can be lower on plant-based diets. This product contains vitamin B12 and iodine. Vitamin B12 and iodine contribute to normal functioning of the nervous system.",
     "form": "Tablet",
     "timing": "With meal",
-    "description": "A higher strength multivitamin, for someone already eating well who wants the remaining gaps closed rather than the basics covered. When to take it. With a meal. Serving size: 1 tablet a day. 60 tablets per pack. Supplement facts per daily serving (1 tablet): Vitamin A 800 µg, 100% NRV; Vitamin C 80 mg, 100% NRV; Vitamin D3 10 µg, 200% NRV; Vitamin E 12 mg, 100% NRV; Vitamin K2 75 µg, 100% NRV; Thiamin (vitamin B1) 1.1 mg, 100% NRV; Riboflavin (vitamin B2) 1.4 mg, 100% NRV; Niacin (vitamin B3) 16 mg, 100% NRV; Pantothenic acid (vitamin B5) 6 mg, 100% NRV; Vitamin B6 1.4 mg, 100% NRV; Biotin (vitamin B7) 50 µg, 100% NRV; Vitamin B12 2.5 µg, 100% NRV; Folic acid (vitamin B9) 200 µg, 100% NRV; Calcium 200 mg, 25% NRV; Magnesium 100 mg, 27% NRV; Zinc 10 mg, 100% NRV; Copper 1 mg, 100% NRV; Selenium 55 µg, 100% NRV; Iodine 150 µg, 100% NRV. Ingredients. Vitamins A, C, D3, E, K, B1, B2, B3, B5, B6, B7 and B12; Folic Acid; Calcium; Magnesium; Zinc; Selenium; Iodine; Copper.",
+    "description": "A higher strength multivitamin, for someone already eating well who wants the remaining gaps closed rather than the basics covered.",
     "price": "€23.90",
     "match": {
      "score": 5,
@@ -371,7 +371,7 @@
     "why": "Included in the plan your answers built. This one is an amino acid.",
     "form": "Capsule",
     "timing": "Before bed",
-    "description": "An amino acid found in green tea leaves, taken in the evening rather than with a morning brew. When to take it. Before bed. Serving size: 2 capsules a day. 60 capsules per pack. Ingredients. L-Theanine.",
+    "description": "An amino acid found in green tea leaves, taken in the evening rather than with a morning brew.",
     "price": "€16.90",
     "match": {
      "score": 4,
@@ -392,7 +392,7 @@
     "why": "Also part of the plan built from your answers. This one is a mushroom extract.",
     "form": "Capsule",
     "timing": "Morning",
-    "description": "A blend of mushroom extracts used for centuries in East Asia, among them cordyceps and lion's mane. When to take it. In the morning. Serving size: 2 capsules a day. 60 capsules per pack. Ingredients. Mushroom Superblend; Cordyceps; Lions Mane.",
+    "description": "A blend of mushroom extracts used for centuries in East Asia, among them cordyceps and lion's mane.",
     "price": "€22.90",
     "match": {
      "score": 4,
@@ -409,7 +409,7 @@
     "unit": "kcal",
     "target": "Target 2148 kcal",
     "pct": 101,
-    "cls": "m-g"
+    "cls": "m-gr"
    },
    {
     "label": "Protein",
@@ -448,7 +448,7 @@
     "unit": "g",
     "target": "Target 302 g",
     "pct": 95,
-    "cls": "m-g"
+    "cls": "m-gr"
    },
    {
     "label": "Fat",
@@ -456,7 +456,7 @@
     "unit": "g",
     "target": "Target 68 g",
     "pct": 100,
-    "cls": "m-g"
+    "cls": "m-gr"
    },
    {
     "label": "Water",
@@ -466,15 +466,6 @@
     "pct": 49,
     "cls": "m-b",
     "suffix": "from food"
-   },
-   {
-    "label": "Omega-3",
-    "value": "0.02",
-    "unit": "g",
-    "target": "Target 0.25 g",
-    "pct": 8,
-    "cls": "m-r",
-    "note": "The products that cover this do not fit your diet."
    },
    {
     "label": "Fibre",
@@ -957,6 +948,17 @@
       }
      }
     ]
+   },
+   {
+    "group": "Other nutrients",
+    "rows": [
+     {
+      "name": "Omega-3",
+      "pct": 8,
+      "sources": "Sources: omega-3-enriched eggs and seaweed. This counts EPA and DHA only. Nuts, seeds and their oils give you a different omega-3, ALA, which is good for you but barely converts into these two.",
+      "cls": "m-r"
+     }
+    ]
    }
   ],
   "notices": [
@@ -970,7 +972,7 @@
     }
    }
   ],
-  "disclaimer": "A varied and balanced diet and a healthy lifestyle are important. The effectiveness and suitability of these recommendations depend on the accuracy of the information you submitted. Product information is supplied by the brand whose products appear in this report. Health claims shown are drawn from the authorised health claims registers and are subject to the dose and conditions of use for each claim. Dosages are based on publicly available clinical and nutritional data. This report is intended for general wellness guidance only and does not constitute medical advice, clinical diagnosis, or treatment guidance of any kind. Always consult a qualified healthcare professional before making changes to your supplement routine. Blend Technologies acts solely as a technology platform and accepts no liability for the accuracy of third-party product data or for any health outcomes resulting from its use.",
+  "disclaimer": "A varied and balanced diet and a healthy lifestyle are important. This is the brand's selection, not a health claim. The effectiveness and suitability of these recommendations depend on the accuracy of the information you submitted. Product information is supplied by the brand whose products appear in this report. Health claims shown are drawn from the authorised health claims registers and are subject to the dose and conditions of use for each claim. Dosages are based on publicly available clinical and nutritional data. This report is intended for general wellness guidance only and does not constitute medical advice, clinical diagnosis, or treatment guidance of any kind. Always consult a qualified healthcare professional before making changes to your supplement routine. Blend Technologies acts solely as a technology platform and accepts no liability for the accuracy of third-party product data or for any health outcomes resulting from its use.",
   "other_products": {
    "heading": "More from Blend Demo",
    "first": 3,
@@ -991,7 +993,7 @@
      "why": "Part of the plan built from your answers. This one is a herbal extract.",
      "form": "Capsule",
      "timing": "With meal",
-     "description": "A root from European herbal tradition, and one with a famously strong smell. When to take it. Before bed. Serving size: 2 capsules a day. 60 capsules per pack. Ingredients. Valerian Root.",
+     "description": "A root from European herbal tradition, and one with a famously strong smell.",
      "price": "€12.90",
      "match": {
       "score": 4,
@@ -1010,14 +1012,14 @@
      "why": "We estimate your vitamin D intake is below your target, and you told us you get little sun.",
      "form": "Softgel",
      "timing": "With meal",
-     "description": "",
-     "price": null,
+     "description": "Vitamin D3 made from lichen rather than sheep's wool, so it suits a vegan diet. D3 is the form skin makes in sunlight. Vitamin D contributes to the normal function of the immune system and to the maintenance of normal bones. When to take it. With a meal. Serving size: 1 softgel a day. 90 softgels per pack. Supplement facts per daily serving (1 softgel): Vitamin D3 25 µg, 500% NRV. Ingredients. Vitamin D3 (from lichen); Algal oil.",
+     "price": "€9.90",
      "match": {
       "score": 4,
       "of": 5
      },
      "photo": "softgel",
-     "pid": null,
+     "pid": "53a0bc2a-4f50-4e80-a6e6-78803b5ad4c3",
      "note": [
       "Note: Your plan already covers your vitamin D with Core Advanced Multivitamins, so you would not need this one as well."
      ]
@@ -1037,7 +1039,7 @@
      "why": "Shown because you chose energy & tiredness as a goal. It contains biotin, which contributes to normal energy-yielding metabolism.",
      "form": "Tablet",
      "timing": "With meal",
-     "description": "A multivitamin built around what skin, hair and nails draw on: vitamins A and E, biotin and folate, alongside the everyday basics. Biotin contributes to the maintenance of normal hair and skin and to normal psychological function. When to take it. With a meal. Serving size: 1 tablet a day. 60 tablets per pack. Supplement facts per daily serving (1 tablet): Vitamin A 800 µg, 100% NRV; Thiamin (vitamin B1) 1.1 mg, 100% NRV; Biotin (vitamin B7) 50 µg, 100% NRV; Folic acid (vitamin B9) 200 µg, 100% NRV; Vitamin C 80 mg, 100% NRV; Vitamin D3 5 µg, 100% NRV; Vitamin E 12 mg, 100% NRV; Vitamin K2 75 µg, 100% NRV. Ingredients. Vitamin A; Vitamin D3; Vitamin E; Vitamin K; Vitamin C; Vitamin B1; Folic Acid; Biotin.",
+     "description": "A multivitamin built around what skin, hair and nails draw on: vitamins A and E, biotin and folate, alongside the everyday basics. Biotin contributes to the maintenance of normal hair and skin and to normal psychological function.",
      "price": "€11.99",
      "match": {
       "score": 4,
@@ -1059,7 +1061,7 @@
      "why": "From your answers, your iron intake looks lower than your target, and you told us you follow a vegetarian diet. You chose energy & tiredness as a goal. It contains vitamin C and magnesium, which contribute to the reduction of tiredness and fatigue.",
      "form": "Tablet",
      "timing": "With meal",
-     "description": "A broad spread of vitamins and minerals in a single tablet, for people who would rather not keep a shelf of bottles. Vitamin C contributes to the normal function of the immune system and to the reduction of tiredness and fatigue. When to take it. With a meal. Serving size: 1 tablet a day. 60 tablets per pack. Supplement facts per daily serving (1 tablet): Vitamin C 80 mg, 100% NRV; Calcium 200 mg, 25% NRV; Magnesium 100 mg, 27% NRV; Zinc 10 mg, 100% NRV; Iron 14 mg, 100% NRV. Ingredients. Calcium Citrate, HPMC Capsule, Magnesium Citrate, Vitamin C, Ferrous Bisglycinate, Zinc Bisglycinate.",
+     "description": "A broad spread of vitamins and minerals in a single tablet, for people who would rather not keep a shelf of bottles. Vitamin C contributes to the normal function of the immune system and to the reduction of tiredness and fatigue.",
      "price": "€15.99",
      "match": {
       "score": 4,
@@ -1081,7 +1083,7 @@
      "why": "Included because you picked energy & tiredness as a goal. It contains vitamin C, which contributes to the reduction of tiredness and fatigue.",
      "form": "Tablet",
      "timing": "With meal",
-     "description": "A chewable multivitamin, set in pectin rather than gelatin, for anyone who would rather not swallow a capsule. Vitamin C contributes to the normal function of the immune system and to the reduction of tiredness and fatigue. When to take it. With a meal. Serving size: 2 gummies a day. 60 gummies per pack. Supplement facts per daily serving (2 gummies): Vitamin C 80 mg, 100% NRV; Vitamin E 12 mg, 100% NRV; Zinc 10 mg, 100% NRV. Ingredients. Glucose Syrup, Sucrose, Citric Acid, Vitamin C, Pectin, Zinc Citrate, Vitamin E.",
+     "description": "A chewable multivitamin, set in pectin rather than gelatin, for anyone who would rather not swallow a capsule. Vitamin C contributes to the normal function of the immune system and to the reduction of tiredness and fatigue.",
      "price": "€17.99",
      "match": {
       "score": 4,
@@ -1103,7 +1105,7 @@
      "why": "Here because energy & tiredness is one of the goals you chose. It contains riboflavin, vitamin B6 and niacin, which contribute to the reduction of tiredness and fatigue.",
      "form": "Capsule",
      "timing": "With meal",
-     "description": "Built from two amino acids and carried mostly in red meat. Its name comes from the Latin for flesh. Chromium contributes to normal macronutrient metabolism and to the maintenance of normal blood glucose levels. When to take it. With a meal. Serving size: 2 capsules a day. 60 capsules per pack. Supplement facts per daily serving (2 capsules): Riboflavin (vitamin B2) 1.4 mg, 100% NRV; Niacin (vitamin B3) 16 mg, 100% NRV; Vitamin B6 1.4 mg, 100% NRV; Biotin (vitamin B7) 50 µg, 100% NRV; Vitamin D3 10 µg, 200% NRV; Chromium 40 µg, 100% NRV. Ingredients. L-Carnitine; Chromium; Biotin; Vitamin D; Riboflavin (Vitamin B2); Niacin (Vitamin B3); Vitamin B6.",
+     "description": "Built from two amino acids and carried mostly in red meat. Its name comes from the Latin for flesh. Chromium contributes to normal macronutrient metabolism and to the maintenance of normal blood glucose levels.",
      "price": "€9.90",
      "match": {
       "score": 4,
@@ -1125,7 +1127,7 @@
      "why": "",
      "form": "Softgel",
      "timing": "With meal",
-     "description": "Made in skin from sunlight, which is why northern winters are a problem for it. D3 is the form animals produce. Vitamin D contributes to the normal function of the immune system and to the maintenance of normal bones. When to take it. With a meal. Serving size: 1 softgel a day. 90 softgels per pack. Supplement facts per daily serving (1 softgel): Vitamin D3 25 µg, 500% NRV; Calcium 200 mg, 25% NRV. Ingredients. Calcium Carbonate, Vitamin D3 Preparation (Cholecalciferol).",
+     "description": "Made in skin from sunlight, which is why northern winters are a problem for it. D3 is the form animals produce. Vitamin D contributes to the normal function of the immune system and to the maintenance of normal bones.",
      "price": "€7.90",
      "match": null,
      "photo": "softgel",
@@ -1143,7 +1145,7 @@
      "why": "",
      "form": "Scoop",
      "timing": "With meal",
-     "description": "Protein, creatine and amino acids in a single shake, for people who would rather not measure out three. When to take it. After activity. Serving size: 1 scoop (30 g) a day. 30 servings per pack. Supplement facts per daily serving (1 scoop): Protein 24 g. Ingredients. V+ Protein Blend (Pea Protein Isolate, Brown Rice Protein, Pumpkin Seed Protein, Flaxseed, Quinoa), Creatine Monohydrate, Vegan BCAA.",
+     "description": "Protein, creatine and amino acids in a single shake, for people who would rather not measure out three.",
      "price": "€34.90",
      "match": null,
      "photo": "scoop",
@@ -1161,7 +1163,7 @@
      "why": "",
      "form": "Scoop",
      "timing": "With meal",
-     "description": "Protein separated from whole brown rice, usually blended with pea to round out its amino acids. Protein contributes to a growth in muscle mass and to the maintenance of normal bones. When to take it. After activity. Serving size: 1 scoop (30 g) a day. 30 servings per pack. Supplement facts per daily serving (1 scoop): Protein 24 g. Ingredients. Brown Rice Protein, Flavouring.",
+     "description": "Protein separated from whole brown rice, usually blended with pea to round out its amino acids. Protein contributes to a growth in muscle mass and to the maintenance of normal bones.",
      "price": "€18.99",
      "match": null,
      "photo": "scoop",
@@ -1179,7 +1181,7 @@
      "why": "",
      "form": "Scoop",
      "timing": "With meal",
-     "description": "Oats with a pea, rice and seed protein blend: the same idea without the dairy. When to take it. After activity. Serving size: 1 scoop (75 g) a day. 30 servings per pack. Supplement facts per daily serving (1 scoop): Protein 30 g. Ingredients. Ultra Fine Oats, V+ Protein Blend (Pea, Brown Rice, Pumpkin Seed, Flaxseed, Quinoa), Cocoa, Maca Powder.",
+     "description": "Oats with a pea, rice and seed protein blend: the same idea without the dairy.",
      "price": "€35.90",
      "match": null,
      "photo": "scoop",
