@@ -37,13 +37,15 @@
  *  6. A summary: what changed, what needs a hand, what was not measured, where
  *     the branch is, and what comes next.
  *
- * WHAT IT CANNOT DO. The tour screens, the films, the step tiles, the hero and
- * the terminals are drawn by hand and have no generator. For those it lists
- * the commits under the components they mirror since they were drawn, and the
- * call stays a person's: leave, redraw what the diff names, or replace with a
- * capture. A capture rig (the seeded demo brand's dashboard, signed in,
- * photographed) would make them regenerable here; it needs the webapp lane
- * and a credential this repository does not hold.
+ * WHAT IT CANNOT DO. Since 2026-12-01 five of the six films are captured:
+ * node tools/screens/build.mjs draws them from the webapp run locally (the
+ * development database, its seeded test account, every write refused). That
+ * needs a dev server this command does not start, so it is a second command,
+ * and this one names it for each film whose sources have moved. The tour
+ * screens, the Analytics film, the step tiles, the hero and the terminals are
+ * still drawn by hand and have no generator: for those it lists the commits
+ * under the components they mirror since they were drawn, and the call stays
+ * a person's: leave, redraw what the diff names, or capture.
  *
  * TWO SOURCES OF TRUTH, named in the output. The science page is regenerated
  * from the engine AT MAIN, in the workspace checkout; the sample reports are
@@ -220,7 +222,7 @@ function main() {
   say('');
   if (!report && status.length) say(`Next: open ${ROOT} at 1440 for the founder. When validated, commit on ${branch} and open the PR.`);
   else if (!report) say('Next: nothing to show; the branch can be removed.');
-  say('The drawn screens have no generator: for each, the commits above name what moved under the components it mirrors, and the call is leave, redraw, or capture.');
+  say('The captured screens (the films) are redrawn from the product with node tools/screens/build.mjs, which needs the webapp running locally. The screens still drawn by hand have no generator: for each, the commits above name what moved under the components it mirrors, and the call is leave, redraw, or capture.');
 
   if (!flag('--keep-workspace')) removeWorkspace(ws, wsw.dir);
   process.exit(failed.length ? 1 : 0);
