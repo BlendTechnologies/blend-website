@@ -13,16 +13,17 @@
   var still = window.matchMedia('(prefers-reduced-motion: reduce)');
   function fit(sc){ var w = sc.querySelector('.hw-win'); w.style.setProperty('--k', (w.clientWidth / 2000).toFixed(4)); }
   var PLANS = {
-    /* a beat each (ms, or one per beat); the count runs 0 to 51 in beat 4,
-       as the confirmations arrive, and is 52 once a product is added */
+    /* a beat each (ms, or one per beat); the count under the search runs 0 to
+       51 in beat 5, as the products rise in, and is 52 once one is added */
     catalogue: { ms: [1600, 2000, 2600, 2200, 3000, 3000, 1800, 2400, 2800, 2600, 3000, 2200], n: 12, rest: 5, step: function(sc, p){
-      var n = sc.querySelector('.kx-n'), go = sc._kx = (sc._kx || 0) + 1;
-      if(p !== 4 || still.matches){ n.textContent = p < 4 ? '0' : p < 9 ? '51' : '52'; return; }
+      var n = sc.querySelector('.fz-fb [data-fz="count"] span'), go = sc._kx = (sc._kx || 0) + 1;
+      if(!n) return;
+      if(p !== 5 || still.matches){ n.textContent = (p < 9 ? '51' : '52') + ' products'; return; }
       var t0 = performance.now() + 700;
       requestAnimationFrame(function run(t){
         if(sc._kx !== go) return;
         var f = Math.max(0, Math.min(1, (t - t0) / 1000));
-        n.textContent = Math.round(51 * (1 - Math.pow(1 - f, 3)));
+        n.textContent = Math.round(51 * (1 - Math.pow(1 - f, 3))) + ' products';
         if(f < 1) requestAnimationFrame(run);
       });
     } },

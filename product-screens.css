@@ -490,6 +490,30 @@
 .kx u{text-underline-offset:3px}
 .kx-cam{position:absolute;left:0;top:0;width:2000px;height:1125px;transform:translate(var(--cx,0px),var(--cy,0px)) scale(var(--cs,1));transform-origin:0 0;
   transition:transform 1.2s cubic-bezier(.65,0,.25,1)}
+/* ---- Screens drawn from the product (2026-12-01): .fz -------------------
+   Founder, 2026-11-30 and 12-01: "the editor has changed, the catalogue edit
+   too", "with fake products, pictures, and different name", "update it all".
+   A screen with .fz is not drawn by hand. The product was run locally from
+   main against the development database, signed in as its seeded test
+   account with every write refused in the browser, brought to the state the
+   screen shows, and measured: one box for each element that paints, one span
+   for each line of text, the product's own SVG, each where the browser put
+   it. The classes are generated (.zc0, .zc1 ...: one per set of declarations)
+   and live beside the film or screen that uses them; these few rules are
+   what every such screen needs. A frame (.fz-f) is one state of a page: its
+   .fz-page scrolls (--sy-*), its .fz-fix is what the product pins to the
+   window (the top bar, the rail, a Save bar). An element the film presses,
+   types into or reveals carries data-fz, and a field that types itself has
+   its placeholder (.fz-ph) under its value (.fz-tv). The brand, its
+   products and their pictures (images/alder/) are invented. */
+.fz{font-family:"Inter","Inter var",-apple-system,system-ui,sans-serif;font-size:14px;font-weight:400;font-style:normal;line-height:1.4;letter-spacing:normal;text-align:left;text-transform:none;color:#18181B;pointer-events:none;-webkit-font-smoothing:antialiased}
+.fz div,.fz i,.fz span,.fz img,.fz svg{position:absolute;box-sizing:border-box;margin:0;padding:0;font-style:normal}
+.fz span{white-space:nowrap}
+.fz .fz-c{transform:translateX(-50%)}
+.fz .fz-e{overflow:hidden;text-overflow:ellipsis}
+.fz .fz-w{white-space:pre-wrap;overflow-wrap:break-word;overflow:hidden}
+.fz .fz-s{left:0;width:100%}
+.fz .fz-page,.fz .fz-fix{left:0;top:0}
 /* the bar and the rail */
 .kx-top{position:absolute;left:0;top:0;z-index:1;display:flex;align-items:center;justify-content:space-between;width:2000px;height:59px;padding:0 22px 0 24px;
   border-bottom:1px solid #E7E5E4;background:#FFFFFF}
