@@ -10,7 +10,7 @@
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
-import { BASE as LOCAL, DEV_REF, ENV_FILE, PICS as PICS_DIR, SITE, playwright } from './env.mjs';
+import { BASE as LOCAL, ENV_FILE, PICS as PICS_DIR, SITE, developmentRef, playwright } from './env.mjs';
 const { chromium } = await playwright();
 
 const HERE = dirname(fileURLToPath(import.meta.url));
@@ -29,7 +29,8 @@ const FREEZE = readFileSync(join(HERE, 'freeze.js'), 'utf8');
 export const BASE_CSS = readFileSync(join(SITE, 'product-screens.css'), 'utf8').split('\n').filter(l => /^\.fz[ .{]/.test(l)).join('\n');
 
 const env = Object.fromEntries(readFileSync(ENV, 'utf8').split('\n').filter(l => /^[A-Z0-9_]+=/.test(l)).map(l => { const i = l.indexOf('='); return [l.slice(0, i), l.slice(i + 1).trim().replace(/^(['"])(.*)\1$/, '$2')]; }));
-if (!(env.NEXT_PUBLIC_SUPABASE_URL || '').includes(DEV_REF)) { console.log('REFUSED: .env.local does not name the development database'); process.exit(2); }
+const DEV_REF = await developmentRef();
+if (!DEV_REF || !(env.NEXT_PUBLIC_SUPABASE_URL || '').includes(DEV_REF)) { console.log('REFUSED: .env.local does not name the development database'); process.exit(2); }
 
 const W = recipe.width || 2000, H = recipe.height || 1125;
 const br = await chromium.launch();
@@ -70,12 +71,15 @@ try {
     markText: (pg, tagSel, textRe, name, nth = 0, up = 0) => pg.evaluate(([tagSel, src, name, nth, up]) => { const re = new RegExp(src); let el = [...document.querySelectorAll(tagSel)].filter(e => re.test(e.textContent.trim().replace(/\s+/g, ' ')))[nth]; if (!el) return false; for (let i = 0; i < up; i++) el = el.parentElement; el.setAttribute('data-fz', name); return true; }, [tagSel, textRe.source, name, nth, up]).then(ok => { if (!ok) console.log('  MARK NOT FOUND: ' + name + ' <- ' + tagSel + ' ' + textRe); return ok; }),
     clickText: async (pg, t, sel = 'button, a, summary, [role="tab"], [role="button"], label') => { const el = pg.locator(sel).filter({ hasText: new RegExp('^\\s*' + t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '\\s*$') }).first(); if (await el.count()) await el.click({ timeout: 8000 }).catch(e => console.log('  click "' + t + '": ' + e.message.split('\n')[0])); else console.log('  NOT FOUND to click: "' + t + '"'); await pg.waitForTimeout(700); },
     wait: ms => page.waitForTimeout(ms),
+    /** the local webapp's address, for a recipe that moves to another page itself */
+    base: BASE,
   };
   let classes = existsSync(join(out, recipe.name + '.classes.json')) && only ? JSON.parse(readFileSync(join(out, recipe.name + '.classes.json'), 'utf8')) : [];
   for (const f of recipe.frames) {
     if (only && !only.includes(f.id)) continue;
     if (f.viewport) await page.setViewportSize(f.viewport); else await page.setViewportSize({ width: W, height: H });
-    if (!f.stay) { await page.goto(BASE + f.path, { waitUntil: 'networkidle', timeout: 180000 }).catch(e => console.log('  goto: ' + e.message.split('\n')[0])); await page.waitForTimeout(1200); }
+    /* a path may be a function: an address that holds an id is read from the product at run time, never written down */
+    if (!f.stay) { const path = typeof f.path === 'function' ? await f.path(page, h) : f.path; await page.goto(BASE + path, { waitUntil: 'networkidle', timeout: 180000 }).catch(e => console.log('  goto: ' + e.message.split('\n')[0])); await page.waitForTimeout(1200); }
     await page.evaluate(() => window.scrollTo(0, 0));
     if (f.prepare) await f.prepare(page, h);
     await page.waitForTimeout(400);

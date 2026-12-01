@@ -19,7 +19,7 @@
 //         NO Publish control (quiz-console.tsx line 196-232). The date is formatSyncedAt: `${day} ${Mon} ${hh}:${mm}`.
 //  SAVED  the banner with an address saved says copy.embed.savedBanner (lib/copy.ts 5379), not the Unrestricted one the
 //         development database (no addresses) would print.
-import { DOMAIN, brandWords, applyTheme, grabScreen, plantScreen } from '../brand.mjs';
+import { DOMAIN, brandWords, applyTheme, grabScreen, plantScreen, withTestRun } from '../brand.mjs';
 
 const DEV_ID = /[0-9a-f]{32}/g;               // whatever the development brand's embed key is
 const FILM_ID = '3f9a1c7e2b8d4e60a5c1f7b9d2e8a4c6';
@@ -64,7 +64,7 @@ async function quizPage(page, h, state, saidWords = {}) {
   await h.wait(2500);
   await h.words(page, { ...brandWords, ...saidWords });
   const r = await row(page, state); if (r !== 'ok') console.log('  ROW: ' + r);
-  console.log('  planted: ' + await plantScreen(page, screen));
+  console.log('  planted: ' + await plantScreen(page, withTestRun(screen)));
   await markRest(page); await h.wait(500);
 }
 

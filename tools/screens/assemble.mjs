@@ -47,7 +47,9 @@ for (let p = shots.length - 2; p >= 0; p--) for (const id of spec.frames) if (sh
 /* ---- the rules */
 const css = [];
 css.push('/* film:' + spec.demo + ':start', '   ' + spec.note.trim().split('\n').join('\n   '), '   Written by the screens rig from the product run locally: the frames are what its pages showed, drawn by', '   measurement, and every number below is their geometry. Change the recipe or the film, not these rules. */');
-for (const [decl, name] of classes) css.push('.fz .' + name + '{' + decl + '}');
+/* only the classes the film's own frames use: a recipe's throwaway frames (an editor visited to grab a screen) make classes too */
+const usedClasses = new Set(); for (const id of spec.frames) for (const m of (frames[id].html + frames[id].fixed).matchAll(/class="([^"]*)"/g)) for (const c of m[1].split(/\s+/)) usedClasses.add(c);
+for (const [decl, name] of classes) if (usedClasses.has(name)) css.push('.fz .' + name + '{' + decl + '}');
 css.push(S + ' .fz-f{left:0;top:0;width:' + W + 'px;height:' + H + 'px;opacity:0;visibility:hidden;transition:opacity .35s ease,visibility 0s linear .35s}');
 css.push(S + ' .fz-f' + spec.beats[0].frame + '{opacity:1;visibility:visible;transition:opacity .35s ease,visibility 0s}');
 for (const id of spec.frames) css.push(S + ' .fz-f' + id + ' > .fz-page{width:' + W + 'px;height:' + n2(frames[id].h) + 'px;transform:translateY(calc(var(--sy-' + id + ',0px) * -1));transition:transform 1.2s cubic-bezier(.65,0,.25,1)}');
@@ -78,7 +80,7 @@ let html = '<div class="kx fz" aria-hidden="true"><div class="kx-cam">';
 for (const id of spec.frames) html += '<div class="fz-f fz-f' + id + '"><div class="fz-page">' + frames[id].html + '</div><div class="fz-fix">' + frames[id].fixed + '</div></div>';
 html += '</div></div>';
 
-console.log('film ' + spec.demo + ': ' + spec.frames.length + ' frames, ' + spec.beats.length + ' beats, markup ' + Math.round(html.length / 1024) + ' KB, rules ' + Math.round(css.join('\n').length / 1024) + ' KB (' + classes.length + ' classes)');
+console.log('film ' + spec.demo + ': ' + spec.frames.length + ' frames, ' + spec.beats.length + ' beats, markup ' + Math.round(html.length / 1024) + ' KB, rules ' + Math.round(css.join('\n').length / 1024) + ' KB (' + classes.filter(c => usedClasses.has(c[1])).length + ' classes)');
 console.log('films.js  ' + spec.demo + ': { ms: [' + spec.beats.map(b => b.ms).join(', ') + '], n: ' + spec.beats.length + ', rest: ' + (spec.rest || 1) + ' }');
 shots.forEach((s, p) => console.log('  beat ' + String(p).padStart(2) + '  frame ' + spec.beats[p].frame + '  ' + vars(s)));
 for (const id of spec.frames) for (const l of frames[id].log) console.log('  note (' + id + '): ' + l);

@@ -61,10 +61,39 @@ export async function applyTheme(page, h, say = console.log) {
  * draft, so its screen stands in: grab it in the editor (after applyTheme), plant it in the preview frame.
  */
 export const grabScreen = page => page.evaluate(() => { const r = document.querySelector('section div.bg-quiz-bg.font-quiz'); return r ? r.outerHTML : null; });
-export const plantScreen = (page, html, bg = THEME.Background) => page.evaluate(([html, bg]) => {
+export const plantScreen = (page, html, bg = THEME.Background) => page.evaluate(async ([html, bg]) => {
   const f = document.querySelector('iframe'), d = f && f.contentDocument; if (!d) return 'no preview frame';
   const old = d.querySelector('div.bg-quiz-bg.font-quiz'); if (!old) return 'no quiz root in the preview';
   const t = d.createElement('template'); t.innerHTML = html; old.replaceWith(t.content.firstElementChild);
   const st = d.querySelector('body style'); if (st) st.textContent = 'html{background-color:' + bg + ';height:100%;}:root body{background-color:' + bg + ';height:100%;}';
+  /* the brand's heading face is fetched when the planted screen first asks for it: measure only once it has arrived,
+     or the heading is measured in the fallback it was drawn in for a moment */
+  const faces = new Set([...d.querySelectorAll('h1, h2, p, button')].map(e => d.defaultView.getComputedStyle(e).font));
+  await Promise.all([...faces].map(font => d.fonts.load(font).catch(() => null)));
+  await d.fonts.ready; await new Promise(r => setTimeout(r, 300));
   return 'ok';
 }, [html, bg]);
+/**
+ * The live preview is a test run: the quiz runtime puts a strip first in the quiz root, in the brand's own colours
+ * (apps/webapp/app/quiz/[embedKey]/quiz-runtime.tsx, the isTestRun block, with its classes; the wording is
+ * QUIZ_TEST_RUN_BANNER in lib/quiz/unavailable-copy.ts). A planted screen carries it too.
+ */
+export const TEST_RUN = '<div role="status" class="sticky top-0 z-10 w-full bg-quiz-text px-4 py-2 text-center text-xs font-medium text-quiz-bg">Test run. Nothing here counts towards your results or analytics.</div>';
+export const withTestRun = html => html.replace(/^(<div[^>]*>)/, '$1' + TEST_RUN);
+/**
+ * The Quiz page's status row as a brand that has not published yet sees it. The development brand has published, so
+ * its row says "Changes not live yet"; the films are about a brand setting up. Composed from the row's own parts:
+ * quiz-console.tsx describeState() returns { label: copy.barNeverPublished, tone: "neutral", hint:
+ * copy.barNeverPublishedHint } for the never-published state and the button reads copy.publish.buttonFirst
+ * (lib/copy.ts: "Not live yet", "Publish when you're ready and your quiz goes live.", "Publish quiz"); the neutral
+ * dot is bg-app-muted (components/ui/status.tsx); the improved-wording line only renders once changes wait.
+ */
+export const quizNotLiveYet = page => page.evaluate(() => {
+  const sec = document.querySelector('main section'); if (!sec || !/Changes not live yet|Not live yet/.test(sec.textContent)) return 'no status row';
+  const dot = sec.querySelector('span.rounded-full'), label = dot.nextElementSibling, hint = sec.querySelector('p.text-app-body.text-app-muted:not([data-testid])');
+  sec.querySelector('[data-testid="improved-wording-notice"]')?.remove();
+  dot.className = dot.className.replace(/bg-(attn|ok|app-muted)/, 'bg-app-muted');
+  label.textContent = 'Not live yet'; hint.textContent = "Publish when you're ready and your quiz goes live.";
+  const pub = [...sec.querySelectorAll('button')].find(b => /^Publish/.test(b.textContent.trim())); if (pub) pub.textContent = 'Publish quiz';
+  return 'ok';
+});

@@ -1,0 +1,31 @@
+// node tools/screens/screen.mjs <screen .mjs> <frames dir> <site dir> : puts ONE drawn state into a page as a still screen
+// (the home tour's), where assemble.mjs puts several into a film. The markup replaces the element the spec names
+// (spec.within: a string that opens its parent; the first <div after it is the screen), and its rules go into the
+// spec's stylesheet between /* screen:NAME:start */ and /* screen:NAME:end */.
+//   spec = { name, recipe, frame, page, within, sheet, note, css }
+import { readFileSync, writeFileSync } from 'node:fs';
+import { join, resolve } from 'node:path';
+import { pathToFileURL } from 'node:url';
+const argv = process.argv.slice(2);
+const spec = (await import(pathToFileURL(resolve(argv[0])).href + '?t=' + Date.now())).default;
+const dir = resolve(argv[1]), site = resolve(argv[2]);
+const f = JSON.parse(readFileSync(join(dir, spec.recipe + '-' + spec.frame + '.json'), 'utf8'));
+const classes = JSON.parse(readFileSync(join(dir, spec.recipe + '.classes.json'), 'utf8'));
+const used = new Set(); for (const m of (f.html + f.fixed).matchAll(/class="([^"]*)"/g)) for (const c of m[1].split(/\s+/)) used.add(c);
+const css = ['/* screen:' + spec.name + ':start', '   ' + spec.note.trim().split('\n').join('\n   '), '   Written by the screens rig (tools/screens) from the product run locally: change the recipe, not these rules. */'];
+for (const [decl, name] of classes) if (used.has(name)) css.push('.fz .' + name + '{' + decl + '}');
+if (spec.css) css.push(spec.css.trim());
+css.push('/* screen:' + spec.name + ':end */');
+const html = '<div class="bx fz" data-screen="' + spec.name + '" aria-hidden="true"><div class="fz-page" style="width:' + f.w + 'px;height:' + f.h + 'px">' + f.html + '</div><div class="fz-fix">' + f.fixed + '</div></div>';
+const page = join(site, spec.page); let doc = readFileSync(page, 'utf8');
+const a0 = doc.indexOf(spec.within); if (a0 < 0) throw new Error(spec.page + ': no ' + spec.within);
+const a = doc.indexOf('<div', a0 + spec.within.length); const re = /<div\b|<\/div>/g; re.lastIndex = a; let depth = 0, m;
+while ((m = re.exec(doc))) { depth += m[0] === '</div>' ? -1 : 1; if (depth === 0) break; }
+if (!m) throw new Error(spec.page + ': the screen does not close');
+doc = doc.slice(0, a) + html + doc.slice(m.index + 6); writeFileSync(page, doc);
+const sheet = join(site, spec.sheet); let s = readFileSync(sheet, 'utf8');
+const s0 = s.indexOf('/* screen:' + spec.name + ':start'), e0 = s.indexOf('/* screen:' + spec.name + ':end */');
+if (s0 < 0 || e0 < 0) throw new Error(spec.sheet + ': no /* screen:' + spec.name + ':start */ ... :end */ markers');
+s = s.slice(0, s0) + css.join('\n') + s.slice(e0 + ('/* screen:' + spec.name + ':end */').length); writeFileSync(sheet, s);
+console.log('screen ' + spec.name + ': markup ' + Math.round(html.length / 1024) + ' KB, ' + [...used].filter(c => classes.some(k => k[1] === c)).length + ' classes; written: ' + spec.page + ', ' + spec.sheet);
+for (const l of f.log) console.log('  note: ' + l);

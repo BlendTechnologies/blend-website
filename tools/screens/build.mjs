@@ -2,8 +2,8 @@
 /**
  * Draw the product screens again from the product.
  *
- *   node tools/screens/build.mjs                 every film that has a recipe
- *   node tools/screens/build.mjs catalogue match  these films
+ *   node tools/screens/build.mjs                 every film that has a recipe, and the tour's captured screen
+ *   node tools/screens/build.mjs catalogue match  these films (catalogue, match, design, recommend, launch; results is the tour's screen)
  *     --signin        sign in again as the webapp's seeded test account (the session is kept beside the frames)
  *     --frames <dir>  where the frames and the comparison pictures go (default: a folder in the system's temp)
  *     --dry           capture and compare, assemble nothing
@@ -33,7 +33,7 @@ const frames = after('--frames') || join(tmpdir(), 'blend-screens');
 const dry = argv.includes('--dry'), signin = argv.includes('--signin');
 const all = readdirSync(join(HERE, 'films')).filter(f => f.endsWith('.recipe.mjs')).map(f => f.replace('.recipe.mjs', ''));
 const want = argv.filter((a, i) => !a.startsWith('--') && argv[i - 1] !== '--frames');
-const films = want.length ? want : all.filter(n => existsSync(join(HERE, 'films', n + '.film.mjs')));
+const films = want.length ? want : all.filter(n => existsSync(join(HERE, 'films', n + '.film.mjs')) || existsSync(join(HERE, 'films', n + '.screen.mjs')));
 mkdirSync(frames, { recursive: true });
 let failed = 0, first = true;
 for (const name of films) {
@@ -43,6 +43,14 @@ for (const name of films) {
   const cap = spawnSync(process.execPath, [join(HERE, 'capture.mjs'), recipe, frames, ...(signin && first ? ['--signin'] : [])], { stdio: 'inherit' });
   first = false;
   if (cap.status !== 0) { console.log(name + ': capture failed; nothing assembled'); failed++; continue; }
+  const screen = join(HERE, 'films', name + '.screen.mjs');
+  if (existsSync(screen)) {
+    /* a still screen (the home tour's): one state, placed in its page */
+    if (dry) { console.log(name + ': captured; not placed (--dry)'); continue; }
+    console.log('==== ' + name + ': the screen, placed');
+    if (spawnSync(process.execPath, [join(HERE, 'screen.mjs'), screen, frames, SITE], { stdio: 'inherit' }).status !== 0) failed++;
+    continue;
+  }
   if (!existsSync(film)) { console.log(name + ': frames only (no films/' + name + '.film.mjs)'); continue; }
   console.log('==== ' + name + ': the film, assembled');
   const asm = spawnSync(process.execPath, [join(HERE, 'assemble.mjs'), film, frames, SITE, ...(dry ? ['--dry'] : [])], { stdio: 'inherit' });

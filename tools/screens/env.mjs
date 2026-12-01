@@ -17,8 +17,13 @@ export const ENV_FILE = WORKSPACE ? join(WORKSPACE, 'apps/webapp/.env.local') : 
 export const SERVE = WORKSPACE ? join(WORKSPACE, 'tools/visual-diff/serve.mjs') : null;
 /** The invented brand's pictures, which the rig answers picture addresses from. */
 export const PICS = join(SITE, 'images', 'alder');
-/** The development database's project ref. The rig refuses any other. */
-export const DEV_REF = 'cdmhgfwywtybhojaeaps';
+/** The development database's project ref, from the workspace's own mapping (the only one it keeps:
+ *  apps/webapp/scripts/lib/environments.mjs). The rig refuses any other database, and no ref is written here. */
+export async function developmentRef() {
+  if (!WORKSPACE) return null;
+  const m = await import(pathToFileURL(join(WORKSPACE, 'apps/webapp/scripts/lib/environments.mjs')).href);
+  return m.ENVIRONMENTS.development;
+}
 
 export async function playwright() {
   const where = [process.env.BLEND_PLAYWRIGHT, WORKSPACE && join(WORKSPACE, 'tools/visual-diff/node_modules/playwright/index.mjs')].filter(Boolean);
