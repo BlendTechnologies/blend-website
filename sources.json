@@ -3,6 +3,7 @@
   "_kinds": {
     "ui": {
       "generated": "the markup is written by a tool from an export",
+      "captured": "the markup is drawn by tools/screens from the webapp run locally, by measurement; a recipe says which states of the product, a film file says the beats",
       "drawn": "the markup was rebuilt by hand from screenshots of the product",
       "none": "prose or data only"
     },
@@ -524,9 +525,9 @@
     {
       "id": "film-match-tags",
       "page": "how-it-works.html",
-      "what": "In the match film: the engine reference each invented product is matched to, and every goal and 'Not suitable for' tag the matched cards show. A combined product's tags are all of its ingredients' together.",
+      "what": "In the Match film: every reference a product is matched to is one of the product's own master references (the options of the product form's match field), and the six cards in view are the real matched cards of those references in the development catalogue, renamed, so every goal, sub-goal and 'Not suitable for' tag they show is the engine's. Products made of more than one ingredient appear in the window's list only: a combined product's tags are all of its ingredients' together, and none are typed in.",
       "ui": "none",
-      "data": "copied",
+      "data": "generated",
       "anchors": [
         {
           "page": "how-it-works.html",
@@ -540,18 +541,18 @@
       "sources": [
         "algorithms/personalization/data/product_taxonomy.json"
       ],
-      "refresh": "By hand from product_taxonomy.json. Never type a restriction in.",
+      "refresh": "node tools/screens/build.mjs match. Never type a goal or a restriction in; never show a combined product's card with one ingredient's tags.",
       "checked_by": "nothing yet",
       "last_refreshed": {
-        "date": "2026-10-22",
-        "workspace_commit": null,
-        "note": null
+        "date": "2026-12-01",
+        "workspace_commit": "46b0c9b579fc5f929f0f2a78e6674fc6cbd9f583",
+        "note": "Taken from the product at capture: master references from the match field's options, tags from the real matched cards."
       }
     },
     {
       "id": "film-design-goals",
       "page": "how-it-works.html",
-      "what": "In the design film's quiz setup panel: 41 goals, 41 of 41 active, 34 available and 7 unavailable, and the number of demo products behind each goal.",
+      "what": "In the Design film's Quiz setup window: 40 goals, 40 of 40 active, 24 available and 16 unavailable, and the number of products behind each goal.",
       "ui": "none",
       "data": "copied",
       "anchors": [
@@ -569,17 +570,17 @@
           "kind": "export",
           "from": "science-facts",
           "path": "verticals.health.counts.goals.value",
-          "expect": 41,
-          "site": "Active goals 41, 41 of 41 active"
+          "expect": 40,
+          "site": "Active goals 40, 40 of 40 active"
         }
       ],
-      "unmeasured": "The 34 available, 7 unavailable and the products per goal come from the demo brand's catalogue in the webapp, which is live state. Nothing on disk to compare them with.",
-      "refresh": "By hand from the demo brand's quiz setup panel.",
+      "unmeasured": "The 24 available, 16 unavailable and the products per goal are the development brand's catalogue as the product showed them when the film was captured. The development database still counts 41 goals; the capture shows the product's 40 and leaves the retired one out.",
+      "refresh": "node tools/screens/build.mjs design.",
       "checked_by": "the goal count above, by --report; the rest by nothing",
       "last_refreshed": {
-        "date": "2026-10-22",
-        "workspace_commit": null,
-        "note": null
+        "date": "2026-12-01",
+        "workspace_commit": "46b0c9b579fc5f929f0f2a78e6674fc6cbd9f583",
+        "note": "Captured with the Design film; 40 goals, as the product has today."
       }
     },
     {
@@ -627,23 +628,23 @@
         "apps/webapp/lib/copy.ts"
       ],
       "refresh": "Run the webapp locally from main against the development database, signed in as the seeded test account with every write refused, put the invented theme into an unsaved draft, and measure: boxes, sizes, colours, icons and thumbnails come from the browser, never by eye. The rules are in product-screens.css under ‘01, redrawn’.",
-      "checked_by": "node tools/check-screens.mjs holds copies to the homepage; the labels are held to the product by the webapp-words piece; nothing holds the layout to the product between redraws",
+      "checked_by": "the labels and the question are held to the product by the webapp-words piece; nothing holds the layout to the product between measurements",
       "last_refreshed": {
-        "date": "2026-11-30",
-        "workspace_commit": "ec5c0b9d63313fde1d625bb0671ac8ccd9cd4dcc",
-        "note": "Redrawn from the product run locally from main, with an invented brand; first drawn in website #134 (2026-10-21)."
+        "date": "2026-12-01",
+        "workspace_commit": "46b0c9b579fc5f929f0f2a78e6674fc6cbd9f583",
+        "note": "The goals question's sub-text set to the seed's wording of today; the editor measured again and otherwise unchanged since 2026-11-30."
       }
     },
     {
       "id": "tour-results-builder",
       "page": "index.html",
-      "what": "Tour screen 02, the results builder (.bx.rx): the report editor with the plan drawn in it.",
-      "ui": "drawn",
+      "what": "Tour screen 02, the results builder: one state of today's editor (Results, Wellness plan, the Text tab), captured from the product for the invented brand, with the Recommend film's three products. The tour's script scrolls the report inside its frame and grows its five cards out of parts of the capture named with data-fz.",
+      "ui": "captured",
       "data": "invented",
       "anchors": [
         {
           "page": "index.html",
-          "contains": "<div class=\"bx rx\" aria-hidden=\"true\">"
+          "contains": "<div class=\"bx fz\" data-screen=\"results\" aria-hidden=\"true\">"
         }
       ],
       "sources": [
@@ -654,18 +655,18 @@
         "apps/webapp/components/report",
         "apps/webapp/lib/report"
       ],
-      "refresh": "Redraw from fresh screenshots; product-screens.css under 02.",
-      "checked_by": "as tour-quiz-builder",
+      "refresh": "node tools/screens/build.mjs results, with the webapp running locally from the workspace (development database, its seeded test account, every write refused). Read every frame's difference figure and every beat (tools/screens/filmcap.mjs) before showing it. Its rules are in product-screens.css between the screen:results markers.",
+      "checked_by": "tools/screens/capture.mjs compares each frame with the product's own picture when it is drawn (0.03% to 0.6% of pixels, the development server's indicator); nothing holds it to the product between runs; the tour's script names five parts of it (index.html, FROM and AT), and a part the capture no longer has leaves its card where it stands",
       "last_refreshed": {
-        "date": "2026-10-21",
-        "workspace_commit": null,
-        "note": "website #134."
+        "date": "2026-12-01",
+        "workspace_commit": "46b0c9b579fc5f929f0f2a78e6674fc6cbd9f583",
+        "note": "Captured from the product run locally from main, for the invented brand; first drawn by hand in website #134 (2026-10-21)."
       }
     },
     {
       "id": "tour-analytics",
       "page": "index.html",
-      "what": "Tour screen 03, Analytics (.ax): the whole page, scrolled to the part each card is about. Its numbers are invented and add up: 1,284 starts, 912 completions, 486 clicks, 231 carts, four products a plan, 27 euros a product. Purchased stays 'Coming soon' because purchase tracking is.",
+      "what": "Tour screen 03, Analytics (.ax): the whole page, drawn by hand, scrolled to the part each card is about. Its numbers are invented and add up: 1,284 starts, 912 completions (71.0%), 486 who clicked (53.3% of those who completed), 231 who added to cart (25.3%), four products a plan, 27 euros a product. No Purchased row or tile: the product dropped them on 2026-11-29.",
       "ui": "drawn",
       "data": "invented",
       "anchors": [
@@ -688,12 +689,12 @@
         "apps/webapp/components/dashboard/locked-insight-group.tsx",
         "apps/webapp/components/dashboard/custom-range-control.tsx"
       ],
-      "refresh": "Redraw from fresh screenshots; product-screens.css under 03. Never fill in a figure the product cannot produce.",
+      "refresh": "By hand in index.html; product-screens.css under 03. Compare with the product run locally over a period that has data (the development seed has some between May and September 2026). Never fill in a figure the product cannot produce.",
       "checked_by": "as tour-quiz-builder",
       "last_refreshed": {
-        "date": "2026-10-21",
-        "workspace_commit": null,
-        "note": "website #134."
+        "date": "2026-12-01",
+        "workspace_commit": "46b0c9b579fc5f929f0f2a78e6674fc6cbd9f583",
+        "note": "Patched by hand to the product: Purchased gone, clicks and carts as a share of people who completed, sentence-case labels, the compare box unticked. Not redrawn."
       }
     },
     {
@@ -713,19 +714,19 @@
         "apps/webapp/components/dashboard/erase-data-subject-panel.tsx",
         "apps/webapp/lib/copy.ts"
       ],
-      "refresh": "Redraw from fresh screenshots; product-screens.css under 04.",
+      "refresh": "By hand in index.html; product-screens.css under 04. Compare its words with the Contacts page of the product run locally.",
       "checked_by": "as tour-quiz-builder",
       "last_refreshed": {
-        "date": "2026-10-21",
-        "workspace_commit": null,
-        "note": "website #134."
+        "date": "2026-12-01",
+        "workspace_commit": "46b0c9b579fc5f929f0f2a78e6674fc6cbd9f583",
+        "note": "Compared with the Contacts page of the product run locally: word for word the same. Nothing changed."
       }
     },
     {
       "id": "film-catalogue",
       "page": "how-it-works.html",
-      "what": "Step 01's film, the Catalogue (.kx): a camera over the dashboard as a store connects, 51 invented products arrive with pound prices and descriptions that make no health claims, and the engine syncs.",
-      "ui": "drawn",
+      "what": "Step 01's film, the Catalogue: four states of today's Catalogue, Add product and Import products pages, captured from the product for the invented brand Alder & Vale. The store connects by its address (alderandvale.example), 51 products arrive, six in view with invented names, pound prices, pictures (images/alder/) and descriptions that make no health claim; one is added by hand and matched; a CSV is chosen. The connected, imported and empty states are composed from the page's own parts and source; the confirmations are the product's own, reached by address.",
+      "ui": "captured",
       "data": "invented",
       "anchors": [
         {
@@ -741,19 +742,19 @@
         "apps/webapp/components/dashboard/product-tag-pills.tsx",
         "apps/webapp/lib/copy.ts"
       ],
-      "refresh": "Redraw from fresh screenshots; films.css and films.js carry its beats.",
-      "checked_by": "nothing holds the film to the product",
+      "refresh": "node tools/screens/build.mjs catalogue, with the webapp running locally from the workspace (development database, its seeded test account, every write refused). Read every frame's difference figure and every beat (tools/screens/filmcap.mjs) before showing it.",
+      "checked_by": "tools/screens/capture.mjs compares each frame with the product's own picture when it is drawn (0.03% to 0.6% of pixels, the development server's indicator); nothing holds it to the product between runs",
       "last_refreshed": {
-        "date": "2026-10-22",
-        "workspace_commit": null,
-        "note": null
+        "date": "2026-12-01",
+        "workspace_commit": "46b0c9b579fc5f929f0f2a78e6674fc6cbd9f583",
+        "note": "Captured from the product run locally from main, for the invented brand; first drawn by hand in website #141 (2026-10-22)."
       }
     },
     {
       "id": "film-match",
       "page": "how-it-works.html",
-      "what": "Step 02's film, Match (.mx): Blend AI's scan, its list of matches and a combined product's edit page. The tags it shows are film-match-tags.",
-      "ui": "drawn",
+      "what": "Step 02's film, Match: Blend AI matching the catalogue, eight states captured from the product. The page, the band, the window's shell and first state, the matched cards, a compound's Edit page and the synced confirmation are the product's own; the scan, the list of matches and the applied summary are composed from match-assistant.tsx, because each needs a server action.",
+      "ui": "captured",
       "data": "invented",
       "anchors": [
         {
@@ -766,21 +767,23 @@
         "apps/webapp/app/dashboard/catalogue/assistant-actions.ts",
         "apps/webapp/components/dashboard/catalogue/match-assistant.tsx",
         "apps/webapp/components/dashboard/goal-tag-picker.tsx",
-        "apps/webapp/lib/copy.ts"
+        "apps/webapp/lib/copy.ts",
+        "apps/webapp/components/ai-generating.tsx",
+        "apps/webapp/lib/catalogue"
       ],
-      "refresh": "Redraw from fresh screenshots; films.css and films.js.",
-      "checked_by": "nothing holds the film to the product",
+      "refresh": "node tools/screens/build.mjs match, with the webapp running locally from the workspace (development database, its seeded test account, every write refused). Read every frame's difference figure and every beat (tools/screens/filmcap.mjs) before showing it.",
+      "checked_by": "tools/screens/capture.mjs compares each frame with the product's own picture when it is drawn (0.03% to 0.6% of pixels, the development server's indicator); nothing holds it to the product between runs",
       "last_refreshed": {
-        "date": "2026-10-22",
-        "workspace_commit": null,
-        "note": null
+        "date": "2026-12-01",
+        "workspace_commit": "46b0c9b579fc5f929f0f2a78e6674fc6cbd9f583",
+        "note": "Captured from the product run locally from main, for the invented brand; first drawn by hand on 2026-10-22."
       }
     },
     {
       "id": "film-design",
       "page": "how-it-works.html",
-      "what": "Step 03's film, Design (.qx): the quiz page and its editor, every panel, and one quiz screen drawn from the brand's variables.",
-      "ui": "drawn",
+      "what": "Step 03's film, Design: the Quiz page, the editor's five design panels, a screen's content and Quiz setup, eleven states captured from the product. Every change is a real edit in the editor's unsaved draft: the quiz starts in the look a brand is given and becomes Alder & Vale's. The Quiz page is the never-published one (composed from quiz-console.tsx) and its live preview is the editor's own canvas, planted, because the preview records a test run.",
+      "ui": "captured",
       "data": "invented",
       "anchors": [
         {
@@ -792,21 +795,23 @@
         "apps/webapp/app/dashboard/quiz-builder/editor",
         "apps/webapp/components/theme",
         "apps/webapp/components/dashboard/quiz-preview-frame.tsx",
-        "apps/webapp/lib/copy.ts"
+        "apps/webapp/lib/copy.ts",
+        "apps/webapp/app/quiz",
+        "apps/webapp/lib/quiz"
       ],
-      "refresh": "Redraw from fresh screenshots; films.css and films.js.",
-      "checked_by": "nothing holds the film to the product",
+      "refresh": "node tools/screens/build.mjs design, with the webapp running locally from the workspace (development database, its seeded test account, every write refused). Read every frame's difference figure and every beat (tools/screens/filmcap.mjs) before showing it.",
+      "checked_by": "tools/screens/capture.mjs compares each frame with the product's own picture when it is drawn (0.03% to 0.6% of pixels, the development server's indicator); nothing holds it to the product between runs",
       "last_refreshed": {
-        "date": "2026-10-22",
-        "workspace_commit": null,
-        "note": null
+        "date": "2026-12-01",
+        "workspace_commit": "46b0c9b579fc5f929f0f2a78e6674fc6cbd9f583",
+        "note": "Captured from the product run locally from main, for the invented brand; first drawn by hand on 2026-10-22."
       }
     },
     {
       "id": "film-recommend",
       "page": "how-it-works.html",
-      "what": "Step 04's film, Recommend (.wx): the results editor's wellness plan, drawn with the report's own rules, and its style and text panels. Its report is invented: a 34 year old, a score of 72, three products with canister photographs and the authorised wording for each nutrient.",
-      "ui": "drawn",
+      "what": "Step 04's film, Recommend: the results editor's Wellness plan, five states captured from the product, each a real click in the unsaved draft. The plan is the product's sample customer as the engine computed it (products, tiers, pills, reasons, macros, breakdown, notices); the brand's part is invented: Alder & Vale's theme and logo, and each product's name, description and picture. Three products, by the founder's rule for this film. No price, because the product shows none.",
+      "ui": "captured",
       "data": "invented",
       "anchors": [
         {
@@ -822,19 +827,19 @@
         "apps/webapp/lib/report",
         "apps/webapp/lib/copy.ts"
       ],
-      "refresh": "Redraw from fresh screenshots; films.css and films.js.",
-      "checked_by": "nothing holds the film to the product",
+      "refresh": "node tools/screens/build.mjs recommend, with the webapp running locally from the workspace (development database, its seeded test account, every write refused). Read every frame's difference figure and every beat (tools/screens/filmcap.mjs) before showing it.",
+      "checked_by": "tools/screens/capture.mjs compares each frame with the product's own picture when it is drawn (0.03% to 0.6% of pixels, the development server's indicator); nothing holds it to the product between runs",
       "last_refreshed": {
-        "date": "2026-10-22",
-        "workspace_commit": null,
-        "note": null
+        "date": "2026-12-01",
+        "workspace_commit": "46b0c9b579fc5f929f0f2a78e6674fc6cbd9f583",
+        "note": "Captured from the product run locally from main, for the invented brand; first drawn by hand on 2026-10-22."
       }
     },
     {
       "id": "film-launch",
       "page": "how-it-works.html",
-      "what": "Step 05's film, Launch (.lx): the quiz page as Design leaves it, the embed panel and Publish. The embed code and link carry an invented quiz id and the address yourbrand.com.",
-      "ui": "drawn",
+      "what": "Step 05's film, Launch: the Quiz page, its Embed panel and Publish, six states captured from the product. The panel's choices are real clicks; the saved and published pages are reached by their addresses; the never-published and live rows are composed from quiz-console.tsx. The embed code and the direct link carry an invented quiz id and the address typed is yourbrand.com.",
+      "ui": "captured",
       "data": "invented",
       "anchors": [
         {
@@ -848,20 +853,21 @@
         "apps/webapp/components/dashboard/embed-mode-thumbnail.tsx",
         "apps/webapp/components/dashboard/publish-agreement-modal.tsx",
         "apps/webapp/components/dashboard/quiz-console.tsx",
-        "apps/webapp/lib/copy.ts"
+        "apps/webapp/lib/copy.ts",
+        "apps/webapp/components/ui/copy-button.tsx"
       ],
-      "refresh": "Redraw from fresh screenshots; films.css and films.js.",
-      "checked_by": "nothing holds the film to the product",
+      "refresh": "node tools/screens/build.mjs launch, with the webapp running locally from the workspace (development database, its seeded test account, every write refused). Read every frame's difference figure and every beat (tools/screens/filmcap.mjs) before showing it.",
+      "checked_by": "tools/screens/capture.mjs compares each frame with the product's own picture when it is drawn (0.03% to 0.6% of pixels, the development server's indicator); nothing holds it to the product between runs",
       "last_refreshed": {
-        "date": "2026-10-22",
-        "workspace_commit": null,
-        "note": null
+        "date": "2026-12-01",
+        "workspace_commit": "46b0c9b579fc5f929f0f2a78e6674fc6cbd9f583",
+        "note": "Captured from the product run locally from main, for the invented brand; first drawn by hand on 2026-10-22."
       }
     },
     {
       "id": "film-analytics",
       "page": "how-it-works.html",
-      "what": "Step 06's film, Analyse (.ax.vx): the homepage's Analytics set in the dashboard, with the states its film needs. The same invented figures as tour-analytics; the question and its answers are the demo quiz's own.",
+      "what": "Step 06's film, Analyse (.ax.vx): the homepage's Analytics set in the dashboard, drawn by hand, with the states its film needs. The same invented figures as tour-analytics; the question and its answers are the demo quiz's own. The one film that is not captured: a capture would put the development seed's figures in place of ones that add up.",
       "ui": "drawn",
       "data": "invented",
       "anchors": [
@@ -884,9 +890,9 @@
       "refresh": "Regenerate from the homepage's Analytics markup, then the film's states; films.css and films.js.",
       "checked_by": "nothing holds the film to the product",
       "last_refreshed": {
-        "date": "2026-10-22",
-        "workspace_commit": null,
-        "note": null
+        "date": "2026-12-01",
+        "workspace_commit": "46b0c9b579fc5f929f0f2a78e6674fc6cbd9f583",
+        "note": "Patched by hand to the product: Purchased gone, clicks and carts as a share of people who completed, sentence-case labels, the invented brand's name in the bar. Not redrawn."
       }
     },
     {
@@ -1073,6 +1079,31 @@
         "date": null,
         "workspace_commit": null,
         "note": "Live."
+      }
+    },
+    {
+      "id": "invented-brand",
+      "page": "how-it-works.html",
+      "what": "The brand every captured screen and the tour's quiz builder show: Alder & Vale, its theme (twelve colours, a Playfair Display heading, a leaf logo), its address alderandvale.example, and its range of invented products with their pictures (images/alder/*.svg). Names and descriptions make no health claim; prices are in pounds.",
+      "ui": "drawn",
+      "data": "invented",
+      "anchors": [
+        {
+          "page": "how-it-works.html",
+          "contains": "images/alder/"
+        },
+        {
+          "page": "index.html",
+          "contains": "Alder &amp; Vale"
+        }
+      ],
+      "sources": [],
+      "refresh": "tools/screens/brand.mjs holds the brand and its range; node tools/screens/packshots.mjs images/alder draws the pictures. Then rebuild the films.",
+      "checked_by": "nothing; tools/check-prices.mjs holds every dollar price on the site, and these are in pounds",
+      "last_refreshed": {
+        "date": "2026-12-01",
+        "workspace_commit": null,
+        "note": "Invented on 2026-11-30 and 2026-12-01 at the founder's word: \"with fake products, pictures, and different name\", \"other colours\"."
       }
     }
   ],

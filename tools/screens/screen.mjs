@@ -16,8 +16,18 @@ const css = ['/* screen:' + spec.name + ':start', '   ' + spec.note.trim().split
 for (const [decl, name] of classes) if (used.has(name)) css.push('.fz .' + name + '{' + decl + '}');
 if (spec.css) css.push(spec.css.trim());
 css.push('/* screen:' + spec.name + ':end */');
-const html = '<div class="bx fz" data-screen="' + spec.name + '" aria-hidden="true"><div class="fz-page" style="width:' + f.w + 'px;height:' + f.h + 'px">' + f.html + '</div><div class="fz-fix">' + f.fixed + '</div></div>';
+let html = '<div class="bx fz" data-screen="' + spec.name + '" aria-hidden="true"><div class="fz-page" style="width:' + f.w + 'px;height:' + f.h + 'px">' + f.html + '</div><div class="fz-fix">' + f.fixed + '</div></div>';
+/* The dashboard's bar carries Blend's wordmark, and the site holds that to one drawing on every page
+   (tools/check-wordmark.mjs). A captured copy is the same letterforms written out differently (a fill on each path),
+   so it takes the page's own markup for the wordmark, in the colour the product drew it in. */
+const wordmark = (html, doc) => {
+  const LOGO = /<svg[^>]*viewBox="-244\.6[^"]*"[^>]*>([\s\S]*?)<\/svg>/g;
+  const own = [...doc.matchAll(LOGO)].find(m => !/style="left:/.test(m[0].slice(0, m[0].indexOf('>'))));
+  if (!own) return html;
+  return html.replace(LOGO, (all, body) => { const tag = all.slice(0, all.indexOf('>') + 1); const fill = (/fill="(#[0-9A-Fa-f]{3,8})"/.exec(tag) || /fill="(#[0-9A-Fa-f]{3,8})"/.exec(body) || [])[1] || '#18181B'; return tag + own[1].replace(/fill="#[0-9a-fA-F]{3,8}"/, 'fill="' + fill + '"') + '</svg>'; });
+};
 const page = join(site, spec.page); let doc = readFileSync(page, 'utf8');
+html = wordmark(html, doc);
 const a0 = doc.indexOf(spec.within); if (a0 < 0) throw new Error(spec.page + ': no ' + spec.within);
 const a = doc.indexOf('<div', a0 + spec.within.length); const re = /<div\b|<\/div>/g; re.lastIndex = a; let depth = 0, m;
 while ((m = re.exec(doc))) { depth += m[0] === '</div>' ? -1 : 1; if (depth === 0) break; }

@@ -87,7 +87,17 @@ for (const id of spec.frames) for (const l of frames[id].log) console.log('  not
 if (dry) process.exit(0);
 
 /* ---- into the site */
+/* The dashboard's bar carries Blend's wordmark, and the site holds that to one drawing on every page
+   (tools/check-wordmark.mjs). A captured copy is the same letterforms written out differently (a fill on each path),
+   so it takes the page's own markup for the wordmark, in the colour the product drew it in. */
+const wordmark = (html, doc) => {
+  const LOGO = /<svg[^>]*viewBox="-244\.6[^"]*"[^>]*>([\s\S]*?)<\/svg>/g;
+  const own = [...doc.matchAll(LOGO)].find(m => !/style="left:/.test(m[0].slice(0, m[0].indexOf('>'))));
+  if (!own) return html;
+  return html.replace(LOGO, (all, body) => { const tag = all.slice(0, all.indexOf('>') + 1); const fill = (/fill="(#[0-9A-Fa-f]{3,8})"/.exec(tag) || /fill="(#[0-9A-Fa-f]{3,8})"/.exec(body) || [])[1] || '#18181B'; return tag + own[1].replace(/fill="#[0-9a-fA-F]{3,8}"/, 'fill="' + fill + '"') + '</svg>'; });
+};
 const page = join(site, 'how-it-works.html'); let doc = readFileSync(page, 'utf8');
+html = wordmark(html, doc);
 const open = '<div class="hw-screen" data-demo="' + spec.demo + '"><div class="hw-win">';
 const a = doc.indexOf(open); if (a < 0) throw new Error('how-it-works.html: no ' + open);
 let i = a + open.length, depth = 1; const re = /<div\b|<\/div>/g; re.lastIndex = i; let m;

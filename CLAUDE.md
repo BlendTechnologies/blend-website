@@ -6,112 +6,119 @@ no build step and no package.json; what is in the file is what ships.
 
 ## Product UI
 
-**The homepage's product tour (`#product`) carries four hand-rebuilt
-copies of the dashboard, and they will drift.** Nothing else on the site
-copies the product.
+**The site shows the webapp in ten places, and since 2026-12-01 six of them
+are drawn from the product itself.** The home page's tour (`#product`) has
+four screens; `/how-it-works` plays a film for each of its six steps. Until
+then every one was rebuilt by hand from the founder's screenshots (21 and
+22 October), and drifted: on 30 November the founder asked "the editor has
+changed, the catalogue edit too. Did you notice?", and nothing here had.
 
-The founder asked for them on 2026-10-21, from screenshots: 01 the quiz
-builder (`.bx`), 02 the results builder (`.bx.rx`), 03 Analytics (`.ax`, the
-whole page, scrolled to the part each card is about) and 04 Contacts (`.cx`).
-Each is the screen's own layout drawn at the width it was captured, 2000px,
-and scaled into the frame, so it is sharp at any size and is not an image.
-/how-it-works showed three of them again, as short loops (founder,
-2026-10-21: "gifs for the how it works"), until each of its steps got its own
-film (below); it copies none of their markup now.
-Their rules live once, in `product-screens.css`, linked by both pages; the
-markup is copied, the homepage is the source, and
-`node tools/check-screens.mjs` refuses when a copy differs.
-Step 01 of /how-it-works has a fifth, the Catalogue (`.kx`, 2026-10-22),
-which is on that page only, so there is no copy to check. It is directed
-rather than walked through ("more than just someone strolling around the
-webapp"): a camera over the page, `--cx --cy --cs` per beat. Its prices are
-in pounds, because `tools/check-prices.mjs` holds every `$` figure on the
-site to `pricing.json`, and its product descriptions make no health claims.
-Step 02 has a sixth, Match (`.mx`, on the same `.kx` dashboard): Blend AI's
-scan, its list of matches and a combined product's Edit page. Its products are
-invented and marketing-named, half of them made of more than one ingredient;
-what each is matched to, and every goal and "Not suitable for" tag the matched
-cards show, are the engine's master references in
-`algorithms/personalization/data/product_taxonomy.json`, a combined product's
-being all of its ingredients' together. Regenerate them from there if the
-references change; never type a restriction in by hand.
-Step 03 has a seventh, the Quiz page and its editor (`.qx`, on the same
-dashboard): Brand essentials, Typography, Layout and spacing, Answers and
-buttons, Transitions, a screen's Content and Style, and Quiz setup. Its preview
-is one quiz screen drawn from the brand's variables (`--q-*`), so restyling it
-is changing them, as the editor does. Step 04 has an eighth, Recommend
-(`.wx`): the results editor's Wellness plan, drawn with the report's own `.rp`
-rules, and its Style and Text panels changing the layout, the product cards,
-the colours and what a card shows. Three products (founder: "show case 3
-products that's enough"), each with a canister photograph, and descriptions in
-the authorised wording for its nutrient, not the demo data's claims. It comes
-before Launch since 2026-10-22 (founder: "results should go before embed");
-the anchors `#recommend` and `#launch` stay with their content, so `#step-4`
-is Launch and `#step-5` Recommend. Step 05 has a ninth, Launch (`.lx`):
-the Quiz page as Design leaves it, its Embed panel and Publish. Its embed code
-and direct link carry an invented quiz id, never a real account's, and the
-address it is locked to is yourbrand.com (founder: "make sure you add fake codes
-and links"). Step 06 sets the homepage's Analytics (`.ax`) in the same
-dashboard (`.vx`), regenerated from the homepage's markup with the states its
-film needs: a tile picked, its panel swapped and its number counting up, a
-pointer resting on the chart, the Sleep follow-up in Answer insights, Who wants
-what by gender. Each does what the product does (`apps/webapp`
-`components/dashboard/metric-explorer.tsx`, `answer-insights.tsx`,
-`cross-tab-grid.tsx`), so no dashed previous period and no weekly charts. The
-question and its answers are the demo quiz's own
-(`apps/webapp/supabase/seed/quiz-demo.json`), and every new figure derives from
-the page's: the completion-rate chart is the two engagement series pooled over
-seven days, and the gender columns sum to the age columns' 1,212. Every film
-opens on the whole dashboard, zooms in, and goes back out to it at the end
-(founder: "same rule as before", "entire dashboard to end too").
-The films' choreography and their loop live in `films.css` and `films.js`
-(2026-10-22), so any page can play one: a `<figure class="film">` around a
-film's `.hw-screen` plays while half of it is on screen. /how-it-works is a
-film's source; a copy elsewhere is held equal to it. No page plays a copy
-since 2026-10-22, when the three use-case pages became articles (below). One trap from the move:
-the page's inline style now comes after `films.css`, so a films rule that
-must beat one of the page's own (the old `.hw-shot img`) wins on specificity,
-not on order.
-What keeps them honest:
+| Where | What | How it is made |
+|---|---|---|
+| Tour 01 | the quiz builder (`.bx > .ed`) | by hand, from measurements of the product (2026-11-30) |
+| Tour 02 | the results builder (`.bx.fz`) | **captured** (`results`) |
+| Tour 03 | Analytics (`.ax`) | by hand; invented figures that add up |
+| Tour 04 | Contacts (`.cx`) | by hand; invented shoppers |
+| Films 01 to 05 | Catalogue, Match, Design, Recommend, Launch | **captured** (`catalogue`, `match`, `design`, `recommend`, `launch`) |
+| Film 06 | Analyse (`.ax.vx`) | by hand, from the tour's Analytics |
+
+**Captured means `node tools/screens/build.mjs [name ...]`** (its README is
+the manual). The webapp is run locally from the workspace against the
+development database, signed in as its seeded test account with every
+request that is not a GET or a HEAD refused in the browser; a recipe
+(`tools/screens/films/<name>.recipe.mjs`) brings it to each state a film
+shows; `freeze.js` draws the state as static markup, one box per painted
+element and one span per line of text, where the browser put them; and the
+drawing is compared with the product's own picture (0.03% to 0.6% of pixels
+differ, the development server's indicator). A film file says the beats:
+which state, where the camera is, what is pressed or typed. The result is
+written into `how-it-works.html`, `films.css` and `films.js` (or, for the
+tour's screen, `index.html` and `product-screens.css`) between markers.
+**Never edit between the markers: change the recipe or the film and run it
+again.** `sources.json` calls these pieces `captured`, and `tools/refresh.mjs`
+names the command for each whose sources have moved.
+
+Rules a captured screen keeps, each learnt the hard way:
+
+- **Nothing is written but files.** A state that needs a save is reached by
+  its address when the page has one (`?notice=...`, `?synced=51`,
+  `?published=1`) and otherwise composed from the page's own parts, with the
+  classes and wording its source gives that state, the source named in a
+  comment. The Quiz page's live preview records a test run when it starts,
+  so the editor's canvas, which is the same runtime drawing the same screen,
+  stands in for it.
+- **The brand is invented: Alder & Vale** (founder, 2026-11-30: "with fake
+  products, pictures, and different name", "other colours"). Its theme, its
+  range and their pictures (`images/alder/`, drawn as SVG by
+  `tools/screens/packshots.mjs`) are in `tools/screens/brand.mjs`. Names and
+  descriptions make no health claim; prices are in pounds, because
+  `tools/check-prices.mjs` holds every `$` on the site to `pricing.json`.
+- **What the engine computed is kept; only what belongs to a brand is
+  replaced.** The Recommend film's plan is the product's sample customer:
+  its products, tiers, reasons, macros and breakdown stay, and each product
+  takes an invented name, description and picture. Three products, by the
+  founder's rule for that film ("show case 3 products that's enough").
+- **Never type a goal, a restriction or a count.** In the Match film every
+  reference is one of the product's own, and the cards in view are the real
+  matched cards of those references. A product made of more than one
+  ingredient is shown where the window recognises it and not as a card,
+  because a combined product's tags are all of its ingredients' together.
+- **The development database is stale in places.** It still says "Boost
+  Energy" and counts a retired goal; a recipe shows what the product shows
+  today and says so (`TODAY` in `brand.mjs`).
+- **Invented ids and addresses only**: `alderandvale.example`,
+  `yourbrand.com`, one invented quiz id (founder: "make sure you add fake
+  codes and links"). No development id is written in a recipe; an address
+  that holds one is read from the product at run time.
+- **Every film opens on the whole dashboard and ends on it** (founder,
+  2026-10-22), and keeps the story he directed for it: the beats are listed
+  in each film's file and above its rules.
+- Recommend comes before Launch since 2026-10-22 ("results should go before
+  embed"); the anchors `#recommend` and `#launch` stay with their content, so
+  `#step-4` is Launch and `#step-5` Recommend.
+
+What is still drawn by hand, and what keeps it honest:
 
 - **Words** come from `apps/webapp/lib/copy.ts`, and **counts** from the
   webapp's own enums (`lib/schemas/theme.ts`: 12 layouts, 4 answer styles,
-  6 button styles, 8 transitions). Check there before changing a card.
+  6 button styles, 8 transitions). The `webapp-words` and `webapp-enums`
+  pieces in `sources.json` hold the tour's labels and its cards' counts to
+  them. Check there before changing a card.
+- **Tour 01** is `.ed` inside `.bx`: the editor at the product's own
+  1486 x 836, scaled by 2000 / 1486; `data-s` on it tells the tour's script
+  the factor, because its cards measure where they detach from with offsets.
+  Five right panels, one per rail item, shown by opacity. It could be
+  captured like 02; it has not been.
 - **Analytics shows invented numbers that add up**: 1,284 starts, 912
-  completions, four products a plan, EUR 27 a product. Purchased stays
-  "Coming soon", because purchase tracking is. Never fill in a figure the
-  product cannot produce.
+  completions, 486 who clicked and 231 who added to cart (shares of the 912,
+  as the product measures them since 2026-11-29), four products a plan,
+  EUR 27 a product. The product has no Purchased row or tile any more and
+  neither does the drawing. Never fill in a figure the product cannot
+  produce. It is not captured because a capture would show the development
+  seed's figures; compare it with the product over a period that has data.
 - **Contacts shows invented shoppers** on the reserved example domains,
   never a real list, and the button is **Remove**, never Erase. In the
   product, Remove takes someone off the list and out of the export, and a
   full erasure goes to contact@blend-technologies.com. The site must not
   promise more than that.
-- **When the dashboard's look changes, the copies are stale.** Nothing here
-  can notice. Ask the founder for fresh screenshots and redraw, or measure
-  the running product as 01 was.
-- **01 was redrawn on 2026-11-30 from the running product, not from
-  screenshots** (founder: "the editor has changed", then "just do it
-  locally", then "with fake products, pictures, and different name", "other
-  colours"). The webapp was run locally from main against the development
-  database, signed in as the seeded test account with every write refused in
-  the browser, and an invented brand's theme (Alder & Vale: its colours, a
-  Playfair Display heading, a logo) put into an unsaved draft. Boxes, sizes,
-  colours, icons and the thumbnails in the Layout, Answers and Transitions
-  panels are what the browser reported, never judged by eye. `.ed` inside
-  `.bx` is that editor at the product's own 1486 x 836, scaled by
-  2000 / 1486; `data-s` on it tells the tour's script the factor, because
-  its cards measure where they detach from with offsets. The right panel
-  follows the rail item, as the product's does: five panels, stacked, shown
-  by opacity. 02 still wears the October shell (the `.bx-*` rules) and wants
-  the same redraw; so do the films. The rig that measured it is not in this
-  repository yet.
+- The tour's floating cards are the site's own, not the product's. Each says
+  a count; when a capture changes what a panel lists, check the card (on
+  2026-12-01 "What the card shows" went from 7 fields to 8).
+
+The films' loop lives in `films.js`, so any page can play one: a
+`<figure class="film">` around a film's `.hw-screen` plays while half of it
+is on screen. /how-it-works is a film's source; a copy elsewhere is held
+equal to it by `node tools/check-screens.mjs`. No page plays a copy since
+2026-10-22. The page's inline style comes after `films.css`, so a films rule
+that must beat one of the page's own wins on specificity, not on order.
 
 The lesson from before still holds: a copy of the product UI drifts from
 the product, and nobody who would notice reads this repository. The fragment
 that used to sit on `/sample-report` disagreed with its own breakdown for
 months; that page now embeds the live report instead. `/how-it-works` dropped
-its six screenshots for drawings. `tools/scope-mockups.mjs` and its exports
-are deleted, and there is still no pipeline.
+its six screenshots for drawings, and five of those drawings for captures.
+`tools/scope-mockups.mjs` and its exports are deleted; `tools/screens` is the
+pipeline, for the screens it covers.
 
 `blend-mockups/` still exists and holds exactly one thing: `science/`, the
 engine's own exports that `/science` is written from, produced by
@@ -487,14 +494,16 @@ is; removes the workspace checkout. `--report` measures and writes nothing
 `--no-replay` leaves the reports alone; `--here` runs in the current checkout;
 `--keep-workspace` keeps the workspace checkout for a look.
 
-What it cannot do, and says so each time: the tour screens, films, step
-tiles, hero and terminals are drawn by hand. For those it lists the commits
-under the components they mirror since they were drawn, and the call is a
-person's: leave, redraw what the diff names, or replace with a capture. A
-capture rig over the seeded demo brand's dashboard would make them
-regenerable; it needs the webapp lane and a credential this repository does
-not hold. Two sources of truth, named in its output: the science page reads
-the engine at main, the sample reports read the live demo.
+What it cannot do, and says so each time. Five films and one of the tour's
+screens are captured (Product UI, above): `node tools/screens/build.mjs`
+redraws them from the webapp run locally, which this command does not start,
+so it is a second command, named in the report for each captured piece whose
+sources have moved. The other tour screens, the Analytics film, the step
+tiles, the hero and the terminals are drawn by hand: for those it lists the
+commits under the components they mirror since they were drawn, and the call
+is a person's: leave, redraw what the diff names, or capture. Two sources of
+truth, named in its output: the science page reads the engine at main, the
+sample reports read the live demo.
 
 Nothing it writes ships by itself. The branch is shown to the founder on
 desktop at 1440 first; the PR comes after.
@@ -547,9 +556,10 @@ them, because a replay is a real submission on the demo; it names the command
 (`tools/replay-sample-report.mjs`, above) and leaves the run to a person.
 
 Nothing here decides what the site should say. The report says what moved; the
-founder decides on desktop, as always. The drawn screens cannot be regenerated:
-for those the report names the commits under the components they mirror, and
-the call is leave it, redraw what the diff names, or replace it with a capture.
+founder decides on desktop, as always. A captured screen is redrawn with
+`tools/screens/build.mjs`; a drawn one cannot be regenerated, and for it the
+report names the commits under the components it mirrors: leave it, redraw
+what the diff names, or capture it.
 
 ## Figures the engine owns
 
