@@ -86,7 +86,17 @@ shots.forEach((s, p) => console.log('  beat ' + String(p).padStart(2) + '  frame
 for (const id of spec.frames) for (const l of frames[id].log) console.log('  note (' + id + '): ' + l);
 if (dry) process.exit(0);
 
-/* ---- into the site */
+/* ---- into the site: every target is read and checked first, and only then is anything written */
+if (spec.beats.length > 18) throw new Error('a film has at most 18 beats (films.js sets is-p1 to is-p17); this one has ' + spec.beats.length);
+/* A captured page must not carry the place it was captured from into a public page. */
+const leaks = text => { const hits = [];
+  for (const [what, re] of [['a local address', /localhost|127\.0\.0\.1/], ['a Supabase address', /supabase/i], ['a Next.js asset address', /_next\//], ['a database id', /[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}/], ['an email address off the example domains', /[\w.+-]+@(?!example\.(?:com|org|net)\b)[\w-]+\.[a-z]{2,}/i]]) { const m = re.exec(text); if (m) hits.push(what + ' ("' + text.slice(Math.max(0, m.index - 30), m.index + 50).replace(/\s+/g, ' ') + '")'); }
+  /* the src of a tag, not the word in a text: the Embed panel prints a script tag as text */
+  for (const m of text.matchAll(/<(?:img|image|source|video|iframe|script)\b[^>]*?\bsrc="([^"]*)"/g)) if (!/^images\//.test(m[1])) hits.push('a picture that is not the site\'s own (' + m[1].slice(0, 60) + ')');
+  for (const m of text.matchAll(/url\((["']?)([^)"']*)/g)) if (!/^(data:|#)/.test(m[2]) && !/^images\//.test(m[2])) hits.push('a stylesheet address that is not the site\'s own (' + m[2].slice(0, 60) + ')');
+  return hits; };
+const found = [...leaks(html), ...leaks(css.join('\n'))];
+if (found.length) throw new Error('not written: the capture carries ' + found.slice(0, 4).join('; ') + '. Replace it in the recipe.');
 /* The dashboard's bar carries Blend's wordmark, and the site holds that to one drawing on every page
    (tools/check-wordmark.mjs). A captured copy is the same letterforms written out differently (a fill on each path),
    so it takes the page's own markup for the wordmark, in the colour the product drew it in. */
@@ -104,15 +114,17 @@ let i = a + open.length, depth = 1; const re = /<div\b|<\/div>/g; re.lastIndex =
 while ((m = re.exec(doc))) { depth += m[0] === '</div>' ? -1 : 1; if (depth === 0) break; }
 if (!m) throw new Error('how-it-works.html: the film window does not close');
 const comment = '<!-- screen:' + spec.demo + ': /how-it-works only; drawn from the product by the screens rig, its rules are in films.css -->';
-doc = doc.slice(0, i) + comment + html + doc.slice(m.index); writeFileSync(page, doc);
+doc = doc.slice(0, i) + comment + html + doc.slice(m.index);
 const sheet = join(site, 'films.css'); let cssDoc = readFileSync(sheet, 'utf8');
 const s0 = cssDoc.indexOf('/* film:' + spec.demo + ':start'), e0 = cssDoc.indexOf('/* film:' + spec.demo + ':end */');
 if (s0 < 0 || e0 < 0) throw new Error('films.css: no /* film:' + spec.demo + ':start */ ... :end */ markers; put them where the film\'s old rules were');
-cssDoc = cssDoc.slice(0, s0) + css.join('\n') + cssDoc.slice(e0 + ('/* film:' + spec.demo + ':end */').length); writeFileSync(sheet, cssDoc);
+cssDoc = cssDoc.slice(0, s0) + css.join('\n') + cssDoc.slice(e0 + ('/* film:' + spec.demo + ':end */').length);
 /* films.js: the film's entry in PLANS (beat lengths, how many, where reduced motion rests, and what a beat counts) */
 const js = join(site, 'films.js'); let jsDoc = readFileSync(js, 'utf8');
 const key = '\n    ' + spec.demo + ': {'; const k0 = jsDoc.indexOf(key); if (k0 < 0) throw new Error('films.js: no PLANS entry for ' + spec.demo);
 let j = k0 + key.length, d = 1; while (d && j < jsDoc.length) { const ch = jsDoc[j++]; if (ch === '{') d++; else if (ch === '}') d--; }
+if (d) throw new Error('films.js: the PLANS entry for ' + spec.demo + ' does not close');
 const entry = '\n    ' + spec.demo + ': { ms: [' + spec.beats.map(b => b.ms).join(', ') + '], n: ' + spec.beats.length + ', rest: ' + (spec.rest || 1) + ', step: ' + (spec.step ? spec.step.trim() : 'function(){}') + ' }';
-jsDoc = jsDoc.slice(0, k0) + entry + jsDoc.slice(j); writeFileSync(js, jsDoc);
+jsDoc = jsDoc.slice(0, k0) + entry + jsDoc.slice(j);
+writeFileSync(page, doc); writeFileSync(sheet, cssDoc); writeFileSync(js, jsDoc);
 console.log('written: how-it-works.html, films.css, films.js');

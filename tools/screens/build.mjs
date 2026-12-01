@@ -9,8 +9,9 @@
  *     --dry           capture and compare, assemble nothing
  *
  * WHAT IT NEEDS. The webapp running locally from the workspace (apps/webapp, `npm run dev`, port 3000) against the
- * DEVELOPMENT database, whose seeded test account it signs in as. It refuses any other database. After sign-in
- * every request that is not a GET or a HEAD is refused in the browser, so nothing it does can write.
+ * DEVELOPMENT database, whose seeded test account it signs in as. It refuses a webapp on another machine or
+ * another database, and its browser lets through only reads of that webapp and of the development project
+ * (tools/screens/README.md, "The door").
  *
  * WHAT IT DOES. For each film: tools/screens/capture.mjs runs films/<name>.recipe.mjs (the states of the product
  * the film moves through), draws each state as static markup by measurement and says how many pixels of the

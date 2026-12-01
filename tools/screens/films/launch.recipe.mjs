@@ -28,12 +28,12 @@ const PUBLISHED_AT = '1 Dec 11:26';
 let screen = null;
 
 /** The development quiz id and localhost become the film's invented ones, in text nodes AND in field values. */
-const invent = page => page.evaluate(([id, site]) => {
-  const fix = s => s.replace(/https?:\/\/localhost:3000/g, site).replace(/[0-9a-f]{32}/g, id);
+const invent = (page, h) => page.evaluate(([id, site, local]) => {
+  const fix = s => s.split(local).join(site).replace(/https?:\/\/(localhost|127\.0\.0\.1)(:\d+)?/g, site).replace(/[0-9a-f]{32}/g, id);
   const w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT); let n; while ((n = w.nextNode())) { const v = fix(n.nodeValue); if (v !== n.nodeValue) n.nodeValue = v; }
   document.querySelectorAll('input, textarea').forEach(e => { if (e.type === 'hidden' || e.type === 'radio') return; const v = fix(e.value || ''); if (v !== e.value) e.value = v; });
   return document.body.textContent.includes('localhost');
-}, [FILM_ID, SITE]);
+}, [FILM_ID, SITE, h.base]);
 
 /** The Quiz page's first section: state NEVER or LIVE, composed from its own parts. */
 const row = (page, state) => page.evaluate(([state, at]) => {
@@ -88,12 +88,12 @@ export default {
           panel.querySelector('textarea[name="origins"]').setAttribute('data-fz', 'origins');
           q('button', 'Save').setAttribute('data-fz', 'save');
         });
-        console.log('  localhost left: ' + await invent(page));
+        console.log('  localhost left: ' + await invent(page, h));
       } },
     { id: 'c', cutY: 1130, stay: true, root: 'body', prepare: async (page, h) => {
         await page.locator('label', { hasText: /^A button \+ pop up$/ }).click(); await h.wait(700);
         await page.evaluate(() => { const i = document.querySelector('input[name="buttonLabel"]'); if (i) i.setAttribute('data-fz', 'btntext'); });
-        console.log('  localhost left: ' + await invent(page));
+        console.log('  localhost left: ' + await invent(page, h));
       } },
     { id: 'e', cutY: 1130, stay: true, root: 'body', prepare: async (page, h) => {
         /* Copy, pressed: the button's label is all that changes (components/ui/copy-button.tsx: {copied ? copiedLabel : label}).
@@ -102,7 +102,7 @@ export default {
         const ta = page.locator('textarea[name="origins"]'); await ta.fill('yourbrand.com');
         await page.evaluate(() => { const t = document.querySelector('textarea[name="origins"]'); t.setAttribute('data-fz-ph', t.getAttribute('placeholder') || ''); document.activeElement && document.activeElement.blur(); const p = document.querySelector('div.max-w-md.overflow-y-auto'); p.scrollTop = p.scrollHeight; });
         await h.wait(500);
-        console.log('  localhost left: ' + await invent(page));
+        console.log('  localhost left: ' + await invent(page, h));
       } },
     { id: 'g', cutY: 1130, path: '/dashboard/quiz-builder?embedOriginsSaved=1', root: 'body', prepare: (page, h) => quizPage(page, h, 'never', { 'Saved. Your quiz works on any website.': 'Saved. Your quiz now only works on the addresses above.' }) },
     { id: 'h', cutY: 1130, path: '/dashboard/quiz-builder?published=1', root: 'body', prepare: (page, h) => quizPage(page, h, 'live') },

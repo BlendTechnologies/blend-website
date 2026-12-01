@@ -13,17 +13,30 @@ node tools/screens/build.mjs catalogue       one film
 ## The rule that matters most
 
 **Nothing is written anywhere but files.** The webapp runs locally from the workspace (`apps/webapp`,
-`npm run dev`, port 3000) against the **development** database; `capture.mjs` refuses any other. It signs in as
-the webapp's seeded test account (`--signin`, once; the session is kept beside the frames and holds no password),
-and after that **every request that is not a GET or a HEAD is refused in the browser**. A state that can only be
-reached by saving is composed instead (below). Never work round the door, never point this at a deployed app.
+`npm run dev`, port 3000) against the **development** database, and `capture.mjs` checks that three ways: the
+environment files a `next dev` there loads name the development project; before the test account's password is
+typed, the sign-in page's own scripts name no other project; and the session the server gives is the development
+project's. It refuses a webapp that is not on this machine.
+
+**The door is shut before the first page loads.** A read (GET, HEAD) passes only to this machine's webapp, and
+there not to `/api/` or `/auth/` (some of the webapp's GET routes write: a product click is recorded by one), and
+to the development project. The one write let through is the sign-in form's own post, while signing in. Every
+other request is refused and counted, service workers are blocked, and a request to any other Supabase project
+stops the run. A state that can only be reached by saving is composed instead (below). The door guards against
+what the product does when it is driven; a recipe is node code, so do not write one that opens a browser of its
+own.
+
+**The session file is a credential.** `--signin` signs in as the webapp's seeded test account and keeps the
+session beside the frames (`.auth.json`, readable by you alone). It holds no password, but it is the account's
+tokens: the frames folder must be outside this repository (the tool refuses otherwise, and `.gitignore` names the
+file), and it is worth deleting when the work is done.
 
 ## What is here
 
 | File | What it does |
 |---|---|
 | `build.mjs` | The one command: capture, compare, assemble, for each film. |
-| `capture.mjs` | Runs a recipe against the local webapp. Writes `<name>-<id>.json` per frame, `.live.png` (the product), `.frozen.png` (the drawing rendered alone, with the product's fonts) and `.diff.png`, and says how many pixels differ. Expect 0.03% to 0.4%: the remainder is the Next dev indicator at the bottom left and, on the Quiz page, the live preview. Anything else that differs is a bug to look at. |
+| `capture.mjs` | Runs a recipe against the local webapp. A frame that fails, or a session that has run out, fails the run and leaves no frame behind. Writes `<name>-<id>.json` per frame, `.live.png` (the product), `.frozen.png` (the drawing rendered alone, with the product's fonts) and `.diff.png`, and says how many pixels differ. Expect 0.03% to 0.4%: the remainder is the Next dev indicator at the bottom left and, on the Quiz page, the live preview. Anything else that differs is a bug to look at. |
 | `freeze.js` | Runs in the page. One `<i>` per painted box, one `<span>` per line of text (placed where the browser put it, anchored by its centre or its right edge when that is how it was aligned, so a fallback font does not move it), the page's own `<svg>` with its computed colours, images, native controls drawn as Chrome draws them, same-origin frames drawn too. A scrolling container gets an inner `.fz-s` whose `top` is minus its scroll. What the page pins (`position: fixed` or `sticky`) comes back apart, so it can stay put while the page scrolls. |
 | `assemble.mjs` | Puts a film together: markup into `how-it-works.html`, rules into `films.css` between `/* film:NAME:start */` and `/* film:NAME:end */`, the film's entry in `films.js`. `--dry` prints the camera per beat and writes nothing. |
 | `brand.mjs` | The invented brand every screen shows: Alder & Vale, its theme, its range of products, `applyTheme` (the theme into the editor's unsaved draft), `grabScreen` / `plantScreen` (see "The live preview"). |

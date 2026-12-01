@@ -24,8 +24,9 @@ changed, the catalogue edit too. Did you notice?", and nothing here had.
 
 **Captured means `node tools/screens/build.mjs [name ...]`** (its README is
 the manual). The webapp is run locally from the workspace against the
-development database, signed in as its seeded test account with every
-request that is not a GET or a HEAD refused in the browser; a recipe
+development database, signed in as its seeded test account, behind a door
+that lets through only reads of that webapp and of the development project
+(some of the webapp's GET routes write, so `/api/` is shut too); a recipe
 (`tools/screens/films/<name>.recipe.mjs`) brings it to each state a film
 shows; `freeze.js` draws the state as static markup, one box per painted
 element and one span per line of text, where the browser put them; and the

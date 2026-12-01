@@ -145,6 +145,10 @@ window.__fz = function (opt) {
       if (i && inline.length) d.setAttribute('style', inline.join(';'));
     });
     gone.forEach(d => d.remove());
+    /* nothing executable and nothing fetched from elsewhere survives the copy: no script, style or foreignObject,
+       no on* attribute, and no reference that is not to something inside this same svg */
+    k.querySelectorAll('script, style, foreignObject').forEach(d => d.remove());
+    for (const d of [k, ...k.querySelectorAll('*')]) for (const a of [...d.attributes]) { if (/^on/i.test(a.name)) d.removeAttribute(a.name); else if (/^(xlink:)?href$/i.test(a.name) && !a.value.startsWith('#')) d.removeAttribute(a.name); }
     ['stroke', 'stroke-width', 'stroke-linecap', 'stroke-linejoin', 'fill'].forEach(a => { if (k.getAttribute(a) && /currentColor/i.test(k.getAttribute(a))) k.setAttribute(a, col(cs.color)); });
     const mt = matrix(cs.transform); let rot = '';
     if (mt && (Math.abs(mt.b) > 0.001 || Math.abs(mt.c) > 0.001)) rot = ';transform:rotate(' + n2(Math.atan2(mt.b, mt.a) * 180 / Math.PI) + 'deg)';

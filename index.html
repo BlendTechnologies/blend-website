@@ -1311,7 +1311,7 @@ button{font:inherit;border:0;cursor:pointer;background:none;color:inherit}
 .tour.is-held > .tour-stage{position:sticky;top:var(--tour-top,0px);height:auto;min-height:0}
 /* the held stage is its own height since 2026-10-31; nothing to resolve here */
 .tour.is-held > .tour-space{height:var(--tour-run,0px)}
-@media(prefers-reduced-motion:reduce){.tour-media,.tour-mat,.tq-pm::before,.tq-pm::after,.tour-swap > *,.cx-r,.cx-btn,.ax-pg{transition:none}
+@media(prefers-reduced-motion:reduce){.tour-media,.tour-mat,.tq-pm::before,.tq-pm::after,.tour-swap > *,.cx-r,.cx-btn,.ax-pg,.tour-media [data-fz="pv"] > .fz-s{transition:none}
   .tour-bit,.tour-bits.is-on .tour-bit.is-in{transition:none}.tour-swap > *{transform:none}}
 @media(max-width:900px){
   .tour-stage{min-height:0;padding:64px 0 40px}

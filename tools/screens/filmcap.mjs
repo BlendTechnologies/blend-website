@@ -1,16 +1,19 @@
-// node filmcap.mjs <site dir> <out dir> [film ...] [--scale N] : every beat of the films on /how-it-works, held still.
+// node tools/screens/filmcap.mjs <site dir> <out dir> [film ...] [--scale N] : every beat of the films on /how-it-works, held still.
 // films.js is kept from loading, so nothing advances by itself; this script sets the same is-pN classes it would,
 // waits for the transitions, and photographs the film's window. One PNG per beat: film-<name>-<NN>.png.
 // Also writes tour-<step>.png: each of the home tour's four screens as the tour frames it at 1440.
 import { spawn } from 'node:child_process';
-import { mkdirSync } from 'node:fs';
+import { mkdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { SERVE, playwright } from './env.mjs';
 const { chromium } = await playwright();
 const argv = process.argv.slice(2);
 const si = argv.indexOf('--scale'); const scale = si >= 0 ? +argv[si + 1] : 1; if (si >= 0) argv.splice(si, 2);
 const [dir, out, ...only] = argv; mkdirSync(out, { recursive: true });
-const BEATS = { catalogue: 12, match: 14, design: 18, recommend: 12, launch: 9, analytics: 11 };
+/* how many beats each film has is the film's own business: read from the site's films.js, never kept here */
+const BEATS = {};
+for (const m of readFileSync(join(dir, 'films.js'), 'utf8').matchAll(/\n {4}([a-z]+): \{ ms: \[[^\]]*\], n: (\d+)/g)) BEATS[m[1]] = +m[2];
+if (!Object.keys(BEATS).length) { console.log('no films found in ' + join(dir, 'films.js')); process.exit(1); }
 for (let i = 0; i < only.length; i++) { const m = /^([a-z-]+):(\d+)$/.exec(only[i]); if (m) { BEATS[m[1]] = +m[2]; only[i] = m[1]; } }
 const port = 8900 + Math.floor(Math.random() * 90);
 const srv = spawn(process.execPath, [SERVE, dir], { env: { ...process.env, PORT: String(port) }, stdio: 'ignore' });
