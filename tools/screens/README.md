@@ -1,0 +1,94 @@
+# The screens rig: the product's screens, drawn from the product
+
+The films on `/how-it-works` and the screens in the home page tour show the webapp. Until 2026-12-01 they were
+drawn by hand from screenshots and drifted: nobody who would notice reads this repository. This rig draws them
+from the product itself, by measurement, so "the product changed" is answered by running a command rather than
+by a redraw.
+
+```
+node tools/screens/build.mjs                 every film that has a recipe
+node tools/screens/build.mjs catalogue       one film
+```
+
+## The rule that matters most
+
+**Nothing is written anywhere but files.** The webapp runs locally from the workspace (`apps/webapp`,
+`npm run dev`, port 3000) against the **development** database; `capture.mjs` refuses any other. It signs in as
+the webapp's seeded test account (`--signin`, once; the session is kept beside the frames and holds no password),
+and after that **every request that is not a GET or a HEAD is refused in the browser**. A state that can only be
+reached by saving is composed instead (below). Never work round the door, never point this at a deployed app.
+
+## What is here
+
+| File | What it does |
+|---|---|
+| `build.mjs` | The one command: capture, compare, assemble, for each film. |
+| `capture.mjs` | Runs a recipe against the local webapp. Writes `<name>-<id>.json` per frame, `.live.png` (the product), `.frozen.png` (the drawing rendered alone, with the product's fonts) and `.diff.png`, and says how many pixels differ. Expect 0.03% to 0.4%: the remainder is the Next dev indicator at the bottom left and, on the Quiz page, the live preview. Anything else that differs is a bug to look at. |
+| `freeze.js` | Runs in the page. One `<i>` per painted box, one `<span>` per line of text (placed where the browser put it, anchored by its centre or its right edge when that is how it was aligned, so a fallback font does not move it), the page's own `<svg>` with its computed colours, images, native controls drawn as Chrome draws them, same-origin frames drawn too. A scrolling container gets an inner `.fz-s` whose `top` is minus its scroll. What the page pins (`position: fixed` or `sticky`) comes back apart, so it can stay put while the page scrolls. |
+| `assemble.mjs` | Puts a film together: markup into `how-it-works.html`, rules into `films.css` between `/* film:NAME:start */` and `/* film:NAME:end */`, the film's entry in `films.js`. `--dry` prints the camera per beat and writes nothing. |
+| `brand.mjs` | The invented brand every screen shows: Alder & Vale, its theme, its range of products, `applyTheme` (the theme into the editor's unsaved draft), `grabScreen` / `plantScreen` (see "The live preview"). |
+| `packshots.mjs` | Draws the range's pictures into `images/alder/` as SVG. No photograph exists of a product that does not. |
+| `films/<name>.recipe.mjs` | The states of the product a film moves through. |
+| `films/<name>.film.mjs` | The film: which state shows on each beat, where the camera is, what is pressed, typed or revealed. |
+| `filmcap.mjs`, `sheet.mjs`, `crop.mjs`, `shot.mjs` | For reading the result: every beat of a film held still, pictures laid out on one sheet, a part of a picture, one element of a page. |
+| `env.mjs` | Where the workspace, its Playwright and the local webapp are. |
+
+## A recipe
+
+```js
+export default { name, prefix, width: 2000, height: 1125, frames: [{ id, path, root: 'body', stay, cutY, prepare(page, h) }] };
+```
+
+- One frame is one state of one page. `stay: true` keeps the page from the frame before (needed inside the editor,
+  whose unsaved draft lives in the page). `cutY` leaves out everything below that line; `data-fz-cut="N"` on a
+  frame or a scroller does the same inside it.
+- `prefix` is unique per film and starts with `z` (`zc` catalogue, `zm` match, `zq` design, `zw` recommend, `zl` launch).
+- `prepare` brings the page to the state with real clicks and typing first: the page's own client code runs and
+  nothing is saved. `h.words(page, map)` replaces whole text nodes, `h.mark` / `h.markText` name an element
+  (`data-fz`), `h.clickText(page, 'Label')`, `h.wait(ms)`.
+- **Many states are reachable by address.** `/dashboard/catalogue?notice=shopify_public_connected&imported=1&added=51&updated=0`
+  shows the real confirmations. Read the page's `searchParams` before composing anything.
+- **Composing a state that would need a write:** only from the page's own parts, with the classes the source gives
+  that state (clone a sibling button, give a dot the tone class `status.tsx` names, use the wording `lib/copy.ts`
+  has for it), and say in a comment which source it follows. Never invent a look.
+- A field that types itself: fill it, then set `data-fz-ph` to what it said before. The drawing then has `.fz-ph`
+  under `.fz-tv`.
+- Pictures: use `picUrl(slug)` wherever an image address goes. The rig answers it from `images/alder/<slug>.svg`
+  and writes that path in the drawing.
+
+## A film
+
+```js
+export default { demo, recipe, frames: ['a', 'b'], rest, note, step, hidden: ['b:menu'], css: S => `...`, beats: [ ... ] };
+```
+
+- A beat: `{ ms, frame, swapAt, shot, press: [['f:mark', at]], type: [['f:mark', chars, at, dur]], flip, show, hide, css }`.
+  `shot` is `'full'`, `'same'`, or `{ on: 'mark' | [x, y, w, h], s, vy, sy }` in the frame's own pixels (2000 wide).
+  A mark is written `frame:name`. In a beat's `css`, `&` is the beat's selector.
+- **Every film opens on the whole dashboard and ends on it** (founder, 2026-10-22). `films.js` allows 18 beats.
+
+## The live preview
+
+The Quiz page's "Live preview of your draft" records a test run when it starts, which is a write, so it cannot
+load here. The editor's canvas is the same quiz runtime drawing the same screen from the same draft: `grabScreen`
+takes it in the editor, `plantScreen` stands it in the preview frame.
+
+## What the screens must and must not show
+
+- The brand is **Alder & Vale** everywhere, its products from `RANGE` with their pictures. Invented names and
+  descriptions make **no health claim**: say what is in the tub. Prices in pounds; never a dollar price
+  (`tools/check-prices.mjs` holds every `$` on the site to `pricing.json`).
+- Goal and tag names are the engine's, as the product shows them today. The development database is stale in
+  places (`TODAY` in `brand.mjs`); fix those and say so. Never type a goal, a restriction or a count the product
+  did not show.
+- Addresses, ids and codes are invented and reserved: `alderandvale.example`, `yourbrand.com`, an invented quiz
+  id; people on `example.com`, `example.org`, `example.net` only. Never a development id, never `localhost`.
+- British English, no dash used as punctuation, no emoji.
+
+## After a run
+
+1. Read every frame's "differs from the product" line; look at `.diff.png` when it is above 0.4%.
+2. `node tools/screens/filmcap.mjs . <out dir> <film>:<beats>`, lay the beats on a sheet, and read it: each beat
+   framed on its subject, nothing cut through, no blank gap, no "Blend Demo", no development id.
+3. The checks in CLAUDE.md's before-merging list.
+4. The founder sees it on desktop at 1440 before anything ships.
