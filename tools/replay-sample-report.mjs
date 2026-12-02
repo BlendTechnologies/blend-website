@@ -66,6 +66,16 @@
  * served: no button is pressed. The reader of 2026-11-20 refused all three
  * personas that day, on the hidden rows, which have no sources line.
  *
+ * AND AS IT STANDS SINCE 2026-12-02 (webapp #1899 to #1908). The sections were
+ * renamed: "About you", "What you want to work on", "Your plan", "Your day at a
+ * glance", "Nutrients to focus on". The intro counts products, not key areas
+ * ("we have chosen 4 products for you", the count in the brand's accent). The
+ * dots are "Fits your answers". A nutrient's food line opens "Found in" and a
+ * row may say one thing more under it. The reader of 2026-11-27 found no
+ * profile, no goals, no macros and no number in the intro, and refused all
+ * three personas, as it should; it was mended against the recorded
+ * submissions' pages, with no new submission.
+ *
  * A PROBE THAT READS NOTHING IS BROKEN. A page with no products, no macros, a
  * bar in a colour this site has no class for, a macro label this tool has never
  * met: each is reported as "not measured" and nothing of that persona is
@@ -300,10 +310,13 @@ function readPage() {
   const headed = re => { for (const h of document.querySelectorAll('h1,h2,h3')) if (re.test(T(h))) return { h, sec: h.closest('section') || h.parentElement }; return null; };
   const lists = sec => sec ? [...sec.querySelectorAll('ul')].map(u => [...u.children].map(li => T(li)).filter(Boolean)) : [];
   const heading = T(document.querySelector('h1'));
-  const intro = T([...document.querySelectorAll('p')].find(x => /Based on your answers/.test(T(x))));
-  const prof = headed(/^Your profile|^Your details/);
+  const introP = [...document.querySelectorAll('p')].find(x => /Based on your answers/.test(T(x)));
+  const intro = T(introP);
+  /* the words the sentence sets in the brand's accent ("4 products for you", webapp #1899): drawn so here too */
+  const intro_accent = introP && introP.querySelector('strong') ? T(introP.querySelector('strong')) : null;
+  const prof = headed(/^Your profile|^Your details|^About you/);
   const profile = prof ? lists(prof.sec).flat() : [];
-  const told = headed(/told us matters|^Your priorities|^Your goals/);
+  const told = headed(/told us matters|^Your priorities|^Your goals|^What you want to work on/);
   const [goals = [], subgoals = []] = told ? lists(told.sec) : [];
   const sg = document.querySelector('[role="group"][aria-label*="score"]');
   const sa = sg ? /:\s*(\d{1,3})\s*,\s*(.+)$/.exec(sg.getAttribute('aria-label') || '') : null;
@@ -396,7 +409,7 @@ function readPage() {
     try { return { food: Number(b.getAttribute('data-food')), shares: JSON.parse(raw), over: b.getAttribute('data-over-label') || null }; }
     catch (e) { return { unread: raw.slice(0, 80) }; }
   };
-  const mac = headed(/^Your macros|Daily intake/i);
+  const mac = headed(/^Your macros|Daily intake|^Your day at a glance/i);
   const grid = mac ? [...mac.sec.querySelectorAll('div')].find(d => d.children.length >= 4 && [...d.children].every(ch => ch.querySelector('[style*="width"]'))) : null;
   const macros = grid ? [...grid.children].map(tile => {
     const top = tile.children[0], bottom = tile.children[1];
@@ -413,7 +426,7 @@ function readPage() {
   /* The breakdown draws the nutrients that need attention. Since webapp #1759 it also carries every nutrient that is
      on track, hidden (a wrapper with `hidden`), so that a cart which takes one over its safe limit can show it; a
      family with nothing to show is hidden whole. Both are read, and which is which. */
-  const bd = headed(/^Full breakdown|breakdown/i);
+  const bd = headed(/^Full breakdown|breakdown|^Nutrients to focus on/i);
   const breakdown = [];
   if (bd) for (const h3 of bd.sec.querySelectorAll('h3')) {
     const rows = [];
@@ -422,9 +435,13 @@ function readPage() {
       const row = el.matches('[data-cart-row]') ? el : (el.querySelector('[data-cart-row]') || el);
       const ps = [...row.querySelectorAll('p')].map(p => T(p).replace(/^•\s*/, '').replace(/\s*•$/, ''));
       const pct = ps.map(t => /^(\d{1,3})\s*%$/.exec(t)).find(Boolean);
-      const sources = ps.find(t => /^Sources:/.test(t)) || '';
+      /* where the nutrient is found in food: "Sources: ..." until 2026-12-02, one line opening "Found in" since
+         (webapp #1906). A row may say one thing more under it, on a line of its own ("The products that cover this
+         do not fit your diet.", #1903): every other paragraph of the row, as drawn. */
+      const sources = ps.find(t => /^(Sources:|Found in\b)/.test(t)) || '';
+      const notes = ps.filter((t, k) => k > 0 && t && t !== sources && !/^\d{1,3}\s*%$/.test(t));
       const fill = row.querySelector('[style*="width"]');
-      rows.push({ name: ps[0] || '', pct: pct ? Number(pct[1]) : NaN, sources, bg: bgOf(fill), w: (style(fill).match(/width:\s*([^;]+)/) || [])[1] || '', hidden, cart: cartOf(row) });
+      rows.push({ name: ps[0] || '', pct: pct ? Number(pct[1]) : NaN, sources, notes, bg: bgOf(fill), w: (style(fill).match(/width:\s*([^;]+)/) || [])[1] || '', hidden, cart: cartOf(row) });
     }
     breakdown.push({ group: T(h3), hidden: !!h3.closest('[data-cart-reveal-group][hidden]'), rows });
   }
@@ -450,7 +467,7 @@ function readPage() {
     }
   }
   const disclaimer = T([...document.querySelectorAll('p')].find(x => /effectiveness and suitability/.test(T(x))));
-  return { heading, intro, profile, goals, subgoals, products, others, othersHeading, othersFirst, othersMoreLabel, macros, breakdown, notices, disclaimer, health_score, health_band, health_text, health_bg };
+  return { heading, intro, intro_accent, profile, goals, subgoals, products, others, othersHeading, othersFirst, othersMoreLabel, macros, breakdown, notices, disclaimer, health_score, health_band, health_text, health_bg };
 }
 
 async function extract(browser, sid) {
@@ -488,8 +505,11 @@ function shape(raw, old) {
   need(raw.disclaimer, 'no disclaimer read');
   need(raw.profile.length, 'no profile chips read');
   need(raw.goals.length, 'no goal chips read');
-  const ka = /in (\d+) (?:key )?areas/.exec(raw.intro || '');
-  need(ka, `the intro names no number of areas: ${JSON.stringify(raw.intro)}`);
+  /* The number the intro names. Until 2026-12-02 it counted "key areas"; since webapp #1899 the sentence is "we have
+     chosen N products for you", and N is the plan. A sentence that names products must name as many as were read. */
+  const ka = /in (\d+) (?:key )?areas/.exec(raw.intro || '') || /chosen (\d+) products? for you/.exec(raw.intro || '');
+  need(ka, `the intro names no number: ${JSON.stringify(raw.intro)}`);
+  if (ka && /products? for you/.test(ka[0])) need(Number(ka[1]) === raw.products.length, `the intro names ${ka[1]} products and ${raw.products.length} were read`);
   const shapeCard = (p, pick) => {
     /* a product the engine did not recommend may carry no tier and no reason (TierBadge draws nothing); a pick carries both, and its dots */
     for (const k of ['name', 'form', 'timing']) need(p[k], `${p.name || 'a product'}: no ${k} read`);
@@ -555,6 +575,7 @@ function shape(raw, old) {
       const cls = colourClass(r.bg);
       need(cls, `breakdown ${r.name}: bar colour ${JSON.stringify(r.bg)} is none the page draws`);
       const out = { name: r.name, pct: r.pct, sources: r.sources, cls };
+      if (r.notes && r.notes.length) out.notes = r.notes;
       if (r.hidden) { out.hidden = true; need(r.cart, `breakdown ${r.name} is hidden and carries no cart shares, so nothing could ever show it`); }
       const cart = shapeCart(r.cart, `breakdown ${r.name}`);
       if (cart) out.cart = cart;
@@ -572,7 +593,7 @@ function shape(raw, old) {
   const keyed = [...new Set(carts.flatMap(r => r.cart.shares.ids))];
   need(!carts.length || keyed.some(id => shown.has(id)), 'no buy control on the page carries an id that moves a bar');
   const report = {
-    heading: raw.heading, intro: raw.intro, key_areas: ka ? Number(ka[1]) : null,
+    heading: raw.heading, intro: raw.intro, intro_accent: raw.intro_accent || null, plan_count: ka ? Number(ka[1]) : null,
     profile: raw.profile.map(c => c.replace(/\*$/, '')), goals: raw.goals, subgoals: raw.subgoals, products, macros,
     breakdown, notices: raw.notices, disclaimer: raw.disclaimer,
     other_products: { heading: raw.othersHeading, first: raw.othersFirst, more_label: raw.othersMoreLabel, count: others.length, items: others },
@@ -591,7 +612,9 @@ function shape(raw, old) {
 /** What differs between the report on file and a fresh one, as sentences. */
 function compare(a, b) {
   const out = [];
-  if (a.key_areas !== b.key_areas) out.push(`key areas: ${a.key_areas} -> ${b.key_areas}`);
+  /* a file written before 2026-12-02 calls the intro's number key_areas */
+  const count = r => r.plan_count ?? r.key_areas ?? null;
+  if (count(a) !== count(b)) out.push(`the number the intro names: ${count(a)} -> ${count(b)}`);
   const sets = (what, x, y) => {
     const gone = x.filter(v => !y.includes(v)), came = y.filter(v => !x.includes(v));
     if (gone.length || came.length) out.push(`${what}: ${gone.map(v => `-${JSON.stringify(v)}`).concat(came.map(v => `+${JSON.stringify(v)}`)).join(' ')}`);
@@ -631,6 +654,7 @@ function compare(a, b) {
     const s = RB.get(n);
     if (!s) { out.push(`breakdown row gone: ${n} (${r.pct}%)`); continue; }
     const ch = ['pct', 'sources', 'group', 'cls'].filter(k => r[k] !== s[k]).map(k => `${k} ${JSON.stringify(r[k])} -> ${JSON.stringify(s[k])}`);
+    if (!same(r.notes || [], s.notes || [])) ch.push(`notes ${JSON.stringify(r.notes || [])} -> ${JSON.stringify(s.notes || [])}`);
     if (ch.length) out.push(`${n}: ${ch.join(', ')}`);
   }
   for (const [n, s] of RB) if (!RA.has(n)) out.push(`breakdown row new: ${n} (${s.pct}%)`);
@@ -706,7 +730,8 @@ const CAUTION_PILL = 'Caution';
 /* Match dots: the webapp's five shades (lib/quiz/recommendation-view.ts, MATCH_DOT_SHADES) and the soft green behind an empty one. */
 const DOT_SHADES = ['#C0DD97', '#97C459', '#639922', '#3B6D11', '#27500A'];
 const DOT_OFF = 'rgb(99 153 34 / 0.18)';
-const MATCH_LABEL = 'Your match';
+/* "Fits your answers" since 2026-12-02 (lib/copy.ts, results.products.matchLineLabel; "Your match" before). */
+const MATCH_LABEL = 'Fits your answers';
 const MATCH_ARIA = 'How well this fits your quiz answers';
 /* Where the other products are not a swiped row, the first row of three shows and the rest sit behind "Show more" (wellness-report.tsx OPTIONAL_FIRST). */
 const MORE_FIRST = 3;
@@ -834,7 +859,9 @@ const bdRow = (r, ctx, ruled) => {
   const c = cartFor(r, ctx);
   if (r.hidden && !canGoOver(c)) return '';
   const row = `<div class="rp-bd${ruled ? ' is-ruled' : ''}"><span class="rp-bn">${esc(r.name)}</span><i class="rp-bt${r.cls ? ` ${r.cls}` : ''}"${cartAttrs(c)}><b style="width:${Math.min(r.pct, 100)}%"></b>${c ? '<u></u>' : ''}</i>`
-    + `<span class="rp-bp${r.cls ? ` ${r.cls}` : ''}">${r.pct}%</span>${r.sources ? `<p><span aria-hidden="true">&#8226;</span> ${esc(r.sources)}</p>` : ''}</div>`;
+    + `<span class="rp-bp${r.cls ? ` ${r.cls}` : ''}">${r.pct}%</span>${r.sources ? `<p><span aria-hidden="true">&#8226;</span> ${esc(r.sources)}</p>` : ''}`
+    /* what the row says under its food line, each on a line of its own and in the report's full text colour */
+    + `${(r.notes || []).map(n => `<p class="rp-bnote">${esc(n)}</p>`).join('')}</div>`;
   return r.hidden ? `<div hidden data-reveal>${row}</div>` : row;
 };
 /* A family of rows under its name. One with nothing to show is hidden whole and shows with its first revealed row.
@@ -872,7 +899,10 @@ function redrawBlock(blk, rep, w) {
   const pres = /data-presentation="rows"/.test(open) ? 'rows' : 'cards';
   const goals = rep.goals || [];
 
-  blk = once(blk, /(<p class="rp-intro">[^<]*?)\d+( (?:key )?areas\b)/, m => `${m[1]}${rep.key_areas}${m[2]}`, 'the number of areas in the intro');
+  /* The intro is the brand's own sentence, and the number in it the engine's: how many products the plan holds
+     (written key_areas in a file from before 2026-12-02, when the product's own sentence counted "key areas"). Its
+     first number is rewritten; the words set in the accent (<b>) stay the brand's. */
+  blk = once(blk, /(<p class="rp-intro">(?:[^<\d]|<b>)*)\d+/, m => `${m[1]}${rep.plan_count ?? rep.key_areas}`, 'the number in the intro');
   blk = once(blk, /(<div class="rp-s rp-s-profile"><h5>[^<]*<\/h5>)<div class="rp-chips">.*?<\/div>/s, m => m[1] + chips(rep.profile), 'the profile chips');
   blk = once(blk, /(<div class="rp-s rp-s-goals"><h5>[^<]*<\/h5>)<div class="rp-chips">.*?<\/div>(?:<div class="rp-chips rp-chips-sub">.*?<\/div>)?/s, m => m[1] + chips(goals) + subchips(rep.subgoals), 'the goal chips');
 
@@ -972,8 +1002,9 @@ function how(w, n, run, rep) {
     + `The figures below were read from that submission's rendered results page by tools/replay-sample-report.mjs (a headless browser over the live page), and each macro's colour is the bar colour it drew. `
     + `The submission's country is whatever the server read from the request's origin; the embed API does not return it. ${score} `
     + `The brand's description for each product is the whole paragraph its expanded card shows, the serving and the ingredients included, as the live card draws it. `
-    + `The page's goal pills, sub-goal pills and "Your match" dots are recorded for each product (tags, subtags, match) and the goal pills under the heading (goals, subgoals), with the lines of its note as drawn (note), the form its photograph shows (photo) and the id its buy control carries (pid; none where the catalogue gives the product no shop link), and drawn as the webapp draws them on 2026-11-27. `
+    + `The page's goal pills, sub-goal pills and "Fits your answers" dots are recorded for each product (tags, subtags, match) and the goal pills under the heading (goals, subgoals), with the lines of its note as drawn (note), the form its photograph shows (photo) and the id its buy control carries (pid; none where the catalogue gives the product no shop link), and drawn as the webapp draws them on 2026-12-02. `
     + `The brand's other products are recorded in full under other_products (the heading the page gave them, the ten it showed, how many it showed before its "Show more") and drawn the same way. `
+    + `A breakdown row records the line that says where the nutrient is found in food (sources, "Found in ..." since 2026-12-02) and anything the row says under it (notes). `
     + `Each macro and breakdown row that follows the cart records what the page wrote on its bar (cart: the diet's share, each product's share by id, each one's share of the safe upper limit, the words for a cart over it), and a breakdown row the page drew hidden because it is on track is recorded as hidden. `
     + `To refresh: node tools/replay-sample-report.mjs --write ${w}.`;
 }

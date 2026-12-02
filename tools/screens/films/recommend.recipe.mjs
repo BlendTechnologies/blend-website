@@ -1,6 +1,7 @@
 // Film 04, the recommend film: the results editor's Wellness plan, for Blend Demo.
-//   a  Results, Wellness plan, Style tab: the report as a customer sees it (Classic layout, cards)
-//   b  Layout: Essentials picked (the engine's plan as rows, profile, macros and breakdown gone)
+//   a  Results, Wellness plan, Style tab: the report as the live demo's customers see it, which is the product's own
+//      Demo layout (webapp #1910: every section, the demo's colours, photographs that fill their frame), picked here
+//   b  Layout: Essentials picked (the engine's plan as rows, About you, the day at a glance and the nutrients gone)
 //   c  Arrangement: Cards, Product cards: Swipe
 //   d  Colours: the page background and its text typed over the quiz's own
 //   e  the Text tab: Description turned off in "What the card shows", the panel on to "Always included"
@@ -18,7 +19,7 @@
 //     sells, and the others are removed from the DOM (whole list item).
 //   - a product the demo store has no equivalent of keeps the development catalogue's name and words, and takes the
 //     photograph of its serving form.
-import { DOMAIN, RANGE, TODAY, brandWords, applyTheme, picUrl } from '../brand.mjs';
+import { BRAND, DOMAIN, RANGE, TODAY, brandWords, applyTheme, picUrl } from '../brand.mjs';
 
 /* The one edit in this film that is not the demo's own: the report can carry colours of its own, and the film shows
    that by setting the page a shade deeper than the quiz and its text to the demo's heading white. Both are typed in
@@ -58,7 +59,9 @@ const mapping = () => Object.entries(DEV).map(([dev, d]) => {
 /** Runs in the report's frame: the plan cut to three, the demo store's names, descriptions and photographs in. Idempotent. */
 export async function brandify(page, h) {
   /* the product's own Essentials sentence carries an em dash; house style has none, so a comma stands in */
-  await h.words(page, { ...TODAY, ...brandWords, 'Plan and products only. No macro cards, no breakdown table — the shortest useful report.': 'Plan and products only. No macro cards, no breakdown table, the shortest useful report.' });
+  /* "More from {brand}" is filled with the brand's display name (lib/report/report-labels.ts); the development brand
+     has none, so its report says "this brand" where the live demo's says its name */
+  await h.words(page, { ...TODAY, ...brandWords, 'More from this brand': 'More from ' + BRAND, 'Plan and products only. No macro cards, no breakdown table — the shortest useful report.': 'Plan and products only. No macro cards, no breakdown table, the shortest useful report.' });
   const r = await page.evaluate(MAPJ => {
     const f = document.querySelector('iframe'), d = f && f.contentDocument; if (!d) return 'no report frame';
     const out = [];
@@ -69,16 +72,21 @@ export async function brandify(page, h) {
     const items = [...d.querySelectorAll('li')].filter(li => /Add to cart|View product/.test(li.textContent) && !li.parentElement.closest('li'));
     const who = li => { const w = d.createTreeWalker(li, NodeFilter.SHOW_TEXT); let n; while ((n = w.nextNode())) { const m = byName.get(n.nodeValue.trim()); if (m) return m; } return null; };
     // 1) the plan keeps three: the first three the demo store also sells
-    const others = leaf('More from this brand') || leaf('Other products in this range');
+    const others = [...d.querySelectorAll('h2, h3')].filter(e => /^More from /.test(e.textContent.trim())).pop() || leaf('Other products in this range');
     const plan = items.filter(li => !others || (li.compareDocumentPosition(others) & Node.DOCUMENT_POSITION_FOLLOWING));
     let kept = 0, gone = [];
     for (const li of plan) { const m = who(li); if (m && m.sold && kept < 3) kept++; else { gone.push(m ? m.dev : '?'); li.remove(); } }
     out.push('plan ' + plan.length + ', kept ' + kept + (gone.length ? ', removed ' + gone.join(' + ') : ''));
-    // 2) names and descriptions
-    const w = d.createTreeWalker(d.body, NodeFilter.SHOW_TEXT); let n, k = 0, kd = 0;
-    while ((n = w.nextNode())) { const t = n.nodeValue.trim(); if (!t) continue;
-      const m = MAPJ.find(m => m.dev === t && m.name !== t); if (m) { n.nodeValue = n.nodeValue.replace(t, m.name); k++; continue; }
-      const md = MAPJ.find(m => m.text && m.devText && (t === m.devText || (t.length > 24 && m.devText.startsWith(t.replace(/…$/, ''))))); if (md) { n.nodeValue = n.nodeValue.replace(t, md.text); kd++; } }
+    // 2) names and descriptions, inside the products' own list items and nowhere else: a nutrient in the breakdown
+    //    can carry the very name a development product has ("Iron", "Vitamin C"), and it is not a product. Until
+    //    2026-12-02 the whole report was walked, and the breakdown's Iron row read "Core Iron" for half a day.
+    let k = 0, kd = 0;
+    for (const li of [...d.querySelectorAll('li')].filter(li => /Add to cart|View product/.test(li.textContent) && !li.parentElement.closest('li'))) {
+      const w = d.createTreeWalker(li, NodeFilter.SHOW_TEXT); let n;
+      while ((n = w.nextNode())) { const t = n.nodeValue.trim(); if (!t) continue;
+        const m = MAPJ.find(m => m.dev === t && m.name !== t); if (m) { n.nodeValue = n.nodeValue.replace(t, m.name); k++; continue; }
+        const md = MAPJ.find(m => m.text && m.devText && (t === m.devText || (t.length > 24 && m.devText.startsWith(t.replace(/…$/, ''))))); if (md) { n.nodeValue = n.nodeValue.replace(t, md.text); kd++; } }
+    }
     out.push('names ' + k + ', descriptions ' + kd);
     // 3) pictures: the monogram becomes the product's photograph, the way the component builds it
     let pics = 0; const plain = [];
@@ -97,10 +105,27 @@ export async function brandify(page, h) {
   console.log('  brandify: ' + r);
 }
 export const settle = async (page, h) => { await h.wait(4500); await brandify(page, h); await h.wait(1200); await brandify(page, h); };
-const markEditor = (cutPanel, cutPv) => async (page, h) => {
-  await page.evaluate(([cut, cutPv]) => { document.activeElement && document.activeElement.blur();
+/**
+ * The Demo layout, picked on the Style tab: the arrangement, colours and photograph fit of the live demo's report
+ * (webapp lib/report/report-templates.ts, id "demo"; lib/theme/demo-look.ts, DEMO_REPORT_LOOK). One press in the
+ * unsaved draft. Says what the tile was and whether it took.
+ */
+export async function demoLayout(page, h) {
+  const tile = page.locator('aside').last().locator('button').filter({ hasText: /^\s*Demo\s*$/ }).first();
+  if (!(await tile.count())) return 'NO DEMO LAYOUT TILE';
+  const was = await tile.getAttribute('aria-pressed').catch(() => null);
+  await tile.click(); await h.wait(1800);
+  return 'Demo pressed (aria-pressed ' + was + ' to ' + await tile.getAttribute('aria-pressed').catch(() => null) + ')';
+}
+/* The panel is cut just below what it shows (a film that never scrolls a panel leaves the rest of it out); `whole`
+   keeps all of it, for the frame the film scrolls through. The cut is measured, because the panel grows whenever
+   the product gives it a control: a number typed here on 1 December cut the Colours frame's lower swatches off the
+   day the Background group and the Demo layout arrived above them. */
+const markEditor = (whole, cutPv) => async (page, h) => {
+  await page.evaluate(([whole, cutPv]) => { document.activeElement && document.activeElement.blur();
     const f = document.querySelector('iframe'); f.setAttribute('data-fz', 'pv'); if (cutPv) f.setAttribute('data-fz-cut', String(cutPv)); else f.removeAttribute('data-fz-cut');
-    const a = [...document.querySelectorAll('aside')].pop(); a.scrollTop = Math.round(a.scrollTop); a.setAttribute('data-fz', 'panel'); if (cut) a.setAttribute('data-fz-cut', String(cut)); else a.removeAttribute('data-fz-cut'); }, [cutPanel || 0, cutPv || 0]);
+    const a = [...document.querySelectorAll('aside')].pop(); a.scrollTop = Math.round(a.scrollTop); a.setAttribute('data-fz', 'panel');
+    if (whole) a.removeAttribute('data-fz-cut'); else a.setAttribute('data-fz-cut', String(Math.ceil(a.scrollTop + a.clientHeight) + 20)); }, [!!whole, cutPv || 0]);
 };
 const markOpt = (page, text, name) => page.evaluate(([t, n]) => { const a = [...document.querySelectorAll('aside')].pop(); const el = [...a.querySelectorAll('*')].filter(e => e.children.length === 0 && e.textContent.trim().startsWith(t)).pop(); if (!el) return false; const box = el.closest('label, button, [role="radio"]') || el.parentElement.parentElement; box.setAttribute('data-fz', n); return true; }, [text, name]).then(ok => { if (!ok) console.log('  MARK NOT FOUND ' + name); });
 const radio = (page, re) => page.locator('label').filter({ hasText: re }).first();
@@ -115,21 +140,22 @@ export default {
         await h.clickText(page, 'Content'); await h.wait(500);
         await h.clickText(page, 'Results'); await h.wait(400); await h.clickText(page, 'Wellness plan'); await h.wait(8000);
         await h.clickText(page, 'Style'); await h.wait(1200);
-        await settle(page, h); await markEditor(1000)(page, h); await markOpt(page, 'Essentials', 'ess');
+        console.log('  layout: ' + await demoLayout(page, h));
+        await settle(page, h); await markEditor()(page, h); await markOpt(page, 'Essentials', 'ess');
         console.log('  report: ' + JSON.stringify(await page.evaluate(() => { const d = document.querySelector('iframe').contentDocument, o = { h: d.documentElement.scrollHeight };
-          for (const t of ['Your profile', 'Recommended products', 'Retake the quiz', 'Your macros', 'Full breakdown', 'Other products in this range', 'More from this brand', 'Request human review']) { const el = [...d.querySelectorAll('*')].filter(e => e.children.length === 0 && e.textContent.trim() === t).pop(); o[t] = el ? Math.round(el.getBoundingClientRect().top + d.defaultView.scrollY) : null; }
+          for (const t of ['About you', 'What you want to work on', 'Your wellness score', 'Your plan', 'Retake the quiz', 'Your day at a glance', 'Nutrients to focus on', 'More from Blend Demo', 'Request human review']) { const el = [...d.querySelectorAll('*')].filter(e => e.children.length === 0 && e.textContent.trim() === t).pop(); o[t] = el ? Math.round(el.getBoundingClientRect().top + d.defaultView.scrollY) : null; }
           const dis = [...d.querySelectorAll('*')].filter(e => e.children.length === 0 && /^This is the brand's selection/.test(e.textContent.trim())).pop(); o.disclaimer = dis ? Math.round(dis.getBoundingClientRect().top) : null;
           const li = [...d.querySelectorAll('li')].filter(l => /Add to cart/.test(l.textContent) && !l.querySelector('li')); o.cards = li.map(l => [l.textContent.slice(0, 20), Math.round(l.getBoundingClientRect().top), Math.round(l.getBoundingClientRect().height)]);
           o.sections = [...d.querySelectorAll('h2,h3')].map(e => e.textContent.trim().slice(0, 30) + '@' + Math.round(e.getBoundingClientRect().top)); return o; })));
       } },
     { id: 'b', stay: true, root: 'body', prepare: async (page, h) => {
         await radio(page, /^\s*Essentials/).click().catch(async () => { await h.clickText(page, 'Essentials'); }); await h.wait(1500);
-        await settle(page, h); await markEditor(1250)(page, h);
+        await settle(page, h); await markEditor()(page, h);
       } },
     { id: 'c', stay: true, root: 'body', prepare: async (page, h) => {
         await page.getByText('A photograph, the reason and a button, in a grid.').first().click(); await h.wait(1500);
         await page.getByText('One row the customer swipes along', { exact: false }).first().click(); await h.wait(1500);
-        await settle(page, h); await markEditor(2200, 960)(page, h); await markOpt(page, 'One row the customer swipes', 'swipe');
+        await settle(page, h); await markEditor(false, 960)(page, h); await markOpt(page, 'One row the customer swipes', 'swipe');
         console.log('  panel scrollTop ' + await page.evaluate(() => [...document.querySelectorAll('aside')].pop().scrollTop));
       } },
     { id: 'd', stay: true, root: 'body', prepare: async (page, h) => {
@@ -138,7 +164,7 @@ export default {
         console.log('  the report\'s page colours were: ' + await bg.inputValue() + ' and ' + await tx.inputValue());
         await bg.fill(PAGE.background); await bg.press('Tab'); await h.wait(900);
         await tx.fill(PAGE.text); await tx.press('Tab'); await h.wait(900);
-        await settle(page, h); await markEditor(2760, 960)(page, h);
+        await settle(page, h); await markEditor(false, 960)(page, h);
         console.log('  panel scrollTop ' + await page.evaluate(() => [...document.querySelectorAll('aside')].pop().scrollTop));
       } },
     { id: 'e', stay: true, root: 'body', prepare: async (page, h) => {
@@ -147,7 +173,7 @@ export default {
         await sw.first().click(); await h.wait(1200);
         await settle(page, h);
         await page.evaluate(() => { const a = [...document.querySelectorAll('aside')].pop(); a.scrollTop = 0; });
-        await markEditor(0, 960)(page, h);
+        await markEditor(true, 960)(page, h);
         console.log('  panel: ' + JSON.stringify(await page.evaluate(() => { const a = [...document.querySelectorAll('aside')].pop(), A = a.getBoundingClientRect(); const o = { scrollH: a.scrollHeight, top: A.top };
           for (const t of ['What the card shows', 'Header', 'Always included', 'Legal disclaimer', 'Description']) { const el = [...a.querySelectorAll('*')].filter(e => e.children.length === 0 && e.textContent.trim() === t).pop(); o[t] = el ? Math.round(el.getBoundingClientRect().top - A.top) : null; } return o; })));
       } },

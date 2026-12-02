@@ -9,7 +9,8 @@ a new brand gets and becomes the live demo quiz's, panel by panel. Every editor 
 edit to its unsaved draft, and the finished draft is the demo's theme value for value:
   0  the whole dashboard, on the Quiz page, its preview in the new brand look
   1  in to Edit quiz: Open editor
-  2  the editor, on Brand essentials, in the default look
+  2  the editor, on Brand essentials, in the default look ("Start from" reads Basic, and reads nothing once a
+     colour has been changed)
   3  the logo link pasted, Background set to Lit and the twelve colours in: the quiz turns dark, with light on it
   4  down to the colours: three hex values type themselves
   5  Typography: the heading a size up, its bold off
@@ -17,7 +18,8 @@ edit to its unsaved draft, and the finished draft is the demo's theme value for 
   7  Answers and buttons, on the goals question: Card answers
   8  down to Buttons: Both
   9  Transitions: Lift
-  10 the Content tab: the goals question, its text, then its answer labels
+  10 the Content tab: the goals question, lit in the colour the demo gives its Goals section; its text, then
+     its answer labels
   11 Quiz setup: the goals offered, 40 of 40
   12 the question groups: the intro slides switched off; Save
   13 Save draft
@@ -32,7 +34,7 @@ ${S} ${SCROLL}{transition:transform .9s cubic-bezier(.65,0,.25,1)}`,
     { ms: 2000, frame: 'q0', shot: { on: [500, 380, 1072, 300], s: 1.8 }, press: [['q0:open', .95]] },
     { ms: 2400, frame: 'e1', swapAt: .2, shot: { on: [304, 140, 1696, 985], s: 1.17 } },
     { ms: 2600, frame: 'e2', swapAt: .1, shot: 'same', flip: [['e2:wash', .35]] },
-    { ms: 3400, frame: 'e2', shot: 'same', type: [['e2:cbg', 7, 1.1, .6], ['e2:chead', 7, 1.7, .6], ['e2:cbtn', 7, 2.3, .6]], css: '& .fz-fe2 [data-fz="panel"] > .fz-s{transform:translateY(-610px)}' },
+    { ms: 3400, frame: 'e2', shot: 'same', type: [['e2:cbg', 7, 1.1, .6], ['e2:chead', 7, 1.7, .6], ['e2:cbtn', 7, 2.3, .6]], css: '& .fz-fe2 [data-fz="panel"] > .fz-s{transform:translateY(-700px)}' },
     { ms: 2800, frame: 'e3', swapAt: .1, shot: 'same', type: [['e3:hsize', 2, 1.0, .4]], press: [['e3:hbold', 1.8]] },
     { ms: 2000, frame: 'e4', swapAt: .1, shot: 'same' },
     { ms: 2800, frame: 'e5', swapAt: .1, shot: 'same', press: [['e5:tilea', 1.2]] },

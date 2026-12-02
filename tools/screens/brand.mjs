@@ -3,7 +3,8 @@
 // It is Blend Demo, the demo store /try and /sample-report already show (founder, 2026-12-02, of the invented brand
 // the screens showed for a day: "It looks mega fake"; and "We have changed what the demos quiz looks like"). Nothing
 // about it is invented here:
-//   - its look is the live demo quiz's own theme (demo-look.json, read by demo-look.mjs from the quiz's public page);
+//   - its look is the live demo quiz's own theme, and the colour each of its sections carries (demo-look.json, read by
+//     demo-look.mjs from the quiz's public page and its published definition);
 //   - its products are the demo store's (apps/webapp/scripts/demo-catalogue.json in the workspace: names, prices,
 //     descriptions, forms), each standing in for the development catalogue's product made of the same thing;
 //   - its pictures are the demo store's photographs, one per serving form (images/demo-<form>.jpg, on this site since
@@ -23,6 +24,8 @@ export const PICS = PICS_DIR + '/';
 const LOOK_FILE = JSON.parse(readFileSync(join(SITE, 'tools/screens/demo-look.json'), 'utf8'));
 /** The live demo quiz's theme, whole, as its page carries it. */
 export const LOOK = LOOK_FILE.theme;
+/** The colour the live demo gives each tinted screen, by the screen's stable id (a section's screens share one). */
+export const TINTS = LOOK_FILE.tints || {};
 /** The twelve colours, by the editor's own field names and in its order. */
 export const THEME = {
   Background: LOOK.colors.background, 'Card background': LOOK.colors.cardBackground, Heading: LOOK.colors.heading,
@@ -169,6 +172,33 @@ export const LOOK_STEPS = {
 };
 /** The editor's draft theme, as the page holds it (the hidden themeJson field every Design panel carries). */
 export const draft = page => page.evaluate(() => { const i = document.querySelector('input[name="themeJson"]'); try { return i ? JSON.parse(i.value) : null; } catch (e) { return null; } });
+/** The editor's draft of the screens, as the page holds it (the hidden `changes` field of the editor's own form):
+ *  every screen that has been changed and not saved. */
+export const screenDraft = page => page.evaluate(() => { const i = document.querySelector('form input[name="changes"]'); try { return i ? JSON.parse(i.value) : null; } catch (e) { return null; } });
+/**
+ * The selected screen's section takes the colour the live demo gives that screen. Since 2026-12-02 a section of the
+ * demo's quiz has a colour of its own (webapp #1884; the Demo template sets one per section, #1910), which is not in
+ * the theme but on each screen. Done the way a brand does it for one section: the screen's own Style tab, Tint, then
+ * "Apply to this section". A real edit to the unsaved draft, like every other here; the panel is left on Text, where
+ * it was. A screen the live demo gives no colour is left alone, and said.
+ */
+export async function tintSection(page, h, say = console.log) {
+  const id = await page.evaluate(() => { const i = document.querySelector('form input[name="screen"]'); return i ? i.value : ''; });
+  const tint = TINTS[id];
+  if (!tint) { say('  the live demo gives the screen ' + JSON.stringify(id) + ' no colour of its own: its section keeps the brand\'s accent'); return null; }
+  const p = panelOf(page), tab = t => p.locator('button').filter({ hasText: new RegExp('^\\s*' + t + '\\s*$') }).first();
+  await tab('Style').click(); await page.waitForTimeout(600);
+  const f = p.getByLabel('Tint hex', { exact: true });
+  if (!(await f.count())) { say('  NO TINT FIELD on the screen\'s Style tab'); return null; }
+  await f.fill(tint); await f.press('Tab'); await page.waitForTimeout(300);
+  const all = tab('Apply to this section');
+  if (await all.count()) { await all.click(); await page.waitForTimeout(500); } else say('  NO "Apply to this section"');
+  await tab('Text').click(); await page.waitForTimeout(400);
+  const d = (await screenDraft(page)) || [];
+  const n = d.filter(s => s && s.screenStyle && s.screenStyle.backgroundTint === tint).length;
+  say('  the section of ' + id + ' takes the live demo\'s ' + tint + ': ' + n + ' screens of the draft carry it');
+  return tint;
+}
 /** Where the draft and the live demo's theme differ, leaf by leaf. Two things are left out. The loader: no screen
  *  shows it. The card text: the demo's theme still stores the default black, which cannot be read on its dark card,
  *  and the editor lifts exactly that when the card is darkened (withLegibleCardText), so a draft made in the editor

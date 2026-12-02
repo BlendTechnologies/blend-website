@@ -51,7 +51,7 @@
       "checked_by": "node tools/sync-science-facts.mjs --check, in this repository's CI: refuses a page that disagrees with the export. Nothing in CI compares the export with the engine; that is what --report is for.",
       "last_refreshed": {
         "date": "2026-12-02",
-        "workspace_commit": "dff6fce31623b85af69ee5dd24a19fa4e9c67804",
+        "workspace_commit": "605cf16907dad10e3225acbbb62fca50b10d7368",
         "note": "website #105. The workspace commit the export was read at was not recorded; from now on it is."
       },
       "sanity": [
@@ -91,7 +91,7 @@
       "checked_by": "node tools/sync-science-facts.mjs --check, in this repository's CI.",
       "last_refreshed": {
         "date": "2026-12-02",
-        "workspace_commit": "dff6fce31623b85af69ee5dd24a19fa4e9c67804",
+        "workspace_commit": "605cf16907dad10e3225acbbb62fca50b10d7368",
         "note": "website #101. A request to the algorithm lane for a regenerated run with the whole scored pool is open (workspace docs/algo-lane-engine-page-run-2026-11-14.md)."
       },
       "sanity": [
@@ -204,7 +204,7 @@
     {
       "id": "sample-report-alex",
       "page": "sample-report.html",
-      "what": "Alex's report, drawn on the page from the engine's own output for her 44 answers: the picks with their tiers, reasons, forms and notes, the brand's other products under \"More from\", nine macros, the gaps and their food sources, and what each bar gains when a product goes in the cart. Her answers are demo-answers.json.",
+      "what": "Alex's report, drawn on the page from the engine's own output for her 44 answers: the picks with their tiers, reasons, forms and notes, the brand's other products under \"More from\", the day at a glance, the nutrients to focus on and where each is found in food, and what each bar gains when a product goes in the cart. Her answers are demo-answers.json.",
       "ui": "drawn",
       "data": "replayed",
       "anchors": [
@@ -236,9 +236,9 @@
       "refresh_note": "Replayed by tools/replay-sample-report.mjs: --plan says whether her 44 recorded answers still fit the live quiz, --extract reads her recorded submission's page again, --report replays and compares, --write replays, writes this file, redraws her report and transcript and stamps this entry. Each replay is a real submission on the demo tenant. --redraw draws the page from the file with no network, and CI refuses a page that is not what the files draw.",
       "checked_by": "node tools/check-sample-report.mjs (the page may show nothing the file does not) and node tools/replay-sample-report.mjs --redraw --check (the report is what the file draws), both in CI.",
       "last_refreshed": {
-        "date": "2026-12-01",
-        "workspace_commit": null,
-        "note": "Submission 2bc00a32-12c3-435f-836f-08684ccd8d52 (completed 2026-11-27). Its results page was read again on 2026-12-01; no new submission."
+        "date": "2026-12-02",
+        "workspace_commit": "602547ae3ccc4f87f5ffc396402cc59c82d9d5e4",
+        "note": "Submission 2bc00a32-12c3-435f-836f-08684ccd8d52, of 2026-11-27, read again on 2 December after the results page was renamed and rearranged (webapp #1899 to #1908): no new submission. The picks, tiers, reasons, prices and figures had not moved; the words had."
       }
     },
     {
@@ -271,9 +271,9 @@
       "refresh_note": "As for Alex: tools/replay-sample-report.mjs, with his 30 answers.",
       "checked_by": "node tools/check-sample-report.mjs (the page may show nothing the file does not) and node tools/replay-sample-report.mjs --redraw --check (the report is what the file draws), both in CI.",
       "last_refreshed": {
-        "date": "2026-12-01",
-        "workspace_commit": null,
-        "note": "Submission 00e74032-e7f9-4be0-bc76-0f2230ec58a9 (completed 2026-11-27). Its results page was read again on 2026-12-01; no new submission."
+        "date": "2026-12-02",
+        "workspace_commit": "602547ae3ccc4f87f5ffc396402cc59c82d9d5e4",
+        "note": "Submission 00e74032-e7f9-4be0-bc76-0f2230ec58a9, of 2026-11-27, read again on 2 December after the results page was renamed and rearranged (webapp #1899 to #1908): no new submission. The picks, tiers, reasons, prices and figures had not moved; the words had."
       }
     },
     {
@@ -306,15 +306,15 @@
       "refresh_note": "As for Alex: tools/replay-sample-report.mjs, with her 51 answers.",
       "checked_by": "node tools/check-sample-report.mjs (the page may show nothing the file does not) and node tools/replay-sample-report.mjs --redraw --check (the report is what the file draws), both in CI.",
       "last_refreshed": {
-        "date": "2026-12-01",
-        "workspace_commit": null,
-        "note": "Submission 70442afb-bb96-4804-b7f9-04003972792b (completed 2026-11-27). Its results page was read again on 2026-12-01; no new submission."
+        "date": "2026-12-02",
+        "workspace_commit": "602547ae3ccc4f87f5ffc396402cc59c82d9d5e4",
+        "note": "Submission 70442afb-bb96-4804-b7f9-04003972792b, of 2026-11-27, read again on 2 December after the results page was renamed and rearranged (webapp #1899 to #1908): no new submission. The picks, tiers, reasons, prices and figures had not moved; the words had."
       }
     },
     {
       "id": "webapp-enums",
       "page": "index.html, how-it-works.html",
-      "what": "The counts the site quotes from the editor's own vocabulary: twelve layouts, four answer styles, six button styles, eight transitions. In the FAQ, on the quiz builder's cards in the tour, and in the design film.",
+      "what": "The counts the site quotes from the product's own vocabulary: twelve quiz layouts, four answer styles, six button styles, eight transitions, and seven starting layouts for the report. In the FAQ, on the tour's cards, and in the design film.",
       "ui": "none",
       "data": "copied",
       "anchors": [
@@ -325,10 +325,19 @@
         {
           "page": "index.html",
           "contains": "12 to choose from"
+        },
+        {
+          "page": "index.html",
+          "contains": "seven starting layouts"
+        },
+        {
+          "page": "index.html",
+          "contains": "7 to start from"
         }
       ],
       "sources": [
-        "apps/webapp/lib/schemas/theme.ts"
+        "apps/webapp/lib/schemas/theme.ts",
+        "apps/webapp/lib/report/report-template-id.ts"
       ],
       "facts": [
         {
@@ -358,14 +367,21 @@
           "name": "QuizTransitionSchema",
           "expect": 8,
           "site": "eight transitions"
+        },
+        {
+          "kind": "enum-count",
+          "file": "apps/webapp/lib/report/report-template-id.ts",
+          "name": "ReportTemplateIdSchema",
+          "expect": 7,
+          "site": "seven starting layouts"
         }
       ],
-      "refresh": "By hand, in the FAQ, the tour's quiz builder and the design film.",
+      "refresh": "By hand, in the FAQ, the tour's cards and the design film.",
       "checked_by": "the facts above, by --report",
       "last_refreshed": {
-        "date": "2026-10-21",
-        "workspace_commit": null,
-        "note": "Checked against theme.ts when the tour was drawn."
+        "date": "2026-12-02",
+        "workspace_commit": "602547ae3ccc4f87f5ffc396402cc59c82d9d5e4",
+        "note": "Checked on 2 December; the report's seven starting layouts (six until the Demo layout, webapp #1910) are now a counted fact too."
       }
     },
     {
@@ -417,8 +433,8 @@
             "Completed the quiz",
             "Clicked a recommended product",
             "Retake the quiz",
-            "Your macros",
-            "What you told us matters",
+            "Your day at a glance",
+            "What you want to work on",
             "Scan my catalogue",
             "Which product is this",
             "Publish quiz",
@@ -445,7 +461,11 @@
             "Input border",
             "Buttons text",
             "Radio and label",
-            "Soft fill"
+            "Soft fill",
+            "Nutrients to focus on",
+            "About you",
+            "Fits your answers",
+            "Start from"
           ],
           "site": "labels across the tour and the films"
         },
@@ -516,9 +536,9 @@
       "refresh": "By hand, on the screen that shows the word.",
       "checked_by": "the facts above, by --report",
       "last_refreshed": {
-        "date": "2026-10-22",
-        "workspace_commit": null,
-        "note": null
+        "date": "2026-12-02",
+        "workspace_commit": "602547ae3ccc4f87f5ffc396402cc59c82d9d5e4",
+        "note": "Held to lib/copy.ts again on 2 December after the report's sections were renamed (webapp #1907): the tour's cards say About you, Goals and Score."
       },
       "note": "The strings in the facts are what is measured. A label the site shows that is not listed here is not measured; add it when a screen is drawn or redrawn."
     },
@@ -545,8 +565,8 @@
       "checked_by": "nothing yet",
       "last_refreshed": {
         "date": "2026-12-02",
-        "workspace_commit": "0807f31fd30c045de77971887f802565d40ad42c",
-        "note": "Taken from the product at capture on 2 December: master references from the match field's options, tags from the real matched cards."
+        "workspace_commit": "602547ae3ccc4f87f5ffc396402cc59c82d9d5e4",
+        "note": "The Match film was captured again on 2 December, late; its cards are the product's own."
       }
     },
     {
@@ -579,8 +599,8 @@
       "checked_by": "the goal count above, by --report; the rest by nothing",
       "last_refreshed": {
         "date": "2026-12-02",
-        "workspace_commit": "0807f31fd30c045de77971887f802565d40ad42c",
-        "note": "Captured with the Design film on 2 December; 40 goals, as the product has today."
+        "workspace_commit": "602547ae3ccc4f87f5ffc396402cc59c82d9d5e4",
+        "note": "The Design film was captured again on 2 December, late."
       }
     },
     {
@@ -631,14 +651,14 @@
       "checked_by": "the labels and the question are held to the product by the webapp-words piece; nothing holds the layout to the product between measurements",
       "last_refreshed": {
         "date": "2026-12-02",
-        "workspace_commit": "0807f31fd30c045de77971887f802565d40ad42c",
-        "note": "Put into Blend Demo's look by hand on 2 December from the numbers the product gave (the capture's Design frames): the lit ground, the logo, the heading, card answers, the panels' values, and the Background and Tint rows the Colours panel has had since webapp #1882 and #1888."
+        "workspace_commit": "602547ae3ccc4f87f5ffc396402cc59c82d9d5e4",
+        "note": "Checked on 2 December, late, against a fresh capture of the editor after webapp #1897 to #1910: nothing it draws has moved. The new \"Start from\" control sits at the top of Brand essentials, above the part of the panel this drawing shows, and the Design tab's canvas still shows the brand's own look, not a section's colour."
       }
     },
     {
       "id": "tour-results-builder",
       "page": "index.html",
-      "what": "Tour screen 02, the results builder: one state of today's editor (Results, Wellness plan, the Text tab), captured from the product for Blend Demo, with the Recommend film's three products. The tour's script scrolls the report inside its frame and grows its five cards out of parts of the capture named with data-fz.",
+      "what": "Tour screen 02, the results builder: one state of today's editor (Results, Wellness plan, the Text tab), captured from the product for Blend Demo, in the product's own Demo layout and with the Recommend film's three products. The tour's script scrolls the report inside its frame and grows its five cards out of parts of the capture named with data-fz.",
       "ui": "captured",
       "data": "invented",
       "anchors": [
@@ -659,8 +679,8 @@
       "checked_by": "tools/screens/capture.mjs compares each frame with the product's own picture when it is drawn (0.03% to 0.6% of pixels, the development server's indicator); nothing holds it to the product between runs; the tour's script names five parts of it (index.html, FROM and AT), and a part the capture no longer has leaves its card where it stands",
       "last_refreshed": {
         "date": "2026-12-02",
-        "workspace_commit": "b4dd3aadc740e197ada4b055b87a7d94c46c7a44",
-        "note": "Captured on 2 December for Blend Demo in the look its live quiz has, after webapp #1890 and #1892 (the report on a lit ground, its cards without blur)."
+        "workspace_commit": "602547ae3ccc4f87f5ffc396402cc59c82d9d5e4",
+        "note": "Captured again on 2 December, late, after webapp #1899 to #1910, in the product's own Demo layout (the live demo's report). The tour's cards over it were brought to the product's words and counts by hand: About you, Goals, Score; seven layouts to start from."
       }
     },
     {
@@ -746,8 +766,8 @@
       "checked_by": "tools/screens/capture.mjs compares each frame with the product's own picture when it is drawn (0.03% to 0.6% of pixels, the development server's indicator); nothing holds it to the product between runs",
       "last_refreshed": {
         "date": "2026-12-02",
-        "workspace_commit": "0807f31fd30c045de77971887f802565d40ad42c",
-        "note": "Captured on 2 December for Blend Demo, with the demo store's own products and photographs; first drawn by hand in website #141 (2026-10-22)."
+        "workspace_commit": "602547ae3ccc4f87f5ffc396402cc59c82d9d5e4",
+        "note": "Captured again on 2 December, late, from workspace main after webapp #1897 to #1910. Next to nothing moved."
       }
     },
     {
@@ -775,14 +795,14 @@
       "checked_by": "tools/screens/capture.mjs compares each frame with the product's own picture when it is drawn (0.03% to 0.6% of pixels, the development server's indicator); nothing holds it to the product between runs",
       "last_refreshed": {
         "date": "2026-12-02",
-        "workspace_commit": "0807f31fd30c045de77971887f802565d40ad42c",
-        "note": "Captured on 2 December for Blend Demo, with the demo store's own products and photographs; first drawn by hand on 2026-10-22."
+        "workspace_commit": "602547ae3ccc4f87f5ffc396402cc59c82d9d5e4",
+        "note": "Captured again on 2 December, late, from workspace main after webapp #1897 to #1910. Next to nothing moved."
       }
     },
     {
       "id": "film-design",
       "page": "how-it-works.html",
-      "what": "Step 03's film, Design: the Quiz page, the editor's five design panels, a screen's content and Quiz setup, eleven states captured from the product. Every change is a real edit in the editor's unsaved draft: the quiz starts in the look a brand is given and becomes the live demo quiz's (tools/screens/demo-look.json), and the finished draft is compared with that theme value by value. The Quiz page is the never-published one (composed from quiz-console.tsx) and its live preview is the editor's own canvas, planted, because the preview records a test run.",
+      "what": "Step 03's film, Design: the Quiz page, the editor's five design panels, a screen's content and Quiz setup, eleven states captured from the product. Every change is a real edit in the editor's unsaved draft: the quiz starts in the look a brand is given and becomes the live demo quiz's (tools/screens/demo-look.json), and the finished draft is compared with that theme value by value. The Goals section takes the colour the live demo gives it, so the goals question is lit in it wherever the editor shows a screen's own style (the Content tab; the Design tab shows the brand's). The Quiz page is the never-published one (composed from quiz-console.tsx) and its live preview is the editor's own canvas, planted, because the preview records a test run.",
       "ui": "captured",
       "data": "invented",
       "anchors": [
@@ -803,14 +823,14 @@
       "checked_by": "tools/screens/capture.mjs compares each frame with the product's own picture when it is drawn (0.03% to 0.6% of pixels, the development server's indicator); nothing holds it to the product between runs",
       "last_refreshed": {
         "date": "2026-12-02",
-        "workspace_commit": "0807f31fd30c045de77971887f802565d40ad42c",
-        "note": "Captured on 2 December for Blend Demo: the edits end on the live demo quiz's theme, value for value (the card text aside, which the editor lifts where the demo still stores the default black)."
+        "workspace_commit": "602547ae3ccc4f87f5ffc396402cc59c82d9d5e4",
+        "note": "Captured again on 2 December, late (\"Last demo is now online, check it out and update\"), after webapp #1897 to #1910: Brand essentials opens on the new \"Start from\" control (Basic, then blank once a colour changes, as the product has it), and the Goals section takes the colour the live demo gives it, which the Content beat shows. The edits still end on the live demo quiz's theme, value for value (the card text aside, which the editor lifts where the demo stores black)."
       }
     },
     {
       "id": "film-recommend",
       "page": "how-it-works.html",
-      "what": "Step 04's film, Recommend: the results editor's Wellness plan, five states captured from the product, each a real click in the unsaved draft. The plan is the product's sample customer as the engine computed it (products, tiers, pills, reasons, macros, breakdown, notices); the brand's part is Blend Demo's: the live demo quiz's look and logo, and for each product the name, description and photograph of the demo store's product made of the same thing. Three products, by the founder's rule for this film: the first three of the plan that the demo store also sells. No price, because the development product shows none.",
+      "what": "Step 04's film, Recommend: the results editor's Wellness plan, five states captured from the product, each a real click in the unsaved draft. The plan is the product's sample customer as the engine computed it (products, tiers, pills, reasons, the day at a glance, the nutrients, notices); the brand's part is Blend Demo's: the live demo quiz's look and logo, the product's own Demo layout for the report (the live demo's arrangement, colours and photograph fit), and for each product the name, description and photograph of the demo store's product made of the same thing. Three products, by the founder's rule for this film: the first three of the plan that the demo store also sells. No price, because the development product shows none.",
       "ui": "captured",
       "data": "invented",
       "anchors": [
@@ -831,8 +851,8 @@
       "checked_by": "tools/screens/capture.mjs compares each frame with the product's own picture when it is drawn (0.03% to 0.6% of pixels, the development server's indicator); nothing holds it to the product between runs",
       "last_refreshed": {
         "date": "2026-12-02",
-        "workspace_commit": "b4dd3aadc740e197ada4b055b87a7d94c46c7a44",
-        "note": "Captured on 2 December for Blend Demo after webapp #1890 and #1892 (the report on a lit ground, its cards without blur): the plan's first three products that the demo store also sells (Ashwagandha is not one, so it is the one left out), under the demo store's names, descriptions and photographs. Three alternatives the demo store has no equivalent of keep their development names."
+        "workspace_commit": "602547ae3ccc4f87f5ffc396402cc59c82d9d5e4",
+        "note": "Captured again on 2 December, late, after webapp #1899 to #1910 (the report's sections renamed and rearranged, the title beside the logo, a fade that is a mask, a Background group, the Demo layout). The report is now the product's own Demo layout, picked on the Style tab, which is the live demo's. The plan's first three products that the demo store also sells (Ashwagandha is not one, so it is the one left out), under the demo store's names, descriptions and photographs. Three alternatives the demo store has no equivalent of keep their development names. Mended on the way: the breakdown's Iron row had read \"Core Iron\" since the morning, because a nutrient was renamed as if it were the product of the same name."
       }
     },
     {
@@ -860,8 +880,8 @@
       "checked_by": "tools/screens/capture.mjs compares each frame with the product's own picture when it is drawn (0.03% to 0.6% of pixels, the development server's indicator); nothing holds it to the product between runs",
       "last_refreshed": {
         "date": "2026-12-02",
-        "workspace_commit": "0807f31fd30c045de77971887f802565d40ad42c",
-        "note": "Captured on 2 December for Blend Demo in the look its live quiz has; first drawn by hand on 2026-10-22."
+        "workspace_commit": "602547ae3ccc4f87f5ffc396402cc59c82d9d5e4",
+        "note": "Captured again on 2 December, late, from workspace main after webapp #1897 to #1910. Next to nothing moved."
       }
     },
     {
@@ -1084,7 +1104,7 @@
     {
       "id": "demo-brand",
       "page": "how-it-works.html",
-      "what": "The brand every captured screen and the tour's quiz builder show: Blend Demo, the demo store /try and /sample-report already show. Nothing about it is typed in: its look is the live demo quiz's theme (tools/screens/demo-look.json, read from the quiz's public page), its products are the demo store's (names, euro prices, descriptions, forms), and its pictures are the demo store's photographs, one per serving form (images/demo-*.jpg). The one invented thing is the shop's address, blend-demo.example.",
+      "what": "The brand every captured screen and the tour's quiz builder show: Blend Demo, the demo store /try and /sample-report already show. Nothing about it is typed in: its look is the live demo quiz's theme and the colour each of its sections carries (tools/screens/demo-look.json, read from the quiz's public page and its published definition), its report is the product's own Demo layout, its products are the demo store's (names, euro prices, descriptions, forms), and its pictures are the demo store's photographs, one per serving form (images/demo-*.jpg). The one invented thing is the shop's address, blend-demo.example.",
       "ui": "captured",
       "data": "generated",
       "anchors": [
@@ -1100,12 +1120,12 @@
       "sources": [
         "apps/webapp/scripts/demo-catalogue.json"
       ],
-      "refresh": "node tools/screens/demo-look.mjs says whether the live demo quiz's look has moved since demo-look.json was read (one GET of its public page), and --write takes it; tools/screens/brand.mjs reads the look and the demo catalogue file. Then node tools/screens/build.mjs, and the tour's quiz builder by hand.",
-      "checked_by": "node tools/screens/demo-look.mjs compares demo-look.json with the live demo quiz's theme; tools/screens/brand.mjs refuses to run when the demo catalogue file no longer has a product it names; each capture says how the editor's draft compares with the demo's theme",
+      "refresh": "node tools/screens/demo-look.mjs says whether the live demo quiz's look has moved since demo-look.json was read (one GET of its public page, one of its published definition), and --write takes it; tools/screens/brand.mjs reads the look and the demo catalogue file. Then node tools/screens/build.mjs, and the tour's quiz builder by hand.",
+      "checked_by": "node tools/screens/demo-look.mjs compares demo-look.json with the live demo quiz's theme and its screens' colours; tools/screens/brand.mjs refuses to run when the demo catalogue file no longer has a product it names; each capture says how the editor's draft compares with the demo's theme",
       "last_refreshed": {
         "date": "2026-12-02",
-        "workspace_commit": "0807f31fd30c045de77971887f802565d40ad42c",
-        "note": "Blend Demo since 2 December. For one day the screens showed an invented brand with drawn bottles; the founder: \"Why did you create Alder & Vale? It looks mega fake\". The look was read from the live demo quiz the same day (\"We have changed what the demos quiz looks like\")."
+        "workspace_commit": "602547ae3ccc4f87f5ffc396402cc59c82d9d5e4",
+        "note": "Blend Demo since 2 December. Read again late that day (\"Last demo is now online, check it out and update\"): the theme had not moved, and is the product's Demo template exactly; each section of the quiz now has a colour of its own, kept as tints; the report is the product's Demo layout."
       }
     }
   ],
