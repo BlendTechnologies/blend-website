@@ -50,8 +50,8 @@
       "refresh": "node tools/refresh.mjs (runs export_science_facts.py in the workspace, copies the export in, runs sync-science-facts.mjs)",
       "checked_by": "node tools/sync-science-facts.mjs --check, in this repository's CI: refuses a page that disagrees with the export. Nothing in CI compares the export with the engine; that is what --report is for.",
       "last_refreshed": {
-        "date": "2026-11-21",
-        "workspace_commit": "0fe46559ae3b284adc395c85cd5e25712dff15ff",
+        "date": "2026-12-02",
+        "workspace_commit": "dff6fce31623b85af69ee5dd24a19fa4e9c67804",
         "note": "website #105. The workspace commit the export was read at was not recorded; from now on it is."
       },
       "sanity": [
@@ -90,8 +90,8 @@
       "refresh": "node tools/refresh.mjs (runs export_engine_trace.py in the workspace, copies the export in, runs sync-science-facts.mjs)",
       "checked_by": "node tools/sync-science-facts.mjs --check, in this repository's CI.",
       "last_refreshed": {
-        "date": "2026-11-20",
-        "workspace_commit": "dc50c04880b53858db0a11a3aa236fd350ca1e05",
+        "date": "2026-12-02",
+        "workspace_commit": "dff6fce31623b85af69ee5dd24a19fa4e9c67804",
         "note": "website #101. A request to the algorithm lane for a regenerated run with the whole scored pool is open (workspace docs/algo-lane-engine-page-run-2026-11-14.md)."
       },
       "sanity": [
@@ -134,17 +134,17 @@
     {
       "id": "governed-claims",
       "page": "index.html, use-cases/*.html",
-      "what": "The sentences that state what the engine scores and checks: 18 product attributes that drive a recommendation (33 recorded), 19 safety gates, up to 64 personalised inputs, 16 always asked. In the FAQ, the JSON-LD, the use-case articles.",
+      "what": "The sentences that state what the engine scores and checks: 20 product attributes that drive a recommendation (35 recorded), 23 safety gates, up to 64 personalised inputs, 16 always asked. In the FAQ, the JSON-LD, the use-case articles.",
       "ui": "none",
       "data": "copied",
       "anchors": [
         {
           "page": "index.html",
-          "contains": "18 product attributes"
+          "contains": "20 product attributes"
         },
         {
           "page": "use-cases/supplement-brands.html",
-          "contains": "19 safety gates"
+          "contains": "23 safety gates"
         }
       ],
       "sources": [
@@ -153,9 +153,9 @@
       "refresh": "By hand, where check-product-facts.mjs points.",
       "checked_by": "node tools/check-product-facts.mjs, in CI: a claim about scoring or safety has to carry the governed number.",
       "last_refreshed": {
-        "date": "2026-10-17",
-        "workspace_commit": null,
-        "note": "The day the checker arrived and the claims were made to agree."
+        "date": "2026-12-02",
+        "workspace_commit": "dff6fce31623b85af69ee5dd24a19fa4e9c67804",
+        "note": "PRODUCT_FACTS.md re-counted on 2 December: 35 attributes recorded, 20 that drive a recommendation, 23 safety gates (were 33, 18 and 19). The exporter had said 27 safety checks; four were not, and blend-os #1877 corrected it before the pages moved. Nineteen sentences across four pages."
       },
       "commits_are_informational": "check-product-facts.mjs holds every page to product-facts.json in CI, and the product-facts piece says whether that copy still matches the markdown; a commit to PRODUCT_FACTS.md on its own is not a reason to touch the pages."
     },
