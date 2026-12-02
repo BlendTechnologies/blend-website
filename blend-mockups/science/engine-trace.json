@@ -646,7 +646,7 @@
           "nutrient": "Vitamin A",
           "group": "vitamins",
           "measure": "coverage",
-          "target": 540.0,
+          "target": 600.0,
           "unit": "mcg"
         },
         {
@@ -709,7 +709,7 @@
           "nutrient": "Vitamin C (Ascorbic Acid)",
           "group": "vitamins",
           "measure": "coverage",
-          "target": 75.0,
+          "target": 40.0,
           "unit": "mg"
         },
         {
@@ -907,17 +907,6 @@
         },
         {
           "position": 3,
-          "product": "Core Daily Multivitamin",
-          "ranked_by": "Matches one of her goals",
-          "catalogue_rating": 3,
-          "factors": [
-            "Matches one of her goals",
-            "the goal it matches is Bone & Joint Health"
-          ],
-          "reason_shown_to_the_customer": "Here because bone & joint health is one of the goals you chose. It contains calcium, which is needed for the maintenance of normal bones. A multi-nutrient blend. We checked it against the medicines, the health conditions and the pescatarian diet you told us about."
-        },
-        {
-          "position": 4,
           "product": "Core Daily Vitamin B",
           "ranked_by": "A combination product covering several of her shortfalls, widest coverage first",
           "catalogue_rating": 3,
@@ -927,8 +916,19 @@
           "reason_shown_to_the_customer": "Your answers suggest your pantothenic acid intake is below your target. A multi-nutrient blend. We checked it against the medicines, the health conditions and the pescatarian diet you told us about."
         },
         {
-          "position": 5,
+          "position": 4,
           "product": "Core Omega 3 Complex",
+          "ranked_by": "Matches one of her goals",
+          "catalogue_rating": 3,
+          "factors": [
+            "Matches one of her goals",
+            "the goal it matches is Heart Health"
+          ],
+          "reason_shown_to_the_customer": "Here because heart health is one of the goals you chose. It contains EPA and DHA. EPA and DHA contribute to the normal function of the heart. The beneficial effect is obtained with a daily intake of 250 mg of EPA and DHA. An omega-3 source. We checked it against the medicines, the health conditions and the pescatarian diet you told us about."
+        },
+        {
+          "position": 5,
+          "product": "Core Super Strength Omega 3",
           "ranked_by": "Matches one of her goals",
           "catalogue_rating": 3,
           "factors": [
@@ -939,14 +939,14 @@
         },
         {
           "position": 6,
-          "product": "Core Super Strength Omega 3",
+          "product": "Renew Collagen Complex",
           "ranked_by": "Matches one of her goals",
           "catalogue_rating": 3,
           "factors": [
             "Matches one of her goals",
-            "the goal it matches is Heart Health"
+            "the goal it matches is Bone & Joint Health"
           ],
-          "reason_shown_to_the_customer": "Included because you picked heart health as a goal. It contains EPA and DHA. EPA and DHA contribute to the normal function of the heart. The beneficial effect is obtained with a daily intake of 250 mg of EPA and DHA. An omega-3 source. We checked it against the medicines, the health conditions and the pescatarian diet you told us about."
+          "reason_shown_to_the_customer": "Included because you picked bone & joint health as a goal. It contains zinc, vitamin D and magnesium, which contribute to the maintenance of normal bones. It is the only product in your plan with marine collagen. We checked it against the medicines, the health conditions and the pescatarian diet you told us about."
         },
         {
           "position": 7,
@@ -978,7 +978,7 @@
             "Matches one of her goals",
             "the goal it matches is Bone & Joint Health"
           ],
-          "reason_shown_to_the_customer": "We chose this product for your goal of bone and joint health. It is the only product in your plan with hyaluronic acid. We checked it against the medicines, the health conditions and the pescatarian diet you told us about."
+          "reason_shown_to_the_customer": "We chose this product for your goal of bone and joint health. We checked it against the medicines, the health conditions and the pescatarian diet you told us about."
         },
         {
           "position": 10,
@@ -1244,26 +1244,12 @@
           "why": "Chromium is a ceiling / no-DRV nutrient, not recommended on a deficiency basis."
         },
         {
-          "product": "Marine Collagen",
-          "check": "Combined upper limit",
-          "group": "upper limits",
-          "kind": "safety check",
-          "why": "Total Zinc across the recommended products would reach 29.7998 mg, above the 25 mg upper limit. This product contributes 10 mg."
-        },
-        {
           "product": "Selenium",
           "check": "Tolerable upper limit",
           "group": "upper limits",
           "kind": "safety check",
           "why": "Her diet already supplies 85.7 mcg. The engine works to 90% of the 255.0 mcg upper limit, which leaves 143.8 mcg of headroom, and one serving of this product is 250.0 mcg.",
           "upper_limit": 255.0
-        },
-        {
-          "product": "Vitamin C",
-          "check": "Multivitamin against standalone",
-          "group": "redundancy",
-          "kind": "plan check",
-          "why": "A multivitamin already closes your Vitamin C gap on its own."
         },
         {
           "product": "Zinc",
@@ -1284,9 +1270,8 @@
         "Declared medication conflict": 7,
         "Hard medication conflict": 5,
         "No reference intake ceiling": 2,
-        "Combined upper limit": 1,
         "Tolerable upper limit": 1,
-        "Multivitamin against standalone": 2
+        "Multivitamin against standalone": 1
       }
     },
     {
@@ -1307,27 +1292,27 @@
         },
         {
           "position": "3",
-          "product": "Core Daily Multivitamin",
-          "tier": "Recommended",
-          "why": "Here because bone & joint health is one of the goals you chose. It contains calcium, which is needed for the maintenance of normal bones. A multi-nutrient blend. We checked it against the medicines, the health conditions and the pescatarian diet you told us about."
-        },
-        {
-          "position": "4",
           "product": "Core Daily Vitamin B",
           "tier": "Recommended",
           "why": "Your answers suggest your pantothenic acid intake is below your target. A multi-nutrient blend. We checked it against the medicines, the health conditions and the pescatarian diet you told us about."
         },
         {
-          "position": "5",
+          "position": "4",
           "product": "Core Omega 3 Complex",
+          "tier": "Recommended",
+          "why": "Here because heart health is one of the goals you chose. It contains EPA and DHA. EPA and DHA contribute to the normal function of the heart. The beneficial effect is obtained with a daily intake of 250 mg of EPA and DHA. An omega-3 source. We checked it against the medicines, the health conditions and the pescatarian diet you told us about."
+        },
+        {
+          "position": "5",
+          "product": "Core Super Strength Omega 3",
           "tier": "Recommended",
           "why": "Shown because you chose heart health as a goal. It contains EPA and DHA. EPA and DHA contribute to the normal function of the heart. The beneficial effect is obtained with a daily intake of 250 mg of EPA and DHA. An omega-3 source. We checked it against the medicines, the health conditions and the pescatarian diet you told us about."
         },
         {
           "position": "6",
-          "product": "Core Super Strength Omega 3",
+          "product": "Renew Collagen Complex",
           "tier": "Recommended",
-          "why": "Included because you picked heart health as a goal. It contains EPA and DHA. EPA and DHA contribute to the normal function of the heart. The beneficial effect is obtained with a daily intake of 250 mg of EPA and DHA. An omega-3 source. We checked it against the medicines, the health conditions and the pescatarian diet you told us about."
+          "why": "Included because you picked bone & joint health as a goal. It contains zinc, vitamin D and magnesium, which contribute to the maintenance of normal bones. It is the only product in your plan with marine collagen. We checked it against the medicines, the health conditions and the pescatarian diet you told us about."
         },
         {
           "position": "7",
@@ -1345,7 +1330,7 @@
           "position": "9",
           "product": "Renew Hyaluronic Acid",
           "tier": "Recommended",
-          "why": "We chose this product for your goal of bone and joint health. It is the only product in your plan with hyaluronic acid. We checked it against the medicines, the health conditions and the pescatarian diet you told us about."
+          "why": "We chose this product for your goal of bone and joint health. We checked it against the medicines, the health conditions and the pescatarian diet you told us about."
         },
         {
           "position": "10",
