@@ -13,27 +13,28 @@
   var still = window.matchMedia('(prefers-reduced-motion: reduce)');
   function fit(sc){ var w = sc.querySelector('.hw-win'); w.style.setProperty('--k', (w.clientWidth / 2000).toFixed(4)); }
   var PLANS = {
-    /* a beat each (ms, or one per beat); the count runs 0 to 51 in beat 4,
-       as the confirmations arrive, and is 52 once a product is added */
+    /* a beat each (ms, or one per beat); the count under the search runs 0 to
+       51 in beat 5, as the products rise in, and is 52 once one is added */
     catalogue: { ms: [1600, 2000, 2600, 2200, 3000, 3000, 1800, 2400, 2800, 2600, 3000, 2200], n: 12, rest: 5, step: function(sc, p){
-      var n = sc.querySelector('.kx-n'), go = sc._kx = (sc._kx || 0) + 1;
-      if(p !== 4 || still.matches){ n.textContent = p < 4 ? '0' : p < 9 ? '51' : '52'; return; }
+      var n = sc.querySelector('.fz-fb [data-fz="count"] span'), go = sc._kx = (sc._kx || 0) + 1;
+      if(!n) return;
+      if(p !== 5 || still.matches){ n.textContent = (p < 9 ? '51' : '52') + ' products'; return; }
       var t0 = performance.now() + 700;
       requestAnimationFrame(function run(t){
         if(sc._kx !== go) return;
         var f = Math.max(0, Math.min(1, (t - t0) / 1000));
-        n.textContent = Math.round(51 * (1 - Math.pow(1 - f, 3)));
+        n.textContent = Math.round(51 * (1 - Math.pow(1 - f, 3))) + ' products';
         if(f < 1) requestAnimationFrame(run);
       });
     } },
-    launch: { ms: [1600, 2000, 2200, 2200, 2800, 2800, 2200, 2600, 2200], n: 9, rest: 7, step: function(){} },
-    recommend: { ms: [1600, 2000, 2200, 2400, 2600, 3000, 3000, 3200, 2400, 3000, 2800, 2200], n: 12, rest: 1, step: function(){} },
-    design: { ms: [1600, 2000, 1800, 2800, 2400, 2600, 2200, 2600, 2400, 2200, 2800, 3000, 1800, 2400, 2600, 1800, 3000, 2200], n: 18, rest: 7, step: function(){} },
+    launch: { ms: [1600, 2000, 2200, 2400, 2200, 2600, 3000, 2400, 2600, 2200], n: 10, rest: 8, step: function(){} },
+    recommend: { ms: [1600, 2200, 2800, 2800, 2800, 3000, 3000, 3200, 3000, 2600, 2800, 3000, 2200], n: 13, rest: 1, step: function(){} },
+    design: { ms: [1600, 2000, 2400, 2600, 3400, 2800, 2600, 2800, 2800, 2400, 3600, 3400, 3200, 2200, 2800, 2400], n: 16, rest: 14, step: function(){} },
     /* the scan's percentage in beat 4, and Apply's count in beat 7 */
-    match: { ms: [1600, 1700, 2000, 2200, 2600, 2200, 2200, 2800, 2200, 3000, 2200, 2600, 2800, 2200], n: 14, rest: 9, step: function(sc, p){
-      var pc = sc.querySelector('.mx-pc'), bar = sc.querySelector('.mx-bar'), n = sc.querySelector('.mx-n'), go = sc._mx = (sc._mx || 0) + 1;
-      function setPc(v){ pc.textContent = v + '%'; bar.style.setProperty('--pc', v); }
-      function setN(v){ n.textContent = v; }
+    match: { ms: [1600, 1700, 2000, 2200, 2600, 2200, 2200, 3000, 2200, 3000, 2200, 2600, 2800, 2200], n: 14, rest: 9, step: function(sc, p){
+      var pc = sc.querySelector('.fz-fc [data-fz="pc"] span'), bar = sc.querySelector('.fz-fc [data-fz="bar"]'), ap = sc.querySelector('.fz-fd [data-fz="apply"] span'), go = sc._mx = (sc._mx || 0) + 1;
+      function setPc(v){ if(pc) pc.textContent = v + '%'; if(bar) bar.style.width = (384 * v / 100) + 'px'; }
+      function setN(v){ if(ap) ap.textContent = 'Apply ' + v + ' matches'; }
       function run(from, to, delay, dur, set){
         var t0 = performance.now() + delay;
         requestAnimationFrame(function f(t){

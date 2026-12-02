@@ -51,7 +51,7 @@ const mode = flag('--check') ? 'check' : flag('--report') ? 'report' : flag('--s
 if (after('--workspace')) process.env.BLEND_OS = after('--workspace');
 const today = new Date().toISOString().slice(0, 10);
 
-const UI = new Set(['generated', 'drawn', 'none']);
+const UI = new Set(['generated', 'captured', 'drawn', 'none']);
 const DATA = new Set(['generated', 'replayed', 'copied', 'invented', 'live']);
 const FACTS = new Set(['enum-count', 'contains', 'export', 'url']);
 const GENERATORS = new Set(['science', 'product-facts']);
@@ -439,6 +439,8 @@ async function main() {
     }
     if (p.data === 'replayed' && !p.refresh) { if (where !== 'auto' && where !== 'unmeasured') where = 'hand'; lines.push(`cannot be re-run: ${p.refresh_note || 'no refresh command'}`); }
     else if (p.data === 'replayed') lines.push(`re-run by hand: ${p.refresh} (a replay is a real submission on the demo, so it is not run from here)`);
+    /* a captured screen has a generator, but it needs the webapp running locally, so it is not run from here either */
+    if (p.ui === 'captured' && where !== 'quiet') lines.push(`redraw from the product: ${p.refresh}`);
     if (p.unmeasured) { if (where === 'quiet') where = 'unmeasured'; lines.push(`not measured: ${p.unmeasured}`); }
     if (p.source_note && where !== 'quiet') lines.push(`note: ${p.source_note}`);
     groups[where].push({ p, lines });

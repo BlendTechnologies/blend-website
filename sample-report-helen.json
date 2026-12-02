@@ -1,6 +1,6 @@
 {
  "_": "The report /sample-report draws for Helen, from the engine's own output. tools/check-sample-report.mjs holds that report to this file.",
- "_how": "POST .../complete on the live demo (app.blend-technologies.com, the Blend Demo tenant, embed 928d8ad4333a4dc4b13e7d86f7557526, publication b1dc64e2-c3d1-4eb6-ab38-f0f3807de6d8), 2026-11-27, replaying the request below through the public embed API exactly as the quiz runtime does: 51 answers by their stable ids, one PUT per question, then complete. Submission 70442afb-bb96-4804-b7f9-04003972792b, recommendation bb3cbc24-db03-48c2-9c03-7f9b9c8132dc, HTTP 200, 8 products from the demo catalogue. The figures below were read from that submission's rendered results page by tools/replay-sample-report.mjs (a headless browser over the live page), and each macro's colour is the bar colour it drew. The submission's country is whatever the server read from the request's origin; the embed API does not return it. The results page showed a wellness score of 98, recorded as health_score. The brand's description for each product is the whole paragraph its expanded card shows, the serving and the ingredients included, as the live card draws it. The page's goal pills, sub-goal pills and \"Your match\" dots are recorded for each product (tags, subtags, match) and the goal pills under the heading (goals, subgoals), with the lines of its note as drawn (note), the form its photograph shows (photo) and the id its buy control carries (pid; none where the catalogue gives the product no shop link), and drawn as the webapp draws them on 2026-11-27. The brand's other products are recorded in full under other_products (the heading the page gave them, the ten it showed, how many it showed before its \"Show more\") and drawn the same way. Each macro and breakdown row that follows the cart records what the page wrote on its bar (cart: the diet's share, each product's share by id, each one's share of the safe upper limit, the words for a cart over it), and a breakdown row the page drew hidden because it is on track is recorded as hidden. To refresh: node tools/replay-sample-report.mjs --write helen.",
+ "_how": "POST .../complete on the live demo (app.blend-technologies.com, the Blend Demo tenant, embed 928d8ad4333a4dc4b13e7d86f7557526, publication b1dc64e2-c3d1-4eb6-ab38-f0f3807de6d8), 2026-11-27, replaying the request below through the public embed API exactly as the quiz runtime does: 51 answers by their stable ids, one PUT per question, then complete. Submission 70442afb-bb96-4804-b7f9-04003972792b, recommendation bb3cbc24-db03-48c2-9c03-7f9b9c8132dc, HTTP 200, 8 products from the demo catalogue. The figures below were read from that submission's rendered results page by tools/replay-sample-report.mjs (a headless browser over the live page), and each macro's colour is the bar colour it drew. The submission's country is whatever the server read from the request's origin; the embed API does not return it. The results page showed a wellness score of 98, recorded as health_score. The brand's description for each product is the whole paragraph its expanded card shows, the serving and the ingredients included, as the live card draws it. The page's goal pills, sub-goal pills and \"Your match\" dots are recorded for each product (tags, subtags, match) and the goal pills under the heading (goals, subgoals), with the lines of its note as drawn (note), the form its photograph shows (photo) and the id its buy control carries (pid; none where the catalogue gives the product no shop link), and drawn as the webapp draws them on 2026-11-27. The brand's other products are recorded in full under other_products (the heading the page gave them, the ten it showed, how many it showed before its \"Show more\") and drawn the same way. Each macro and breakdown row that follows the cart records what the page wrote on its bar (cart: the diet's share, each product's share by id, each one's share of the safe upper limit, the words for a cart over it), and a breakdown row the page drew hidden because it is on track is recorded as hidden. To refresh: node tools/replay-sample-report.mjs --write helen. The results page of the same submission was read again on 2026-12-01, with no new submission, and the report redrawn from what it shows now.",
  "_display": "Three changes for the site's rules, not the engine's: the profile chip 'Healthy Weight*' loses its asterisk (the webapp's BMI footnote is not drawn here); the 'Caution' tag the demo puts on Core Vitamin D is drawn as the card's caution line instead of a tag; and no price is shown, as before (the demo lists US dollar prices; the sample report has no price slot). The photographs on the cards are the site's own.",
  "persona": "helen",
  "request": {
@@ -372,7 +372,7 @@
     "why": "Your answers suggest your vitamin D intake is below your target, and you told us you get little sun. You chose bone & joint health as a goal. It contains zinc, vitamin D and vitamin K, which contribute to the maintenance of normal bones. You also chose immunity as a goal. It contains vitamin A, zinc and vitamin B6, which contribute to the normal function of the immune system.",
     "form": "Tablet",
     "timing": "With meal",
-    "description": "A higher strength multivitamin, for someone already eating well who wants the remaining gaps closed rather than the basics covered. When to take it. With a meal. Serving size: 1 tablet a day. 60 tablets per pack. Supplement facts per daily serving (1 tablet): Vitamin A 800 µg, 100% NRV; Vitamin C 80 mg, 100% NRV; Vitamin D3 10 µg, 200% NRV; Vitamin E 12 mg, 100% NRV; Vitamin K2 75 µg, 100% NRV; Thiamin (vitamin B1) 1.1 mg, 100% NRV; Riboflavin (vitamin B2) 1.4 mg, 100% NRV; Niacin (vitamin B3) 16 mg, 100% NRV; Pantothenic acid (vitamin B5) 6 mg, 100% NRV; Vitamin B6 1.4 mg, 100% NRV; Biotin (vitamin B7) 50 µg, 100% NRV; Vitamin B12 2.5 µg, 100% NRV; Folic acid (vitamin B9) 200 µg, 100% NRV; Calcium 200 mg, 25% NRV; Magnesium 100 mg, 27% NRV; Zinc 10 mg, 100% NRV; Copper 1 mg, 100% NRV; Selenium 55 µg, 100% NRV; Iodine 150 µg, 100% NRV. Ingredients. Vitamins A, C, D3, E, K, B1, B2, B3, B5, B6, B7 and B12; Folic Acid; Calcium; Magnesium; Zinc; Selenium; Iodine; Copper.",
+    "description": "A higher strength multivitamin, for someone already eating well who wants the remaining gaps closed rather than the basics covered.",
     "price": "€23.90",
     "match": {
      "score": 5,
@@ -394,7 +394,7 @@
     "why": "Part of the plan built from your answers. This one is a herbal extract.",
     "form": "Capsule",
     "timing": "Morning",
-    "description": "The yellow pigment in turmeric root, and the reason curry stains. It absorbs poorly alone, so black pepper extract usually travels with it. When to take it. In the morning. Serving size: 2 capsules a day. 60 capsules per pack. Ingredients. Curcumin Extract; Black Pepper Extract (Piperine).",
+    "description": "The yellow pigment in turmeric root, and the reason curry stains. It absorbs poorly alone, so black pepper extract usually travels with it.",
     "price": "€28.90",
     "match": {
      "score": 5,
@@ -420,7 +420,7 @@
     "why": "Shown because you chose bone & joint health as a goal. It contains protein, which contributes to the maintenance of normal bones.",
     "form": "Scoop",
     "timing": "Morning",
-    "description": "Collagen taken from fish skin rather than cattle hide. Type I, the kind most abundant in human skin. When to take it. In the morning. Serving size: 1 scoop (10 g) a day. 30 servings per pack. Ingredients. Marine Collagen.",
+    "description": "Collagen taken from fish skin rather than cattle hide. Type I, the kind most abundant in human skin.",
     "price": "€16.90",
     "match": {
      "score": 5,
@@ -439,7 +439,7 @@
     "why": "Included in the plan your answers built. This one is a compound your body also makes.",
     "form": "Capsule",
     "timing": "Empty stomach",
-    "description": "A fatty acid the body makes in small amounts, also found in spinach, broccoli and offal. When to take it. On an empty stomach. Serving size: 2 capsules a day. 60 capsules per pack. Ingredients. Alpha Lipoic Acid.",
+    "description": "A fatty acid the body makes in small amounts, also found in spinach, broccoli and offal.",
     "price": "€23.90",
     "match": {
      "score": 4,
@@ -458,7 +458,7 @@
     "why": "Also part of the plan built from your answers. This one is a herbal extract.",
     "form": "Capsule",
     "timing": "With meal",
-    "description": "Aged garlic oil, concentrated from Allium sativum and deodorised. When to take it. With a meal. Serving size: 2 capsules a day. 60 capsules per pack. Ingredients. Aged Garlic Oil.",
+    "description": "Aged garlic oil, concentrated from Allium sativum and deodorised.",
     "price": "€16.90",
     "match": {
      "score": 4,
@@ -477,7 +477,7 @@
     "why": "Part of the plan built from your answers. This one is a pigment found in some foods.",
     "form": "Softgel",
     "timing": "Empty stomach",
-    "description": "The red pigment of the tomato, which the body takes up more readily once the fruit has been cooked. When to take it. With a meal. Serving size: 1 softgel a day. 90 softgels per pack. Ingredients. Lycopene (from tomato).",
+    "description": "The red pigment of the tomato, which the body takes up more readily once the fruit has been cooked.",
     "price": "€10.90",
     "match": {
      "score": 4,
@@ -497,7 +497,7 @@
     "why": "Included because you picked immunity as a goal. It contains vitamin C, which contributes to the normal function of the immune system.",
     "form": "Capsule",
     "timing": "Morning",
-    "description": "A plant pigment found in onion skin, capers and apple peel, paired here with the vitamin C it is usually taken alongside. When to take it. In the morning. Serving size: 2 capsules a day. 60 capsules per pack. Supplement facts per daily serving (2 capsules): Vitamin C 80 mg, 100% NRV. Ingredients. Quercetin; Vitamin C.",
+    "description": "A plant pigment found in onion skin, capers and apple peel, paired here with the vitamin C it is usually taken alongside.",
     "price": "€21.90",
     "match": {
      "score": 4,
@@ -519,7 +519,7 @@
     "why": "Included in the plan your answers built.",
     "form": "Capsule",
     "timing": "Morning",
-    "description": "A molecule the body makes that holds many times its own weight in water, concentrated in skin, joints and the eye. When to take it. In the morning. Serving size: 2 capsules a day. 60 capsules per pack. Ingredients. Hyaluronic Acid.",
+    "description": "A molecule the body makes that holds many times its own weight in water, concentrated in skin, joints and the eye.",
     "price": "€9.90",
     "match": {
      "score": 4,
@@ -536,7 +536,7 @@
     "unit": "kcal",
     "target": "Target 2150 kcal",
     "pct": 91,
-    "cls": "m-g"
+    "cls": "m-gr"
    },
    {
     "label": "Protein",
@@ -585,7 +585,7 @@
     "unit": "g",
     "target": "Target 300 g",
     "pct": 67,
-    "cls": "m-g"
+    "cls": "m-o"
    },
    {
     "label": "Fat",
@@ -593,7 +593,7 @@
     "unit": "g",
     "target": "Target 66 g",
     "pct": 108,
-    "cls": "m-g"
+    "cls": "m-gr"
    },
    {
     "label": "Water",
@@ -603,27 +603,6 @@
     "pct": 45,
     "cls": "m-b",
     "suffix": "from food"
-   },
-   {
-    "label": "Omega-3",
-    "value": "0.85",
-    "unit": "g",
-    "target": "Target 0.25 g",
-    "pct": 340,
-    "cls": "m-gr",
-    "cart": {
-     "food": 100,
-     "shares": {
-      "ids": [
-       "a8f0ce57-90e5-48a8-9973-a1ac163a0983"
-      ],
-      "pcts": [
-       68
-      ],
-      "total": 68,
-      "ul": null
-     }
-    }
    },
    {
     "label": "Fibre",
@@ -1169,7 +1148,7 @@
     "text": "Joint swelling with stiffness that lasts into the morning is worth seeing your GP about, as it can mean something other than ordinary wear. (If a joint is swollen or red, or stiffness lasts over an hour in the morning)"
    }
   ],
-  "disclaimer": "A varied and balanced diet and a healthy lifestyle are important. The effectiveness and suitability of these recommendations depend on the accuracy of the information you submitted. Product information is supplied by the brand whose products appear in this report. Health claims shown are drawn from the authorised health claims registers and are subject to the dose and conditions of use for each claim. Dosages are based on publicly available clinical and nutritional data. This report is intended for general wellness guidance only and does not constitute medical advice, clinical diagnosis, or treatment guidance of any kind. Always consult a qualified healthcare professional before making changes to your supplement routine. Blend Technologies acts solely as a technology platform and accepts no liability for the accuracy of third-party product data or for any health outcomes resulting from its use.",
+  "disclaimer": "A varied and balanced diet and a healthy lifestyle are important. This is the brand's selection, not a health claim. The effectiveness and suitability of these recommendations depend on the accuracy of the information you submitted. Product information is supplied by the brand whose products appear in this report. Health claims shown are drawn from the authorised health claims registers and are subject to the dose and conditions of use for each claim. Dosages are based on publicly available clinical and nutritional data. This report is intended for general wellness guidance only and does not constitute medical advice, clinical diagnosis, or treatment guidance of any kind. Always consult a qualified healthcare professional before making changes to your supplement routine. Blend Technologies acts solely as a technology platform and accepts no liability for the accuracy of third-party product data or for any health outcomes resulting from its use.",
   "other_products": {
    "heading": "More from Blend Demo",
    "first": 3,
@@ -1188,7 +1167,7 @@
      "why": "Here because immunity is one of the goals you chose. It contains vitamin A, folate and vitamin C, which contribute to the normal function of the immune system. You also chose bone & joint health as a goal. It contains vitamin D and vitamin K, which contribute to the maintenance of normal bones.",
      "form": "Tablet",
      "timing": "With meal",
-     "description": "A multivitamin built around what skin, hair and nails draw on: vitamins A and E, biotin and folate, alongside the everyday basics. Biotin contributes to the maintenance of normal hair and skin and to normal psychological function. When to take it. With a meal. Serving size: 1 tablet a day. 60 tablets per pack. Supplement facts per daily serving (1 tablet): Vitamin A 800 µg, 100% NRV; Thiamin (vitamin B1) 1.1 mg, 100% NRV; Biotin (vitamin B7) 50 µg, 100% NRV; Folic acid (vitamin B9) 200 µg, 100% NRV; Vitamin C 80 mg, 100% NRV; Vitamin D3 5 µg, 100% NRV; Vitamin E 12 mg, 100% NRV; Vitamin K2 75 µg, 100% NRV. Ingredients. Vitamin A; Vitamin D3; Vitamin E; Vitamin K; Vitamin C; Vitamin B1; Folic Acid; Biotin.",
+     "description": "A multivitamin built around what skin, hair and nails draw on: vitamins A and E, biotin and folate, alongside the everyday basics. Biotin contributes to the maintenance of normal hair and skin and to normal psychological function.",
      "price": "€11.99",
      "match": {
       "score": 4,
@@ -1211,7 +1190,7 @@
      "why": "Shown because you chose immunity as a goal. It contains vitamin C, which contributes to the normal function of the immune system. You also chose bone & joint health as a goal. It contains zinc, which contributes to the maintenance of normal bones.",
      "form": "Tablet",
      "timing": "With meal",
-     "description": "A chewable multivitamin, set in pectin rather than gelatin, for anyone who would rather not swallow a capsule. Vitamin C contributes to the normal function of the immune system and to the reduction of tiredness and fatigue. When to take it. With a meal. Serving size: 2 gummies a day. 60 gummies per pack. Supplement facts per daily serving (2 gummies): Vitamin C 80 mg, 100% NRV; Vitamin E 12 mg, 100% NRV; Zinc 10 mg, 100% NRV. Ingredients. Glucose Syrup, Sucrose, Citric Acid, Vitamin C, Pectin, Zinc Citrate, Vitamin E.",
+     "description": "A chewable multivitamin, set in pectin rather than gelatin, for anyone who would rather not swallow a capsule. Vitamin C contributes to the normal function of the immune system and to the reduction of tiredness and fatigue.",
      "price": "€17.99",
      "match": {
       "score": 4,
@@ -1234,7 +1213,7 @@
      "why": "Also part of the plan built from your answers. This one is a collagen.",
      "form": "Scoop",
      "timing": "Morning",
-     "description": "Marine collagen and vitamin C in one capsule, since the body cannot form collagen without the vitamin. Vitamin C contributes to the normal function of the immune system and to the reduction of tiredness and fatigue. When to take it. In the morning. Serving size: 2 capsules a day. 60 capsules per pack. Supplement facts per daily serving (2 capsules): Vitamin C 500 mg, 625% NRV. Ingredients. Fish Collagen, Capsule Shell (HPMC), Microcrystalline Cellulose, Vitamin C (Ascorbic Acid).",
+     "description": "Marine collagen and vitamin C in one capsule, since the body cannot form collagen without the vitamin. Vitamin C contributes to the normal function of the immune system and to the reduction of tiredness and fatigue.",
      "price": "€9.90",
      "match": {
       "score": 4,
@@ -1257,7 +1236,7 @@
      "why": "Included because you picked bone & joint health as a goal. It contains vitamin C, which contributes to normal collagen formation for the normal function of cartilage.",
      "form": "Tablet",
      "timing": "With meal",
-     "description": "A compound found in cartilage, usually made from the shells of shellfish. When to take it. With a meal. Serving size: 1 tablet a day. 60 tablets per pack. Supplement facts per daily serving (1 tablet): Vitamin C 50 mg, 63% NRV. Ingredients. Glucosamine; Chondroitin; Vitamin C; Collagen; Ginger.",
+     "description": "A compound found in cartilage, usually made from the shells of shellfish.",
      "price": "€19.90",
      "match": {
       "score": 4,
@@ -1277,7 +1256,7 @@
      "why": "Here because immunity is one of the goals you chose. It contains vitamin C, which contributes to the normal function of the immune system. You also chose bone & joint health as a goal. It contains zinc and magnesium, which contribute to the maintenance of normal bones.",
      "form": "Tablet",
      "timing": "With meal",
-     "description": "A broad spread of vitamins and minerals in a single tablet, for people who would rather not keep a shelf of bottles. Vitamin C contributes to the normal function of the immune system and to the reduction of tiredness and fatigue. When to take it. With a meal. Serving size: 1 tablet a day. 60 tablets per pack. Supplement facts per daily serving (1 tablet): Vitamin C 80 mg, 100% NRV; Calcium 200 mg, 25% NRV; Magnesium 100 mg, 27% NRV; Zinc 10 mg, 100% NRV; Iron 14 mg, 100% NRV. Ingredients. Calcium Citrate, HPMC Capsule, Magnesium Citrate, Vitamin C, Ferrous Bisglycinate, Zinc Bisglycinate.",
+     "description": "A broad spread of vitamins and minerals in a single tablet, for people who would rather not keep a shelf of bottles. Vitamin C contributes to the normal function of the immune system and to the reduction of tiredness and fatigue.",
      "price": "€15.99",
      "match": {
       "score": 4,
@@ -1299,7 +1278,7 @@
      "why": "Shown because you chose bone & joint health as a goal. It contains magnesium, which contributes to the maintenance of normal bones.",
      "form": "Sachet",
      "timing": "During activity",
-     "description": "Sodium, potassium, magnesium and calcium in an effervescent tablet that dissolves in a bottle of water, made for long sessions and hot days. Magnesium contributes to a reduction of tiredness and fatigue, and to normal muscle function. When to take it. During activity. Serving size: 1 tablet a day. 60 tablets per pack. Supplement facts per daily serving (1 tablet): Calcium 200 mg, 25% NRV; Magnesium 100 mg, 27% NRV; Potassium 200 mg, 10% NRV; Sodium 200 mg. Ingredients. Sodium; Potassium; Magnesium; Calcium.",
+     "description": "Sodium, potassium, magnesium and calcium in an effervescent tablet that dissolves in a bottle of water, made for long sessions and hot days. Magnesium contributes to a reduction of tiredness and fatigue, and to normal muscle function.",
      "price": "€12.99",
      "match": {
       "score": 4,
@@ -1321,7 +1300,7 @@
      "why": "Part of the plan built from your answers. This one is a spice extract.",
      "form": "Capsule",
      "timing": "With meal",
-     "description": "Whole turmeric root with ginger and black pepper, the combination most kitchens already use together. When to take it. With a meal. Serving size: 2 capsules a day. 60 capsules per pack. Ingredients. Turmeric Root; Ginger; Black Pepper Extract.",
+     "description": "Whole turmeric root with ginger and black pepper, the combination most kitchens already use together.",
      "price": "€8.90",
      "match": {
       "score": 4,
@@ -1338,8 +1317,7 @@
      "tier": "",
      "tags": [
       "Immunity",
-      "Bone & Joint Health",
-      "Healthy Ageing & Longevity"
+      "Bone & Joint Health"
      ],
      "subtags": [
       "Joint stiffness or discomfort",
@@ -1349,7 +1327,7 @@
      "why": "",
      "form": "Softgel",
      "timing": "With meal",
-     "description": "Made in skin from sunlight, which is why northern winters are a problem for it. D3 is the form animals produce. Vitamin D contributes to the normal function of the immune system and to the maintenance of normal bones. When to take it. With a meal. Serving size: 1 softgel a day. 90 softgels per pack. Supplement facts per daily serving (1 softgel): Vitamin D3 25 µg, 500% NRV; Calcium 200 mg, 25% NRV. Ingredients. Calcium Carbonate, Vitamin D3 Preparation (Cholecalciferol).",
+     "description": "Made in skin from sunlight, which is why northern winters are a problem for it. D3 is the form animals produce. Vitamin D contributes to the normal function of the immune system and to the maintenance of normal bones.",
      "price": "€7.90",
      "match": null,
      "photo": "softgel",
@@ -1378,7 +1356,7 @@
      "why": "",
      "form": "Softgel",
      "timing": "With meal",
-     "description": "A compound every cell makes in order to release energy. The body's own output falls with age. When to take it. With a meal. Serving size: 1 softgel a day. 90 softgels per pack. Ingredients. Coenzyme Q10.",
+     "description": "A compound every cell makes in order to release energy. The body's own output falls with age.",
      "price": "€9.90",
      "match": null,
      "photo": "softgel",
@@ -1394,7 +1372,7 @@
      "why": "",
      "form": "Capsule",
      "timing": "Morning",
-     "description": "N-acetylcysteine, a more stable form of the amino acid cysteine. When to take it. In the morning. Serving size: 2 capsules a day. 60 capsules per pack. Ingredients. N-Acetyl L-Cysteine.",
+     "description": "N-acetylcysteine, a more stable form of the amino acid cysteine.",
      "price": "€23.90",
      "match": null,
      "photo": "capsule",

@@ -3,16 +3,16 @@
   "_why": "The website is its own repository and PRODUCT_FACTS.md is not in it, so the governed figures are vendored here the same way pricing.json vendors prices. check-product-facts.mjs compares the site against this file, and additionally against PRODUCT_FACTS.md itself whenever that file is reachable.",
   "facts": {
     "Product attributes recorded per product": {
-      "value": 33,
-      "why": "Fields on the `ClientProduct` dataclass, re-counted 2026-11-20 (was 25; the eight added are the label fields of #1472 and the catalogue id). This is what is *recorded*, never what is *scored*: see the"
+      "value": 35,
+      "why": "Fields on the `ClientProduct` dataclass, re-counted 2026-12-02 on `main` at `c98fed08` (was 33 on 2026-11-20, 25 before). The two added since are the claimed-ingredients list (`algo_names_claimed`, #1"
     },
     "Product attributes that drive a recommendation": {
-      "value": 18,
-      "why": "Of the 33, the ones the role map in `tools/export_science_facts.py` marks matching (9), safety (7), ranking (1) or plan structure (1). The rest are commerce (5), catalogue bookkeeping (7), or label fi"
+      "value": 20,
+      "why": "Of the 35, the ones the role map in `tools/export_science_facts.py` marks matching (9), safety (9), ranking (1) or plan structure (1). Re-counted 2026-12-02 (was 18): both fields added since 2026-11-2"
     },
     "Safety gates that run on a recommendation": {
-      "value": 19,
-      "why": "Gate functions in `v1_layers/safety.py` that belong to a safety group, re-counted 2026-11-20 (was 17): contraindications 9, upper limits 4, medication conflicts 3, diet 2, interactions 1. 17 remove a "
+      "value": 23,
+      "why": "Gate functions in `v1_layers/safety.py` filed under one of the five safety groups, re-counted 2026-12-02 (was 19 on 2026-11-20, 17 before): contraindications 12, upper limits 5, medication conflicts 3"
     },
     "Guaranteed signals per user (floor)": {
       "value": 16,

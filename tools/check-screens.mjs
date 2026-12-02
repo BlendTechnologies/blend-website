@@ -32,7 +32,7 @@ const read = f => readFileSync(join(ROOT, f), 'utf8');
 // Each screen's root element, as the homepage opens it.
 const SCREENS = {
   quiz: '<div class="bx" aria-hidden="true">',
-  plan: '<div class="bx rx" aria-hidden="true">',
+  plan: '<div class="bx fz" data-screen="results" aria-hidden="true">',
   analytics: '<div class="ax" aria-hidden="true">',
 };
 const COPIES = { 'how-it-works.html': [] };

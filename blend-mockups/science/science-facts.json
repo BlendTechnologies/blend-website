@@ -11,37 +11,37 @@
       "status": "live",
       "counts": {
         "products_audited": {
-          "value": 237,
+          "value": 279,
           "label": "products audited for safety and composition",
           "basis": "rows in the engine's master product table",
           "site_claim": "200+",
           "agrees_with_site_claim": true
         },
         "products_activated": {
-          "value": 143,
+          "value": 190,
           "label": "of those, cleared for recommendation",
           "basis": "the master table's activation column"
         },
         "product_attributes": {
-          "value": 33,
+          "value": 35,
           "label": "attributes recorded for every product in a brand's catalogue",
-          "basis": "fields on the catalogue product record. Of these, 18 drive matching, safety, ranking or plan structure and the rest are commerce and catalogue bookkeeping, so this is what is recorded rather than what is scored",
+          "basis": "fields on the catalogue product record. Of these, 20 drive matching, safety, ranking or plan structure and the rest are commerce and catalogue bookkeeping, so this is what is recorded rather than what is scored",
           "site_claim": "33",
-          "agrees_with_site_claim": true
+          "agrees_with_site_claim": false
         },
         "safety_checks": {
-          "value": 19,
+          "value": 23,
           "label": "safety checks every product passes",
-          "basis": "gate functions in the engine's safety chain: 17 remove a product, 1 moves it to the alternatives instead and 1 adds a warning without removing anything",
+          "basis": "gate functions in the engine's safety chain: 19 remove a product, 3 move it to the alternatives instead and 1 adds a warning without removing anything",
           "site_claim": "19",
-          "agrees_with_site_claim": true
+          "agrees_with_site_claim": false
         },
         "plan_checks": {
-          "value": 6,
+          "value": 10,
           "label": "further checks that shape the plan",
-          "basis": "redundancy and diet-credit checks, which are not safety checks",
+          "basis": "redundancy, need, referral and data quality checks, none of which is counted as a safety check",
           "site_claim": "6",
-          "agrees_with_site_claim": true
+          "agrees_with_site_claim": false
         },
         "claim_compliance_checks": {
           "value": 3,
@@ -49,7 +49,7 @@
           "basis": "checks that demote a product presented against a health claim it does not hold. Counted separately from the two figures above, neither of which includes them"
         },
         "advisory_notices": {
-          "value": 10,
+          "value": 16,
           "label": "advisory notices the plan can carry",
           "basis": "checks that annotate a plan without changing what is in it"
         },
@@ -84,24 +84,24 @@
         "formula": "food rows x nutrient columns"
       },
       "product_attributes": {
-        "recorded": 33,
+        "recorded": 35,
         "by_role": {
           "catalogue": 7,
           "matching": 9,
+          "safety": 9,
           "ranking": 1,
           "commerce": 5,
           "plan": 1,
-          "safety": 7,
           "claims": 3
         },
-        "drive_a_recommendation": 18
+        "drive_a_recommendation": 20
       },
       "products": {
         "note": "Selected products from the master table, with six of the attributes recorded for every product. Values are read from the table as they stand; an empty field is shown empty.",
         "attributes_shown": 6,
-        "attributes_recorded": 33,
+        "attributes_recorded": 35,
         "shown": 4,
-        "more_in_table": 233,
+        "more_in_table": 275,
         "items": [
           {
             "name": "Vitamin D3",
@@ -241,16 +241,34 @@
           "does": "Moves products out of the plan when a customer on a blood thinner would otherwise take several that each add to bleeding risk."
         },
         {
+          "name": "Potassium safety",
+          "group": "contraindications",
+          "effect": "removes",
+          "does": "Removes potassium products for a customer with kidney disease or on blood pressure medicines, and moves them to the other products for a customer aged 65 or over or on diabetes medicines."
+        },
+        {
           "name": "Diagnosed condition conflict",
           "group": "contraindications",
           "effect": "removes",
           "does": "Removes products that the product record says to avoid with a condition the customer has told us about."
         },
         {
+          "name": "Kidney disease safety",
+          "group": "contraindications",
+          "effect": "removes",
+          "does": "If someone tells us they have kidney disease, we leave out products that are commonly not suitable with it and move others to the other products in this range, so they can check them with their kidney team or doctor first. This is general information, not medical advice, and it does not mean any remaining product is safe for them."
+        },
+        {
           "name": "Pregnancy and breastfeeding safety",
           "group": "contraindications",
           "effect": "removes",
           "does": "Removes products that are not safe in pregnancy or while breastfeeding."
+        },
+        {
+          "name": "Vitamin A when trying to conceive",
+          "group": "contraindications",
+          "effect": "removes",
+          "does": "Removes products with preformed or undeclared vitamin A for someone trying or preparing to conceive."
         },
         {
           "name": "Prenatal audience only",
@@ -279,8 +297,14 @@
         {
           "name": "Iron need check",
           "group": "contraindications",
-          "effect": "removes",
-          "does": "Removes standalone iron from plans for people whose physiological need for it is low, because unneeded iron is not benign."
+          "effect": "demotes",
+          "does": "Moves standalone iron out of the plan, to the other products, for people whose need for it is low, who are pregnant or who have kidney disease, because iron is best taken when a blood test shows a need."
+        },
+        {
+          "name": "Iron dose across the plan",
+          "group": "upper limits",
+          "effect": "demotes",
+          "does": "Keeps the iron across a plan at or under 28 mg a day, and moves a high-dose iron tablet out of the plan when a lower-dose source will do."
         },
         {
           "name": "Low body weight safety",
@@ -339,9 +363,9 @@
       ],
       "safety_check_counts_by_group": {
         "medication conflicts": 3,
-        "contraindications": 9,
+        "contraindications": 12,
+        "upper limits": 5,
         "interactions": 1,
-        "upper limits": 4,
         "diet": 2
       },
       "plan_checks": [
@@ -380,6 +404,30 @@
           "group": "need",
           "effect": "removes",
           "does": "Removes a product for a nutrient the customer's own food intake already supplies at or above their target."
+        },
+        {
+          "name": "Iron when iron is already covered",
+          "group": "need",
+          "effect": "demotes",
+          "does": "For men, and for women over 50, whose iron intake already meets their target, the plan uses an iron-free version of the same type of product where the brand stocks one, and shows the iron version as an alternative."
+        },
+        {
+          "name": "Iron when iron intake is low",
+          "group": "need",
+          "effect": "demotes",
+          "does": "For women who still have periods, and girls aged 14 to 17, whose iron intake is below their target, the plan uses the brand's standard-dose iron multivitamin (17 mg or less) rather than an iron-free one where the brand stocks both, and shows the iron-free version as an alternative."
+        },
+        {
+          "name": "Cycle products at 55 or over",
+          "group": "referral",
+          "effect": "demotes",
+          "does": "When the person is asked to see their GP about bleeding at 55 or over, products chosen only for the menstrual cycle move to the alternatives."
+        },
+        {
+          "name": "Main ingredient on the label",
+          "group": "data quality",
+          "effect": "removes",
+          "does": "Removes a product whose label does not declare the nutrient it is matched to, because that is a data error."
         }
       ],
       "also_in_the_chain": {
@@ -436,6 +484,24 @@
             "does": "Marks products that should never be presented as a straightforward buy, whatever the customer's answers."
           },
           {
+            "name": "Painkiller referral",
+            "group": "advisory",
+            "effect": "warns",
+            "does": "Marks 5-HTP, L-tryptophan and St John's wort Talk to an expert for someone on painkillers, because the answer cannot tell an anti-inflammatory from tramadol."
+          },
+          {
+            "name": "Omega-3 with an anticoagulant",
+            "group": "advisory",
+            "effect": "warns",
+            "does": "Marks omega-3 above 1 g of EPA and DHA a day as a conversation with a professional for someone on an anticoagulant."
+          },
+          {
+            "name": "Turmeric with a liver goal",
+            "group": "advisory",
+            "effect": "warns",
+            "does": "Marks turmeric and curcumin products as a conversation with a professional, with a note, for someone with a liver goal or condition."
+          },
+          {
             "name": "Pregnancy referral note",
             "group": "advisory",
             "effect": "warns",
@@ -448,10 +514,22 @@
             "does": "Attaches the no-endorsement note to products that require one."
           },
           {
+            "name": "High-dose biotin and blood tests",
+            "group": "advisory",
+            "effect": "warns",
+            "does": "Adds a note to a product declaring a high biotin dose, which can affect some blood test results."
+          },
+          {
             "name": "Condition caution",
             "group": "advisory",
             "effect": "warns",
             "does": "Adds a caution to a product that interacts with a condition the customer has declared, and removes nothing."
+          },
+          {
+            "name": "Gut and thyroid condition caution",
+            "group": "advisory",
+            "effect": "warns",
+            "does": "Adds a caution to a bulk fibre product for a customer with a gut condition, and to a product containing iodine for a customer with a thyroid condition or on thyroid medicine, and removes nothing."
           },
           {
             "name": "Product pairing caution",
@@ -464,6 +542,12 @@
             "group": "advisory",
             "effect": "warns",
             "does": "Refers creatine to a professional for a customer aged 70 or over who does not train, rather than presenting it as a straightforward buy."
+          },
+          {
+            "name": "High-dose vitamin E for smokers",
+            "group": "advisory",
+            "effect": "warns",
+            "does": "Refers vitamin E above the daily reference amount to a professional, with a caution, for a customer who smokes."
           }
         ]
       },

@@ -1,2 +1,5 @@
 .DS_Store
 .vercel
+
+# the screens rig keeps its session beside its frames, outside this repository; never commit one
+.auth.json
