@@ -7,7 +7,11 @@
 //   e3  Typography: the heading's size typed, its bold taken off
 //   e4  Layout and spacing: the twelve layouts. The demo's is Classic, which a new brand already has, so the film
 //       presses nothing here
-//   e5  Answers and buttons, on the goals question: the answer style, the corners, the button style, the first button
+//   e5  Answers and buttons, on the goals question: the answer style, the corners, the button style, the first button.
+//       Before it, the Goals section takes the colour the live demo gives it (brand.mjs: tintSection), so the
+//       question is lit as the demo's is. The demo's goals question also sets its own answers in two columns of
+//       boxes; that one screen's override is left out, because this beat is about the brand's answer style and a
+//       screen that overrides it would not show the press
 //   e6  Transitions
 //   e7  Content, the goals question, Text
 //   s1  Quiz setup over the editor: goals offered (the stale development goals corrected)
@@ -15,7 +19,7 @@
 //   z   throwaway: the canvas back on the quiz's first screen, grabbed in the finished look (the "after" preview)
 //   q0  the Quiz page, the default-look screen planted in its live preview
 //   q1  the Quiz page, the finished screen planted
-import { THEME, TODAY, ANSWER_STYLE, NAV_STYLE, TRANSITION, LAYOUT, WASH, LOOK, LOOK_STEPS, brandWords, draft, lookDiff, grabScreen, plantScreen, quizNotLiveYet } from '../brand.mjs';
+import { THEME, TODAY, ANSWER_STYLE, NAV_STYLE, TRANSITION, LAYOUT, WASH, LOOK, LOOK_STEPS, brandWords, draft, lookDiff, grabScreen, plantScreen, quizNotLiveYet, tintSection } from '../brand.mjs';
 
 let s0 = null, s1 = null, bg0 = '#FAF8F2';
 /* The live preview is a test run: the runtime puts QUIZ_TEST_RUN_BANNER first in the quiz root, as a sticky strip
@@ -114,6 +118,7 @@ export default {
         /* pick the goals question on the canvas: Content, Goals, the question; then back to Design */
         await h.clickText(page, 'Content'); await h.clickText(page, 'Goals');
         await page.locator('aside').nth(1).locator('button').filter({ hasText: /Which resonate with you/ }).first().click(); await page.waitForTimeout(1200);
+        await tintSection(page, h);
         await h.clickText(page, 'Design');
         const was = await draft(page);
         await LOOK_STEPS.answers(page, h);

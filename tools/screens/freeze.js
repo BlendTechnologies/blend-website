@@ -262,7 +262,13 @@ window.__fz = function (opt) {
     if (mt) { if (Math.abs(mt.b) > 0.001 || Math.abs(mt.c) > 0.001) note('a rotated element is drawn unrotated: ' + tag + '.' + (el.className + '').slice(0, 50)); else if (Math.abs(mt.a - 1) > 0.001 && Math.abs(mt.a - mt.d) < 0.001) sc = mt.a; }
     const zed = cs.position !== 'static' && cs.zIndex !== 'auto';
     const frame = tag === 'iframe';
-    const group = (clip && !trunc) || op < 1 || sc !== 1 || zed || !!name || frame || c.z !== undefined;
+    /* a mask fades what the element holds (the report's cards fade text that runs past their box with one since
+       webapp #1899, where a gradient laid over the text did it before): the element becomes a box of its own and
+       carries the mask, or the drawing shows in full the lines the product fades out */
+    const mk = cs.maskImage && cs.maskImage !== 'none' ? cs.maskImage : (cs.webkitMaskImage && cs.webkitMaskImage !== 'none' ? cs.webkitMaskImage : '');
+    const mask = mk && !/url\(/.test(mk) ? mk : '';
+    if (mk && !mask) note('a mask that is a picture is not drawn on ' + tag + '.' + (el.className + '').slice(0, 40));
+    const group = (clip && !trunc) || op < 1 || sc !== 1 || zed || !!name || frame || c.z !== undefined || !!mask;
     if (cs.display === 'list-item' && cs.listStyleType !== 'none') note('a list marker is not drawn: ' + cs.listStyleType + ' on ' + tag + '.' + (el.className + '').slice(0, 40));
     for (const ps of ['::before', '::after']) { const q = win.getComputedStyle(el, ps); if (q.content && q.content !== 'none' && q.content !== 'normal') {
       if (q.position === 'absolute' && pf(q.width) > 0 && pf(q.height) > 0 && q.left !== 'auto' && q.top !== 'auto') c.late = (c.late || '');
@@ -283,6 +289,7 @@ window.__fz = function (opt) {
     }
     if (clip && !trunc) decl.push('overflow:hidden');
     if (op < 1) decl.push('opacity:' + n2(op));
+    if (mask) decl.push('-webkit-mask-image:' + mask, 'mask-image:' + mask);
     const zi = c.z !== undefined ? c.z : (zed ? cs.zIndex : undefined);
     if (zi !== undefined && zi !== 'auto') decl.push('z-index:' + zi);
     const s2 = c.sx * sc, bl = pf(cs.borderLeftWidth) * s2, bt = pf(cs.borderTopWidth) * s2, brw = pf(cs.borderRightWidth);
