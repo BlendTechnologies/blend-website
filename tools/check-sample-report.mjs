@@ -50,8 +50,12 @@ reports.forEach((r, i) => {
   const who = PERSONAS[i]; const R = files[i].report; const text = textOf(r);
   const need = (what, s) => { if (!text.includes(s)) failures.push(`${who}'s report: ${what} "${s}" is not drawn`); };
 
-  /* the brand may word the intro its own way; the count of areas is the engine's */
-  if (!new RegExp(`\\b${R.key_areas} (key )?areas\\b`).test(text)) failures.push(`${who}'s report: the intro does not name the engine's ${R.key_areas} areas`);
+  /* the brand may word the intro its own way; the number in it is the engine's: how many products the plan holds
+     (the product's own sentence said "N key areas" until 2026-12-02 and says "N products for you" since) */
+  const count = R.plan_count ?? R.key_areas;
+  const intro = textOf((/<p class="rp-intro">([\s\S]*?)<\/p>/.exec(r) || [])[1] || '');
+  if (!new RegExp(`\\b${count} ((key )?areas|products? for you)\\b`).test(intro)) failures.push(`${who}'s report: the intro does not name the engine's ${count}`);
+  if (count !== R.products.length) failures.push(`${who}'s report: the intro's number is ${count} and the plan holds ${R.products.length} products`);
   R.profile.forEach(p => need('profile chip', p));
   R.goals.forEach(g => need('goal', g));
 
@@ -109,7 +113,7 @@ reports.forEach((r, i) => {
     if (!r.includes(`rp-mb ${m.cls}"`)) failures.push(`${who}'s report: ${m.label} has no bar in its colour (${m.cls})`);
   });
   /* the rows that need attention; one the live page drew hidden, as on track, is drawn only where a cart could show it */
-  R.breakdown.forEach(g => g.rows.filter(b => !b.hidden).forEach(b => { need(b.name, `${b.pct}%`); need(`${b.name}'s sources`, b.sources); }));
+  R.breakdown.forEach(g => g.rows.filter(b => !b.hidden).forEach(b => { need(b.name, `${b.pct}%`); need(`${b.name}'s sources`, b.sources); (b.notes || []).forEach(n => need(`${b.name}'s note`, n)); }));
   (R.notices || []).forEach(n => { need('notice', n.title); need(`${n.title}'s text`, n.text); if (n.source) need(`${n.title}'s source`, n.source.text); });
   need('disclaimer', R.disclaimer);
 

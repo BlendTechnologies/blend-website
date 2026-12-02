@@ -73,6 +73,8 @@
 @container report (min-width:640px){.sr-report .rp-top{flex-direction:row;align-items:center;gap:16px;justify-content:var(--rp-hero-justify,flex-start)}}
 .sr-report h4{font-size:var(--rp-h4-size,32px);line-height:1.25}
 .sr-report .rp-intro{width:100%;max-width:var(--rp-intro-max,none);margin:0 auto !important;font-size:16px;line-height:1.55}
+/* the words the intro sets in the brand's accent ("4 products for you", webapp lib/copy.ts results.intro since 2026-12-02) */
+.sr-report .rp-intro b{font-weight:700;color:var(--rp-accent,#96682A)}
 /* The brand's mark beside the heading, where the product draws a logo
    (config.showLogo): as tall as the heading's line. The homepage's drawing
    of the same report uses the same B. */
@@ -426,6 +428,8 @@
 .sr-report .rp-bd.is-ruled{border-bottom:1px solid var(--rp-line,#DCDADB)}
 .sr-report .rp-bn{overflow:hidden;font-size:14px;line-height:20px;text-overflow:ellipsis;white-space:nowrap}
 .sr-report .rp-bd p{grid-column:2 / -1;margin:0 !important;padding-top:4px;font-size:12px;line-height:1.375;color:color-mix(in srgb,var(--rp-text,#403B34) 60%,transparent)}
+/* what a row says under its food line ("The products that cover this do not fit your diet."): the report's full text colour, as the webapp sets it */
+.sr-report .rp-bd p.rp-bnote{color:var(--rp-text,#403B34)}
 .sr-report .rp-bp{font-size:12px;font-weight:600;line-height:16px;white-space:nowrap}
 
 /* ---- the legal footer ------------------------------------------------------- */

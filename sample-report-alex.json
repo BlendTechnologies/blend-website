@@ -1,6 +1,6 @@
 {
  "_": "The report /sample-report draws for Alex, from the engine's own output. tools/check-sample-report.mjs holds that report to this file.",
- "_how": "POST .../complete on the live demo (app.blend-technologies.com, the Blend Demo tenant, embed 928d8ad4333a4dc4b13e7d86f7557526, publication b1dc64e2-c3d1-4eb6-ab38-f0f3807de6d8), 2026-11-27, replaying the request below through the public embed API exactly as the quiz runtime does: 44 answers by their stable ids, one PUT per question, then complete. Submission 2bc00a32-12c3-435f-836f-08684ccd8d52, recommendation 8fe97273-d398-4cc3-be50-a2e54f73f20e, HTTP 200, 4 products from the demo catalogue. The figures below were read from that submission's rendered results page by tools/replay-sample-report.mjs (a headless browser over the live page), and each macro's colour is the bar colour it drew. The submission's country is whatever the server read from the request's origin; the embed API does not return it. The results page showed a wellness score of 83, recorded as health_score. The brand's description for each product is the whole paragraph its expanded card shows, the serving and the ingredients included, as the live card draws it. The page's goal pills, sub-goal pills and \"Your match\" dots are recorded for each product (tags, subtags, match) and the goal pills under the heading (goals, subgoals), with the lines of its note as drawn (note), the form its photograph shows (photo) and the id its buy control carries (pid; none where the catalogue gives the product no shop link), and drawn as the webapp draws them on 2026-11-27. The brand's other products are recorded in full under other_products (the heading the page gave them, the ten it showed, how many it showed before its \"Show more\") and drawn the same way. Each macro and breakdown row that follows the cart records what the page wrote on its bar (cart: the diet's share, each product's share by id, each one's share of the safe upper limit, the words for a cart over it), and a breakdown row the page drew hidden because it is on track is recorded as hidden. To refresh: node tools/replay-sample-report.mjs --write alex. The results page of the same submission was read again on 2026-12-01, with no new submission, and the report redrawn from what it shows now.",
+ "_how": "POST .../complete on the live demo (app.blend-technologies.com, the Blend Demo tenant, embed 928d8ad4333a4dc4b13e7d86f7557526, publication b1dc64e2-c3d1-4eb6-ab38-f0f3807de6d8), 2026-11-27, replaying the request below through the public embed API exactly as the quiz runtime does: 44 answers by their stable ids, one PUT per question, then complete. Submission 2bc00a32-12c3-435f-836f-08684ccd8d52, recommendation 8fe97273-d398-4cc3-be50-a2e54f73f20e, HTTP 200, 4 products from the demo catalogue. The figures below were read from that submission's rendered results page by tools/replay-sample-report.mjs (a headless browser over the live page), and each macro's colour is the bar colour it drew. The submission's country is whatever the server read from the request's origin; the embed API does not return it. The results page showed a wellness score of 83, recorded as health_score. The brand's description for each product is the whole paragraph its expanded card shows, the serving and the ingredients included, as the live card draws it. The page's goal pills, sub-goal pills and \"Fits your answers\" dots are recorded for each product (tags, subtags, match) and the goal pills under the heading (goals, subgoals), with the lines of its note as drawn (note), the form its photograph shows (photo) and the id its buy control carries (pid; none where the catalogue gives the product no shop link), and drawn as the webapp draws them on 2026-12-02. The brand's other products are recorded in full under other_products (the heading the page gave them, the ten it showed, how many it showed before its \"Show more\") and drawn the same way. A breakdown row records the line that says where the nutrient is found in food (sources, \"Found in ...\" since 2026-12-02) and anything the row says under it (notes). Each macro and breakdown row that follows the cart records what the page wrote on its bar (cart: the diet's share, each product's share by id, each one's share of the safe upper limit, the words for a cart over it), and a breakdown row the page drew hidden because it is on track is recorded as hidden. To refresh: node tools/replay-sample-report.mjs --write alex.",
  "_display": "Three changes for the site's rules, not the engine's: the profile chip 'Healthy Weight*' loses its asterisk (the webapp's BMI footnote is not drawn here); the 'Caution' tag the demo puts on Core Vitamin D is drawn as the card's caution line instead of a tag; and no price is shown, as before (the demo lists US dollar prices; the sample report has no price slot). The photographs on the cards are the site's own.",
  "persona": "alex",
  "request": {
@@ -288,15 +288,15 @@
  },
  "report": {
   "heading": "Your wellness plan",
-  "intro": "Based on your answers, your body needs extra support in 4 key areas. Your full plan is below, with the breakdown at the end.",
-  "key_areas": 4,
+  "intro": "Based on your answers, we have chosen 4 products for you. Your full plan is below.",
+  "intro_accent": "4 products for you",
+  "plan_count": 4,
   "profile": [
    "34 years old",
    "170 cm",
    "68 kg",
    "Vegetarian",
-   "Lightly Active",
-   "Healthy Weight",
+   "Lightly active day to day",
    "No Medical Condition"
   ],
   "goals": [
@@ -499,7 +499,7 @@
      {
       "name": "Vitamin D",
       "pct": 6,
-      "sources": "Sources: eggs, vitamin-D-fortified foods and UV-exposed mushrooms. Food alone rarely covers vitamin D, particularly in winter.",
+      "sources": "Found in eggs, vitamin-D-fortified foods and UV-exposed mushrooms. Food alone rarely covers vitamin D, particularly in winter.",
       "cls": "m-r",
       "cart": {
        "food": 6,
@@ -727,7 +727,7 @@
      {
       "name": "Iron",
       "pct": 68,
-      "sources": "Sources: lentils, eggs and iron-fortified cereals.",
+      "sources": "Found in lentils, eggs and iron-fortified cereals.",
       "cls": "m-r",
       "cart": {
        "food": 68,
@@ -953,10 +953,13 @@
     "group": "Other nutrients",
     "rows": [
      {
-      "name": "Omega-3",
+      "name": "Omega 3",
       "pct": 8,
-      "sources": "Sources: omega-3-enriched eggs and seaweed. This counts EPA and DHA only. Nuts, seeds and their oils give you a different omega-3, ALA, which is good for you but barely converts into these two.",
-      "cls": "m-r"
+      "sources": "Found in omega-3-enriched eggs and seaweed. This counts EPA and DHA only. Nuts, seeds and their oils give you a different omega-3, ALA, which is good for you but barely converts into these two.",
+      "cls": "m-r",
+      "notes": [
+       "The products that cover this do not fit your diet."
+      ]
      }
     ]
    }
