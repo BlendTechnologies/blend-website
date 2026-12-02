@@ -659,8 +659,8 @@
       "checked_by": "tools/screens/capture.mjs compares each frame with the product's own picture when it is drawn (0.03% to 0.6% of pixels, the development server's indicator); nothing holds it to the product between runs; the tour's script names five parts of it (index.html, FROM and AT), and a part the capture no longer has leaves its card where it stands",
       "last_refreshed": {
         "date": "2026-12-02",
-        "workspace_commit": "0807f31fd30c045de77971887f802565d40ad42c",
-        "note": "Captured on 2 December for Blend Demo in the look its live quiz has, after webapp #1890 (the report on a lit ground)."
+        "workspace_commit": "b4dd3aadc740e197ada4b055b87a7d94c46c7a44",
+        "note": "Captured on 2 December for Blend Demo in the look its live quiz has, after webapp #1890 and #1892 (the report on a lit ground, its cards without blur)."
       }
     },
     {
@@ -831,8 +831,8 @@
       "checked_by": "tools/screens/capture.mjs compares each frame with the product's own picture when it is drawn (0.03% to 0.6% of pixels, the development server's indicator); nothing holds it to the product between runs",
       "last_refreshed": {
         "date": "2026-12-02",
-        "workspace_commit": "0807f31fd30c045de77971887f802565d40ad42c",
-        "note": "Captured on 2 December for Blend Demo after webapp #1890: the plan's first three products that the demo store also sells (Ashwagandha is not one, so it is the one left out), under the demo store's names, descriptions and photographs. Three alternatives the demo store has no equivalent of keep their development names."
+        "workspace_commit": "b4dd3aadc740e197ada4b055b87a7d94c46c7a44",
+        "note": "Captured on 2 December for Blend Demo after webapp #1890 and #1892 (the report on a lit ground, its cards without blur): the plan's first three products that the demo store also sells (Ashwagandha is not one, so it is the one left out), under the demo store's names, descriptions and photographs. Three alternatives the demo store has no equivalent of keep their development names."
       }
     },
     {

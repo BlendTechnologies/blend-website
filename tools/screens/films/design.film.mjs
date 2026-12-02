@@ -10,8 +10,8 @@ edit to its unsaved draft, and the finished draft is the demo's theme value for 
   0  the whole dashboard, on the Quiz page, its preview in the new brand look
   1  in to Edit quiz: Open editor
   2  the editor, on Brand essentials, in the default look
-  3  the logo link pasted, the background and the twelve colours in: the quiz turns dark, with light on it
-  4  down to the colours: Background becomes Lit and three hex values type themselves
+  3  the logo link pasted, Background set to Lit and the twelve colours in: the quiz turns dark, with light on it
+  4  down to the colours: three hex values type themselves
   5  Typography: the heading a size up, its bold off
   6  Layout and spacing: the twelve layouts, Classic kept
   7  Answers and buttons, on the goals question: Card answers
@@ -31,8 +31,8 @@ ${S} ${SCROLL}{transition:transform .9s cubic-bezier(.65,0,.25,1)}`,
     { ms: 1600, frame: 'q0', shot: 'full' },
     { ms: 2000, frame: 'q0', shot: { on: [500, 380, 1072, 300], s: 1.8 }, press: [['q0:open', .95]] },
     { ms: 2400, frame: 'e1', swapAt: .2, shot: { on: [304, 140, 1696, 985], s: 1.17 } },
-    { ms: 2600, frame: 'e2', swapAt: .1, shot: 'same' },
-    { ms: 3600, frame: 'e2', shot: 'same', flip: [['e2:wash', .9]], type: [['e2:cbg', 7, 1.4, .6], ['e2:chead', 7, 2.0, .6], ['e2:cbtn', 7, 2.6, .6]], css: '& .fz-fe2 [data-fz="panel"] > .fz-s{transform:translateY(-610px)}' },
+    { ms: 2600, frame: 'e2', swapAt: .1, shot: 'same', flip: [['e2:wash', .35]] },
+    { ms: 3400, frame: 'e2', shot: 'same', type: [['e2:cbg', 7, 1.1, .6], ['e2:chead', 7, 1.7, .6], ['e2:cbtn', 7, 2.3, .6]], css: '& .fz-fe2 [data-fz="panel"] > .fz-s{transform:translateY(-610px)}' },
     { ms: 2800, frame: 'e3', swapAt: .1, shot: 'same', type: [['e3:hsize', 2, 1.0, .4]], press: [['e3:hbold', 1.8]] },
     { ms: 2000, frame: 'e4', swapAt: .1, shot: 'same' },
     { ms: 2800, frame: 'e5', swapAt: .1, shot: 'same', press: [['e5:tilea', 1.2]] },

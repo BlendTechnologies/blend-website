@@ -47,6 +47,7 @@ const FORMS = ['capsule', 'tablet', 'softgel', 'scoop', 'sachet'];
 /** One of the demo store's products: `dev` is the development catalogue's product made of the same thing (whose
  *  match, goals and tags the screens keep), `category` the category the product's reference carries there. */
 const item = (handle, dev, category) => {
+  if (!CATALOGUE.length) throw new Error('no Blend-OS workspace above this checkout (or set BLEND_OS): the demo store\'s products are read from its apps/webapp/scripts/demo-catalogue.json');
   const p = CATALOGUE.find(x => x.handle === handle);
   if (!p) throw new Error('the demo catalogue (apps/webapp/scripts/demo-catalogue.json) has no "' + handle + '"');
   if (!FORMS.includes(p.servingForm)) throw new Error(handle + ': no photograph for the form "' + p.servingForm + '"');
