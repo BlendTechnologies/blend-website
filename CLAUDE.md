@@ -61,6 +61,23 @@ Rules a captured screen keeps, each learnt the hard way:
   photographs, one per serving form (`images/demo-*.jpg`). Do not draw a
   product picture again: a drawing of a product reads as a mock-up and makes
   the real screens round it look like one too.
+- **The look is more than the theme since 2026-12-02** ("Last demo is now
+  online, check it out and update"). Each section of the demo's quiz has a
+  colour of its own, which is not in the theme but on each screen:
+  `demo-look.json` keeps them too (`tints`, by the screen's stable id, read
+  from the quiz's published definition), and the Design film gives the Goals
+  section its colour the way a brand does for one section (the screen's
+  Style tab, Tint, "Apply to this section"). The editor's canvas shows a
+  screen's own style on the Content tab and the brand's on the Design tab, so
+  the film's goals question is amber under Design and violet under Content,
+  as the product has it. The demo's goals question also sets its own answers
+  in two columns of boxes; the film leaves that one override out, because its
+  Answers beat is about the brand's style. The report is the product's own
+  Demo layout (webapp #1910), picked on the Style tab by the Recommend film
+  and the tour's results screen: it is the live demo's arrangement, colours
+  and photograph fit, so nothing of the report's look is typed either. The
+  live demo's theme is that template exactly; `demo-look.mjs` still reads the
+  demo, never the template, because the demo is what a visitor sees.
 - **What the engine computed is kept; only what belongs to a brand is put
   in.** The Recommend film's plan is the product's sample customer: its
   products, tiers, reasons, macros and breakdown stay, and each product
@@ -322,12 +339,26 @@ account, and nothing in this repository can see it go.
   (`<!--/list-->`, `<!--/others-->`) the tool fills; the page is about 600 KB
   with the alternatives drawn in full, most of it repeated markup that
   compresses well.
+- **And as renamed on 2026-12-02** (webapp #1899 to #1908; reader mended the
+  same day against the recorded submissions' pages, no new submission). The
+  sections are "About you", "What you want to work on", "Your plan", "Your day
+  at a glance" and "Nutrients to focus on"; the intro counts products ("we
+  have chosen 4 products for you", the count in the brand's accent) where it
+  counted key areas, so the file's `key_areas` is `plan_count`; the dots are
+  "Fits your answers"; a nutrient's food line opens "Found in" and a row may
+  say one thing more under it (`notes`). A block that uses the product's own
+  wording takes the new words by hand, in the page's chrome; a block whose
+  brand worded a heading its own way ("Your stack", "Your priorities") keeps
+  it. The three looks are the page's three example brands and did not move:
+  none of them is the demo's look, which is why Alex's dark report still has
+  gold buttons while the live demo's are white.
 - **In the UK, Melatonin is out.** The engine's legality gate removes it
   (prescription-only) and Cordyceps takes its place.
 - **Two spellings are the site's, not the engine's**: the em dash in the
   algae oil's name is a comma, and "Healthy Aging" is "Healthy Ageing". The
-  demo catalogue has no prices (none shown) and no photographs (the cards
-  carry the site's canister shots, and the page says so).
+  demo catalogue has had prices and photographs since it moved onto a shop
+  (2026-11-27): the cards show its euro prices, and its photographs by
+  serving form, copied into `images/demo-*.jpg`.
 - **It is a one-pager, and stays one** (founder, the evening of 2026-10-22,
   after a rebuild with a hero, a guide and a closing card that morning: "It
   was better before. Quick one pager for clients to open as before. No
