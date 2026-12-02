@@ -630,9 +630,9 @@
       "refresh": "Run the webapp locally from main against the development database, signed in as the seeded test account with every write refused, put the invented theme into an unsaved draft, and measure: boxes, sizes, colours, icons and thumbnails come from the browser, never by eye. The rules are in product-screens.css under ‘01, redrawn’.",
       "checked_by": "the labels and the question are held to the product by the webapp-words piece; nothing holds the layout to the product between measurements",
       "last_refreshed": {
-        "date": "2026-12-01",
-        "workspace_commit": "46b0c9b579fc5f929f0f2a78e6674fc6cbd9f583",
-        "note": "The goals question's sub-text set to the seed's wording of today; the editor measured again and otherwise unchanged since 2026-11-30."
+        "date": "2026-12-02",
+        "workspace_commit": "b3b5d2965bb55ebea5e5920f952202d8da338fe0",
+        "note": "Webapp #1875 read on 2 December: it lifts the card text only when a brand's card is too dark to read it. Alder & Vale's cards are white, so nothing this drawing shows moved."
       }
     },
     {
@@ -658,9 +658,9 @@
       "refresh": "node tools/screens/build.mjs results, with the webapp running locally from the workspace (development database, its seeded test account, every write refused). Read every frame's difference figure and every beat (tools/screens/filmcap.mjs) before showing it. Its rules are in product-screens.css between the screen:results markers.",
       "checked_by": "tools/screens/capture.mjs compares each frame with the product's own picture when it is drawn (0.03% to 0.6% of pixels, the development server's indicator); nothing holds it to the product between runs; the tour's script names five parts of it (index.html, FROM and AT), and a part the capture no longer has leaves its card where it stands",
       "last_refreshed": {
-        "date": "2026-12-01",
-        "workspace_commit": "46b0c9b579fc5f929f0f2a78e6674fc6cbd9f583",
-        "note": "Captured from the product run locally from main, for the invented brand; first drawn by hand in website #134 (2026-10-21)."
+        "date": "2026-12-02",
+        "workspace_commit": "b3b5d2965bb55ebea5e5920f952202d8da338fe0",
+        "note": "Captured again on 2 December after webapp #1875: byte for byte the same."
       }
     },
     {
@@ -802,9 +802,9 @@
       "refresh": "node tools/screens/build.mjs design, with the webapp running locally from the workspace (development database, its seeded test account, every write refused). Read every frame's difference figure and every beat (tools/screens/filmcap.mjs) before showing it.",
       "checked_by": "tools/screens/capture.mjs compares each frame with the product's own picture when it is drawn (0.03% to 0.6% of pixels, the development server's indicator); nothing holds it to the product between runs",
       "last_refreshed": {
-        "date": "2026-12-01",
-        "workspace_commit": "46b0c9b579fc5f929f0f2a78e6674fc6cbd9f583",
-        "note": "Captured from the product run locally from main, for the invented brand; first drawn by hand on 2026-10-22."
+        "date": "2026-12-02",
+        "workspace_commit": "b3b5d2965bb55ebea5e5920f952202d8da338fe0",
+        "note": "Captured again on 2 December after webapp #1875 (card text when a brand darkens its cards): the film came out byte for byte the same."
       }
     },
     {
@@ -830,9 +830,9 @@
       "refresh": "node tools/screens/build.mjs recommend, with the webapp running locally from the workspace (development database, its seeded test account, every write refused). Read every frame's difference figure and every beat (tools/screens/filmcap.mjs) before showing it.",
       "checked_by": "tools/screens/capture.mjs compares each frame with the product's own picture when it is drawn (0.03% to 0.6% of pixels, the development server's indicator); nothing holds it to the product between runs",
       "last_refreshed": {
-        "date": "2026-12-01",
-        "workspace_commit": "46b0c9b579fc5f929f0f2a78e6674fc6cbd9f583",
-        "note": "Captured from the product run locally from main, for the invented brand; first drawn by hand on 2026-10-22."
+        "date": "2026-12-02",
+        "workspace_commit": "b3b5d2965bb55ebea5e5920f952202d8da338fe0",
+        "note": "Captured again on 2 December after webapp #1875. One thing moved: the \"Request human review\" link under the report now takes the brand's text colour (it was the dashboard's grey). The markup is otherwise the same."
       }
     },
     {
