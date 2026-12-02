@@ -1,4 +1,4 @@
-// Film 05, launch: the states of the product's Quiz page the film moves through, for the invented brand Alder & Vale.
+// Film 05, launch: the states of the product's Quiz page the film moves through, for Blend Demo.
 //   t  throwaway: the editor, themed in its unsaved draft, so its canvas can be grabbed (the Quiz page's own preview
 //      cannot load with writes refused: starting it records a test run)
 //   a  the Quiz page, never published (composed, see NEVER below), the themed screen planted in the preview

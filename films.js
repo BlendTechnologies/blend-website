@@ -29,7 +29,7 @@
     } },
     launch: { ms: [1600, 2000, 2200, 2400, 2200, 2600, 3000, 2400, 2600, 2200], n: 10, rest: 8, step: function(){} },
     recommend: { ms: [1600, 2200, 2800, 2800, 2800, 3000, 3000, 3200, 3000, 2600, 2800, 3000, 2200], n: 13, rest: 1, step: function(){} },
-    design: { ms: [1600, 2000, 2400, 2600, 3400, 2800, 2600, 2800, 2800, 2400, 3600, 3400, 3200, 2200, 2800, 2400], n: 16, rest: 14, step: function(){} },
+    design: { ms: [1600, 2000, 2400, 2600, 3600, 2800, 2000, 2800, 2800, 2400, 3600, 3400, 3200, 2200, 2800, 2400], n: 16, rest: 14, step: function(){} },
     /* the scan's percentage in beat 4, and Apply's count in beat 7 */
     match: { ms: [1600, 1700, 2000, 2200, 2600, 2200, 2200, 3000, 2200, 3000, 2200, 2600, 2800, 2200], n: 14, rest: 9, step: function(sc, p){
       var pc = sc.querySelector('.fz-fc [data-fz="pc"] span'), bar = sc.querySelector('.fz-fc [data-fz="bar"]'), ap = sc.querySelector('.fz-fd [data-fz="apply"] span'), go = sc._mx = (sc._mx || 0) + 1;

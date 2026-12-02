@@ -2,10 +2,10 @@
 export default {
   demo: 'recommend', recipe: 'recommend', frames: ['a', 'b', 'c', 'd', 'e'], rest: 1,
   note: `04, Recommend: the wellness plan a customer receives, built in the results editor (founder's screenshots,
-2026-10-22), redrawn 2026-12-01 from the product as it runs today for an invented brand (founder, 2026-11-30), with
+2026-10-22), drawn from the product as it runs today for Blend Demo, in the look its live quiz has, with
 three products shown ("show case 3 products that's enough"):
   0  the whole dashboard, on Results: Wellness plan
-  1  in to the plan as a customer sees it, the brand's logo and colours
+  1  in to the plan as a customer sees it, the demo's logo and colours
   2  the three recommended products
   3  Retake, and the macros
   4  the full breakdown

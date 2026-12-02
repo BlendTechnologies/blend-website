@@ -525,7 +525,7 @@
     {
       "id": "film-match-tags",
       "page": "how-it-works.html",
-      "what": "In the Match film: every reference a product is matched to is one of the product's own master references (the options of the product form's match field), and the six cards in view are the real matched cards of those references in the development catalogue, renamed, so every goal, sub-goal and 'Not suitable for' tag they show is the engine's. Products made of more than one ingredient appear in the window's list only: a combined product's tags are all of its ingredients' together, and none are typed in.",
+      "what": "In the Match film: every reference a product is matched to is one of the product's own master references (the options of the product form's match field), and the six cards in view are the real matched cards of those references in the development catalogue, each under the name of the demo store's product made of the same thing, so every goal, sub-goal and 'Not suitable for' tag they show is the engine's. Products made of more than one ingredient appear in the window's list only: a combined product's tags are all of its ingredients' together, and none are typed in.",
       "ui": "none",
       "data": "generated",
       "anchors": [
@@ -544,9 +544,9 @@
       "refresh": "node tools/screens/build.mjs match. Never type a goal or a restriction in; never show a combined product's card with one ingredient's tags.",
       "checked_by": "nothing yet",
       "last_refreshed": {
-        "date": "2026-12-01",
-        "workspace_commit": "46b0c9b579fc5f929f0f2a78e6674fc6cbd9f583",
-        "note": "Taken from the product at capture: master references from the match field's options, tags from the real matched cards."
+        "date": "2026-12-02",
+        "workspace_commit": "0807f31fd30c045de77971887f802565d40ad42c",
+        "note": "Taken from the product at capture on 2 December: master references from the match field's options, tags from the real matched cards."
       }
     },
     {
@@ -578,9 +578,9 @@
       "refresh": "node tools/screens/build.mjs design.",
       "checked_by": "the goal count above, by --report; the rest by nothing",
       "last_refreshed": {
-        "date": "2026-12-01",
-        "workspace_commit": "46b0c9b579fc5f929f0f2a78e6674fc6cbd9f583",
-        "note": "Captured with the Design film; 40 goals, as the product has today."
+        "date": "2026-12-02",
+        "workspace_commit": "0807f31fd30c045de77971887f802565d40ad42c",
+        "note": "Captured with the Design film on 2 December; 40 goals, as the product has today."
       }
     },
     {
@@ -612,7 +612,7 @@
     {
       "id": "tour-quiz-builder",
       "page": "index.html",
-      "what": "Tour screen 01, the quiz builder (.bx > .ed): the editor as the product runs today, with its own bar, rail, canvas and one right panel per rail item, drawn at the product’s own pixel sizes (1486 x 836) and scaled into the frame. The brand (Alder & Vale), its colours and its logo are invented; the icons and the layout, answer and transition thumbnails are the product’s own markup.",
+      "what": "Tour screen 01, the quiz builder (.bx > .ed): the editor as the product runs today, with its own bar, rail, canvas and one right panel per rail item, drawn at the product’s own pixel sizes (1486 x 836) and scaled into the frame. The brand is Blend Demo in the look its live quiz has (tools/screens/demo-look.json): its colours, its lit ground and its logo are the demo's; the icons and the layout, answer and transition thumbnails are the product’s own markup.",
       "ui": "drawn",
       "data": "invented",
       "anchors": [
@@ -627,18 +627,18 @@
         "apps/webapp/components/dashboard/quiz-console.tsx",
         "apps/webapp/lib/copy.ts"
       ],
-      "refresh": "Run the webapp locally from main against the development database, signed in as the seeded test account with every write refused, put the invented theme into an unsaved draft, and measure: boxes, sizes, colours, icons and thumbnails come from the browser, never by eye. The rules are in product-screens.css under ‘01, redrawn’.",
+      "refresh": "Run the webapp locally from main against the development database, signed in as the seeded test account with every write refused, put the demo's look into an unsaved draft (tools/screens/brand.mjs, applyTheme), and measure: boxes, sizes, colours, icons and thumbnails come from the browser, never by eye. The rules are in product-screens.css under ‘01, redrawn’.",
       "checked_by": "the labels and the question are held to the product by the webapp-words piece; nothing holds the layout to the product between measurements",
       "last_refreshed": {
         "date": "2026-12-02",
-        "workspace_commit": "b3b5d2965bb55ebea5e5920f952202d8da338fe0",
-        "note": "Webapp #1875 read on 2 December: it lifts the card text only when a brand's card is too dark to read it. Alder & Vale's cards are white, so nothing this drawing shows moved."
+        "workspace_commit": "0807f31fd30c045de77971887f802565d40ad42c",
+        "note": "Put into Blend Demo's look by hand on 2 December from the numbers the product gave (the capture's Design frames): the lit ground, the logo, the heading, card answers, the panels' values, and the Background and Tint rows the Colours panel has had since webapp #1882 and #1888."
       }
     },
     {
       "id": "tour-results-builder",
       "page": "index.html",
-      "what": "Tour screen 02, the results builder: one state of today's editor (Results, Wellness plan, the Text tab), captured from the product for the invented brand, with the Recommend film's three products. The tour's script scrolls the report inside its frame and grows its five cards out of parts of the capture named with data-fz.",
+      "what": "Tour screen 02, the results builder: one state of today's editor (Results, Wellness plan, the Text tab), captured from the product for Blend Demo, with the Recommend film's three products. The tour's script scrolls the report inside its frame and grows its five cards out of parts of the capture named with data-fz.",
       "ui": "captured",
       "data": "invented",
       "anchors": [
@@ -659,8 +659,8 @@
       "checked_by": "tools/screens/capture.mjs compares each frame with the product's own picture when it is drawn (0.03% to 0.6% of pixels, the development server's indicator); nothing holds it to the product between runs; the tour's script names five parts of it (index.html, FROM and AT), and a part the capture no longer has leaves its card where it stands",
       "last_refreshed": {
         "date": "2026-12-02",
-        "workspace_commit": "b3b5d2965bb55ebea5e5920f952202d8da338fe0",
-        "note": "Captured again on 2 December after webapp #1875: byte for byte the same."
+        "workspace_commit": "0807f31fd30c045de77971887f802565d40ad42c",
+        "note": "Captured on 2 December for Blend Demo in the look its live quiz has, after webapp #1890 (the report on a lit ground)."
       }
     },
     {
@@ -725,7 +725,7 @@
     {
       "id": "film-catalogue",
       "page": "how-it-works.html",
-      "what": "Step 01's film, the Catalogue: four states of today's Catalogue, Add product and Import products pages, captured from the product for the invented brand Alder & Vale. The store connects by its address (alderandvale.example), 51 products arrive, six in view with invented names, pound prices, pictures (images/alder/) and descriptions that make no health claim; one is added by hand and matched; a CSV is chosen. The connected, imported and empty states are composed from the page's own parts and source; the confirmations are the product's own, reached by address.",
+      "what": "Step 01's film, the Catalogue: four states of today's Catalogue, Add product and Import products pages, captured from the product for Blend Demo. The store connects by its address (blend-demo.example, invented), 51 products arrive, six in view under the demo store's own names, euro prices, descriptions and photographs (apps/webapp/scripts/demo-catalogue.json, images/demo-*.jpg); one is added by hand and matched; a CSV is chosen. The connected, imported and empty states are composed from the page's own parts and source; the confirmations are the product's own, reached by address.",
       "ui": "captured",
       "data": "invented",
       "anchors": [
@@ -745,9 +745,9 @@
       "refresh": "node tools/screens/build.mjs catalogue, with the webapp running locally from the workspace (development database, its seeded test account, every write refused). Read every frame's difference figure and every beat (tools/screens/filmcap.mjs) before showing it.",
       "checked_by": "tools/screens/capture.mjs compares each frame with the product's own picture when it is drawn (0.03% to 0.6% of pixels, the development server's indicator); nothing holds it to the product between runs",
       "last_refreshed": {
-        "date": "2026-12-01",
-        "workspace_commit": "46b0c9b579fc5f929f0f2a78e6674fc6cbd9f583",
-        "note": "Captured from the product run locally from main, for the invented brand; first drawn by hand in website #141 (2026-10-22)."
+        "date": "2026-12-02",
+        "workspace_commit": "0807f31fd30c045de77971887f802565d40ad42c",
+        "note": "Captured on 2 December for Blend Demo, with the demo store's own products and photographs; first drawn by hand in website #141 (2026-10-22)."
       }
     },
     {
@@ -774,15 +774,15 @@
       "refresh": "node tools/screens/build.mjs match, with the webapp running locally from the workspace (development database, its seeded test account, every write refused). Read every frame's difference figure and every beat (tools/screens/filmcap.mjs) before showing it.",
       "checked_by": "tools/screens/capture.mjs compares each frame with the product's own picture when it is drawn (0.03% to 0.6% of pixels, the development server's indicator); nothing holds it to the product between runs",
       "last_refreshed": {
-        "date": "2026-12-01",
-        "workspace_commit": "46b0c9b579fc5f929f0f2a78e6674fc6cbd9f583",
-        "note": "Captured from the product run locally from main, for the invented brand; first drawn by hand on 2026-10-22."
+        "date": "2026-12-02",
+        "workspace_commit": "0807f31fd30c045de77971887f802565d40ad42c",
+        "note": "Captured on 2 December for Blend Demo, with the demo store's own products and photographs; first drawn by hand on 2026-10-22."
       }
     },
     {
       "id": "film-design",
       "page": "how-it-works.html",
-      "what": "Step 03's film, Design: the Quiz page, the editor's five design panels, a screen's content and Quiz setup, eleven states captured from the product. Every change is a real edit in the editor's unsaved draft: the quiz starts in the look a brand is given and becomes Alder & Vale's. The Quiz page is the never-published one (composed from quiz-console.tsx) and its live preview is the editor's own canvas, planted, because the preview records a test run.",
+      "what": "Step 03's film, Design: the Quiz page, the editor's five design panels, a screen's content and Quiz setup, eleven states captured from the product. Every change is a real edit in the editor's unsaved draft: the quiz starts in the look a brand is given and becomes the live demo quiz's (tools/screens/demo-look.json), and the finished draft is compared with that theme value by value. The Quiz page is the never-published one (composed from quiz-console.tsx) and its live preview is the editor's own canvas, planted, because the preview records a test run.",
       "ui": "captured",
       "data": "invented",
       "anchors": [
@@ -803,14 +803,14 @@
       "checked_by": "tools/screens/capture.mjs compares each frame with the product's own picture when it is drawn (0.03% to 0.6% of pixels, the development server's indicator); nothing holds it to the product between runs",
       "last_refreshed": {
         "date": "2026-12-02",
-        "workspace_commit": "b3b5d2965bb55ebea5e5920f952202d8da338fe0",
-        "note": "Captured again on 2 December after webapp #1875 (card text when a brand darkens its cards): the film came out byte for byte the same."
+        "workspace_commit": "0807f31fd30c045de77971887f802565d40ad42c",
+        "note": "Captured on 2 December for Blend Demo: the edits end on the live demo quiz's theme, value for value (the card text aside, which the editor lifts where the demo still stores the default black)."
       }
     },
     {
       "id": "film-recommend",
       "page": "how-it-works.html",
-      "what": "Step 04's film, Recommend: the results editor's Wellness plan, five states captured from the product, each a real click in the unsaved draft. The plan is the product's sample customer as the engine computed it (products, tiers, pills, reasons, macros, breakdown, notices); the brand's part is invented: Alder & Vale's theme and logo, and each product's name, description and picture. Three products, by the founder's rule for this film. No price, because the product shows none.",
+      "what": "Step 04's film, Recommend: the results editor's Wellness plan, five states captured from the product, each a real click in the unsaved draft. The plan is the product's sample customer as the engine computed it (products, tiers, pills, reasons, macros, breakdown, notices); the brand's part is Blend Demo's: the live demo quiz's look and logo, and for each product the name, description and photograph of the demo store's product made of the same thing. Three products, by the founder's rule for this film: the first three of the plan that the demo store also sells. No price, because the development product shows none.",
       "ui": "captured",
       "data": "invented",
       "anchors": [
@@ -831,8 +831,8 @@
       "checked_by": "tools/screens/capture.mjs compares each frame with the product's own picture when it is drawn (0.03% to 0.6% of pixels, the development server's indicator); nothing holds it to the product between runs",
       "last_refreshed": {
         "date": "2026-12-02",
-        "workspace_commit": "b3b5d2965bb55ebea5e5920f952202d8da338fe0",
-        "note": "Captured again on 2 December after webapp #1875. One thing moved: the \"Request human review\" link under the report now takes the brand's text colour (it was the dashboard's grey). The markup is otherwise the same."
+        "workspace_commit": "0807f31fd30c045de77971887f802565d40ad42c",
+        "note": "Captured on 2 December for Blend Demo after webapp #1890: the plan's first three products that the demo store also sells (Ashwagandha is not one, so it is the one left out), under the demo store's names, descriptions and photographs. Three alternatives the demo store has no equivalent of keep their development names."
       }
     },
     {
@@ -859,15 +859,15 @@
       "refresh": "node tools/screens/build.mjs launch, with the webapp running locally from the workspace (development database, its seeded test account, every write refused). Read every frame's difference figure and every beat (tools/screens/filmcap.mjs) before showing it.",
       "checked_by": "tools/screens/capture.mjs compares each frame with the product's own picture when it is drawn (0.03% to 0.6% of pixels, the development server's indicator); nothing holds it to the product between runs",
       "last_refreshed": {
-        "date": "2026-12-01",
-        "workspace_commit": "46b0c9b579fc5f929f0f2a78e6674fc6cbd9f583",
-        "note": "Captured from the product run locally from main, for the invented brand; first drawn by hand on 2026-10-22."
+        "date": "2026-12-02",
+        "workspace_commit": "0807f31fd30c045de77971887f802565d40ad42c",
+        "note": "Captured on 2 December for Blend Demo in the look its live quiz has; first drawn by hand on 2026-10-22."
       }
     },
     {
       "id": "film-analytics",
       "page": "how-it-works.html",
-      "what": "Step 06's film, Analyse (.ax.vx): the homepage's Analytics set in the dashboard, drawn by hand, with the states its film needs. The same invented figures as tour-analytics; the question and its answers are the demo quiz's own. The one film that is not captured: a capture would put the development seed's figures in place of ones that add up.",
+      "what": "Step 06's film, Analyse (.ax.vx): the homepage's Analytics set in the dashboard, drawn by hand, with the states its film needs. The same invented figures as tour-analytics, under the demo's name in the bar; the question and its answers are the demo quiz's own. The one film that is not captured: a capture would put the development seed's figures in place of ones that add up.",
       "ui": "drawn",
       "data": "invented",
       "anchors": [
@@ -890,9 +890,9 @@
       "refresh": "Regenerate from the homepage's Analytics markup, then the film's states; films.css and films.js.",
       "checked_by": "nothing holds the film to the product",
       "last_refreshed": {
-        "date": "2026-12-01",
-        "workspace_commit": "46b0c9b579fc5f929f0f2a78e6674fc6cbd9f583",
-        "note": "Patched by hand to the product: Purchased gone, clicks and carts as a share of people who completed, sentence-case labels, the invented brand's name in the bar. Not redrawn."
+        "date": "2026-12-02",
+        "workspace_commit": "0807f31fd30c045de77971887f802565d40ad42c",
+        "note": "The name in the dashboard's bar is Blend Demo again (2 December). Otherwise as patched by hand on 1 December; not redrawn."
       }
     },
     {
@@ -1082,28 +1082,30 @@
       }
     },
     {
-      "id": "invented-brand",
+      "id": "demo-brand",
       "page": "how-it-works.html",
-      "what": "The brand every captured screen and the tour's quiz builder show: Alder & Vale, its theme (twelve colours, a Playfair Display heading, a leaf logo), its address alderandvale.example, and its range of invented products with their pictures (images/alder/*.svg). Names and descriptions make no health claim; prices are in pounds.",
-      "ui": "drawn",
-      "data": "invented",
+      "what": "The brand every captured screen and the tour's quiz builder show: Blend Demo, the demo store /try and /sample-report already show. Nothing about it is typed in: its look is the live demo quiz's theme (tools/screens/demo-look.json, read from the quiz's public page), its products are the demo store's (names, euro prices, descriptions, forms), and its pictures are the demo store's photographs, one per serving form (images/demo-*.jpg). The one invented thing is the shop's address, blend-demo.example.",
+      "ui": "captured",
+      "data": "generated",
       "anchors": [
         {
           "page": "how-it-works.html",
-          "contains": "images/alder/"
+          "contains": "images/demo-"
         },
         {
           "page": "index.html",
-          "contains": "Alder &amp; Vale"
+          "contains": "<b class=\"ed-brand\">Blend Demo</b>"
         }
       ],
-      "sources": [],
-      "refresh": "tools/screens/brand.mjs holds the brand and its range; node tools/screens/packshots.mjs images/alder draws the pictures. Then rebuild the films.",
-      "checked_by": "nothing; tools/check-prices.mjs holds every dollar price on the site, and these are in pounds",
+      "sources": [
+        "apps/webapp/scripts/demo-catalogue.json"
+      ],
+      "refresh": "node tools/screens/demo-look.mjs says whether the live demo quiz's look has moved since demo-look.json was read (one GET of its public page), and --write takes it; tools/screens/brand.mjs reads the look and the demo catalogue file. Then node tools/screens/build.mjs, and the tour's quiz builder by hand.",
+      "checked_by": "node tools/screens/demo-look.mjs compares demo-look.json with the live demo quiz's theme; tools/screens/brand.mjs refuses to run when the demo catalogue file no longer has a product it names; each capture says how the editor's draft compares with the demo's theme",
       "last_refreshed": {
-        "date": "2026-12-01",
-        "workspace_commit": null,
-        "note": "Invented on 2026-11-30 and 2026-12-01 at the founder's word: \"with fake products, pictures, and different name\", \"other colours\"."
+        "date": "2026-12-02",
+        "workspace_commit": "0807f31fd30c045de77971887f802565d40ad42c",
+        "note": "Blend Demo since 2 December. For one day the screens showed an invented brand with drawn bottles; the founder: \"Why did you create Alder & Vale? It looks mega fake\". The look was read from the live demo quiz the same day (\"We have changed what the demos quiz looks like\")."
       }
     }
   ],

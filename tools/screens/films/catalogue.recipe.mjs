@@ -1,14 +1,15 @@
-// Film 01, the catalogue: the states of the product's Catalogue the film moves through, for the invented brand.
+// Film 01, the catalogue: the states of the product's Catalogue the film moves through, for Blend Demo and its
+// own products (brand.mjs).
 //   a  the Catalogue with nothing in it and no store connected
 //   b  the store connected by its address, 51 products imported, six of them in view, the page menu open
 //   c  Add product, filled in for one product and matched
 //   e  Import products, with a CSV chosen
 // States that would need a write are composed from the page's own parts, with the classes the source gives them
 // (apps/webapp/app/dashboard/catalogue/page.tsx, components/ui/status.tsx, empty-state.tsx, product-thumbnail.tsx).
-import { BRAND, DOMAIN, RANGE, brandWords, servePictures, picUrl, picFile } from '../brand.mjs';
+import { DOMAIN, brandWords, picUrl, picFile, product } from '../brand.mjs';
 
-const SIX = ['still-evening', 'morning-alder', 'trailhead-aminos', 'heartwood-collagen', 'first-light', 'deep-water'].map(s => RANGE.find(r => r.slug === s));
-const ONE = RANGE.find(r => r.slug === 'slow-river');
+const SIX = ['core-pure-vitamin-d3', 'core-vitamin-b-complex', 'peak-instant-bcaa', 'renew-daily-marine-collagen', 'calm-l-theanine', 'core-daily-omega-3'].map(product);
+const ONE = product('calm-magnesium-glycinate');
 
 export default {
   name: 'catalogue', prefix: 'zc', width: 2000, height: 1125,
@@ -36,7 +37,6 @@ export default {
         if (ok !== 'ok') console.log('  FRAME a: ' + ok);
       } },
     { id: 'b', path: '/dashboard/catalogue?notice=shopify_public_connected&imported=1&added=51&updated=0', root: 'body', prepare: async (page, h) => {
-        servePictures(h);
         await h.words(page, brandWords);
         const ok = await page.evaluate(([shop, six]) => {
           const main = document.querySelector('main'), body = main.children[1], [store, engine] = body.children;
@@ -95,7 +95,6 @@ export default {
         console.log('  page menu: ' + menu);
       } },
     { id: 'c', path: '/dashboard/catalogue/new', root: 'body', cutY: 1500, prepare: async (page, h) => {
-        servePictures(h);
         await h.words(page, brandWords);
         await page.locator('input[name="displayName"]').fill(ONE.name);
         await page.locator('input[name="productUrl"]').fill('https://' + DOMAIN + '/products/' + ONE.slug);
@@ -105,12 +104,12 @@ export default {
         const pick = opts.find(o => /^Magnesium Glycinate/.test(o)) || opts.find(o => /^Magnesium/.test(o));
         console.log('  matched to: ' + pick);
         await sel.selectOption({ label: pick }); await h.wait(1500);
-        await page.evaluate(() => { document.activeElement && document.activeElement.blur(); window.scrollTo(0, 0);
+        await page.evaluate(file => { document.activeElement && document.activeElement.blur(); window.scrollTo(0, 0);
           const q = s => document.querySelector(s);
           q('input[name="displayName"]').setAttribute('data-fz', 'name'); q('input[name="displayName"]').setAttribute('data-fz-ph', '');
           q('select[name="productMatch"]').setAttribute('data-fz', 'match'); q('select[name="productMatch"]').setAttribute('data-fz-ph', 'No match');
           const save = [...document.querySelectorAll('button')].find(b => b.textContent.trim() === 'Save'); save.setAttribute('data-fz', 'save');
-          const img = document.querySelector('main img'); if (img) img.setAttribute('data-fz-src', img.src.replace(/^.*\/img\//, 'images/alder/'));
+          const img = document.querySelector('main img'); if (img) img.setAttribute('data-fz-src', file);
           /* what a match fills in arrives when the match is picked: named so the film can hold it back until then */
           const leaf = [...document.querySelectorAll('main p, main div, main span')].filter(e => /^Filled in from/.test(e.textContent.trim())).pop();
           let note = leaf; while (note && note.parentElement && note.parentElement.children.length === 1) note = note.parentElement;
@@ -123,11 +122,11 @@ export default {
           const card = e => e && e.closest('.rounded-md, details');
           card(h2('Basics'))?.setAttribute('data-fz', 'basics'); card(h2('Matching'))?.setAttribute('data-fz', 'matching');
           return 'ok ' + sibs.length + ' filled-in blocks';
-        }).then(r => console.log('  frame c: ' + r));
+        }, picFile(ONE.slug)).then(r => console.log('  frame c: ' + r));
       } },
     { id: 'e', path: '/dashboard/catalogue/import', root: 'body', prepare: async (page, h) => {
         await h.words(page, brandWords);
-        await page.locator('input[type="file"]').setInputFiles({ name: 'alder-and-vale-products.csv', mimeType: 'text/csv', buffer: Buffer.from('Product name\nSlow River Magnesium\n') });
+        await page.locator('input[type="file"]').setInputFiles({ name: 'blend-demo-products.csv', mimeType: 'text/csv', buffer: Buffer.from('Product name\n' + ONE.name + '\n') });
         await page.evaluate(() => { document.querySelector('input[type="file"]').setAttribute('data-fz', 'file'); [...document.querySelectorAll('button')].find(b => /Upload and preview/.test(b.textContent)).setAttribute('data-fz', 'upload'); });
       } },
   ],

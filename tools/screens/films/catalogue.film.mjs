@@ -1,10 +1,11 @@
 // Film 01 on /how-it-works: the catalogue. The story is the founder's of 2026-10-22, on the product as it is today.
+import { DOMAIN, product } from '../brand.mjs';
 export default {
   demo: 'catalogue', recipe: 'catalogue', frames: ['a', 'b', 'c', 'e'], rest: 5,
   note: `01, the catalogue: a short film of the dashboard rather than a walk round it (founder, 2026-10-22: "more
 than just someone strolling around the webapp"; "start with full view of dash board, then zoom to catalogue";
-"click on add product and add through CSV"), redrawn 2026-12-01 from the product as it runs today, for an
-invented brand with invented products and their pictures (founder, 2026-11-30):
+"click on add product and add through CSV"), drawn from the product as it runs today, for Blend Demo with the demo
+store's own products and photographs (founder, 2026-12-02, of the invented brand it showed for a day: "mega fake"):
   0  the whole dashboard, the Catalogue empty
   1  in to the Catalogue
   2  the store card: the shop's address types itself
@@ -40,12 +41,12 @@ ${S} .fz-fb [data-fz="below"]{transform:translateY(-140px);transition:transform 
   beats: [
     { ms: 1600, frame: 'a', shot: 'full' },
     { ms: 2000, frame: 'a', shot: { on: [500, 104, 1072, 600], s: 1.28 } },
-    { ms: 2600, frame: 'a', shot: { on: 'store', s: 1.6 }, type: [['a:shop', 20, 1, 1]] },
+    { ms: 2600, frame: 'a', shot: { on: 'store', s: 1.6 }, type: [['a:shop', DOMAIN.length, 1, 1]] },
     { ms: 2200, frame: 'b', swapAt: .6, shot: 'same', press: [['a:connect', .15]] },
     { ms: 3000, frame: 'b', shot: { on: [500, 104, 1072, 640], s: 1.42 }, show: [['b:ban1', .8], ['b:ban2', 1.05]], css: '& .fz-fb [data-fz="below"]{transform:none;transition-delay:.6s}' },
     { ms: 3000, frame: 'b', shot: { on: [500, 846, 1072, 500], s: 1.76 }, show: [['b:count', .5], ['b:card1', .7], ['b:card2', .82], ['b:card3', .94], ['b:card4', 1.06], ['b:card5', 1.18], ['b:card6', 1.3]], css: '& .fz-fb [data-fz^="card"]{transform:none}' },
     { ms: 1800, frame: 'b', shot: { on: [1130, 104, 442, 300], s: 1.76 }, press: [['b:add', 1.25]] },
-    { ms: 2400, frame: 'c', swapAt: .1, shot: { on: 'basics', s: 1.8 }, type: [['c:name', 20, 1, 1]], hide: [['b:ban1', .5], ['b:ban2', .5]], css: '& .fz-fb [data-fz="below"]{transform:translateY(-140px);transition-delay:.5s}' },
+    { ms: 2400, frame: 'c', swapAt: .1, shot: { on: 'basics', s: 1.8 }, type: [['c:name', product('calm-magnesium-glycinate').name.length, 1, 1]], hide: [['b:ban1', .5], ['b:ban2', .5]], css: '& .fz-fb [data-fz="below"]{transform:translateY(-140px);transition-delay:.5s}' },
     { ms: 2800, frame: 'c', shot: { on: [748, 600, 576, 625], s: 1.8, sy: 100 }, flip: [['c:match', .9]], show: [['c:filled', 1.15], ['c:more', 1.15]], press: [['c:save', 2.05]], css: '& .fz-fc [data-fz="save"]{opacity:1;transition-delay:1.15s}' },
     { ms: 2600, frame: 'b', swapAt: .15, shot: { on: [1130, 104, 442, 300], s: 1.76 }, press: [['b:more', .75]], show: [['b:menu', .95]], css: '& .fz-fb [data-fz="menu"]{transform:none}\n& .fz-fb [data-fz="menu-import"]{animation:kx-pick .5s ease 1.7s forwards}' },
     { ms: 3000, frame: 'e', swapAt: .15, shot: { on: [748, 228, 576, 300], s: 1.9 }, press: [['e:upload', 2.0]], hide: [['b:menu', .5]], css: '& .fz-fe [data-fz="file"] .fz-fn{opacity:1;transition-delay:1s}' },

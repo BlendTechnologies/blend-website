@@ -15,7 +15,7 @@ changed, the catalogue edit too. Did you notice?", and nothing here had.
 
 | Where | What | How it is made |
 |---|---|---|
-| Tour 01 | the quiz builder (`.bx > .ed`) | by hand, from measurements of the product (2026-11-30) |
+| Tour 01 | the quiz builder (`.bx > .ed`) | by hand, from measurements of the product (2026-11-30; in the demo's look 2026-12-02) |
 | Tour 02 | the results builder (`.bx.fz`) | **captured** (`results`) |
 | Tour 03 | Analytics (`.ax`) | by hand; invented figures that add up |
 | Tour 04 | Contacts (`.cx`) | by hand; invented shoppers |
@@ -48,17 +48,27 @@ Rules a captured screen keeps, each learnt the hard way:
   comment. The Quiz page's live preview records a test run when it starts,
   so the editor's canvas, which is the same runtime drawing the same screen,
   stands in for it.
-- **The brand is invented: Alder & Vale** (founder, 2026-11-30: "with fake
-  products, pictures, and different name", "other colours"). Its theme, its
-  range and their pictures (`images/alder/`, drawn as SVG by
-  `tools/screens/packshots.mjs`) are in `tools/screens/brand.mjs`. Names and
-  descriptions make no health claim; prices are in pounds, because
-  `tools/check-prices.mjs` holds every `$` on the site to `pricing.json`.
-- **What the engine computed is kept; only what belongs to a brand is
-  replaced.** The Recommend film's plan is the product's sample customer:
-  its products, tiers, reasons, macros and breakdown stay, and each product
-  takes an invented name, description and picture. Three products, by the
-  founder's rule for that film ("show case 3 products that's enough").
+- **The brand is Blend Demo, and nothing about it is invented.** For one
+  day (1 to 2 December 2026) the screens showed an invented brand, Alder &
+  Vale, with bottles drawn as SVG, because the founder had asked for "fake
+  products, pictures, and different name". His verdict on seeing it live:
+  "Why did you create Alder & Vale? It looks mega fake". So: the look is the
+  live demo quiz's own theme (`tools/screens/demo-look.json`, read from the
+  quiz's public page by `demo-look.mjs`; "We have changed what the demos
+  quiz looks like", same day); the products are the demo store's
+  (`apps/webapp/scripts/demo-catalogue.json` in the workspace: names,
+  prices in euros, descriptions); the pictures are the demo store's
+  photographs, one per serving form (`images/demo-*.jpg`). Do not draw a
+  product picture again: a drawing of a product reads as a mock-up and makes
+  the real screens round it look like one too.
+- **What the engine computed is kept; only what belongs to a brand is put
+  in.** The Recommend film's plan is the product's sample customer: its
+  products, tiers, reasons, macros and breakdown stay, and each product
+  takes the name, description and photograph of the demo store's product
+  made of the same thing. One the demo store has no equivalent of keeps the
+  development catalogue's name. Three products, by the founder's rule for
+  that film ("show case 3 products that's enough"): the first three of the
+  plan that the demo store also sells.
 - **Never type a goal, a restriction or a count.** In the Match film every
   reference is one of the product's own, and the cards in view are the real
   matched cards of those references. A product made of more than one
@@ -67,7 +77,7 @@ Rules a captured screen keeps, each learnt the hard way:
 - **The development database is stale in places.** It still says "Boost
   Energy" and counts a retired goal; a recipe shows what the product shows
   today and says so (`TODAY` in `brand.mjs`).
-- **Invented ids and addresses only**: `alderandvale.example`,
+- **Invented ids and addresses only**: `blend-demo.example`,
   `yourbrand.com`, one invented quiz id (founder: "make sure you add fake
   codes and links"). No development id is written in a recipe; an address
   that holds one is read from the product at run time.
@@ -90,6 +100,12 @@ What is still drawn by hand, and what keeps it honest:
   the factor, because its cards measure where they detach from with offsets.
   Five right panels, one per rail item, shown by opacity. It could be
   captured like 02; it has not been.
+  Its look is typed, unlike the captured screens': when `demo-look.mjs` says
+  the demo's look has moved, the canvas rules, the Colours panel's values and
+  the cards over it (`.fx-sw`, the font and size on the Typography card, the
+  tiles marked on) are changed by hand from a fresh capture's Design frames.
+  A picture in it needs `.bx` in its selector: `.tour-media img` makes every
+  picture fill the frame, and the logo was invisible for an hour because of it.
 - **Analytics shows invented numbers that add up**: 1,284 starts, 912
   completions, 486 who clicked and 231 who added to cart (shares of the 912,
   as the product measures them since 2026-11-29), four products a plan,

@@ -13,7 +13,8 @@
 import { chmodSync, existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { dirname, join, resolve, sep } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
-import { BASE as LOCAL, ENV_FILE, PICS as PICS_DIR, SITE, developmentRef, playwright } from './env.mjs';
+import { BASE as LOCAL, ENV_FILE, SITE, developmentRef, playwright } from './env.mjs';
+import { PICTURES } from './brand.mjs';
 const { chromium } = await playwright();
 
 const HERE = dirname(fileURLToPath(import.meta.url));
@@ -35,8 +36,11 @@ const AUTH = argv.includes('--auth') ? resolve(argv[argv.indexOf('--auth') + 1])
 if ((AUTH + sep).startsWith(resolve(SITE) + sep)) refuse('the session file must be outside the website repository');
 const recipe = (await import(pathToFileURL(recipePath).href + '?t=' + Date.now())).default;
 const FREEZE = readFileSync(join(HERE, 'freeze.js'), 'utf8');
-/* the few rules every drawn screen needs live once, in product-screens.css; the comparison page borrows them */
-export const BASE_CSS = readFileSync(join(SITE, 'product-screens.css'), 'utf8').split('\n').filter(l => /^\.fz[ .{]/.test(l)).join('\n');
+/* the few rules every drawn screen needs live once, in product-screens.css; the comparison page borrows them. NOT
+   the rules of a screen placed there (between screen:NAME:start and screen:NAME:end): those are an earlier capture's
+   classes under the same names, and on 2026-12-02 they painted the old brand's pills round the new one's headings in
+   the comparison picture and nowhere else, so the figure said 3.5% of a drawing that was right. */
+export const BASE_CSS = readFileSync(join(SITE, 'product-screens.css'), 'utf8').replace(/\/\* screen:[a-z-]+:start[\s\S]*?\/\* screen:[a-z-]+:end \*\//g, '').split('\n').filter(l => /^\.fz[ .{]/.test(l)).join('\n');
 
 const envOf = file => Object.fromEntries(readFileSync(file, 'utf8').split('\n').filter(l => /^[A-Z0-9_]+=/.test(l)).map(l => { const i = l.indexOf('='); return [l.slice(0, i), l.slice(i + 1).trim().replace(/^(['"])(.*)\1$/, '$2')]; }));
 const env = envOf(ENV);
@@ -63,14 +67,13 @@ try {
   /* service workers are blocked: a worker's requests would not pass through the door */
   ctx = await br.newContext({ viewport: { width: W, height: H }, deviceScaleFactor: 1, locale: 'en-GB', timezoneId: 'Europe/London', serviceWorkers: 'block', ...(existsSync(AUTH) && !signin ? { storageState: AUTH } : {}) });
   /* THE DOOR, shut before the first page loads.
-     - The invented shop's pictures and logo are answered from the site's own files: nothing is fetched or uploaded.
+     - The demo store's pictures and its logo are answered from the site's own files: nothing is fetched or uploaded.
      - A read (GET, HEAD) passes only to this machine's webapp, and there not to /api/ or /auth/ (some of the
        webapp's GET routes write: a product click is recorded by one), and to the development project.
      - The one write let through is the sign-in form's own post to this machine, while signing in.
      - A request to any other Supabase project stops the run. Everything else is refused and counted. */
-  const PICS = PICS_DIR + '/';
-  const served = [[/:\d+\/images\/alder\/([a-z0-9-]+)\.svg/, m => PICS + m[1] + '.svg'], [/alderandvale\.example\/img\/([a-z0-9-]+)\.svg/, m => PICS + m[1] + '.svg'], [/alderandvale\.example\/logo\.svg/, () => PICS + 'logo.svg']];
-  const SRC_MAP = [['^https://alderandvale\\.example/img/', 'images/alder/'], ['^https://alderandvale\\.example/logo\\.svg', 'images/alder/logo.svg']];
+  const served = [...PICTURES.served];
+  const SRC_MAP = PICTURES.srcMap;
   let signingIn = false;
   const readable = u => (u.origin === base.origin && !/^\/(api|auth)\//.test(u.pathname)) || u.hostname === DEV_HOST;
   await ctx.route('**/*', route => {
@@ -110,7 +113,7 @@ try {
   const h = {
     /** answers an address from a local file (a logo, a product picture): nothing is uploaded anywhere */
     serve: (re, file, type) => served.push([re, file, type]),
-    /** replaces whole text nodes: { 'Blend Demo': 'Alder & Vale' }, in the page and its same-origin frames */
+    /** replaces whole text nodes ({ 'Boost Energy': 'Energy & Tiredness' }), in the page and its same-origin frames */
     words: (pg, map) => pg.evaluate(map => { const run = doc => { const w = doc.createTreeWalker(doc.body, NodeFilter.SHOW_TEXT); let n, k = 0; while ((n = w.nextNode())) { const t = n.nodeValue.trim(); if (t in map) { n.nodeValue = n.nodeValue.replace(t, map[t]); k++; } } doc.querySelectorAll('iframe').forEach(f => { try { if (f.contentDocument) k += run(f.contentDocument); } catch (e) {} }); return k; }; return run(document); }, map),
     /** names the first element matching the selector (or containing exactly the text) so a film can find it */
     mark: (pg, sel, name, nth = 0) => pg.evaluate(([sel, name, nth]) => { const els = [...document.querySelectorAll(sel)]; const el = els[nth]; if (!el) return false; el.setAttribute('data-fz', name); return true; }, [sel, name, nth]).then(ok => { if (!ok) console.log('  MARK NOT FOUND: ' + name + ' <- ' + sel); return ok; }),

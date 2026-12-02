@@ -40,26 +40,30 @@
    Since the first drawing of 21 October the editor gained a bar of its own (back, the brand, the draft's
    state, undo and redo, Discard and Save), sentence-case labels, and a right
    panel that belongs to the rail item chosen. This is that editor, measured
-   on the product run locally from main with an invented brand's theme in an
-   unsaved draft: every size, colour and position below is the number the
+   on the product run locally from main with the demo's look in an unsaved
+   draft: every size, colour and position below is the number the
    browser reported, in the product's own pixels. The editor's region is
    1486 x 836 there, so .ed is drawn at that size and scaled by 2000 / 1486
    into .bx's 2000 x 1125; data-s on .ed tells the tour's script the factor,
    because its cards measure where they detach from with offsets, which a
    transform does not scale.
-   The brand is invented (Alder & Vale), and so are its colours and its logo;
-   the dashboard round it is Blend's. The icons and the thumbnails in the
+   The brand is Blend Demo in the look its live quiz has (tools/screens/
+   demo-look.json; founder, 2026-12-02, of the invented brand this showed for a
+   day: "It looks mega fake"): the lit ground is the declaration the browser
+   reported for the quiz's own on this question, whose screen is taller than
+   the lights' 1000px band (so they keep that height, fade out over the 400px
+   from 600 down, and the foot's darkening is far below what shows), the logo is the demo's (the site's white
+   wordmark), and the heading, the answers and the bar are measured on the
+   goals question. The answers' blur is left out: over a ground that does not
+   move it changes nothing the eye sees. The dashboard round it is Blend's. The icons and the thumbnails in the
    Layout, Answers and Transitions panels are the product's own markup.
    Five panels, one per rail item, stacked; the tour's script shows the one
    its rail is on. They are hidden with opacity, never display, so a card can
    still measure a swatch in a panel that is not showing. */
-@font-face{font-family:"Playfair Display";font-style:normal;font-weight:400 900;font-display:swap;
-  src:url(/fonts/playfair-display-latin.woff2) format("woff2");
-  unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
 .bx > .ed{position:absolute;left:0;top:0;width:1486px;height:836px;transform:scale(1.345895);transform-origin:0 0;overflow:hidden;
   display:grid;grid-template-columns:232px minmax(0,1fr) 364px;grid-template-rows:76px minmax(0,1fr);
   background:#FAFAFA;color:#18181B;font-size:14px;line-height:20px;
-  --q-bg:#F3EFE6;--q-head:#1E3A2F;--q-sec:51,72,63;--q-sub:#6B7A72;--q-accent:#D9764A}
+  --q-bg:#17181A;--q-head:#FAFAFA;--q-sec:228,228,231;--q-sub:#A1A1AA;--q-accent:#B47F39}
 .ed svg{display:block;flex:none}
 .ed p,.ed h4,.ed h5{margin:0}
 .ed i,.ed em{font-style:normal}
@@ -102,17 +106,19 @@
 .ed-bar em{margin-left:auto}
 .ed-canvas{padding:24px 24px 0;overflow:hidden}
 .ed-card{height:900px;border:1px solid #E4E4E7;border-radius:16px;background:var(--q-bg);box-shadow:0 1px 3px rgba(24,24,27,.06);overflow:hidden}
+.ed-card{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .16 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"),linear-gradient(transparent 0%,#17181A 100%),radial-gradient(80% 70% at 90% 0%,rgba(228,228,231,.34) 0%,transparent 60%),radial-gradient(60% 90% at 65% 25%,rgba(209,188,161,.16) 0%,transparent 62%),radial-gradient(110% 95% at 45% 60%,rgba(180,127,57,.28) 0%,transparent 74%),radial-gradient(90% 80% at 0% 100%,rgba(27,19,9,.6) 0%,transparent 72%);
+  background-size:auto,100% 400px,100% 1000px,100% 1000px,100% 1000px,100% 1000px;background-position:0 0,0 600px,0 0,0 0,0 0,0 0;background-repeat:repeat,no-repeat,no-repeat,no-repeat,no-repeat,no-repeat}
 .ed-head{display:flex;align-items:center;gap:20px;padding:24px 32px 0}
-.ed-logo{display:flex;align-items:center;width:188px;height:50px}
-.ed-logo svg{width:44px;height:50px}
-.ed-logo b{font-family:"Playfair Display",Georgia,serif;font-size:21px;line-height:1;font-weight:700;color:var(--q-head);white-space:nowrap}
+.ed-logo{display:flex;align-items:center;height:24px}
+/* the tour's own rule for a picture that fills its frame (.tour-media img) must not reach the logo */
+.bx .ed-logo img{position:static;display:block;width:67.64px;height:24px;border-radius:5px;object-fit:contain}
 .ed-prog{flex:1;height:4px;border-radius:99px;background:rgba(var(--q-sec),.1)}
 .ed-prog i{display:block;width:60%;height:100%;border-radius:99px;background:var(--q-accent)}
 .ed-q{width:536px;margin:32px auto 0}
-.ed-q h4{font-family:"Playfair Display",Georgia,serif;font-size:32px;line-height:40px;font-weight:700;color:var(--q-head)}
+.ed-q h4{font-size:36px;line-height:45px;font-weight:400;color:var(--q-head)}
 .ed-q p{margin-top:20px;font-size:14px;line-height:24px;color:var(--q-sub)}
 .ed-opts{display:grid;gap:12px;margin-top:40px}
-.ed-opt{display:flex;align-items:center;height:53px;padding:0 16px;border-radius:8px;background:rgba(var(--q-sec),.1);font-size:14px;line-height:21px;color:var(--q-head)}
+.ed-opt{display:flex;align-items:center;box-sizing:border-box;height:55px;padding:0 16px;border:1px solid #3F3F46;border-radius:12px;background:rgba(35,36,39,.6);box-shadow:inset 0 0 0 1px rgba(255,255,255,.16);font-size:14px;line-height:21px;color:#F4F4F5}
 /* the five panels */
 .ed-panels{position:relative;background:#FFFFFF;border-left:1px solid #E4E4E7;overflow:hidden}
 .ed-panel{position:absolute;inset:0;padding:24px 24px 0;opacity:0;transition:opacity .3s ease}
@@ -165,6 +171,11 @@
 .ed-grp{margin-top:12px !important;padding-bottom:4px;font-size:13px;line-height:18px;font-weight:500;color:#52525B}
 .ed-sw{display:grid;grid-template-columns:44px minmax(0,1fr);column-gap:12px}
 .ed-sw + .ed-sw{margin-top:16px}
+.ed-tint{display:grid;grid-template-columns:44px minmax(0,1fr);column-gap:12px;margin-top:16px}
+.ed-tint i{width:44px;height:44px;border:1px solid #E4E4E7;border-radius:12px;box-shadow:0 1px 2px rgba(24,24,27,.05)}
+.ed-tint b{display:block;font-weight:400}
+.ed-tint em{display:block;margin-top:2px;padding:3px 5px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12px;line-height:16px;color:#52525B}
+.ed-grp-t{margin-top:16px !important}
 .ed-sw i{width:44px;height:44px;border:1px solid #E4E4E7;border-radius:12px;box-shadow:0 1px 2px rgba(24,24,27,.05)}
 .ed-sw b{display:block;font-weight:400}
 .ed-sw em{display:block;margin-top:2px;padding:3px 5px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12px;line-height:16px;color:#52525B}
@@ -254,9 +265,9 @@
 .rx-tg.is-on{background:#93652F}
 .rx-tg.is-on::after{left:16px}
 /* screen:results:start
-   02, the results builder, drawn 2026-12-01 from the product as it runs today (founder: "update it all"): the
-   editor on Results, Wellness plan, its Text tab, for the invented brand. The report is the product's sample customer
-   as the engine computed it, with the brand's three products and their pictures. The tour's script scrolls the report
+   02, the results builder, drawn from the product as it runs today (founder: "update it all"): the
+   editor on Results, Wellness plan, its Text tab, for Blend Demo. The report is the product's sample customer
+   as the engine computed it, with three of the demo store's products and their photographs. The tour's script scrolls the report
    inside its frame (--y on the frame's .fz-s) and grows its cards out of the parts named with data-fz.
    Written by the screens rig (tools/screens) from the product run locally: change the recipe, not these rules. */
 .fz .zr0{background-color:#FAFAFA}
@@ -292,44 +303,44 @@
 .fz .zru{background-color:rgba(228,228,231,0.25)}
 .fz .zrv{background-color:#FAFAFA;border-bottom:1px solid #E4E4E7}
 .fz .zrw{background-color:rgba(228,228,231,0.5);border-radius:12px}
-.fz .zrx{background-color:#F3EFE6}
-.fz .zry{border-radius:5px;object-fit:contain;object-position:0% 50%}
-.fz .zrz{font-size:32px;font-weight:700;font-family:"Playfair Display",Georgia,serif;line-height:43px;color:#33483F}
-.fz .zr10{font-size:16px;line-height:20px;color:#33483F}
-.fz .zr11{border-bottom:1px solid #D9D9D9}
-.fz .zr12{font-size:19px;font-weight:600;font-family:"Playfair Display",Georgia,serif;line-height:26px;color:#33483F}
-.fz .zr13{background-color:#FBF9F4;border:1px solid #C9CFC4;border-radius:9999px}
-.fz .zr14{font-size:14px;line-height:17px;color:#1E3A2F}
-.fz .zr15{background-color:rgba(217,118,74,0.15);border:1px solid transparent;border-radius:9999px}
-.fz .zr16{font-size:11px;font-weight:500;line-height:14px;color:#D9764A}
-.fz .zr17{background-color:#FFFFFF;border-radius:9999px;z-index:1}
-.fz .zr18{object-fit:contain}
-.fz .zr19{background-color:rgba(217,118,74,0.12);overflow:hidden}
-.fz .zr1a{font-size:14px;font-weight:600;font-family:"Playfair Display",Georgia,serif;line-height:19px;color:#000000}
-.fz .zr1b{border:1px solid #D9D9D9;border-radius:9999px}
-.fz .zr1c{font-size:11px;font-weight:500;line-height:14px;color:rgba(0,0,0,0.6)}
-.fz .zr1d{font-size:13px;line-height:16px;color:#000000}
-.fz .zr1e{font-size:13px;line-height:16px;color:rgba(0,0,0,0.6)}
-.fz .zr1f{opacity:0.5}
-.fz .zr1g{font-size:12px;font-weight:500;line-height:15px;color:#000000}
-.fz .zr1h{background-color:#27500A;border-radius:9999px}
-.fz .zr1i{background-image:linear-gradient(to top, #FFFFFF, rgba(255,255,255,0.8), transparent)}
-.fz .zr1j{font-size:14px;font-weight:600;line-height:17px;color:#FFFFFF}
-.fz .zr1k{background-color:#1E5A43;border-radius:8px}
-.fz .zr1l{background-color:#FFFFFF;border:1px solid #D9D9D9;border-radius:9999px;z-index:10}
-.fz .zr1m{background-color:#FFFFFF;border:1px solid #D9D9D9;border-radius:8px;overflow:hidden}
-.fz .zr1n{background-color:rgba(51,72,63,0.1);border:1px solid transparent;border-radius:9999px}
-.fz .zr1o{font-size:11px;font-weight:500;line-height:14px;color:rgba(51,72,63,0.7)}
-.fz .zr1p{background-color:#3B6D11;border-radius:9999px}
-.fz .zr1q{background-color:rgba(99,153,34,0.18);border-radius:9999px}
-.fz .zr1r{background-color:#1E5A43;border:1px solid #FFFFFF;border-radius:8px}
-.fz .zr1s{font-size:12px;line-height:15px;color:rgba(51,72,63,0.6)}
-.fz .zr1t{font-size:12px;font-weight:600;line-height:15px;color:rgba(0,0,0,0.6);letter-spacing:0.3px;text-transform:uppercase}
-.fz .zr1u{font-size:24px;font-weight:700;line-height:29px;color:#000000}
-.fz .zr1v{font-size:12px;font-weight:600;line-height:15px;color:rgba(0,0,0,0.7)}
-.fz .zr1w{font-size:12px;line-height:15px;color:rgba(0,0,0,0.6)}
+.fz .zrx{background-color:#17181A}
+.fz .zry{background-color:#17181A;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .16 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"), linear-gradient(transparent 50%, rgba(0,0,0,0.32) 100%), linear-gradient(transparent 0%, #17181A 100%), radial-gradient(80% 70% at 90% 0%, rgba(228,228,231,0.34) 0%, transparent 60%), radial-gradient(60% 90% at 65% 25%, rgba(209,188,161,0.16) 0%, transparent 62%), radial-gradient(110% 95% at 45% 60%, rgba(180,127,57,0.28) 0%, transparent 74%), radial-gradient(90% 80% at 0% 100%, rgba(27,19,9,0.6) 0%, transparent 72%);background-size:auto, 100% min(100%, 1000px), 100% clamp(0px, 100000% - 1e+06px, 400px), 100% min(100%, 1000px), 100% min(100%, 1000px), 100% min(100%, 1000px), 100% min(100%, 1000px);background-position:0px 0px, 0px 100%, 0px 600px, 0px 0px, 0px 0px, 0px 0px, 0px 0px;background-repeat:repeat, no-repeat, no-repeat, no-repeat, no-repeat, no-repeat, no-repeat}
+.fz .zrz{border-radius:5px;object-fit:contain;object-position:0% 50%}
+.fz .zr10{font-size:36px;font-weight:700;line-height:44px;color:#E4E4E7}
+.fz .zr11{font-size:16px;line-height:20px;color:#E4E4E7}
+.fz .zr12{border-bottom:1px solid #D9D9D9}
+.fz .zr13{font-size:19px;font-weight:600;line-height:23px;color:#E4E4E7}
+.fz .zr14{background-color:#232427;border:1px solid #3F3F46;border-radius:9999px}
+.fz .zr15{font-size:14px;line-height:17px;color:#F4F4F5}
+.fz .zr16{background-color:rgba(180,127,57,0.15);border:1px solid transparent;border-radius:9999px}
+.fz .zr17{font-size:11px;font-weight:500;line-height:14px;color:#B47F39}
+.fz .zr18{background-color:#232427;border-radius:9999px;z-index:1}
+.fz .zr19{object-fit:contain}
+.fz .zr1a{background-color:rgba(180,127,57,0.12);overflow:hidden}
+.fz .zr1b{font-size:14px;font-weight:600;line-height:17px;color:#E4E4E7}
+.fz .zr1c{border:1px solid #D9D9D9;border-radius:9999px}
+.fz .zr1d{font-size:11px;font-weight:500;line-height:14px;color:rgba(228,228,231,0.6)}
+.fz .zr1e{font-size:13px;line-height:16px;color:#E4E4E7}
+.fz .zr1f{font-size:13px;line-height:16px;color:rgba(228,228,231,0.6)}
+.fz .zr1g{opacity:0.5}
+.fz .zr1h{font-size:12px;font-weight:500;line-height:15px;color:#E4E4E7}
+.fz .zr1i{background-color:#27500A;border-radius:9999px}
+.fz .zr1j{background-image:linear-gradient(to top, #232427, rgba(35,36,39,0.8), transparent)}
+.fz .zr1k{font-size:14px;font-weight:600;line-height:17px;color:#17181A}
+.fz .zr1l{background-color:#FAFAFA;border-radius:12px}
+.fz .zr1m{background-color:#232427;border:1px solid #D9D9D9;border-radius:9999px;z-index:10}
+.fz .zr1n{background-color:rgba(35,36,39,0.82);border:1px solid #D9D9D9;border-radius:12px;box-shadow:rgba(255,255,255,0.16) 0px 0px 0px 1px inset;backdrop-filter:blur(10px);overflow:hidden}
+.fz .zr1o{background-color:rgba(228,228,231,0.1);border:1px solid transparent;border-radius:9999px}
+.fz .zr1p{font-size:11px;font-weight:500;line-height:14px;color:rgba(228,228,231,0.7)}
+.fz .zr1q{background-color:#639922;border-radius:9999px}
+.fz .zr1r{background-color:rgba(99,153,34,0.18);border-radius:9999px}
+.fz .zr1s{background-color:#FAFAFA;border:1px solid #17181A;border-radius:12px}
+.fz .zr1t{font-size:12px;line-height:15px;color:rgba(228,228,231,0.6)}
+.fz .zr1u{font-size:12px;font-weight:600;line-height:15px;color:rgba(228,228,231,0.6);letter-spacing:0.3px;text-transform:uppercase}
+.fz .zr1v{font-size:24px;font-weight:700;line-height:29px;color:#E4E4E7}
+.fz .zr1w{font-size:12px;font-weight:600;line-height:15px;color:rgba(228,228,231,0.7)}
 .fz .zr1x{background-color:#6AA84F;border-radius:3px 0px 0px 3px}
-.fz .zr1y{background-color:rgba(51,72,63,0.1);border-radius:3px;overflow:hidden}
+.fz .zr1y{background-color:rgba(228,228,231,0.1);border-radius:3px;overflow:hidden}
 .fz .zr1z{font-size:12px;font-weight:600;line-height:15px;color:#6AA84F;font-variant-numeric:tabular-nums}
 .fz .zr20{background-color:#C77E2F;border-radius:3px 0px 0px 3px}
 .fz .zr21{font-size:12px;font-weight:600;line-height:15px;color:#C77E2F;font-variant-numeric:tabular-nums}
@@ -337,21 +348,20 @@
 .fz .zr23{font-size:12px;font-weight:600;line-height:15px;color:#4A72AC;font-variant-numeric:tabular-nums}
 .fz .zr24{background-color:#D8614A;border-radius:3px 0px 0px 3px}
 .fz .zr25{font-size:12px;font-weight:600;line-height:15px;color:#D8614A;font-variant-numeric:tabular-nums}
-.fz .zr26{font-size:14px;font-weight:600;font-family:"Playfair Display",Georgia,serif;line-height:19px;color:#33483F}
-.fz .zr27{font-size:14px;line-height:17px;color:#33483F}
-.fz .zr28{font-size:12px;font-weight:600;line-height:15px;color:#D8614A}
-.fz .zr29{background-color:#FFFFFF;overflow:hidden}
-.fz .zr2a{background-color:#FFFFFF;border:1px solid #E4E4E7;border-radius:16px;box-shadow:rgba(10,10,10,0.04) 0px 1px 3px 0px,rgba(10,10,10,0.05) 0px 8px 24px 0px;overflow:hidden}
-.fz .zr2b{font-size:20px;font-weight:600;line-height:24px;color:#18181B;letter-spacing:-0.3px}
-.fz .zr2c{border-bottom:2px solid #96682B}
-.fz .zr2d{font-size:14px;font-weight:600;line-height:17px;color:#96682B}
-.fz .zr2e{font-size:14px;line-height:17px;color:#52525B}
-.fz .zr2f{border-bottom:2px solid transparent}
-.fz .zr2g{font-size:14px;line-height:17px;color:#18181B}
-.fz .zr2h{background-color:#FFFFFF;border-radius:9999px}
-.fz .zr2i{background-color:#D4D4D8;border-radius:9999px}
-.fz .zr2j{background-color:#FFFFFF;border-left:1px solid #E4E4E7;overflow:hidden}
-.fz .zr2k{background-color:#FAFAFA;overflow:hidden}
+.fz .zr26{font-size:14px;line-height:17px;color:#E4E4E7}
+.fz .zr27{font-size:12px;font-weight:600;line-height:15px;color:#D8614A}
+.fz .zr28{background-color:#FFFFFF;overflow:hidden}
+.fz .zr29{background-color:#FFFFFF;border:1px solid #E4E4E7;border-radius:16px;box-shadow:rgba(10,10,10,0.04) 0px 1px 3px 0px,rgba(10,10,10,0.05) 0px 8px 24px 0px;overflow:hidden}
+.fz .zr2a{font-size:20px;font-weight:600;line-height:24px;color:#18181B;letter-spacing:-0.3px}
+.fz .zr2b{border-bottom:2px solid #96682B}
+.fz .zr2c{font-size:14px;font-weight:600;line-height:17px;color:#96682B}
+.fz .zr2d{font-size:14px;line-height:17px;color:#52525B}
+.fz .zr2e{border-bottom:2px solid transparent}
+.fz .zr2f{font-size:14px;line-height:17px;color:#18181B}
+.fz .zr2g{background-color:#FFFFFF;border-radius:9999px}
+.fz .zr2h{background-color:#D4D4D8;border-radius:9999px}
+.fz .zr2i{background-color:#FFFFFF;border-left:1px solid #E4E4E7;overflow:hidden}
+.fz .zr2j{background-color:#FAFAFA;overflow:hidden}
 .tour-media [data-fz="pv"] > .fz-s{transform:translateY(calc(var(--y,0px) * -1));transition:transform .9s cubic-bezier(.22,1,.36,1)}
 /* screen:results:end */
 /* ---- 03: Analytics, rebuilt (founder's screenshots, 2026-10-21) ----------
@@ -506,8 +516,9 @@
    .fz-page scrolls (--sy-*), its .fz-fix is what the product pins to the
    window (the top bar, the rail, a Save bar). An element the film presses,
    types into or reveals carries data-fz, and a field that types itself has
-   its placeholder (.fz-ph) under its value (.fz-tv). The brand, its
-   products and their pictures (images/alder/) are invented. */
+   its placeholder (.fz-ph) under its value (.fz-tv). The brand is Blend
+   Demo: its look, its products and their photographs (images/demo-*.jpg) are
+   the demo store's own (tools/screens/brand.mjs). */
 .fz{font-family:"Inter","Inter var",-apple-system,system-ui,sans-serif;font-size:14px;font-weight:400;font-style:normal;line-height:1.4;letter-spacing:normal;text-align:left;text-transform:none;color:#18181B;pointer-events:none;-webkit-font-smoothing:antialiased}
 .fz div,.fz i,.fz span,.fz img,.fz svg{position:absolute;box-sizing:border-box;margin:0;padding:0;font-style:normal}
 .fz span{white-space:nowrap}

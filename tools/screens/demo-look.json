@@ -1,0 +1,106 @@
+{
+  "_": "The look of the live Blend Demo quiz: the theme its public page carries (https://app.blend-technologies.com/quiz/<the demo's embed key>, the key tools/replay-sample-report.mjs holds). Read with node tools/screens/demo-look.mjs, which is a GET of that page and nothing else; never edit by hand.",
+  "read": "2026-12-02",
+  "theme": {
+    "colors": {
+      "text": "#E4E4E7",
+      "background": "#17181A",
+      "inputText": "#F4F4F5",
+      "inputBackground": "#232427",
+      "inputBorder": "#3F3F46",
+      "accent": "#B47F39",
+      "buttons": "#FAFAFA",
+      "buttonsText": "#17181A",
+      "cardBackground": "#232427",
+      "cardText": "#000000",
+      "cardBorder": "#D9D9D9",
+      "heading": "#FAFAFA",
+      "subText": "#A1A1AA",
+      "warning": "#F87171"
+    },
+    "logoUrl": "https://www.blend-technologies.com/blend_A-refined-medium_wordmark_white-on-transparent_512px.png",
+    "typography": {
+      "fontFamily": "inter",
+      "heading": {
+        "sizePx": 36,
+        "fontFamily": null,
+        "align": "left",
+        "bold": false,
+        "italic": false,
+        "underline": false
+      },
+      "body": {
+        "sizePx": 14,
+        "fontFamily": null,
+        "align": "left",
+        "bold": false,
+        "italic": false,
+        "underline": false
+      },
+      "subText": {
+        "sizePx": 14,
+        "fontFamily": null,
+        "align": "left",
+        "bold": false,
+        "italic": false,
+        "underline": false
+      },
+      "warning": {
+        "sizePx": 12,
+        "fontFamily": null,
+        "align": "left",
+        "bold": false,
+        "italic": false,
+        "underline": false
+      }
+    },
+    "layout": {
+      "template": "centred",
+      "logoHeightPx": 24,
+      "logoAlign": "left",
+      "logoRadiusPx": 5,
+      "backgroundImageUrl": null,
+      "showProgressBar": true,
+      "showQuestionCounter": false,
+      "layoutId": "classic",
+      "imageSide": "left",
+      "columnRatioPct": 45,
+      "imageHeightPx": 160,
+      "overlayPct": 90,
+      "backgroundWash": "lit",
+      "backgroundTint": null,
+      "cardPaddingPx": 40,
+      "bandWidthPct": 100,
+      "focalPointPct": {
+        "x": 50,
+        "y": 50
+      },
+      "focalPointMobilePct": null,
+      "contentAlign": "center",
+      "contentWidthPx": 600,
+      "contentSpacingPx": 40
+    },
+    "controls": {
+      "optionStyle": "card",
+      "answerLayout": "stack",
+      "navPosition": "left",
+      "transition": "lift",
+      "navStyle": "both",
+      "nextLabel": null,
+      "startLabel": "Get started",
+      "cornerRadiusPx": 12,
+      "borderWidthPx": 1
+    },
+    "loader": {
+      "enabled": true,
+      "minDurationMs": 1200,
+      "timeoutMs": 20000,
+      "style": "pulse",
+      "lines": [
+        "Reading your answers",
+        "Checking your nutrient gaps",
+        "Matching your catalogue"
+      ]
+    }
+  }
+}

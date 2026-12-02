@@ -1,4 +1,5 @@
-// Film 02, Match: the states of Blend AI's "Match my catalogue" the film moves through, for the invented brand.
+// Film 02, Match: the states of Blend AI's "Match my catalogue" the film moves through, for Blend Demo and its own
+// products (brand.mjs).
 //   a  the Catalogue: store connected by its address, 51 products, every one needing review, Blend AI's band
 //   b  Blend AI's window opened with a real click over the dimmed page: the Scan button
 //   c  the scan running (composed)
@@ -12,23 +13,15 @@
 // The scan and Apply are server actions, which the door refuses, so c to g are composed from
 // apps/webapp/components/dashboard/catalogue/match-assistant.tsx and components/dashboard/ai-generating.tsx, inside
 // the real open window, with the classes and wording those files give each state. Source lines are quoted where used.
-import { BRAND, DOMAIN, RANGE, TODAY, brandWords, picUrl, picFile } from '../brand.mjs';
+import { DOMAIN, TODAY, brandWords, picUrl, picFile, product } from '../brand.mjs';
 
-const R = s => RANGE.find(r => r.slug === s);
+const R = product;
+const cap = s => s[0].toUpperCase() + s.slice(1);
 /* the six cards the film shows, in the order the Catalogue lists them: products matched to ONE reference (or the real
-   compound), each turning into the real matched card of that same reference, so its goals, sub-goals and "Not suitable
-   for" tags are the engine's own. The combined products (Clear Canopy and the others) are in the window's list only. */
-const SIX = [
-  { ...R('still-evening'), real: 'Ashwagandha', form: 'Capsule' },
-  { ...R('morning-alder'), real: 'B-Complex', form: 'Tablet' },
-  { ...R('trailhead-aminos'), real: 'BCAA 2:1:1', form: 'Scoop' },
-  { ...R('ember-q10'), real: 'Coenzyme Q10', form: 'Softgel' },
-  { ...R('night-shift'), real: 'Casein Protein' },
-  { ...R('riverbed'), real: 'Electrolyte Complex' },
-].map(p => ({ ...p, pic: picUrl(p.slug), file: picFile(p.slug) }));
-/* who proposed each card's match in the window below (ROWS), which is what its card says afterwards */
-const PROPOSER = { 'Ember Q10': 'det', 'Morning Alder': 'ai', 'Night Shift Protein': 'ai', 'Still Evening': 'ai', 'Trailhead Aminos': 'ai', 'Riverbed Electrolytes': 'ai' };
-SIX.forEach(p => { p.src = PROPOSER[p.name]; });
+   compound), each turning into the real matched card of that same reference (brand.mjs: `dev`), so its goals, sub-goals
+   and "Not suitable for" tags are the engine's own. The other combined products are in the window's list only. */
+const SIX = ['core-pure-vitamin-d3', 'core-vitamin-b-complex', 'peak-instant-bcaa', 'flora-coenzyme-q10', 'peak-whey-protein-isolate', 'peak-electrolyte-complex']
+  .map(R).map(p => ({ ...p, real: p.dev, form: cap(p.form), pic: picUrl(p.slug), file: picFile(p.slug) }));
 /** The edit address of the development catalogue's Electrolyte Complex product, which is already a compound: read from
  *  its card's menu at run time, so no development id is written down here. */
 const editPath = async (page, h) => {
@@ -39,20 +32,23 @@ const editPath = async (page, h) => {
   return href;
 };
 
-/* One row of the proposals list. match-assistant.tsx 1233-1457. `multi` rows carry the "Recorded as N ingredients" box. */
+/* One row of the proposals list. match-assistant.tsx 1233-1457. `multi` rows carry the "Recorded as N ingredients" box.
+   The names, ingredients and forms are the demo store's (demo-catalogue.json); the references are the product's own. */
 const ROWS = [
-  { name: 'Ember Q10', master: 'Coenzyme Q10', tier: 'ok', pct: 100, src: 'det', tick: true },
-  { name: 'Deep Water Omega', master: 'Omega-3 (Algae Oil, Vegan)', tier: 'ok', pct: 95, src: 'ai', tick: true, why: 'Algae oil with DHA and EPA, no fish, matches the vegan algae reference.' },
-  { name: 'Morning Alder', master: 'B-Complex', tier: 'ok', pct: 95, src: 'ai', tick: true, why: 'All eight B vitamins in one tablet match the B-Complex reference as a single compound.' },
-  { name: 'Night Shift Protein', master: 'Casein Protein', tier: 'ok', pct: 95, src: 'ai', tick: true, why: 'Micellar casein matches the Casein Protein reference exactly.' },
-  { name: 'Still Evening', master: 'Ashwagandha KSM-66', tier: 'ok', pct: 95, src: 'ai', tick: true, why: 'Explicitly KSM-66 standardised ashwagandha root extract, the most specific reference.' },
-  { name: 'Trailhead Aminos', master: 'BCAA 2:1:1', tier: 'ok', pct: 95, src: 'ai', tick: true, why: 'Leucine, isoleucine and valine in a 2:1:1 ratio match the reference.' },
-  { name: 'Clear Canopy', parts: ['L-Theanine', 'Caffeine'], tier: 'look', pct: 80, src: 'ai', why: 'L-theanine is the headline active; the label also states caffeine from green tea.' },
-  { name: 'First Light D3', parts: ['Vitamin D3', 'Vitamin K2'], tier: 'look', pct: 80, src: 'ai', why: 'Cholecalciferol with vitamin K2 as MK-7, both stated on the label.' },
-  { name: 'Heartwood Collagen', parts: ['Marine Collagen', 'Vitamin C'], tier: 'look', pct: 80, src: 'ai', why: 'Hydrolysed marine collagen, with vitamin C stated as included.' },
-  { name: 'Riverbed Electrolytes', master: 'Electrolyte Complex', parts: ['Electrolyte Complex', 'Sodium', 'Potassium', 'Magnesium'], found: ['Sodium', 'Potassium', 'Magnesium'], tier: 'look', pct: 80, src: 'ai', why: 'A sodium, potassium and magnesium drink mix, each named on the label.' },
-  { name: 'Slow River Magnesium', parts: ['Magnesium', 'L-Theanine'], tier: 'look', pct: 80, src: 'ai', why: 'Chelated magnesium is the headline active, with L-theanine alongside.' },
+  { name: 'Flora Coenzyme Q10', master: 'Coenzyme Q10', tier: 'ok', pct: 100, src: 'det', tick: true },
+  { name: 'Peak Whey Protein Isolate', master: 'Whey Protein Isolate', tier: 'ok', pct: 100, src: 'det', tick: true },
+  { name: 'Core Daily Omega 3', master: 'Omega-3 (Fish Oil)', tier: 'ok', pct: 95, src: 'ai', tick: true, why: 'Fish oil providing EPA and DHA matches the fish oil reference.' },
+  { name: 'Core Pure Vitamin D3', master: 'Vitamin D3', tier: 'ok', pct: 95, src: 'ai', tick: true, why: 'Cholecalciferol is vitamin D3, the form the reference describes.' },
+  { name: 'Core Vitamin B Complex', master: 'B-Complex', tier: 'ok', pct: 95, src: 'ai', tick: true, why: 'The eight B vitamins in one tablet match the B-Complex reference as a single compound.' },
+  { name: 'Peak Instant BCAA', master: 'BCAA 2:1:1', tier: 'ok', pct: 95, src: 'ai', tick: true, why: 'Leucine, isoleucine and valine, the three branched chain amino acids, match the reference.' },
+  { name: 'Core Vitamin D3 & K2 Complex', parts: ['Vitamin D3', 'Vitamin K2', 'Calcium'], tier: 'look', pct: 80, src: 'ai', why: 'Vitamin D3 with K2 as MK-7 and calcium, each stated on the label.' },
+  { name: 'Core Zinc & Magnesium', parts: ['Zinc', 'Magnesium'], tier: 'look', pct: 80, src: 'ai', why: 'Zinc and magnesium, the two minerals the name gives, both on the label.' },
+  { name: 'Peak Creatine Complex', parts: ['Creatine Monohydrate', 'Magnesium'], tier: 'look', pct: 80, src: 'ai', why: 'Creatine monohydrate is the headline active, with magnesium alongside.' },
+  { name: 'Peak Electrolyte Complex', master: 'Electrolyte Complex', parts: ['Electrolyte Complex', 'Sodium', 'Potassium', 'Calcium', 'Magnesium'], found: ['Sodium', 'Potassium', 'Calcium', 'Magnesium'], tier: 'look', pct: 80, src: 'ai', why: 'A drink mix of sodium, potassium, calcium and magnesium, each named on the label.' },
+  { name: 'Renew Marine Collagen & Vitamin C', parts: ['Marine Collagen', 'Vitamin C'], tier: 'look', pct: 80, src: 'ai', why: 'Marine collagen with vitamin C, both stated on the label.' },
 ];
+/* who proposed each card's match in the window (ROWS), which is what its card says afterwards */
+SIX.forEach(p => { const r = ROWS.find(r => r.name === p.name); if (!r) throw new Error('the window lists no ' + p.name); p.src = r.src; });
 const sentence = n => n.length === 1 ? n[0] : n.slice(0, -1).join(', ') + ' and ' + n[n.length - 1]; // namesSentence, lib/catalogue/assistant-multi-match.ts 158
 const rowHtml = (r, ticked) => {
   const composed = r.parts || [];
@@ -235,7 +231,7 @@ export default {
         await page.waitForLoadState('networkidle').catch(() => {});
       } },
     { id: 'i', path: editPath, root: 'body', cutY: 1450, viewport: { width: 2000, height: 1500 }, prepare: async (page, h) => {
-        const P = R('riverbed');
+        const P = R('peak-electrolyte-complex');
         await h.words(page, brandWords);
         await page.locator('input[name="displayName"]').fill(P.name);
         await page.locator('input[name="productUrl"]').fill('https://' + DOMAIN + '/products/' + P.slug);
@@ -244,7 +240,7 @@ export default {
         await page.locator('summary').filter({ hasText: 'Matching and recommendation' }).first().click(); await h.wait(500);
         /* the product is already "A compound" (Electrolyte Complex); the real clicks add its ingredients */
         let n = 2;
-        for (const ing of ['Sodium (Mineral)', 'Potassium (Mineral)', 'Magnesium (Mineral)']) {
+        for (const ing of ['Sodium (Mineral)', 'Potassium (Mineral)', 'Calcium (Mineral)', 'Magnesium (Mineral)']) {
           await page.locator('button').filter({ hasText: '+ Add ingredient' }).first().click(); await h.wait(500);
           await page.locator('label').filter({ hasText: new RegExp('^Ingredient ' + n + '(?!\\d)') }).locator('select').selectOption({ label: ing }); await h.wait(500); n++;
         }
