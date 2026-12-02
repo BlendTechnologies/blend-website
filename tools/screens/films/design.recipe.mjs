@@ -1,20 +1,23 @@
-// Film 03, Design: the quiz editor, from the look a new brand starts in to Alder & Vale's. Every editor frame is the
-// editor after a real edit to its UNSAVED draft (typed hex values, a picked font, a layout tile, an answer style, a
-// button style, a transition); nothing is saved (the door refuses writes and no Save is pressed).
+// Film 03, Design: the quiz editor, from the look a new brand starts in to Blend Demo's, which is the live demo
+// quiz's own theme (brand.mjs: LOOK). Every editor frame is the editor after a real edit to its UNSAVED draft (a
+// picked background, typed hex values, a typed size, a pressed tile); nothing is saved (the door refuses writes and no
+// Save is pressed). After the last edit the draft is compared with the demo's theme, value by value.
 //   e1  Design, Brand essentials, the default look; the canvas's first screen is grabbed here (the "before" preview)
-//   e2  Brand essentials: the twelve colours typed in and the logo link pasted
-//   e3  Typography: Playfair Display as the heading font
-//   e4  Layout and spacing: a layout tile picked; the canvas's first screen is grabbed here (the "after" preview)
-//   e5  Answers and buttons, on the goals question: an answer style, a button position and style
-//   e6  Transitions: Slide
+//   e2  Brand essentials: the background picked, the twelve colours typed in, the logo link pasted, its height set
+//   e3  Typography: the heading's size typed, its bold taken off
+//   e4  Layout and spacing: the twelve layouts. The demo's is Classic, which a new brand already has, so the film
+//       presses nothing here
+//   e5  Answers and buttons, on the goals question: the answer style, the corners, the button style, the first button
+//   e6  Transitions
 //   e7  Content, the goals question, Text
 //   s1  Quiz setup over the editor: goals offered (the stale development goals corrected)
 //   s2  Quiz setup, question groups, one toggle switched
+//   z   throwaway: the canvas back on the quiz's first screen, grabbed in the finished look (the "after" preview)
 //   q0  the Quiz page, the default-look screen planted in its live preview
-//   q1  the Quiz page, the themed screen planted
-import { THEME, LOGO_URL, TODAY, BRAND, brandWords, grabScreen, plantScreen, quizNotLiveYet } from '../brand.mjs';
+//   q1  the Quiz page, the finished screen planted
+import { THEME, TODAY, ANSWER_STYLE, NAV_STYLE, TRANSITION, LAYOUT, WASH, LOOK, LOOK_STEPS, brandWords, draft, lookDiff, grabScreen, plantScreen, quizNotLiveYet } from '../brand.mjs';
 
-let s0 = null, s1 = null;
+let s0 = null, s1 = null, bg0 = '#FAF8F2';
 /* The live preview is a test run: the runtime puts QUIZ_TEST_RUN_BANNER first in the quiz root, as a sticky strip
    in the brand's own colours (apps/webapp/app/quiz/[embedKey]/quiz-runtime.tsx, the isTestRun block, with its
    classes; the wording is QUIZ_TEST_RUN_BANNER in lib/quiz/unavailable-copy.ts). */
@@ -58,7 +61,8 @@ const trim = (page, slack = 420, within = 'body') => page.evaluate(([slack, with
 }, [slack, within]);
 const markList = page => page.evaluate(() => { const d = document.querySelector('[role="dialog"]'); const sc = [...d.querySelectorAll('*')].filter(e => e.scrollHeight > e.clientHeight + 40 && /auto|scroll/.test(getComputedStyle(e).overflowY) && e.clientHeight > 100); sc.forEach(e => e.setAttribute('data-fz', 'list')); return sc.length; }).then(n => console.log('  list scrollers: ' + n));
 const markPreview = page => page.evaluate(() => { let e = [...document.querySelectorAll('*')].find(x => x.children.length === 0 && x.textContent.trim() === 'Live preview of your draft'); while (e && e.getBoundingClientRect().height < 400) e = e.parentElement; if (e) e.setAttribute('data-fz', 'preview'); return !!e; }).then(ok => { if (!ok) console.log('  MARK NOT FOUND: preview'); });
-const markPanel = (page) => page.evaluate(() => { const a = [...document.querySelectorAll('aside')].pop(); a.setAttribute('data-fz', 'panel'); return 1; });
+/* the panel is drawn from its top: filling a field lower down scrolls it, and the film does its own scrolling */
+const markPanel = (page) => page.evaluate(() => { const a = [...document.querySelectorAll('aside')].pop(); a.scrollTop = 0; a.setAttribute('data-fz', 'panel'); return 1; });
 
 export default {
   name: 'design', prefix: 'zq', width: 2000, height: 1125,
@@ -66,67 +70,67 @@ export default {
     { id: 'e1', path: '/dashboard/quiz-builder/editor?tab=design', root: 'body', prepare: async (page, h) => {
         await h.clickText(page, 'Brand essentials');
         await names(page, h); await markPanel(page);
-        s0 = await grabScreen(page); console.log('  grabbed default screen ' + (s0 ? s0.length : 0));
+        bg0 = (await draft(page))?.colors?.background || bg0;
+        s0 = await grabScreen(page); console.log('  grabbed default screen ' + (s0 ? s0.length : 0) + ', its ground ' + bg0);
       } },
     { id: 'e2', stay: true, root: 'body', prepare: async (page, h) => {
         const p = panel(page);
-        const hex = p.locator('input:not([type="number"]):not([type="url"]):not([type="file"]):not([type="range"]):not([type="checkbox"])');
-        const n = await hex.count(), idx = [];
-        for (let i = 0; i < n; i++) if (/^#[0-9A-Fa-f]{6}$/.test(await hex.nth(i).inputValue())) idx.push(i);
-        const want = Object.entries(THEME);
-        if (idx.length !== want.length) console.log('  EXPECTED 12 colour fields, found ' + idx.length);
-        const before = [];
-        for (let k = 0; k < want.length; k++) { const f = hex.nth(idx[k]); before.push(await f.inputValue()); await f.fill(want[k][1]); await f.press('Tab'); await page.waitForTimeout(100); }
-        await h.clickText(page, 'Or paste a link instead');
-        const url = p.locator('input[type="url"]').first();
-        if (await url.count()) { await url.fill(LOGO_URL); await url.press('Tab'); await page.waitForTimeout(1000); } else console.log('  NO LOGO LINK FIELD');
+        /* what each field said before, so the film can show it change */
+        const wash = p.locator('select').filter({ has: page.locator('option', { hasText: /^Lit$/ }) }).first();
+        const washWas = await wash.evaluate(e => e.options[e.selectedIndex].text).catch(() => '');
+        const before = {}; for (const name of Object.keys(THEME)) before[name] = await p.getByLabel(name + ' hex', { exact: true }).inputValue().catch(() => '');
+        await LOOK_STEPS.essentials(page, h);
         await page.evaluate(() => document.activeElement && document.activeElement.blur());
+        if (washWas === WASH) console.log('  THE BACKGROUND WAS ALREADY ' + WASH + ': the film has nothing to show there');
+        await wash.evaluate((e, was) => { e.setAttribute('data-fz', 'wash'); e.setAttribute('data-fz-ph', was); }, washWas);
         /* three colour fields type themselves: Background, Heading, Buttons */
-        for (const [k, nm] of [[0, 'cbg'], [2, 'chead'], [8, 'cbtn']]) {
-          const el = await hex.nth(idx[k]).elementHandle();
-          await el.evaluate((e, [nm, was]) => { e.setAttribute('data-fz', nm); e.setAttribute('data-fz-ph', was); }, [nm, before[k]]);
+        for (const [name, nm] of [['Background', 'cbg'], ['Heading', 'chead'], ['Buttons', 'cbtn']]) {
+          await p.getByLabel(name + ' hex', { exact: true }).evaluate((e, [nm, was]) => { e.setAttribute('data-fz', nm); e.setAttribute('data-fz-ph', was); }, [nm, before[name]]);
         }
         await names(page, h); await markPanel(page);
-        console.log('  was: ' + before.join(' '));
+        console.log('  was: ' + washWas + ' ' + Object.values(before).join(' '));
+        console.log('  panel: ' + JSON.stringify(await page.evaluate(() => { const a = [...document.querySelectorAll('aside')].pop(), A = a.getBoundingClientRect(), o = { scrollH: a.scrollHeight, h: Math.round(A.height) }; for (const n of ['wash', 'cbg', 'chead', 'cbtn']) { const e = a.querySelector('[data-fz="' + n + '"]'); o[n] = e ? Math.round(e.getBoundingClientRect().top - A.top + a.scrollTop) : null; } return o; })));
       } },
     { id: 'e3', stay: true, root: 'body', prepare: async (page, h) => {
         await h.clickText(page, 'Typography');
-        const sels = panel(page).locator('select');
-        console.log('  selects: ' + await sels.count());
-        const hf = await sels.nth(1).elementHandle(); const was = await sels.nth(1).evaluate(e => e.options[e.selectedIndex].text);
-        await sels.nth(1).selectOption({ label: 'Playfair Display' }).catch(e => console.log('  heading font: ' + e.message.split('\n')[0]));
-        await page.waitForTimeout(1000);
+        const size = panel(page).getByLabel('Heading Size', { exact: true }), was = await size.inputValue().catch(() => '');
+        const boldWas = (await draft(page))?.typography?.heading?.bold;
+        await LOOK_STEPS.typography(page, h);
         await page.evaluate(() => document.activeElement && document.activeElement.blur());
-        await hf.evaluate((e, was) => { e.setAttribute('data-fz', 'hfont'); e.setAttribute('data-fz-ph', was); }, was);
+        await size.evaluate((e, was) => { e.setAttribute('data-fz', 'hsize'); e.setAttribute('data-fz-ph', was); }, was);
+        await panel(page).locator('button').filter({ hasText: /^\s*B\s*$/ }).first().evaluate(e => e.setAttribute('data-fz', 'hbold'));
+        console.log('  heading: size ' + was + ' to ' + LOOK.typography.heading.sizePx + ', bold ' + boldWas + ' to ' + (await draft(page))?.typography?.heading?.bold);
         await names(page, h); await markPanel(page);
       } },
     { id: 'e4', stay: true, root: 'body', prepare: async (page, h) => {
-        await h.clickText(page, 'Layout & spacing');
-        await tile(page, 'Focus').click(); await page.waitForTimeout(1000);
+        const was = (await draft(page))?.layout?.layoutId;
+        await LOOK_STEPS.layout(page, h);
         await page.evaluate(() => document.activeElement && document.activeElement.blur());
         await names(page, h); await markPanel(page);
-        await page.evaluate(() => { const b = [...document.querySelectorAll('aside:last-of-type button')].find(b => b.textContent.trim() === 'Focus'); if (b) b.setAttribute('data-fz', 'tile'); });
-        s1 = await grabScreen(page); console.log('  grabbed themed screen ' + (s1 ? s1.length : 0));
+        await page.evaluate(t => { const b = [...document.querySelectorAll('aside:last-of-type button')].find(b => b.textContent.trim() === t); if (b) b.setAttribute('data-fz', 'tile'); }, LAYOUT);
+        console.log('  layout ' + was + ' to ' + (await draft(page))?.layout?.layoutId);
       } },
     { id: 'e5', stay: true, root: 'body', prepare: async (page, h) => {
         /* pick the goals question on the canvas: Content, Goals, the question; then back to Design */
         await h.clickText(page, 'Content'); await h.clickText(page, 'Goals');
         await page.locator('aside').nth(1).locator('button').filter({ hasText: /Which resonate with you/ }).first().click(); await page.waitForTimeout(1200);
-        await h.clickText(page, 'Design'); await h.clickText(page, 'Answers & buttons');
-        await tile(page, 'Soft fill').click(); await page.waitForTimeout(500);
-        await panel(page).locator('select').first().selectOption({ label: 'Two columns' }).catch(e => console.log('  arrangement: ' + e.message.split('\n')[0]));
-        await panel(page).locator('select').nth(1).selectOption({ label: 'Bottom, back left and next right' }).catch(e => console.log('  position: ' + e.message.split('\n')[0]));
-        await tile(page, 'Both').click(); await page.waitForTimeout(800);
+        await h.clickText(page, 'Design');
+        const was = await draft(page);
+        await LOOK_STEPS.answers(page, h);
         await page.evaluate(() => document.activeElement && document.activeElement.blur());
+        const now = await draft(page);
+        console.log('  answers ' + was?.controls?.optionStyle + ' to ' + now?.controls?.optionStyle + ', buttons ' + was?.controls?.navStyle + ' to ' + now?.controls?.navStyle + ', corners ' + was?.controls?.cornerRadiusPx + ' to ' + now?.controls?.cornerRadiusPx);
         await names(page, h); await markPanel(page);
-        await page.evaluate(() => { const b = [...document.querySelectorAll('aside:last-of-type button')]; const f = t => b.find(x => x.textContent.trim() === t); f('Soft fill')?.setAttribute('data-fz', 'tilea'); f('Both')?.setAttribute('data-fz', 'tileb'); });
+        await page.evaluate(([a, b]) => { const bs = [...document.querySelectorAll('aside:last-of-type button')]; const f = t => bs.find(x => x.textContent.trim() === t); f(a)?.setAttribute('data-fz', 'tilea'); f(b)?.setAttribute('data-fz', 'tileb'); }, [ANSWER_STYLE, NAV_STYLE]);
       } },
     { id: 'e6', stay: true, root: 'body', prepare: async (page, h) => {
-        await h.clickText(page, 'Transitions');
-        await tile(page, 'Slide').click(); await page.waitForTimeout(800);
+        await LOOK_STEPS.transitions(page, h);
         await page.evaluate(() => document.activeElement && document.activeElement.blur());
         await names(page, h); await markPanel(page);
-        await page.evaluate(() => { const b = [...document.querySelectorAll('aside:last-of-type button')].find(b => b.textContent.trim() === 'Slide'); if (b) b.setAttribute('data-fz', 'tile'); });
+        await page.evaluate(t => { const b = [...document.querySelectorAll('aside:last-of-type button')].find(b => b.textContent.trim() === t); if (b) b.setAttribute('data-fz', 'tile'); }, TRANSITION);
+        const d = await draft(page), diff = lookDiff(d);
+        console.log('  card text: the draft ' + d?.colors?.cardText + ', the demo\'s stored ' + LOOK.colors.cardText + ' (see lookDiff)');
+        console.log(diff.length ? '  THE DRAFT IS NOT THE DEMO\'S LOOK:\n    ' + diff.join('\n    ') : '  the draft is the live demo\'s look, value for value');
       } },
     { id: 'e7', stay: true, root: 'body', prepare: async (page, h) => {
         await h.clickText(page, 'Content'); await h.wait(800);
@@ -147,8 +151,23 @@ export default {
         await h.markText(page, '[role="dialog"] button', /^Save$/, 'msave');
         await markList(page);
       } },
+    { id: 'z', stay: true, root: 'body', prepare: async (page, h) => {
+        /* the window shut without its Save, then the canvas back on the quiz's first screen: the first slide the
+           Content rail lists */
+        await page.keyboard.press('Escape'); await h.wait(600);
+        if (await page.locator('[role="dialog"]').count()) { await h.clickText(page, 'Cancel'); await h.wait(500); }
+        await h.clickText(page, 'Content'); await h.wait(600);
+        const rail = page.locator('aside').nth(1);
+        const first = await rail.evaluate(a => { const bs = [...a.querySelectorAll('button')].filter(b => b.offsetParent && b.textContent.trim()); return bs.slice(0, 8).map(b => b.textContent.trim().replace(/\s+/g, ' ').slice(0, 40)); });
+        console.log('  rail: ' + first.join(' | '));
+        await h.clickText(page, 'Intro'); await h.wait(500);
+        const slide = await rail.evaluate(a => { const bs = [...a.querySelectorAll('button')].filter(b => b.offsetParent && b.textContent.trim()); const i = bs.findIndex(b => /^\s*Intro\s*$/.test(b.textContent)); const b = bs[i + 1]; if (!b) return null; b.setAttribute('data-first-slide', ''); return b.textContent.trim().replace(/\s+/g, ' ').slice(0, 60); });
+        console.log('  first slide: ' + slide);
+        if (slide) { await rail.locator('[data-first-slide]').click(); await h.wait(1200); }
+        s1 = await grabScreen(page); console.log('  grabbed finished screen ' + (s1 ? s1.length : 0));
+      } },
     { id: 'q0', path: '/dashboard/quiz-builder', root: 'body', prepare: async (page, h) => {
-        await h.wait(2500); await h.words(page, brandWords); console.log('  row: ' + await quizNotLiveYet(page)); console.log('  planted: ' + await plantScreen(page, withBanner(s0), '#FAF8F2')); await h.wait(600);
+        await h.wait(2500); await h.words(page, brandWords); console.log('  row: ' + await quizNotLiveYet(page)); console.log('  planted: ' + await plantScreen(page, withBanner(s0), bg0)); await h.wait(600);
         await h.markText(page, 'a, button', /^Open editor$/, 'open'); await markPreview(page);
       } },
     { id: 'q1', path: '/dashboard/quiz-builder', root: 'body', prepare: async (page, h) => {

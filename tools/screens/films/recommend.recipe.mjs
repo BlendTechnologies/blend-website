@@ -1,4 +1,4 @@
-// Film 04, the recommend film: the results editor's Wellness plan, for the invented brand Alder & Vale.
+// Film 04, the recommend film: the results editor's Wellness plan, for Blend Demo.
 //   a  Results, Wellness plan, Style tab: the report as a customer sees it (Classic layout, cards)
 //   b  Layout: Essentials picked (the engine's plan as rows, profile, macros and breakdown gone)
 //   c  Arrangement: Cards, Product cards: Swipe
@@ -6,64 +6,96 @@
 //   e  the Text tab: Description turned off in "What the card shows", the panel on to "Always included"
 // Every state is a real click in the unsaved draft: nothing is saved and the door refuses writes. What the engine
 // computed (which products, tier, goal pills, the why, macros, breakdown, notices) is kept. What belongs to the brand
-// is replaced after each state has drawn (brandify): the products' names, descriptions and pictures, from RANGE.
+// is put in after each state has drawn (brandify): the development catalogue is plain (no names of its own, no
+// pictures), so each product takes the name, the description and the photograph of the demo store's product made of
+// the same thing (brand.mjs: RANGE, `dev`).
 //   - the picture is built exactly as components/wellness-report.tsx builds it when a product has an image:
-//     card (about line 3909): <img alt="" data-main-photo class="h-full w-full" loading="lazy"
+//     card: <img alt="" data-main-photo class="h-full w-full" loading="lazy"
 //     style="object-fit:var(--report-img-fit, contain); padding:var(--report-img-pad, 0px)">, in the place of the
-//     <span data-monogram>; row/table thumbnail ProductThumb (about line 2965): <img alt="" class="h-full w-full"
+//     <span data-monogram>; row/table thumbnail ProductThumb: <img alt="" class="h-full w-full"
 //     style="object-fit:var(--report-img-fit, contain)">, in the place of the monogram span.
-//   - founder: "show case 3 products that's enough": the fourth plan product is removed from the DOM (whole list item).
-import { RANGE, TODAY, brandWords, applyTheme, picUrl } from '../brand.mjs';
+//   - founder: "show case 3 products that's enough": the plan keeps its first three products the demo store also
+//     sells, and the others are removed from the DOM (whole list item).
+//   - a product the demo store has no equivalent of keeps the development catalogue's name and words, and takes the
+//     photograph of its serving form.
+import { DOMAIN, RANGE, TODAY, brandWords, applyTheme, picUrl } from '../brand.mjs';
 
-const R = Object.fromEntries(RANGE.map(r => [r.slug, r]));
-// Packshots exist in the site's images/alder for two products RANGE (shared, not edited here) does not list yet.
-const EXTRA = {
-  'birch-and-biotin': { slug: 'birch-and-biotin', name: 'Birch & Biotin', text: 'Biotin with zinc, selenium and silica in vegan capsules. Sixty to a bottle.' },
-  'chalk-down': { slug: 'chalk-down', name: 'Chalk Down', text: 'Calcium citrate, 400 mg a tablet. One hundred and twenty to a bottle.' },
+/* The one edit in this film that is not the demo's own: the report can carry colours of its own, and the film shows
+   that by setting the page a shade deeper than the quiz and its text to the demo's heading white. Both are typed in
+   the unsaved draft like every other edit here. */
+const PAGE = { background: '#0E0F10', text: '#FAFAFA' };
+/** The development catalogue as its own pages list it (reads only): product name -> its description and serving form. */
+let DEV = null;
+async function devCatalogue(page, h) {
+  const o = {};
+  for (const pg of [1, 2, 3, 4, 5]) {
+    await page.goto(h.base + '/dashboard/catalogue?page=' + pg, { waitUntil: 'networkidle' });
+    const got = await page.evaluate(() => [...document.querySelectorAll('main ul.grid > li')].map(li => {
+      const d = li.querySelector('p.line-clamp-3'), dt = [...li.querySelectorAll('dt')].find(x => /^Serving form/.test(x.textContent.trim()));
+      return [li.querySelector('p.line-clamp-2')?.textContent || '', ((d && (d.getAttribute('title') || d.textContent)) || '').trim(), dt ? dt.nextElementSibling.textContent.trim().toLowerCase() : ''];
+    }));
+    if (!got.length) break;
+    for (const [n, text, form] of got) if (n) o[n] = { text, form };
+  }
+  return o;
+}
+/** The editor's address, reached after the development catalogue has been read (a frame's path may be a function). */
+export const editorPath = async (page, h) => {
+  DEV = DEV || await devCatalogue(page, h);
+  const known = RANGE.filter(r => DEV[r.dev]).length;
+  console.log('  development catalogue: ' + Object.keys(DEV).length + ' products read, ' + known + ' of the range\'s ' + RANGE.length + ' found in it');
+  if (!known) throw new Error('the development catalogue lists none of the range: nothing could be named');
+  return '/dashboard/quiz-builder/editor?tab=content';
 };
-const P = { ...R, ...EXTRA };
-// the development catalogue's product -> the invented one made of the same thing; desc = how its description starts
-export const MAP = [
-  { dev: 'Vitamin D3', slug: 'first-light', mono: 'D3', desc: 'Regulates calcium and bone health' },
-  { dev: 'Magnesium Glycinate', slug: 'slow-river', mono: 'MA', desc: 'Highly bioavailable chelated magnesium' },
-  { dev: 'Ashwagandha', slug: 'still-evening', mono: 'AS', desc: 'Gold-standard KSM-66' },
-  { dev: 'B-Complex', slug: 'morning-alder', mono: 'BC', desc: 'Complete B-vitamin complex' },
-  { dev: 'BCAA 2:1:1', slug: 'trailhead-aminos', mono: 'BC', desc: 'Supplementation reduces creatine kinase' },
-  { dev: 'Biotin Complex', slug: 'birch-and-biotin', mono: 'BI', desc: 'High-dose biotin complex' },
-  { dev: 'Calcium 400mg', slug: 'chalk-down', mono: 'CA', desc: 'Needed for the maintenance of normal bones' },
-].map(m => ({ ...m, name: P[m.slug].name, text: P[m.slug].text, pic: picUrl(m.slug) }));
+/** For brandify: every development product, with what it becomes. */
+const mapping = () => Object.entries(DEV).map(([dev, d]) => {
+  const r = RANGE.find(x => x.dev === dev);
+  const code = dev.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+  return { dev, devText: d.text, name: r ? r.name : dev, text: r ? r.text : null, sold: !!r,
+    pic: r ? picUrl(r.slug) : (['capsule', 'tablet', 'softgel', 'scoop', 'sachet'].includes(d.form) ? 'https://' + DOMAIN + '/img/' + d.form + '_' + code + '.jpg' : null) };
+});
 
-/** Runs in the report's frame: the fourth product out, the brand's names, descriptions and pictures in. Idempotent. */
+/** Runs in the report's frame: the plan cut to three, the demo store's names, descriptions and photographs in. Idempotent. */
 export async function brandify(page, h) {
   /* the product's own Essentials sentence carries an em dash; house style has none, so a comma stands in */
   await h.words(page, { ...TODAY, ...brandWords, 'Plan and products only. No macro cards, no breakdown table — the shortest useful report.': 'Plan and products only. No macro cards, no breakdown table, the shortest useful report.' });
   const r = await page.evaluate(MAPJ => {
     const f = document.querySelector('iframe'), d = f && f.contentDocument; if (!d) return 'no report frame';
     const out = [];
-    const cards = [...d.querySelectorAll('li')].filter(li => /(sm:w-auto)/.test(li.className));
-    // 1) the extra plan product: a plan card that carries the tier badge and the dev name B-Complex
-    const bc = [...d.querySelectorAll('li')].filter(li => /B-Complex|Morning Alder/.test(li.textContent) && /Add to cart/.test(li.textContent) && !(li.parentElement && li.parentElement.closest('li') && /Add to cart/.test(li.parentElement.closest('li').textContent) && /B-Complex|Morning Alder/.test(li.parentElement.closest('li').textContent))); bc.forEach(li => li.remove()); out.push('removed ' + bc.length);
-    // 2) names, descriptions
+    const byName = new Map(); for (const m of MAPJ) { byName.set(m.dev, m); byName.set(m.name, m); }
+    const leaf = t => [...d.querySelectorAll('h2, h3, p, span, div')].filter(e => e.children.length === 0 && e.textContent.trim() === t).pop();
+    /* a product is a list item with a button that sits in no other list item (its pills are list items of their own,
+       and its expanded view, a dialog, is inside it) */
+    const items = [...d.querySelectorAll('li')].filter(li => /Add to cart|View product/.test(li.textContent) && !li.parentElement.closest('li'));
+    const who = li => { const w = d.createTreeWalker(li, NodeFilter.SHOW_TEXT); let n; while ((n = w.nextNode())) { const m = byName.get(n.nodeValue.trim()); if (m) return m; } return null; };
+    // 1) the plan keeps three: the first three the demo store also sells
+    const others = leaf('More from this brand') || leaf('Other products in this range');
+    const plan = items.filter(li => !others || (li.compareDocumentPosition(others) & Node.DOCUMENT_POSITION_FOLLOWING));
+    let kept = 0, gone = [];
+    for (const li of plan) { const m = who(li); if (m && m.sold && kept < 3) kept++; else { gone.push(m ? m.dev : '?'); li.remove(); } }
+    out.push('plan ' + plan.length + ', kept ' + kept + (gone.length ? ', removed ' + gone.join(' + ') : ''));
+    // 2) names and descriptions
     const w = d.createTreeWalker(d.body, NodeFilter.SHOW_TEXT); let n, k = 0, kd = 0;
     while ((n = w.nextNode())) { const t = n.nodeValue.trim(); if (!t) continue;
-      for (const m of MAPJ) { if (t === m.dev) { n.nodeValue = n.nodeValue.replace(t, m.name); k++; break; } if (t.startsWith(m.desc)) { n.nodeValue = n.nodeValue.replace(t, m.text); kd++; break; } } }
-    out.push('names ' + k + ' descriptions ' + kd);
-    // 3) pictures: the monogram becomes the product's image, the way the component builds it
-    let pics = 0;
-    for (const li of d.querySelectorAll('li')) {
-      const m = MAPJ.find(m => li.textContent.includes(m.name)); if (!m) continue;
-      const card = li.querySelector('[data-monogram]');
-      const thumb = [...li.querySelectorAll('span')].find(s => s.children.length === 0 && /text-quiz-accent\/70/.test(s.className) && s.textContent.trim() === m.mono);
-      const img = d.createElement('img'); img.alt = ''; img.src = m.pic; img.className = 'h-full w-full';
-      if (card) { img.setAttribute('data-main-photo', ''); img.loading = 'lazy'; img.style.objectFit = 'var(--report-img-fit, contain)'; img.style.padding = 'var(--report-img-pad, 0px)'; card.replaceWith(img); pics++; }
-      else if (thumb) { img.style.objectFit = 'var(--report-img-fit, contain)'; thumb.replaceWith(img); pics++; }
+      const m = MAPJ.find(m => m.dev === t && m.name !== t); if (m) { n.nodeValue = n.nodeValue.replace(t, m.name); k++; continue; }
+      const md = MAPJ.find(m => m.text && m.devText && (t === m.devText || (t.length > 24 && m.devText.startsWith(t.replace(/…$/, ''))))); if (md) { n.nodeValue = n.nodeValue.replace(t, md.text); kd++; } }
+    out.push('names ' + k + ', descriptions ' + kd);
+    // 3) pictures: the monogram becomes the product's photograph, the way the component builds it
+    let pics = 0; const plain = [];
+    for (const li of [...d.querySelectorAll('li')].filter(li => /Add to cart|View product/.test(li.textContent) && !li.parentElement.closest('li'))) {
+      const m = who(li); if (!m) continue;
+      if (!m.sold && !plain.includes(m.dev)) plain.push(m.dev);
+      if (!m.pic) continue;
+      const mk = () => { const img = d.createElement('img'); img.alt = ''; img.src = m.pic; img.className = 'h-full w-full'; return img; };
+      /* the card's picture and the one in its expanded view */
+      for (const card of li.querySelectorAll('[data-monogram]')) { const img = mk(); img.setAttribute('data-main-photo', ''); img.loading = 'lazy'; img.style.objectFit = 'var(--report-img-fit, contain)'; img.style.padding = 'var(--report-img-pad, 0px)'; card.replaceWith(img); pics++; }
+      for (const thumb of [...li.querySelectorAll('span')].filter(s => s.children.length === 0 && /text-quiz-accent\/70/.test(s.className) && /^[A-Z0-9]{1,3}$/.test(s.textContent.trim()))) { const img = mk(); img.style.objectFit = 'var(--report-img-fit, contain)'; thumb.replaceWith(img); pics++; }
     }
-    out.push('pictures ' + pics);
-    return out.join(', ');
-  }, MAP);
+    out.push('pictures ' + pics + (plain.length ? ', not in the demo store (development name kept): ' + plain.join(', ') : ''));
+    return out.join('; ');
+  }, mapping());
   console.log('  brandify: ' + r);
 }
-const mainGone = ['Vitamin D3', 'Magnesium Glycinate', 'Ashwagandha'];
 export const settle = async (page, h) => { await h.wait(4500); await brandify(page, h); await h.wait(1200); await brandify(page, h); };
 const markEditor = (cutPanel, cutPv) => async (page, h) => {
   await page.evaluate(([cut, cutPv]) => { document.activeElement && document.activeElement.blur();
@@ -76,7 +108,7 @@ const radio = (page, re) => page.locator('label').filter({ hasText: re }).first(
 export default {
   name: 'recommend', prefix: 'zw', width: 2000, height: 1125,
   frames: [
-    { id: 'a', path: '/dashboard/quiz-builder/editor?tab=content', root: 'body', prepare: async (page, h) => {
+    { id: 'a', path: editorPath, root: 'body', prepare: async (page, h) => {
         await h.words(page, brandWords);
         console.log('  themed: ' + await applyTheme(page, h));
         await h.words(page, brandWords);
@@ -103,8 +135,9 @@ export default {
     { id: 'd', stay: true, root: 'body', prepare: async (page, h) => {
         /* Colours: the page's own colours typed over the quiz's (Page background, Background text) */
         const bg = page.getByLabel('Page background hex'), tx = page.getByLabel('Background text hex');
-        await bg.fill('#D9E4D5'); await bg.press('Tab'); await h.wait(900);
-        await tx.fill('#1E3A2F'); await tx.press('Tab'); await h.wait(900);
+        console.log('  the report\'s page colours were: ' + await bg.inputValue() + ' and ' + await tx.inputValue());
+        await bg.fill(PAGE.background); await bg.press('Tab'); await h.wait(900);
+        await tx.fill(PAGE.text); await tx.press('Tab'); await h.wait(900);
         await settle(page, h); await markEditor(2760, 960)(page, h);
         console.log('  panel scrollTop ' + await page.evaluate(() => [...document.querySelectorAll('aside')].pop().scrollTop));
       } },

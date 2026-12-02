@@ -15,8 +15,8 @@ export const BASE = process.env.BLEND_WEBAPP_LOCAL || 'http://localhost:3000';
 export const ENV_FILE = WORKSPACE ? join(WORKSPACE, 'apps/webapp/.env.local') : null;
 /** The static server the visual-diff suite uses, for photographing a site folder. */
 export const SERVE = WORKSPACE ? join(WORKSPACE, 'tools/visual-diff/serve.mjs') : null;
-/** The invented brand's pictures, which the rig answers picture addresses from. */
-export const PICS = join(SITE, 'images', 'alder');
+/** The site's own pictures, which the rig answers picture addresses from (the demo store's photographs). */
+export const PICS = join(SITE, 'images');
 /** The development database's project ref, from the workspace's own mapping (the only one it keeps:
  *  apps/webapp/scripts/lib/environments.mjs). The rig refuses any other database, and no ref is written here. */
 export async function developmentRef() {

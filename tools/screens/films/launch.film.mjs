@@ -1,9 +1,9 @@
-// Film 05 on /how-it-works: launch. The founder's story of 2026-10-22, on the product as it runs today, for an invented brand.
+// Film 05 on /how-it-works: launch. The founder's story of 2026-10-22, on the product as it runs today, for Blend Demo.
 export default {
   demo: 'launch', recipe: 'launch', frames: ['a', 'b', 'c', 'e', 'g', 'h'], rest: 8,
   note: `05, Launch: putting the quiz where customers shop, on the Quiz page as Design leaves it (founder's
-screenshots, 2026-10-22), redrawn 2026-12-01 from the product as it runs today, for an invented brand:
-  0  the whole dashboard, the quiz not live yet, Alder & Vale's quiz in the live preview
+screenshots, 2026-10-22), drawn from the product as it runs today, for Blend Demo in the look its live quiz has:
+  0  the whole dashboard, the quiz not live yet, the demo's quiz in the live preview
   1  in to its status: Publish quiz and Embed, Embed pressed
   2  the Embed panel, How it shows on A page
   3  A button + pop up is chosen

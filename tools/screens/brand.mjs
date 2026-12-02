@@ -1,59 +1,212 @@
-// The invented brand every drawn screen shows, and the helpers recipes share.
-export const BRAND = 'Alder & Vale';
-export const DOMAIN = 'alderandvale.example';
-export const THEME = { Background: '#F3EFE6', 'Card background': '#FFFFFF', Heading: '#1E3A2F', 'Secondary text': '#33483F', 'Sub-text': '#6B7A72', 'Input background': '#FBF9F4', 'Input text': '#1E3A2F', 'Input border': '#C9CFC4', Buttons: '#1E5A43', 'Buttons text': '#FFFFFF', Accent: '#D9764A', Warning: '#B13C2E' };
-import { PICS as PICS_DIR } from './env.mjs';
+// The brand every drawn screen shows, and the helpers recipes share.
+//
+// It is Blend Demo, the demo store /try and /sample-report already show (founder, 2026-12-02, of the invented brand
+// the screens showed for a day: "It looks mega fake"; and "We have changed what the demos quiz looks like"). Nothing
+// about it is invented here:
+//   - its look is the live demo quiz's own theme (demo-look.json, read by demo-look.mjs from the quiz's public page);
+//   - its products are the demo store's (apps/webapp/scripts/demo-catalogue.json in the workspace: names, prices,
+//     descriptions, forms), each standing in for the development catalogue's product made of the same thing;
+//   - its pictures are the demo store's photographs, one per serving form (images/demo-<form>.jpg, on this site since
+//     2026-11-27 for /sample-report).
+// The development database's brand is also called Blend Demo, but carries a new brand's look and a plain catalogue
+// with no names, prices or pictures of its own, which is why the three above are put in.
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
+import { PICS as PICS_DIR, SITE, WORKSPACE } from './env.mjs';
+
+export const BRAND = 'Blend Demo';
+/** The shop's address wherever a screen shows one: invented, on the reserved .example domain. */
+export const DOMAIN = 'blend-demo.example';
 export const PICS = PICS_DIR + '/';
-/** The range: slug (its picture is images/alder/<slug>.svg), name, price, category, a description with no health claim. */
+
+/* ---- the look ------------------------------------------------------------------ */
+const LOOK_FILE = JSON.parse(readFileSync(join(SITE, 'tools/screens/demo-look.json'), 'utf8'));
+/** The live demo quiz's theme, whole, as its page carries it. */
+export const LOOK = LOOK_FILE.theme;
+/** The twelve colours, by the editor's own field names and in its order. */
+export const THEME = {
+  Background: LOOK.colors.background, 'Card background': LOOK.colors.cardBackground, Heading: LOOK.colors.heading,
+  'Secondary text': LOOK.colors.text, 'Sub-text': LOOK.colors.subText, 'Input background': LOOK.colors.inputBackground,
+  'Input text': LOOK.colors.inputText, 'Input border': LOOK.colors.inputBorder, Buttons: LOOK.colors.buttons,
+  'Buttons text': LOOK.colors.buttonsText, Accent: LOOK.colors.accent, Warning: LOOK.colors.warning,
+};
+/** The editor's words for the theme's values (components/theme/theme-editor.tsx and its option lists). */
+const cap = s => s[0].toUpperCase() + s.slice(1);
+export const WASH = cap(LOOK.layout.backgroundWash);                                     // Plain | Lit | Gradient | Soft | Glass
+export const ANSWER_STYLE = { card: 'Card', radio: 'Radio and label', chips: 'Chips', soft: 'Soft fill' }[LOOK.controls.optionStyle];
+export const NAV_STYLE = { arrows: 'Arrows', label: 'Text', both: 'Both', circled: 'Circled', minimal: 'Minimal', square: 'Square' }[LOOK.controls.navStyle];
+export const TRANSITION = cap(LOOK.controls.transition);
+export const LAYOUT = cap(LOOK.layout.layoutId || 'classic');                              // one of the twelve layout tiles
+/** The demo's logo is the site's own white wordmark; the rig answers its address from the file in this repository. */
+export const LOGO_URL = LOOK.logoUrl;
+const LOGO_FILE = LOGO_URL.split('/').pop();
+
+/* ---- the range ----------------------------------------------------------------- */
+const CATALOGUE = WORKSPACE ? JSON.parse(readFileSync(join(WORKSPACE, 'apps/webapp/scripts/demo-catalogue.json'), 'utf8')) : [];
+const FORMS = ['capsule', 'tablet', 'softgel', 'scoop', 'sachet'];
+/** One of the demo store's products: `dev` is the development catalogue's product made of the same thing (whose
+ *  match, goals and tags the screens keep), `category` the category the product's reference carries there. */
+const item = (handle, dev, category) => {
+  if (!CATALOGUE.length) throw new Error('no Blend-OS workspace above this checkout (or set BLEND_OS): the demo store\'s products are read from its apps/webapp/scripts/demo-catalogue.json');
+  const p = CATALOGUE.find(x => x.handle === handle);
+  if (!p) throw new Error('the demo catalogue (apps/webapp/scripts/demo-catalogue.json) has no "' + handle + '"');
+  if (!FORMS.includes(p.servingForm)) throw new Error(handle + ': no photograph for the form "' + p.servingForm + '"');
+  return { slug: p.handle, name: p.title, price: '€' + p.priceEur, category, text: p.description, form: p.servingForm, taken: p.whenToTake, sku: p.sku, dev };
+};
 export const RANGE = [
-  { slug: 'still-evening', name: 'Still Evening', price: '£18.95', category: 'Adaptogen', text: 'KSM-66 ashwagandha root extract, 600 mg a serving, in vegan capsules. Sixty to a bottle.' },
-  { slug: 'morning-alder', name: 'Morning Alder', price: '£16.95', category: 'Compound', text: 'All eight B vitamins, B1, B2, B3, B5, B6, B7, B9 and B12, in one tablet a day.' },
-  { slug: 'trailhead-aminos', name: 'Trailhead Aminos', price: '£20.95', category: 'Amino Acid', text: 'Leucine, isoleucine and valine in a 2:1:1 ratio. Unflavoured powder, 30 servings.' },
-  { slug: 'heartwood-collagen', name: 'Heartwood Collagen', price: '£24.00', category: 'Collagen', text: 'Hydrolysed marine collagen with vitamin C. Stirs into coffee, 30 servings a tub.' },
-  { slug: 'first-light', name: 'First Light D3', price: '£12.50', category: 'Vitamin', text: 'Vitamin D3 with K2 as MK-7 in olive oil softgels. Ninety to a bottle.' },
-  { slug: 'slow-river', name: 'Slow River Magnesium', price: '£15.95', category: 'Mineral', text: 'Chelated magnesium glycinate with L-theanine, two capsules in the evening.' },
-  { slug: 'deep-water', name: 'Deep Water Omega', price: '£21.50', category: 'Essential Fatty Acids', text: 'Algae oil with DHA and EPA, in softgels with no fish. Sixty to a bottle.' },
-  { slug: 'clear-canopy', name: 'Clear Canopy', price: '£19.95', category: 'Compound', text: 'L-theanine with natural caffeine from green tea, two capsules in the morning.' },
-  { slug: 'riverbed', name: 'Riverbed Electrolytes', price: '£14.50', category: 'Compound', text: 'Sodium, potassium and magnesium drink mix with a little citrus. Thirty servings.' },
-  { slug: 'night-shift', name: 'Night Shift Protein', price: '£27.00', category: 'Protein', text: 'Micellar casein, unflavoured, 25 g of protein a scoop. Twenty servings a tub.' },
-  { slug: 'daily-grove', name: 'Daily Grove Multi', price: '£13.95', category: 'Vitamin', text: 'Twenty-three vitamins and minerals in one tablet a day. Sixty to a bottle.' },
-  { slug: 'ember-q10', name: 'Ember Q10', price: '£22.50', category: 'Antioxidant', text: 'Coenzyme Q10 as ubiquinone, 100 mg a softgel, in sunflower oil.' },
+  item('core-pure-vitamin-d3', 'Vitamin D3', 'Vitamin'),
+  item('core-vitamin-b-complex', 'B-Complex', 'Compound'),
+  item('peak-instant-bcaa', 'BCAA 2:1:1', 'Amino Acid'),
+  item('flora-coenzyme-q10', 'Coenzyme Q10', 'Antioxidant'),
+  item('peak-whey-protein-isolate', 'Whey Protein Isolate', 'Protein'),
+  item('peak-electrolyte-complex', 'Electrolyte Complex', 'Compound'),
+  item('calm-magnesium-glycinate', 'Magnesium Glycinate', 'Mineral'),
+  item('renew-daily-marine-collagen', 'Marine Collagen', 'Collagen'),
+  item('calm-l-theanine', 'L-Theanine', 'Amino Acid'),
+  item('core-daily-omega-3', 'Omega-3 (Fish Oil)', 'Essential Fatty Acids'),
+  item('renew-biotin-complex', 'Biotin Complex', 'Vitamin'),
+  item('peak-creatine-monohydrate', 'Creatine Monohydrate', 'Performance Enhancer'),
+  item('core-daily-vitamin-c', 'Vitamin C', 'Vitamin'),
+  item('core-iron', 'Iron', 'Mineral'),
+  item('core-daily-zinc', 'Zinc 15mg', 'Mineral'),
+  item('core-vitamin-b12', 'Vitamin B12 1000mcg', 'Vitamin'),
+  item('flora-daily-probiotic', 'Probiotics', 'Digestive Support'),
+  item('flora-cranberry-extract', 'Cranberry Extract', 'Herbal'),
+  item('peak-glutamine', 'L-Glutamine', 'Amino Acid'),
+  item('peak-whey-protein-concentrate', 'Whey Protein Concentrate', 'Protein'),
+  item('peak-plant-based-protein', 'Plant-Based Protein', 'Protein'),
+  item('core-daily-multivitamin', 'Multivitamin (Standard)', 'Compound'),
+  item('renew-daily-collagen', 'Collagen Peptides (Type I & III)', 'Collagen'),
+  item('core-vegan-vitamin-d3', 'Vitamin D3 25mcg (Vegan, Lichen)', 'Vitamin'),
+  item('core-vitamin-k2', 'Vitamin K2 (MK-7) 90mcg', 'Vitamin'),
+  item('core-vitamin-e', 'Vitamin E 100mg', 'Vitamin'),
+  item('core-vitamin-a', 'Vitamin A 800mcg', 'Vitamin'),
+  item('core-daily-iodine', 'Iodine 150mcg', 'Mineral'),
+  item('flora-digestive-enzymes-complex', 'Digestive Enzyme Complex', 'Compound'),
 ];
-/** Every screen says whose dashboard it is at the top right, and in a few sentences. */
-export const brandWords = { 'Blend Demo': BRAND };
-/** Answers every picture address under the invented shop from the site's own files, so nothing is fetched. */
-export function servePictures(h) { /* fz.mjs answers these addresses itself now; kept so older recipes still run */ }
-/** A product picture's address in the invented shop. fz.mjs answers it from images/alder/ and writes it as that file. */
-export const picUrl = slug => 'https://' + DOMAIN + '/img/' + slug + '.svg';
-export const picFile = slug => 'images/alder/' + slug + '.svg';
-export const LOGO_URL = 'https://' + DOMAIN + '/logo.svg';
+export const product = slug => { const p = RANGE.find(r => r.slug === slug); if (!p) throw new Error('RANGE has no ' + slug); return p; };
+
+/* ---- the pictures -------------------------------------------------------------- */
+/** A product picture's address in the shop: the form and the product's code, which is how the demo store names its
+ *  own. The rig answers it from images/demo-<form>.jpg and writes that file in the drawing; nothing is fetched. */
+export const picUrl = slug => { const p = product(slug); return 'https://' + DOMAIN + '/img/' + p.form + '_' + p.sku.toLowerCase() + '.jpg'; };
+export const picFile = slug => 'images/demo-' + product(slug).form + '.jpg';
+/** The site's photograph for a serving form as a card names it ("Softgel"), or null when there is none. */
+export const formFile = form => { const f = String(form || '').trim().toLowerCase(); return FORMS.includes(f) ? 'images/demo-' + f + '.jpg' : null; };
+const F = FORMS.join('|');
+/** What the door answers from this repository's own files, and how each address is written in a drawing. */
+export const PICTURES = {
+  served: [
+    [new RegExp(DOMAIN.replace(/\./g, '\\.') + '/img/(' + F + ')_[a-z0-9-]+\\.jpg'), m => PICS + 'demo-' + m[1] + '.jpg'],
+    [new RegExp(':\\d+/images/(demo-(?:' + F + ')\\.jpg)'), m => PICS + m[1]],
+    [new RegExp(LOGO_URL.replace(/[.*+?^${}()|[\]\\/]/g, '\\$&')), () => join(SITE, LOGO_FILE)],
+    [new RegExp(':\\d+/' + LOGO_FILE.replace(/\./g, '\\.')), () => join(SITE, LOGO_FILE)],
+  ],
+  srcMap: [
+    ['^https://' + DOMAIN.replace(/\./g, '\\.') + '/img/(' + F + ')_[^/]*$', 'images/demo-$1.jpg'],
+    ['^' + LOGO_URL.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '$', LOGO_FILE],
+  ],
+};
+
+/** The development brand already carries the demo's name, so no word on a screen is replaced for it. Kept so a
+ *  recipe says where a brand's words would go. */
+export const brandWords = {};
 /** Stale names the development database still carries, and what the product says today (apps/webapp, engine at main). */
 export const TODAY = { 'Boost Energy': 'Energy & Tiredness', 'Healthy Aging': 'Healthy Ageing' };
+
+/* ---- the look, put into the editor's unsaved draft -------------------------------- */
+export const panelOf = page => page.locator('aside').last();
+const tile = (page, label) => panelOf(page).locator('button').filter({ hasText: new RegExp('^\\s*' + label + '\\s*$') }).first();
+const field = (page, re) => panelOf(page).locator('label').filter({ hasText: re }).locator('input').first();
+/** The steps, one per panel, so the Design film can take them one frame at a time and the others all at once.
+ *  Each is a real edit; none is saved. */
+export const LOOK_STEPS = {
+  /** Brand essentials: the background, the twelve colours, the logo by its address, its height. */
+  async essentials(page, h, say = console.log) {
+    await h.clickText(page, 'Brand essentials');
+    const p = panelOf(page);
+    const wash = p.locator('select').filter({ has: page.locator('option', { hasText: /^Lit$/ }) }).first();
+    if (await wash.count()) await wash.selectOption({ label: WASH }); else say('  NO BACKGROUND SELECT');
+    /* Secondary text goes in first. When the card turns dark the editor lifts a card text that can no longer be read
+       there to the body text's colour (lib/theme/derive-palette.ts, withLegibleCardText), so the body text has to be
+       the demo's by then or the cards keep a grey made from the old one. */
+    const order = ['Secondary text', ...Object.keys(THEME).filter(n => n !== 'Secondary text')];
+    for (const name of order) {
+      const value = THEME[name];
+      const f = p.getByLabel(name + ' hex', { exact: true });
+      if (!(await f.count())) { say('  NO COLOUR FIELD: ' + name); continue; }
+      await f.fill(value); await f.press('Tab'); await page.waitForTimeout(100);
+    }
+    await h.clickText(page, 'Or paste a link instead');
+    const url = p.locator('input[type="url"]').first();
+    if (await url.count()) { await url.fill(LOGO_URL); await url.press('Tab'); await page.waitForTimeout(900); } else say('  NO LOGO LINK FIELD');
+    const lh = field(page, /^Logo height/);
+    if (await lh.count()) { await lh.fill(String(LOOK.layout.logoHeightPx)); await lh.press('Tab'); } else say('  NO LOGO HEIGHT FIELD');
+    await page.waitForTimeout(300);
+  },
+  /** Typography: the heading's size and weight (the demo keeps the theme's face). */
+  async typography(page, h, say = console.log) {
+    await h.clickText(page, 'Typography');
+    const size = panelOf(page).getByLabel('Heading Size', { exact: true });
+    if (await size.count()) { await size.fill(String(LOOK.typography.heading.sizePx)); await size.press('Tab'); } else say('  NO HEADING SIZE FIELD');
+    if ((await draft(page))?.typography?.heading?.bold !== LOOK.typography.heading.bold) { await panelOf(page).locator('button').filter({ hasText: /^\s*B\s*$/ }).first().click(); await page.waitForTimeout(300); }
+  },
+  /** Layout and spacing: the layout's tile (a press on the tile that is already the layout changes nothing). */
+  async layout(page, h) { await h.clickText(page, 'Layout & spacing'); await tile(page, LAYOUT).click(); await page.waitForTimeout(700); },
+  /** Answers and buttons: the answer style, the corners, the button style, the first button's words. */
+  async answers(page, h, say = console.log) {
+    await h.clickText(page, 'Answers & buttons');
+    await tile(page, ANSWER_STYLE).click(); await page.waitForTimeout(400);
+    const r = field(page, /^Corner roundness/);
+    if (await r.count()) { await r.fill(String(LOOK.controls.cornerRadiusPx)); await r.press('Tab'); } else say('  NO CORNER FIELD');
+    await tile(page, NAV_STYLE).click(); await page.waitForTimeout(400);
+    const first = field(page, /^First button text/);
+    if (LOOK.controls.startLabel) { if (await first.count()) { await first.fill(LOOK.controls.startLabel); await first.press('Tab'); } else say('  NO FIRST BUTTON FIELD'); }
+    await page.waitForTimeout(300);
+  },
+  /** Transitions. */
+  async transitions(page, h) { await h.clickText(page, 'Transitions'); await tile(page, TRANSITION).click(); await page.waitForTimeout(500); },
+};
+/** The editor's draft theme, as the page holds it (the hidden themeJson field every Design panel carries). */
+export const draft = page => page.evaluate(() => { const i = document.querySelector('input[name="themeJson"]'); try { return i ? JSON.parse(i.value) : null; } catch (e) { return null; } });
+/** Where the draft and the live demo's theme differ, leaf by leaf. Two things are left out. The loader: no screen
+ *  shows it. The card text: the demo's theme still stores the default black, which cannot be read on its dark card,
+ *  and the editor lifts exactly that when the card is darkened (withLegibleCardText), so a draft made in the editor
+ *  today rightly differs there. */
+export function lookDiff(d) {
+  const out = [];
+  const walk = (a, b, path) => {
+    for (const k of new Set([...Object.keys(a || {}), ...Object.keys(b || {})])) {
+      const x = a ? a[k] : undefined, y = b ? b[k] : undefined, p = path + k;
+      if (x && typeof x === 'object' && !Array.isArray(x)) walk(x, y && typeof y === 'object' ? y : {}, p + '.');
+      else if (y && typeof y === 'object' && !Array.isArray(y)) walk({}, y, p + '.');
+      else if (JSON.stringify(x) !== JSON.stringify(y)) out.push(p + ': the demo ' + JSON.stringify(x) + ', the draft ' + JSON.stringify(y));
+    }
+  };
+  const { loader, ...want } = LOOK; const { loader: l2, ...have } = d || {};
+  /* a theme from before the twelve layouts carries no layoutId and resolves by its template: centred is Classic
+     (lib/theme/layouts.ts, LAYOUT_MIGRATION). Pressing the tile that is already the layout writes nothing. */
+  if (have.layout && !have.layout.layoutId && have.layout.template === 'centred') have.layout = { ...have.layout, layoutId: 'classic' };
+  walk(want, have, '');
+  return out.filter(l => !l.startsWith('colors.cardText:'));
+}
 /**
- * Puts the invented brand's theme into the editor's UNSAVED draft: twelve colours, the logo by its address, a
- * Playfair Display heading. The editor must be open (any screen); it ends on Design, Brand essentials. Nothing is
- * saved: the draft lives in the page until Save draft, which nothing here presses, and the door refuses writes anyway.
+ * Puts the live demo's look into the editor's UNSAVED draft, panel by panel, and says how the draft then compares
+ * with the demo's theme. The editor must be open (any screen); it ends on Design, Brand essentials. Nothing is saved:
+ * the draft lives in the page until Save draft, which nothing here presses, and the door refuses writes anyway.
  */
 export async function applyTheme(page, h, say = console.log) {
   await h.clickText(page, 'Design');
-  await h.clickText(page, 'Brand essentials');
-  const panel = page.locator('aside').last();
-  const hex = panel.locator('input:not([type="number"]):not([type="url"]):not([type="file"]):not([type="range"]):not([type="checkbox"])');
-  const n = await hex.count(), idx = [];
-  for (let i = 0; i < n; i++) if (/^#[0-9A-Fa-f]{6}$/.test(await hex.nth(i).inputValue())) idx.push(i);
-  const want = Object.values(THEME);
-  if (idx.length !== want.length) { say('  NOT THEMED: expected ' + want.length + ' colour fields, found ' + idx.length); return false; }
-  for (let k = 0; k < want.length; k++) { const f = hex.nth(idx[k]); await f.fill(want[k]); await f.press('Tab'); await page.waitForTimeout(100); }
-  await h.clickText(page, 'Or paste a link instead');
-  const url = panel.locator('input[type="url"]').first();
-  if (await url.count()) { await url.fill(LOGO_URL); await url.press('Tab'); await page.waitForTimeout(900); } else say('  NO LOGO LINK FIELD');
-  await h.clickText(page, 'Typography');
-  const sels = panel.locator('select');
-  if (await sels.count() >= 2) await sels.nth(1).selectOption({ label: 'Playfair Display' }).catch(e => say('  heading font: ' + e.message.split('\n')[0])); else say('  NO HEADING FONT FIELD');
-  await page.waitForTimeout(900);
+  await LOOK_STEPS.essentials(page, h, say);
+  await LOOK_STEPS.typography(page, h, say);
+  await LOOK_STEPS.layout(page, h, say);
+  await LOOK_STEPS.answers(page, h, say);
+  await LOOK_STEPS.transitions(page, h, say);
   await h.clickText(page, 'Brand essentials');
   await page.evaluate(() => document.activeElement && document.activeElement.blur());
-  return true;
+  const diff = lookDiff(await draft(page));
+  if (diff.length) say('  the draft is NOT the demo\'s look:\n    ' + diff.join('\n    '));
+  return !diff.length;
 }
 /**
  * The Quiz page's "Live preview of your draft" cannot load here: starting it records a test run, which is a write,
@@ -64,7 +217,10 @@ export const grabScreen = page => page.evaluate(() => { const r = document.query
 export const plantScreen = (page, html, bg = THEME.Background) => page.evaluate(async ([html, bg]) => {
   const f = document.querySelector('iframe'), d = f && f.contentDocument; if (!d) return 'no preview frame';
   const old = d.querySelector('div.bg-quiz-bg.font-quiz'); if (!old) return 'no quiz root in the preview';
-  const t = d.createElement('template'); t.innerHTML = html; old.replaceWith(t.content.firstElementChild);
+  const t = d.createElement('template'); t.innerHTML = html; const fresh = t.content.firstElementChild; old.replaceWith(fresh);
+  /* the editor's canvas is shorter than the preview's frame, and a quiz fills its document (QuizThemeSurface,
+     paintsDocument: min-h-full on a full-height document): without this a lit ground would stop part of the way down */
+  fresh.style.minHeight = d.documentElement.clientHeight + 'px';
   const st = d.querySelector('body style'); if (st) st.textContent = 'html{background-color:' + bg + ';height:100%;}:root body{background-color:' + bg + ';height:100%;}';
   /* the brand's heading face is fetched when the planted screen first asks for it: measure only once it has arrived,
      or the heading is measured in the fallback it was drawn in for a moment */

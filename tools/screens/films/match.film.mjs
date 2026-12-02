@@ -4,8 +4,8 @@ export default {
   hidden: ['d:t1', 'd:t2', 'd:t3', 'd:t4', 'd:t5'],
   note: `02, Match: Blend AI matching the catalogue, from the same dashboard and the same camera as 01 (founder,
 2026-10-22: "now do 02 match ... more marketing led ... show case also multi ingredient products"; "same rule as
-before. Start by showing entire dashboard, then zoom"), redrawn 2026-12-01 from the product as it runs today, for an
-invented brand with invented products and their pictures (founder, 2026-11-30):
+before. Start by showing entire dashboard, then zoom"), drawn from the product as it runs today, for Blend Demo
+with the demo store's own products and photographs (founder, 2026-12-02):
   0  the whole dashboard, 51 products, every one needing review
   1  in to the Catalogue
   2  in to Blend AI's band, and its arrow
@@ -17,7 +17,7 @@ invented brand with invented products and their pictures (founder, 2026-11-30):
   8  51 applied, goals and safety tags filled in
   9  the window closes and each card turns Matched, its goals and what it is not suitable for coming from the engine's
      references
-  10 a combined product's Edit page, close enough to read: Riverbed Electrolytes
+  10 a combined product's Edit page, close enough to read: Peak Electrolyte Complex
   11 down to its ingredients (one shot of the whole form was too far out to read and cut through it)
   12 Sync now, and the engine has them
   13 back out to the whole dashboard
@@ -53,7 +53,7 @@ ${S} .fz-fd [data-fz^="t"]{transition:opacity .25s ease}`,
     { ms: 2200, frame: 'g', swapAt: .1, shot: { on: [616, 380, 768, 420], s: 1.9 } },
     { ms: 3000, frame: 'h', swapAt: .15, shot: { on: [500, 600, 1072, 930], s: 1.2 } },
     { ms: 2200, frame: 'i', swapAt: .15, shot: { on: [748, 100, 576, 460], s: 2.4 } },
-    { ms: 2600, frame: 'i', shot: { on: [748, 560, 576, 570], s: 1.9 } },
+    { ms: 2600, frame: 'i', shot: { on: [748, 560, 576, 620], s: 1.78 } },
     { ms: 2800, frame: 'k', swapAt: .9, shot: { on: 'engine', s: 1.76 }, press: [['h:sync', .3]] },
     { ms: 2200, frame: 'k', shot: 'full' },
   ],

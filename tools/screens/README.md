@@ -39,8 +39,8 @@ file), and it is worth deleting when the work is done.
 | `capture.mjs` | Runs a recipe against the local webapp. A frame that fails, or a session that has run out, fails the run and leaves no frame behind. Writes `<name>-<id>.json` per frame, `.live.png` (the product), `.frozen.png` (the drawing rendered alone, with the product's fonts) and `.diff.png`, and says how many pixels differ. Expect 0.03% to 0.4%: the remainder is the Next dev indicator at the bottom left and, on the Quiz page, the live preview. Anything else that differs is a bug to look at. |
 | `freeze.js` | Runs in the page. One `<i>` per painted box, one `<span>` per line of text (placed where the browser put it, anchored by its centre or its right edge when that is how it was aligned, so a fallback font does not move it), the page's own `<svg>` with its computed colours, images, native controls drawn as Chrome draws them, same-origin frames drawn too. A scrolling container gets an inner `.fz-s` whose `top` is minus its scroll. What the page pins (`position: fixed` or `sticky`) comes back apart, so it can stay put while the page scrolls. |
 | `assemble.mjs` | Puts a film together: markup into `how-it-works.html`, rules into `films.css` between `/* film:NAME:start */` and `/* film:NAME:end */`, the film's entry in `films.js`. `--dry` prints the camera per beat and writes nothing. |
-| `brand.mjs` | The invented brand every screen shows: Alder & Vale, its theme, its range of products, `applyTheme` (the theme into the editor's unsaved draft), `grabScreen` / `plantScreen` (see "The live preview"). |
-| `packshots.mjs` | Draws the range's pictures into `images/alder/` as SVG. No photograph exists of a product that does not. |
+| `brand.mjs` | The brand every screen shows: Blend Demo. Its look (`LOOK`, from `demo-look.json`), its products (`RANGE`, read from the workspace's `apps/webapp/scripts/demo-catalogue.json`), their photographs, `applyTheme` and `LOOK_STEPS` (the look into the editor's unsaved draft, panel by panel, then compared with the demo's theme value by value), `grabScreen` / `plantScreen` (see "The live preview"). |
+| `demo-look.json`, `demo-look.mjs` | The live demo quiz's theme, and the tool that reads it again: one GET of the quiz's public page, nothing started, nothing recorded. `node tools/screens/demo-look.mjs` says whether the look has moved; `--write` takes it. |
 | `films/<name>.recipe.mjs` | The states of the product a film moves through. |
 | `films/<name>.film.mjs` | The film: which state shows on each beat, where the camera is, what is pressed, typed or revealed. |
 | `filmcap.mjs`, `sheet.mjs`, `crop.mjs`, `shot.mjs` | For reading the result: every beat of a film held still, pictures laid out on one sheet, a part of a picture, one element of a page. |
@@ -66,8 +66,8 @@ export default { name, prefix, width: 2000, height: 1125, frames: [{ id, path, r
   has for it), and say in a comment which source it follows. Never invent a look.
 - A field that types itself: fill it, then set `data-fz-ph` to what it said before. The drawing then has `.fz-ph`
   under `.fz-tv`.
-- Pictures: use `picUrl(slug)` wherever an image address goes. The rig answers it from `images/alder/<slug>.svg`
-  and writes that path in the drawing.
+- Pictures: use `picUrl(slug)` wherever an image address goes. The rig answers it from the demo store's photograph
+  for that product's serving form (`images/demo-<form>.jpg`) and writes that path in the drawing.
 
 ## A film
 
@@ -88,13 +88,18 @@ takes it in the editor, `plantScreen` stands it in the preview frame.
 
 ## What the screens must and must not show
 
-- The brand is **Alder & Vale** everywhere, its products from `RANGE` with their pictures. Invented names and
-  descriptions make **no health claim**: say what is in the tub. Prices in pounds; never a dollar price
+- The brand is **Blend Demo** everywhere: the demo store /try and /sample-report already show, in the look its live
+  quiz has. An invented brand (Alder & Vale, with drawn bottles) stood here for one day and the founder's verdict
+  on 2026-12-02 was "It looks mega fake". **Nothing about the brand is typed here**: a product's name, price and
+  description come from the demo catalogue file, its picture is the demo store's photograph, and the look is read
+  from the live quiz. The development catalogue is plain (no names of its own, no pictures), so each of its
+  products shows as the demo store's product made of the same thing (`dev` in `RANGE`); one the demo store has
+  no equivalent of keeps its development name. Prices are the demo's, in euros; never a dollar price
   (`tools/check-prices.mjs` holds every `$` on the site to `pricing.json`).
 - Goal and tag names are the engine's, as the product shows them today. The development database is stale in
   places (`TODAY` in `brand.mjs`); fix those and say so. Never type a goal, a restriction or a count the product
   did not show.
-- Addresses, ids and codes are invented and reserved: `alderandvale.example`, `yourbrand.com`, an invented quiz
+- Addresses, ids and codes are invented and reserved: `blend-demo.example`, `yourbrand.com`, an invented quiz
   id; people on `example.com`, `example.org`, `example.net` only. Never a development id, never `localhost`.
 - British English, no dash used as punctuation, no emoji.
 
@@ -102,6 +107,7 @@ takes it in the editor, `plantScreen` stands it in the preview frame.
 
 1. Read every frame's "differs from the product" line; look at `.diff.png` when it is above 0.4%.
 2. `node tools/screens/filmcap.mjs . <out dir> <film>:<beats>`, lay the beats on a sheet, and read it: each beat
-   framed on its subject, nothing cut through, no blank gap, no "Blend Demo", no development id.
+   framed on its subject, nothing cut through, no blank gap, no development id, no development product name where
+   the demo store has one.
 3. The checks in CLAUDE.md's before-merging list.
 4. The founder sees it on desktop at 1440 before anything ships.

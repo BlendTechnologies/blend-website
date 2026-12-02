@@ -7,7 +7,7 @@
 //   rest = the beat reduced motion holds; step = the text of a function(sc, p) films.js calls at each beat (a counter, say)
 //   shot = 'full' | 'same' | { on: 'markname' | [x, y, w, h], s: scale, vy: where its centre sits in the 1125 window, sy: page scroll }
 //   a mark is written 'frame:name'
-import { readFileSync, writeFileSync } from 'node:fs';
+import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 
@@ -89,11 +89,15 @@ if (dry) process.exit(0);
 /* ---- into the site: every target is read and checked first, and only then is anything written */
 if (spec.beats.length > 18) throw new Error('a film has at most 18 beats (films.js sets is-p1 to is-p17); this one has ' + spec.beats.length);
 /* A captured page must not carry the place it was captured from into a public page. */
+/* the site's own: a plain relative path to a file this repository holds (a product photograph under images/, the
+   wordmark at the root), never an address */
+const own = src => /^[A-Za-z0-9_.\-\/]+$/.test(src) && !src.startsWith('/') && !src.includes('..') && existsSync(join(site, src));
 const leaks = text => { const hits = [];
   for (const [what, re] of [['a local address', /localhost|127\.0\.0\.1/], ['a Supabase address', /supabase/i], ['a Next.js asset address', /_next\//], ['a database id', /[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}/], ['an email address off the example domains', /[\w.+-]+@(?!example\.(?:com|org|net)\b)[\w-]+\.[a-z]{2,}/i]]) { const m = re.exec(text); if (m) hits.push(what + ' ("' + text.slice(Math.max(0, m.index - 30), m.index + 50).replace(/\s+/g, ' ') + '")'); }
   /* the src of a tag, not the word in a text: the Embed panel prints a script tag as text */
-  for (const m of text.matchAll(/<(?:img|image|source|video|iframe|script)\b[^>]*?\bsrc="([^"]*)"/g)) if (!/^images\//.test(m[1])) hits.push('a picture that is not the site\'s own (' + m[1].slice(0, 60) + ')');
-  for (const m of text.matchAll(/url\((["']?)([^)"']*)/g)) if (!/^(data:|#)/.test(m[2]) && !/^images\//.test(m[2])) hits.push('a stylesheet address that is not the site\'s own (' + m[2].slice(0, 60) + ')');
+  for (const m of text.matchAll(/<(?:img|image|source|video|iframe|script)\b[^>]*?\bsrc="([^"]*)"/g)) if (!own(m[1])) hits.push('a picture that is not the site\'s own (' + m[1].slice(0, 60) + ')');
+  for (const m of text.matchAll(/url\((["']?)([^)"']*)/g)) /* '#n' and its encoded form '%23n' name a filter inside a data: picture (the lit ground's grain), not an address */
+  if (!/^(data:|#|%23)/.test(m[2]) && !own(m[2])) hits.push('a stylesheet address that is not the site\'s own (' + m[2].slice(0, 60) + ')');
   return hits; };
 const found = [...leaks(html), ...leaks(css.join('\n'))];
 if (found.length) throw new Error('not written: the capture carries ' + found.slice(0, 4).join('; ') + '. Replace it in the recipe.');

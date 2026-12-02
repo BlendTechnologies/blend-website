@@ -1,6 +1,6 @@
 // Tour screen 02 on the home page: the results builder. One state of the product's editor, Results, Wellness plan,
-// on its Text tab, for the invented brand: the same sample customer's plan the Recommend film shows, with the same
-// three products (r-recommend.mjs: brandify). The tour scrolls the report inside its frame and its floating cards
+// on its Text tab, for Blend Demo: the same sample customer's plan the Recommend film shows, with the same
+// three products (recommend.recipe.mjs: brandify). The tour scrolls the report inside its frame and its floating cards
 // grow out of named parts of this screen:
 //   row-sections  the "Their profile" row of "What the report shows"      (card: Report sections)
 //   row-card      the "Why we recommend it" row of "What the card shows"  (card: What the card shows)
@@ -9,12 +9,12 @@
 //   rptop         the top of the report                                   (card: Layout)
 // and the report stops at rptop, products, addbtn, macros, breakdown as the cards come in.
 import { brandWords, applyTheme } from '../brand.mjs';
-import { settle } from './recommend.recipe.mjs';
+import { settle, editorPath } from './recommend.recipe.mjs';
 
 export default {
   name: 'results', prefix: 'zr', width: 2000, height: 1125,
   frames: [
-    { id: 's', path: '/dashboard/quiz-builder/editor?tab=content', root: 'body', prepare: async (page, h) => {
+    { id: 's', path: editorPath, root: 'body', prepare: async (page, h) => {
         await h.words(page, brandWords);
         console.log('  themed: ' + await applyTheme(page, h));
         await h.words(page, brandWords);
