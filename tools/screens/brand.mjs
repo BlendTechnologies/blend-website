@@ -31,9 +31,13 @@ export const TINTS = LOOK_FILE.tints || {};
 export const REPORT = LOOK_FILE.report || null;
 /** The first name the product's results editor gives its sample customer: the answer its preview person gives to the
  *  name question (apps/webapp/lib/report/persona-answers.ts). The demo's title is "- {name}", so in the editor it
- *  reads "- Sample", which is what the founder's own screenshot of the demo's editor shows (2026-12-03). Read from
- *  the product, not typed: a live customer's page carries their own name, and the films show the editor. */
-const PREVIEW_NAME = WORKSPACE ? (/question_id:\s*"004XWHAT",\s*type:\s*"text",\s*value:\s*"([^"]+)"/.exec(readFileSync(join(WORKSPACE, 'apps/webapp/lib/report/persona-answers.ts'), 'utf8')) || [])[1] || null : null;
+ *  reads "- " and that name. Read from the product, not typed, and for a reason met within the hour: it was "Sample"
+ *  in the founder's own screenshot of the demo's editor on the morning of 2026-12-03 and "Alice" by midday (webapp
+ *  #1922, "Alice if woman, Marc if man"). The answer is written there as a literal or as a constant of the same file;
+ *  both are read. A live customer's page carries their own name, and the films show the editor. */
+const PERSONA_SRC = WORKSPACE ? readFileSync(join(WORKSPACE, 'apps/webapp/lib/report/persona-answers.ts'), 'utf8') : '';
+const NAME_AT = /question_id:\s*"004XWHAT",\s*type:\s*"text",\s*value:\s*(?:"([^"]+)"|([A-Za-z_$][\w$]*))/.exec(PERSONA_SRC);
+const PREVIEW_NAME = NAME_AT ? (NAME_AT[1] || (new RegExp('\\bconst\\s+' + NAME_AT[2] + '\\s*=\\s*"([^"]+)"').exec(PERSONA_SRC) || [])[1] || null) : null;
 /**
  * The demo's wording of the top of its report, put on the report the editor is previewing.
  *

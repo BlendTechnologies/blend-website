@@ -722,7 +722,7 @@
       "checked_by": "tools/screens/capture.mjs compares each frame with the product's own picture when it is drawn (0.03% to 0.6% of pixels, the development server's indicator); nothing holds it to the product between runs; the tour's script names five parts of it (index.html, FROM and AT), and a part the capture no longer has leaves its card where it stands",
       "last_refreshed": {
         "date": "2026-12-03",
-        "workspace_commit": "ba1cbd77a2dce50b3c02e8176cbb7633d144e1b1",
+        "workspace_commit": "d7ace0b5ea7f318a6515f2e4fb51f63775c42e30",
         "note": "Captured again on 3 December with the Recommend film: the demo's own wording of the top of its report (the first name beside the logo, regular headings, a grey sentence that counts the three products shown)."
       }
     },
@@ -894,8 +894,8 @@
       "checked_by": "tools/screens/capture.mjs compares each frame with the product's own picture when it is drawn (0.03% to 0.6% of pixels, the development server's indicator); nothing holds it to the product between runs",
       "last_refreshed": {
         "date": "2026-12-03",
-        "workspace_commit": "ba1cbd77a2dce50b3c02e8176cbb7633d144e1b1",
-        "note": "Captured again on 3 December (founder, with two pictures: \"What it shows, what it should show\"). The demo's results page had been reworded hours after the capture of 2 December: its title is the customer's first name in a light italic beside the logo, its section headings regular weight, its sentence grey. demo-look.json now keeps that wording (read from the demo's rendered results page) and the capture sets it on the product's own elements; in the editor the name is the product's sample customer's, Sample. The sentence counts the three products the plan shows, where it said four."
+        "workspace_commit": "d7ace0b5ea7f318a6515f2e4fb51f63775c42e30",
+        "note": "Captured again on 3 December (founder, with two pictures: \"What it shows, what it should show\"). The demo's results page had been reworded hours after the capture of 2 December: its title is the customer's first name in a light italic beside the logo, its section headings regular weight, its sentence grey. demo-look.json now keeps that wording (read from the demo's rendered results page) and the capture sets it on the product's own elements; in the editor the name is the product's own preview person's, Alice since webapp #1922 of the same day (it was Sample that morning, and the film was captured a second time to follow it). The sentence counts the three products the plan shows, where it said four."
       }
     },
     {
@@ -1167,7 +1167,7 @@
       "checked_by": "node tools/screens/demo-look.mjs compares demo-look.json with the live demo quiz's theme and its screens' colours; tools/screens/brand.mjs refuses to run when the demo catalogue file no longer has a product it names; each capture says how the editor's draft compares with the demo's theme",
       "last_refreshed": {
         "date": "2026-12-03",
-        "workspace_commit": "ba1cbd77a2dce50b3c02e8176cbb7633d144e1b1",
+        "workspace_commit": "d7ace0b5ea7f318a6515f2e4fb51f63775c42e30",
         "note": "Blend Demo since 2 December. On 3 December the look gained a third part: the results page's own words as the brand saved them (the title, the sentence under it, the section headings and their emphasis), read from the demo's rendered results page, because the theme and the quiz's definition hold none of it."
       }
     }

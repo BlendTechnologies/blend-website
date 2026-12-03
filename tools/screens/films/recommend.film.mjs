@@ -7,7 +7,7 @@ product's own Demo layout, picked on the Style tab (the demo's colours, every se
 their frame), with three products shown ("show case 3 products that's enough"):
   0  the whole dashboard, on Results: Wellness plan
   1  in to the plan as a customer sees it: the demo's logo and, beside it, the customer's first name (the demo's own
-     title since 2026-12-03; in the editor it is the sample customer's, Sample), About you, the goals, the score
+     title since 2026-12-03; in the editor it is the product's preview person's, Alice), About you, the goals, the score
   2  the plan: three products
   3  the day at a glance beside the nutrients to focus on
   4  Retake, and more from Blend Demo

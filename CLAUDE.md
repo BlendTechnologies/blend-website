@@ -92,9 +92,11 @@ Rules a captured screen keeps, each learnt the hard way:
   the product's default words and the door refuses a save, so the capture
   COMPOSES it, as it does the demo store's product names
   (`brand.mjs`, `demoReportWords`, run whenever a preview settles): the
-  title's markup with the name the product's own editor shows for its sample
-  customer ("Sample", read from the workspace's `lib/report/persona-answers.ts`;
-  a live customer's page carries their own), the sentence with the number of
+  title's markup with the name the product's own editor shows for its preview
+  person (read from the workspace's `lib/report/persona-answers.ts`, never
+  typed: it was "Sample" in the founder's screenshot that morning and "Alice"
+  by midday, webapp #1922, and the film was captured twice in one day to
+  follow it; a live customer's page carries their own), the sentence with the number of
   products the plan SHOWS (it said four over three cards until then), and
   each heading's emphasis, found by its words. `node tools/screens/demo-look.mjs`
   says when any of the three parts has moved. Run it before believing a film
