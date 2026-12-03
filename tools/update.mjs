@@ -132,7 +132,7 @@ function removeWorkspace(ws, dir) {
 /* ---- 5. the checks -------------------------------------------------------------- */
 function checks(ws) {
   const list = readdirSync(tool('')).filter(f => /^check-.*\.mjs$/.test(f)).sort().map(f => [tool(f)]);
-  list.push([tool('sync-science-facts.mjs'), '--check'], [tool('refresh.mjs'), '--check'], [tool('replay-sample-report.mjs'), '--redraw', '--check']);
+  list.push([tool('sync-science-facts.mjs'), '--check'], [tool('refresh.mjs'), '--check'], [tool('replay-sample-report.mjs'), '--redraw', '--check'], [tool('sample-report-grounds.mjs'), '--check']);
   const results = [];
   for (const args of list) {
     const r = capture(process.execPath, args, { cwd: ROOT });

@@ -805,7 +805,7 @@ function cardCompact(p, add, w, goals, alt, cta) {
   const c = cardParts(p, add, w, goals, cta);
   return `<div class="rp-card${alt ? ' is-alt' : ''}"><div class="rp-ph">${c.badge}${c.expand}${c.img}</div>`
     + `<div class="rp-body"><div class="rp-head"><p class="rp-name">${c.name}</p>${c.pill}</div>`
-    + `<div class="rp-main">${pillRow(p, goals, false)}${c.why}${c.desc}${c.use}${c.warnPlain}<i class="rp-fade" aria-hidden="true"></i></div>`
+    + `<div class="rp-main">${pillRow(p, goals, false)}${c.why}${c.desc}${c.use}${c.warnPlain}</div>`
     + `<div class="rp-floor">${c.buy}</div></div>${c.dialog}</div>`;
 }
 

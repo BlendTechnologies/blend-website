@@ -312,6 +312,49 @@
       }
     },
     {
+      "id": "sample-report-grounds",
+      "page": "sample-report.html",
+      "what": "The ground behind each of the three sample reports: Lit behind Alex's, Gradient with a tint behind Sam's, Glass behind Helen's. They are the product's own Background choices for a results page (Plain, Lit, Gradient, Soft, Glass), and each is drawn by the product's own code from the three colours on the report's frame: the layers, where they sit, the opacity a card takes on a ground and the light edge it gets. Also the sizes at the top of a report (the title, the section headings, the sentence under the title), four tiles across where the detail runs full width, the expand control with no border, and the card's fade as a mask: the report as the product draws it since webapp #1899.",
+      "ui": "generated",
+      "data": "generated",
+      "anchors": [
+        {
+          "page": "sample-report.html",
+          "contains": "data-ground=\"lit\""
+        },
+        {
+          "page": "sample-report.html",
+          "contains": "data-ground=\"gradient\" data-ground-tint=\"#FF5A1F\""
+        },
+        {
+          "page": "sample-report.html",
+          "contains": "data-ground=\"glass\""
+        },
+        {
+          "page": "sample-report.css",
+          "contains": "/* grounds:start"
+        },
+        {
+          "page": "sample-report.css",
+          "contains": "--rp-head-size"
+        }
+      ],
+      "sources": [
+        "apps/webapp/lib/theme/background-wash.ts",
+        "apps/webapp/lib/theme/css-vars.ts",
+        "apps/webapp/lib/theme/derive-palette.ts",
+        "apps/webapp/app/globals.css",
+        "apps/webapp/lib/report/report-theme.ts"
+      ],
+      "refresh": "node tools/sample-report-grounds.mjs --write, where the workspace is: it imports the product's lib/theme/background-wash.ts and calls it with each frame's colours, and writes the rules between the grounds markers in sample-report.css. A brand's ground or tint is changed on its frame (data-ground, data-ground-tint), then the tool is run. The sizes and the card's edge on a ground are in sample-report.css by hand, measured against the product run locally.",
+      "checked_by": "node tools/sample-report-grounds.mjs --check, in the before-merging list and in CI. Where the workspace is, it draws each ground again with the product's code and refuses a rule that differs; in CI, with no product to ask, it holds the page and the sheet to each other (a frame's ground and colours are the ones its rule was drawn for) and says the product was not asked.",
+      "last_refreshed": {
+        "date": "2026-12-03",
+        "workspace_commit": "fc8d82fc85cd53473bdc01d6743d798e7d150c59",
+        "note": "New on 3 December (founder: \"Make sure the designs are up to date and are sick. Use some of the new effects on background\"). The product's function, run from node, gave the same layers the product's own page computed for the development brand's colours (read off the results editor run locally, in three layouts and four grounds), before it was trusted with these three."
+      }
+    },
+    {
       "id": "webapp-enums",
       "page": "index.html, how-it-works.html",
       "what": "The counts the site quotes from the product's own vocabulary: twelve quiz layouts, four answer styles, six button styles, eight transitions, and seven starting layouts for the report. In the FAQ, on the tour's cards, and in the design film.",

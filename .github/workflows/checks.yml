@@ -54,6 +54,14 @@ jobs:
       - name: The sample reports are what their files draw
         run: node tools/replay-sample-report.mjs --redraw --check
 
+      # The ground behind each sample report is the product's own, drawn by
+      # the product's code from the brand's colours. The product is not in
+      # this repository, so here the tool holds the page and the sheet to
+      # each other and says the product was not asked: a colour changed on a
+      # frame with yesterday's ground left behind it is refused.
+      - name: Each sample report's ground was drawn for the colours it carries
+        run: node tools/sample-report-grounds.mjs --check
+
       # /try's embed lost its padding to a selector that had joined the one
       # above it. Valid CSS, matching nothing, invisible to a baseline.
       - name: CSS parses as the rules it looks like
