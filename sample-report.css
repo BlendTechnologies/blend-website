@@ -58,8 +58,14 @@
    measured at 1440 on 2026-11-20 and again on 2026-11-27.
    ============================================================ */
 .report-doc{container:report / inline-size}
-.sr-report{display:flex;flex-direction:column;gap:40px;box-sizing:border-box;width:100%;max-width:1280px;margin:0 auto;padding:20px;transform:none;font-size:14px;line-height:1.5}
-@container report (min-width:640px){.sr-report{padding:32px}}
+/* THE REPORT IS ITS OWN GROUND (2026-12-03). In the product the report's surface is the whole page and the column
+   sits inside it (`.quiz-surface`, then a 1280px column with a 32px gutter). Here the column WAS the element, so
+   there was nowhere to paint a ground wider than 1280. Now the element is the surface: as wide as its scroller, at
+   least as tall, and the gutter grows to keep the same 1280px column in its middle. What it paints is the brand's
+   ground, drawn by the product's own code (the grounds block at the foot of this sheet; none for a plain ground). */
+.sr-report{display:flex;flex-direction:column;gap:40px;box-sizing:border-box;width:100%;max-width:none;min-height:100%;margin:0;padding:20px;transform:none;font-size:14px;line-height:1.5;
+  background-image:var(--rp-wash,none);background-size:var(--rp-wash-size,auto);background-repeat:var(--rp-wash-repeat,repeat);background-position:var(--rp-wash-position,0% 0%)}
+@container report (min-width:640px){.sr-report{padding:32px max(32px,calc((100% - 1216px) / 2))}}
 .sr-report p,.sr-report h4,.sr-report h5{margin:0}
 .rp-s,.rp-d{min-width:0}
 
@@ -71,8 +77,14 @@
    sm:gap-4`, `h-12` then the heading's line box). */
 .sr-report .rp-top{flex-direction:column;align-items:var(--rp-hero-justify,flex-start);gap:12px}
 @container report (min-width:640px){.sr-report .rp-top{flex-direction:row;align-items:center;gap:16px;justify-content:var(--rp-hero-justify,flex-start)}}
-.sr-report h4{font-size:var(--rp-h4-size,32px);line-height:1.25}
-.sr-report .rp-intro{width:100%;max-width:var(--rp-intro-max,none);margin:0 auto !important;font-size:16px;line-height:1.55}
+/* The title is the brand's heading size and a quarter, a section heading three quarters of it and never under 22px,
+   both bold, and the sentence under the title 18px (webapp #1899, 2026-12-02: ReportHero's
+   `calc(var(--quiz-font-size-heading)*1.25)`, SectionHeading's `max(1.375rem, calc(...*0.75))`, `text-lg
+   leading-relaxed`). The heading size is the brand's own setting, 32 unless it chose another (--rp-head-size, from
+   20 to 72 in the product): 40 and 24 for a brand that left it alone. Until 2026-12-03 this sheet still drew the
+   32 and 19 of November. */
+.sr-report h4{font-size:calc(var(--rp-head-size,32px) * 1.25);line-height:1.25}
+.sr-report .rp-intro{width:100%;max-width:var(--rp-intro-max,none);margin:0 auto !important;font-size:18px;line-height:1.625}
 /* the words the intro sets in the brand's accent ("4 products for you", webapp lib/copy.ts results.intro since 2026-12-02) */
 .sr-report .rp-intro b{font-weight:700;color:var(--rp-accent,#96682A)}
 /* The brand's mark beside the heading, where the product draws a logo
@@ -101,9 +113,9 @@
 
 /* ---- headings --------------------------------------------------------- */
 /* a real heading at reading size, a hairline under it, and its note under it, never beside (webapp #1739) */
-.sr-report h5{margin:0;padding-bottom:8px;font-size:var(--rp-h5-size,19px);line-height:1.25}
+.sr-report h5{margin:0;padding-bottom:10px;font-size:max(22px,calc(var(--rp-head-size,32px) * .75));font-weight:var(--rp-h5-weight,700);line-height:1.25}
 .sr-report .rp-wide{margin-top:0 !important}
-.sr-report .rp-hrow{flex-direction:column;align-items:flex-start;justify-content:flex-start;gap:4px;margin:0;padding-bottom:8px}
+.sr-report .rp-hrow{flex-direction:column;align-items:flex-start;justify-content:flex-start;gap:4px;margin:0;padding-bottom:10px}
 .sr-report .rp-hrow h5{margin:0;padding:0}
 .sr-report .rp-hrow span{font-size:12px;line-height:16px;color:color-mix(in srgb,var(--rp-text,#403B34) 60%,transparent)}
 /* sectionStyle "plain": nothing drawn around or between the sections, not even the rule */
@@ -178,15 +190,18 @@
   background:color-mix(in srgb,var(--rp-accent,#96682A) 12%,transparent)}
 .sr-report .rp-ph img{position:static;width:100%;height:100%;object-fit:contain}
 .sr-report .rp-ph .rp-badge{position:absolute;left:12px;top:12px}
-.sr-report .rp-ex{right:12px;top:12px;width:32px;height:32px;border:1px solid var(--rp-line,#D9D9D9);background:var(--rp-card,#FFFFFF);color:var(--rp-strong,#111)}
+/* no border, and the card's colour at nine tenths (webapp #1899: `bg-quiz-card-bg/90`, the border went) */
+.sr-report .rp-ex{right:12px;top:12px;width:32px;height:32px;border:0;background:color-mix(in srgb,var(--rp-card,#FFFFFF) 90%,transparent);color:var(--rp-strong,#111)}
 .rp-ex{border:0;padding:0;cursor:pointer;font:inherit}
 .rp-ex:focus-visible{outline:2px solid var(--rp-accent,#93652F);outline-offset:2px}
 .sr-report .rp-body{display:flex;flex:0 0 auto;flex-direction:column;height:250px;min-height:0;padding:0}
 .sr-report .rp-head{display:flex;flex:0 0 auto;flex-direction:column;gap:8px;padding:12px 16px 0}
 .sr-report .rp-name{margin:0 !important;font-size:14px;font-weight:600;line-height:1.375;overflow-wrap:anywhere}
-.sr-report .rp-main{position:relative;display:flex;flex:1 1 auto;flex-direction:column;gap:10px;min-height:0;overflow:hidden;padding:10px 16px 0}
-.sr-report .rp-fade{position:absolute;left:0;right:0;bottom:0;height:48px;pointer-events:none;
-  background:linear-gradient(to top,var(--rp-card,#FFFFFF),color-mix(in srgb,var(--rp-card,#FFFFFF) 80%,transparent),transparent)}
+/* The fade is a mask on the body, not a layer painted over it (webapp #1899, CARD_BODY_FADE): a layer in the card's
+   solid colour shows as a band across the words once the card is translucent, which it is on any ground but a plain
+   one. A mask makes the words themselves transparent and paints nothing. */
+.sr-report .rp-main{position:relative;display:flex;flex:1 1 auto;flex-direction:column;gap:10px;min-height:0;overflow:hidden;padding:10px 16px 0;
+  -webkit-mask-image:linear-gradient(to bottom,#000 calc(100% - 48px),transparent);mask-image:linear-gradient(to bottom,#000 calc(100% - 48px),transparent)}
 .sr-report .rp-floor{display:flex;flex:0 0 auto;flex-direction:column;gap:6px;padding:8px 16px 16px}
 /* Nothing inside the faded block gives way but the block itself: a paragraph that shrank to nothing drew the description over the reason (2026-11-20). */
 .sr-report .rp-main > *,.sr-report .rp-fadeb > *,.sr-report .rp-x-main > *,.sr-report .rp-prose > .sr-warn{flex:0 0 auto}
@@ -370,7 +385,7 @@
 .sr-report .rp-sn{margin:0 !important;font-size:13px;line-height:1.625;color:color-mix(in srgb,var(--rp-strong,#000) 70%,transparent)}
 
 /* ---- the macro tiles (MacroCard) ------------------------------------------ */
-/* Two across, three across at 1000 where the detail runs full width, in
+/* Two across, four across at 1000 where the detail runs full width (three until webapp #1899), in
    rows of a fixed 144px. In a tile the label, the figure, the target and
    any note sit in a part that scrolls when the height runs out (the note is
    what runs on, never the figures: webapp #1768), and the bar stays under
@@ -379,7 +394,7 @@
    the fold of a box nobody scrolls (webapp #1769, 2026-11-28). */
 .sr-report .rp-macs{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:144px;gap:12px;margin:0}
 .sr-report .rp-macs:has(.rp-mn){grid-auto-rows:192px}
-@container report (min-width:1000px){.sr-report[data-detail-columns="1"] .rp-macs{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@container report (min-width:1000px){.sr-report[data-detail-columns="1"] .rp-macs{grid-template-columns:repeat(4,minmax(0,1fr))}}
 .sr-report .rp-mac{display:flex;flex-direction:column;gap:6px;min-height:0;overflow:hidden;padding:16px;border-radius:var(--rp-radius,8px)}
 .sr-report .rp-mi{display:flex;flex:1 1 auto;flex-direction:column;gap:6px;min-height:0;overflow-y:auto;scrollbar-width:thin}
 .sr-report .rp-ml{font-size:12px;font-weight:600;letter-spacing:.025em;line-height:16px;color:color-mix(in srgb,var(--rp-strong,#000) 60%,transparent)}
@@ -437,3 +452,22 @@
 .sr-report .rp-s-foot .rp-foot{margin:0 !important;font-size:12px;line-height:1.625;color:color-mix(in srgb,var(--rp-text,#403B34) 60%,transparent)}
 .sr-hr{display:none}
 .sr-rev{margin-top:12px !important;font-size:12px;line-height:21px;color:color-mix(in srgb,var(--rp-text,#403B34) 70%,transparent)}
+
+/* ---- the ground behind the report ------------------------------------------- */
+/* A brand picks the ground behind its results page: Plain, Lit, Gradient, Soft or Glass (the product's Background
+   control, webapp #1879 to #1899). On any ground but a plain one a card, a tile, the score and a boxed note are the
+   card colour at reduced opacity with a thin light edge, so the ground shows through them (webapp globals.css,
+   `.quiz-card-surface`; no blur behind them, #1892). The expanded card stays solid: it sits over a dimmed page.
+   The opacity and the edge are the product's (--rp-card-alpha, --rp-edge), written with each ground below. */
+.report-frame[data-ground]:not([data-ground="plain"]) .sr-report :is(.rp-card,.rp-mac,.rp-score,.rp-brief){
+  background-color:color-mix(in srgb,var(--rp-card,#FFFFFF) var(--rp-card-alpha,82%),transparent);
+  box-shadow:inset 0 0 0 1px var(--rp-edge,rgb(255 255 255 / .7))}
+
+/* grounds:start (generated by tools/sample-report-grounds.mjs from the product's lib/theme/background-wash.ts: do not edit, run the tool) */
+/* alex: lit #1C1917 #E7E5E4 #E0C27A */
+#ex-alex .report-frame{--rp-wash:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .16 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"), linear-gradient(180deg, rgba(0,0,0,0) 50%, rgba(0,0,0,0.32) 100%), linear-gradient(180deg, rgba(28,25,23,0) 0%, rgba(28,25,23,1) 100%), radial-gradient(80% 70% at 90% 0%, rgba(231,229,228,0.34) 0%, rgba(0,0,0,0) 60%), radial-gradient(60% 90% at 65% 25%, rgba(228,215,186,0.16) 0%, rgba(0,0,0,0) 62%), radial-gradient(110% 95% at 45% 60%, rgba(224,194,122,0.28) 0%, rgba(0,0,0,0) 74%), radial-gradient(90% 80% at 0% 100%, rgba(34,29,18,0.6) 0%, rgba(0,0,0,0) 72%);--rp-wash-size:auto, 100% min(100%, 1000px), 100% clamp(0px, calc((100% - 1000px) * 1000), 400px), 100% min(100%, 1000px), 100% min(100%, 1000px), 100% min(100%, 1000px), 100% min(100%, 1000px);--rp-wash-repeat:repeat, no-repeat, no-repeat, no-repeat, no-repeat, no-repeat, no-repeat;--rp-wash-position:0 0, 0 100%, 0 600px, 0 0, 0 0, 0 0, 0 0;--rp-edge:rgb(255 255 255 / 0.16);--rp-card-alpha:82%}
+/* sam: gradient #ECE9E2 #1C1B19 #111111 tint #FF5A1F */
+#ex-sam .report-frame{--rp-wash:linear-gradient(135deg, rgba(236,233,226,1) 0%, rgba(237,222,211,1) 45%, rgba(240,204,187,1) 100%);--rp-wash-size:100% 100%;--rp-wash-repeat:no-repeat;--rp-wash-position:0 0;--rp-edge:rgb(255 255 255 / 0.7);--rp-card-alpha:82%}
+/* helen: glass #FFFFFF #26323F #0F766E */
+#ex-helen .report-frame{--rp-wash:linear-gradient(180deg, rgba(255,255,255,0) 0%, rgba(255,255,255,1) 100%), linear-gradient(115deg, rgba(0,0,0,0) 20%, rgba(255,255,255,0.35) 42%, rgba(0,0,0,0) 64%), radial-gradient(52% 46% at 12% 14%, rgba(15,118,110,0.2) 0%, rgba(0,0,0,0) 100%), radial-gradient(48% 52% at 88% 72%, rgba(99,166,161,0.16) 0%, rgba(0,0,0,0) 100%), radial-gradient(40% 40% at 55% 100%, rgba(15,118,110,0.1) 0%, rgba(0,0,0,0) 100%);--rp-wash-size:100% clamp(0px, calc((100% - 1000px) * 1000), 400px), 100% min(100%, 1000px), 100% min(100%, 1000px), 100% min(100%, 1000px), 100% min(100%, 1000px);--rp-wash-repeat:no-repeat, no-repeat, no-repeat, no-repeat, no-repeat;--rp-wash-position:0 600px, 0 0, 0 0, 0 0, 0 0;--rp-edge:rgb(255 255 255 / 0.7);--rp-card-alpha:82%}
+/* grounds:end */

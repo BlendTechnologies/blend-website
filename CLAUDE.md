@@ -352,6 +352,27 @@ account, and nothing in this repository can see it go.
   it. The three looks are the page's three example brands and did not move:
   none of them is the demo's look, which is why Alex's dark report still has
   gold buttons while the live demo's are white.
+- **The ground behind a report is the product's own, drawn by the product's
+  code** (2026-12-03; founder: "Make sure the designs are up to date and are
+  sick. Use some of the new effects on background"). Since webapp #1879 to
+  #1899 a brand picks the ground behind its results page (Plain, Lit, Gradient,
+  Soft, Glass, with an optional tint). Each frame names one (`data-ground`,
+  `data-ground-tint`): Lit behind Alex's dark report, Gradient with a tint
+  behind Sam's, Glass behind Helen's. `node tools/sample-report-grounds.mjs
+  --write` imports the workspace's `apps/webapp/lib/theme/background-wash.ts`,
+  calls it with the three colours on the frame (`--rp-paper`, `--rp-text`,
+  `--rp-accent`) and writes the layers, their geometry, the card's opacity and
+  its edge between the grounds markers in `sample-report.css`. **Never type a
+  ground, and never change one of those three colours without running the
+  tool**: `--check` refuses a rule drawn for other colours, in CI too. The
+  report element is now the surface (full width of its scroller, the 1280px
+  column kept by its gutter), a card on a ground is translucent as the
+  product's is, and a report on a ground fills its frame. The same day the
+  top of the report took the product's sizes of 2 December: the title is the
+  brand's heading size and a quarter (`--rp-head-size`, 32 unless the brand
+  set another), a section heading three quarters of it, the sentence 18px;
+  four tiles across where the detail runs full width; the expand control has
+  no border; the card's fade is a mask.
 - **In the UK, Melatonin is out.** The engine's legality gate removes it
   (prescription-only) and Cordyceps takes its place.
 - **Two spellings are the site's, not the engine's**: the em dash in the
@@ -504,6 +525,7 @@ both engines, and across a sweep of widths, not at three.
 - `node tools/check-cookie-consent.mjs`
 - `node tools/check-sample-report.mjs`
 - `node tools/replay-sample-report.mjs --redraw --check`
+- `node tools/sample-report-grounds.mjs --check`
 - `node tools/check-css-shape.mjs`
 - `node tools/check-dashes.mjs`
 - `node tools/check-product-facts.mjs`
