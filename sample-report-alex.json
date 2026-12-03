@@ -1,6 +1,6 @@
 {
  "_": "The report /sample-report draws for Alex, from the engine's own output. tools/check-sample-report.mjs holds that report to this file.",
- "_how": "POST .../complete on the live demo (app.blend-technologies.com, the Blend Demo tenant, embed 928d8ad4333a4dc4b13e7d86f7557526, publication f8fe6e20-914b-498c-8c15-0661065f4643), 2026-12-03, replaying the request below through the public embed API exactly as the quiz runtime does: 44 answers by their stable ids, one PUT per question, then complete. Submission 78e1793b-7ef5-49fe-b1bc-795a5edeb19c, recommendation 88242e1a-4a00-4fa9-8908-3e49f479d225, HTTP 200, 5 products from the demo catalogue. The figures below were read from that submission's rendered results page by tools/replay-sample-report.mjs (a headless browser over the live page), and each macro's colour is the bar colour it drew. The submission's country is whatever the server read from the request's origin; the embed API does not return it. The results page showed a wellness score of 83, recorded as health_score. The brand's description for each product is the whole paragraph its expanded card shows, the serving and the ingredients included, as the live card draws it. The page's goal pills, sub-goal pills and \"Fits your answers\" dots are recorded for each product (tags, subtags, match) and the goal pills under the heading (goals, subgoals), with the lines of its note as drawn (note), the form its photograph shows (photo) and the id its buy control carries (pid; none where the catalogue gives the product no shop link), and drawn as the webapp draws them on 2026-12-02. The brand's other products are recorded in full under other_products (the heading the page gave them, the ten it showed, how many it showed before its \"Show more\") and drawn the same way. A breakdown row records the line that says where the nutrient is found in food (sources, \"Found in ...\" since 2026-12-02) and anything the row says under it (notes). Each macro and breakdown row that follows the cart records what the page wrote on its bar (cart: the diet's share, each product's share by id, each one's share of the safe upper limit, the words for a cart over it), and a breakdown row the page drew hidden because it is on track is recorded as hidden. To refresh: node tools/replay-sample-report.mjs --write alex.",
+ "_how": "POST .../complete on the live demo (app.blend-technologies.com, the Blend Demo tenant, embed 928d8ad4333a4dc4b13e7d86f7557526, publication f8fe6e20-914b-498c-8c15-0661065f4643), 2026-12-03, replaying the request below through the public embed API exactly as the quiz runtime does: 44 answers by their stable ids, one PUT per question, then complete. Submission dcf17353-5abb-422d-a8a0-5f680b3c7df8, recommendation 93131e91-0c92-489d-8150-3c9666ff3d38, HTTP 200, 5 products from the demo catalogue. The figures below were read from that submission's rendered results page by tools/replay-sample-report.mjs (a headless browser over the live page), and each macro's colour is the bar colour it drew. The submission's country is whatever the server read from the request's origin; the embed API does not return it. The results page showed a wellness score of 83, recorded as health_score. The brand's description for each product is the whole paragraph its expanded card shows, the serving and the ingredients included, as the live card draws it. The page's goal pills, sub-goal pills and \"Fits your answers\" dots are recorded for each product (tags, subtags, match) and the goal pills under the heading (goals, subgoals), with the lines of its note as drawn (note), the form its photograph shows (photo) and the id its buy control carries (pid; none where the catalogue gives the product no shop link), and drawn as the webapp draws them on 2026-12-02. The brand's other products are recorded in full under other_products (the heading the page gave them, the ten it showed, how many it showed before its \"Show more\") and drawn the same way. A breakdown row records the line that says where the nutrient is found in food (sources, \"Found in ...\" since 2026-12-02) and anything the row says under it (notes). Each macro and breakdown row that follows the cart records what the page wrote on its bar (cart: the diet's share, each product's share by id, each one's share of the safe upper limit, the words for a cart over it), and a breakdown row the page drew hidden because it is on track is recorded as hidden. To refresh: node tools/replay-sample-report.mjs --write alex.",
  "_display": "Three changes for the site's rules, not the engine's: the profile chip 'Healthy Weight*' loses its asterisk (the webapp's BMI footnote is not drawn here); the 'Caution' tag the demo puts on Core Vitamin D is drawn as the card's caution line instead of a tag; and no price is shown, as before (the demo lists US dollar prices; the sample report has no price slot). The photographs on the cards are the site's own.",
  "persona": "alex",
  "request": {
@@ -281,10 +281,10 @@
   ]
  },
  "run": {
-  "submission_id": "78e1793b-7ef5-49fe-b1bc-795a5edeb19c",
-  "recommendation_id": "88242e1a-4a00-4fa9-8908-3e49f479d225",
+  "submission_id": "dcf17353-5abb-422d-a8a0-5f680b3c7df8",
+  "recommendation_id": "93131e91-0c92-489d-8150-3c9666ff3d38",
   "publication_id": "f8fe6e20-914b-498c-8c15-0661065f4643",
-  "completed": "2026-12-03T09:29:04Z"
+  "completed": "2026-12-03T17:38:46Z"
  },
  "report": {
   "heading": "- Alex",
@@ -504,7 +504,7 @@
     "label": "Protein",
     "value": "84",
     "unit": "g",
-    "target": "Target 82 g",
+    "target": "At least 82 g",
     "pct": 102,
     "cls": "m-gr",
     "cart": {
@@ -535,16 +535,26 @@
     "label": "Carbs",
     "value": "269",
     "unit": "g",
-    "target": "Target 304 g",
-    "pct": 88,
-    "cls": "m-o"
+    "target": "Range 242 to 322 g",
+    "bar": {
+     "low": 60.12,
+     "high": 80,
+     "at": 66.83
+    },
+    "position": "In range",
+    "cls": "m-gr"
    },
    {
     "label": "Fat",
     "value": "70",
     "unit": "g",
-    "target": "Target 67 g",
-    "pct": 104,
+    "target": "Range 48 to 84 g",
+    "bar": {
+     "low": 45.71,
+     "high": 80,
+     "at": 66.67
+    },
+    "position": "In range",
     "cls": "m-gr"
    },
    {
@@ -560,7 +570,7 @@
     "label": "Fibre",
     "value": "40",
     "unit": "g",
-    "target": "Target 30 g",
+    "target": "At least 30 g",
     "pct": 133,
     "cls": "m-gr"
    },
@@ -596,18 +606,21 @@
         "ids": [
          "82655ed7-c264-4972-b5cd-c31e6dfc33f9",
          "283e7186-5fbb-41ff-87a4-3940097772f3",
+         "e66597f8-edbb-456d-b70a-cf1f760f9046",
          "bf5831e4-2f9e-4549-970e-88934c546c29",
          "d6b45dff-b81b-4b87-a6f4-80e0a667f59c"
         ],
         "pcts": [
          250,
          250,
+         250,
          100,
          50
         ],
-        "total": 650,
+        "total": 900,
         "ul": {
          "shares": [
+          25,
           25,
           25,
           10,
@@ -639,7 +652,7 @@
          "shares": [
           26.7
          ],
-         "food": 31.3
+         "food": 10.9
         }
        },
        "over": "Over limit"
@@ -733,16 +746,19 @@
        "food": 100,
        "shares": {
         "ids": [
+         "f9f48a69-c137-4ad9-98e5-9a84de0873a0",
          "7910b67e-c4e5-4ed4-b080-b7c0645895e6",
          "d6b45dff-b81b-4b87-a6f4-80e0a667f59c"
         ],
         "pcts": [
+         297.9,
          198.6,
          198.6
         ],
-        "total": 397.2,
+        "total": 695.1,
         "ul": {
          "shares": [
+          6,
           4,
           4
          ],
@@ -818,23 +834,52 @@
        "food": 100,
        "shares": {
         "ids": [
+         "e66597f8-edbb-456d-b70a-cf1f760f9046",
          "7910b67e-c4e5-4ed4-b080-b7c0645895e6",
          "283e7186-5fbb-41ff-87a4-3940097772f3",
          "8815b27b-b21e-4378-9a8d-df50a384ff3f"
         ],
         "pcts": [
+         114.3,
          28.6,
          28.6,
          28.6
         ],
-        "total": 85.80000000000001,
+        "total": 200.1,
         "ul": {
          "shares": [
+          32,
           8,
           8,
           8
          ],
          "food": 50
+        }
+       },
+       "over": "Over limit"
+      }
+     },
+     {
+      "name": "Copper",
+      "pct": 100,
+      "sources": "",
+      "cls": "m-gr",
+      "hidden": true,
+      "cart": {
+       "food": 100,
+       "shares": {
+        "ids": [
+         "e66597f8-edbb-456d-b70a-cf1f760f9046"
+        ],
+        "pcts": [
+         83.3
+        ],
+        "total": 83.3,
+        "ul": {
+         "shares": [
+          20
+         ],
+         "food": 46.9
         }
        },
        "over": "Over limit"
@@ -851,25 +896,80 @@
        "shares": {
         "ids": [
          "16b349df-61f7-4093-9ec7-51c8a7f4f658",
+         "e66597f8-edbb-456d-b70a-cf1f760f9046",
          "b77fa460-8e16-4ed6-91ed-2738ea158ae9",
          "d737446d-4bec-4177-bc6a-094760ae0244",
          "7910b67e-c4e5-4ed4-b080-b7c0645895e6"
         ],
         "pcts": [
          145,
+         130.5,
          108.8,
          90.7,
          36.3
         ],
-        "total": 380.8,
+        "total": 511.3,
         "ul": {
          "shares": [
           160,
+          144,
           120,
           100,
           40
          ],
          "food": 0
+        }
+       },
+       "over": "Over limit"
+      }
+     },
+     {
+      "name": "Manganese",
+      "pct": 100,
+      "sources": "",
+      "cls": "m-gr",
+      "hidden": true,
+      "cart": {
+       "food": 100,
+       "shares": {
+        "ids": [
+         "e66597f8-edbb-456d-b70a-cf1f760f9046"
+        ],
+        "pcts": [
+         33.3
+        ],
+        "total": 33.3,
+        "ul": {
+         "shares": [
+          9.1
+         ],
+         "food": 76.7
+        }
+       },
+       "over": "Over limit"
+      }
+     },
+     {
+      "name": "Selenium",
+      "pct": 100,
+      "sources": "",
+      "cls": "m-gr",
+      "hidden": true,
+      "cart": {
+       "food": 100,
+       "shares": {
+        "ids": [
+         "e66597f8-edbb-456d-b70a-cf1f760f9046"
+        ],
+        "pcts": [
+         166.7
+        ],
+        "total": 166.7,
+        "ul": {
+         "shares": [
+          39.3
+         ],
+         "food": 21.6
         }
        },
        "over": "Over limit"
@@ -885,15 +985,18 @@
        "food": 100,
        "shares": {
         "ids": [
-         "7910b67e-c4e5-4ed4-b080-b7c0645895e6"
+         "7910b67e-c4e5-4ed4-b080-b7c0645895e6",
+         "e66597f8-edbb-456d-b70a-cf1f760f9046"
         ],
         "pcts": [
-         137.9
+         137.9,
+         69
         ],
-        "total": 137.9,
+        "total": 206.9,
         "ul": {
          "shares": [
-          40
+          40,
+          20
          ],
          "food": 48.2
         }
@@ -995,6 +1098,9 @@
      },
      "photo": "capsule",
      "pid": "bf5831e4-2f9e-4549-970e-88934c546c29",
+     "note": [
+      "Note: Take this instead of Core Vegan Vitamin D3, not alongside it. Both provide vitamin D."
+     ],
      "why_parts": [
       {
        "part": "you",
@@ -1032,7 +1138,7 @@
      "photo": "tablet",
      "pid": "d6b45dff-b81b-4b87-a6f4-80e0a667f59c",
      "note": [
-      "Note: Choose one or the other, not both. This one does not contain iron, so if you switch, you may need to cover it separately."
+      "Note: Choose this or Core Daily Multivitamin, not both. This one does not contain iron, so if you switch, your plan no longer covers iron. Speak to your pharmacist before adding it separately."
      ],
      "why_parts": [
       {

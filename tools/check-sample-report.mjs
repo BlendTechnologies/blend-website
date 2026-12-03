@@ -111,9 +111,24 @@ reports.forEach((r, i) => {
   R.macros.forEach(m => {
     need(m.label, `${m.value}${m.unit}`.replace(/(\d)([a-z])/, '$1 $2'));
     need(`${m.label}'s target`, m.target);
-    need(`${m.label}'s share`, `${m.pct}%`);
+    /* a tile says how far along its reading is as a percentage or, for carbs and fat against the engine's range
+       (webapp #1936), as a place on a range bar and a word for it: whichever the file records is what is drawn */
+    if (m.bar) {
+      need(`${m.label}'s place against its range`, m.position);
+      const drawn = `<i style="width:${m.bar.at}%"></i><s style="left:${m.bar.low}%"></s><s style="left:${m.bar.high}%"></s></b><span>${m.position}</span>`;
+      if (!r.includes(drawn)) failures.push(`${who}'s report: ${m.label}'s range bar is not drawn where its file puts it (reading ${m.bar.at}%, range ${m.bar.low}% to ${m.bar.high}%, "${m.position}")`);
+      if ('pct' in m) failures.push(`${who}'s report: ${m.label} records a range bar and a percentage`);
+    } else need(`${m.label}'s share`, `${m.pct}%`);
     if (!r.includes(`rp-mb ${m.cls}"`)) failures.push(`${who}'s report: ${m.label} has no bar in its colour (${m.cls})`);
   });
+  /* the lines under the macro tiles: what to cut back on, and the engine's notices; none drawn that the file lacks */
+  (R.macro_cutbacks || []).forEach(l => need('line under the macros', l));
+  (R.macro_notices || []).forEach(l => need("engine's macro notice", l));
+  for (const [cls, key] of [['rp-mcut', 'macro_cutbacks'], ['rp-mnote', 'macro_notices']]) {
+    const drawn = (new RegExp(`<div class="${cls}"[^>]*>([\\s\\S]*?)</div>`).exec(r) || [])[1] || '';
+    const n = (drawn.match(/<p>/g) || []).length;
+    if (n !== (R[key] || []).length) failures.push(`${who}'s report: ${n} line(s) drawn under the macros (${cls}) and sample-report-${who}.json records ${(R[key] || []).length}`);
+  }
   /* the rows that need attention; one the live page drew hidden, as on track, is drawn only where a cart could show it */
   R.breakdown.forEach(g => g.rows.filter(b => !b.hidden).forEach(b => { need(b.name, `${b.pct}%`); need(`${b.name}'s sources`, b.sources); (b.notes || []).forEach(n => need(`${b.name}'s note`, n)); }));
   (R.notices || []).forEach(n => { need('notice', n.title); need(`${n.title}'s text`, n.text); if (n.source) need(`${n.title}'s source`, n.source.text); });

@@ -390,6 +390,30 @@ account, and nothing in this repository can see it go.
   this, which only a new recommendation shows. A product records its parts
   (`why_parts`), the expanded card draws them above the description as the
   product does, and the check holds each heading and sentence to the file.
+- **And carbs and fat against a range since the second replay of 2026-12-03**
+  (engine #1935, webapp #1936). When the engine sends a range for carbs or
+  fat, the tile has no percentage: its figure reads "Range 242 to 322 g", its
+  bar is a lighter band with a notch at each end and the reading as the fill,
+  and a word says where the reading sits ("Below", "In range", "Above"). The
+  reader refused all three personas ("Carbs: no percentage read"), once more
+  AFTER the three submissions had been made, and was mended against them: no
+  fourth submission. Such a tile records `bar` (the three places along the
+  bar, in percent, where the product put them) and `position` in place of
+  `pct`; the drawing is `.rp-rg`; the check holds the bar to the file. Put
+  beside the product's own tiles, enlarged, the two agree.
+- **The lines under the macro tiles are read since the same day, and were
+  silently dropped before it.** The product sets two blocks there: what to cut
+  back on when a limit is well passed (`data-excess-signposts`, the file's
+  `macro_cutbacks`) and the engine's own macro notices (`data-macro-notices`,
+  webapp #1938, `macro_notices`; none had reached a page that day, so that
+  half is written from the product's source and has met no real page). Sam's
+  file was two lines short of the demo's page and nothing said so, because the
+  reader only read what it knew to look for; nobody saw it, because his look
+  hides its detail section. Anything else with words under the tiles is now
+  refused as unread, and a block of either kind outside the macro section too.
+  **When a reader is mended for one new thing, look at what else sits beside
+  it on the page**: `data-*` attributes name the product's blocks, and one the
+  tool has never heard of is a block it is not drawing.
 - **No logo on any of the three reports, and Alex's title is not bold**
   (founder, 2026-12-03: "you gave the blend logo. Remove everywhere." and
   "Your wellness plan -No bold please"). Alex's report had a square "B." until
