@@ -330,6 +330,10 @@
 .sr-report .rp-x-name{margin:0 !important;font-size:20px;font-weight:600;line-height:1.375;color:var(--rp-strong,#111)}
 .sr-report .rp-x-main{display:flex;flex:1 1 auto;flex-direction:column;gap:12px;min-height:0;overflow:auto;padding:20px}
 .sr-report .rp-x-det{display:flex;flex-direction:column;gap:8px}
+/* the reason in parts (webapp, [data-why-parts]: `flex flex-col gap-3`, a part `gap-1.5`, its heading 13px semibold in the brand's heading face) */
+.sr-report .rp-wp{display:flex;flex-direction:column;gap:12px}
+.sr-report .rp-wp section{display:flex;flex-direction:column;gap:6px}
+.sr-report .rp-wp h6{margin:0;font-size:13px;font-weight:var(--rp-h5-weight,600);line-height:18px;letter-spacing:var(--rp-h5-track,normal);text-transform:var(--rp-head-case,none);color:var(--rp-strong,#111);font-family:var(--rp-font-head,inherit)}
 .sr-report .rp-x-floor{display:flex;flex:0 0 auto;flex-direction:column;gap:6px;padding:20px;border-top:1px solid var(--rp-line,#DEDEDE)}
 .sr-report .rp-x-floor .rp-price{font-size:18px;line-height:28px}
 .sr-report .rp-x-body .rp-add{height:36px}

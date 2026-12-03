@@ -70,7 +70,7 @@
    ]
   },
   {
-   "q": "What is your first name?",
+   "q": "What's your first name?",
    "a": "Alex"
   },
   {
@@ -82,15 +82,15 @@
    "a": "34"
   },
   {
-   "q": "What is your height and weight?",
+   "q": "How tall are you, and what do you weigh?",
    "a": "Metric"
   },
   {
-   "q": "What is your height (cm)?",
+   "q": "How tall are you (cm)?",
    "a": "170"
   },
   {
-   "q": "What is your weight (kg)?",
+   "q": "What do you weigh (kg)?",
    "a": "68"
   },
   {
@@ -106,11 +106,11 @@
    "a": "No"
   },
   {
-   "q": "Are you currently taking any prescription medications?",
+   "q": "Are you currently taking any prescription medication?",
    "a": "No"
   },
   {
-   "q": "Here are some popular goals. Which resonate with you?",
+   "q": "What would you like your plan to focus on?",
    "a": "Sleep, Energy & Tiredness, Stress, Plant-Based Nutrition",
    "parts": [
     "Sleep",
@@ -120,7 +120,7 @@
    ]
   },
   {
-   "q": "Are you currently experiencing any of the following sleep issues?",
+   "q": "How is your sleep at the moment?",
    "a": "Trouble falling asleep, Racing mind at bedtime",
    "parts": [
     "Trouble falling asleep",
@@ -128,7 +128,7 @@
    ]
   },
   {
-   "q": "What best describes your energy?",
+   "q": "How is your energy from day to day?",
    "a": "Afternoon dips, Caffeine reliance",
    "parts": [
     "Afternoon dips",
@@ -140,55 +140,55 @@
    "a": "Trouble winding down"
   },
   {
-   "q": "What best describes you?",
+   "q": "Which of these describes you?",
    "a": "Following a vegan or vegetarian diet"
   },
   {
-   "q": "Do you currently smoke or use nicotine products?",
+   "q": "Do you smoke or use nicotine?",
    "a": "No"
   },
   {
-   "q": "How much sun exposure do you usually get?",
+   "q": "How much sun do you usually get?",
    "a": "Limited"
   },
   {
-   "q": "On an average night, how many hours do you sleep?",
+   "q": "How many hours do you sleep on a normal night?",
    "a": "5–6"
   },
   {
-   "q": "Excluding sports or workouts, how active is your daily routine?",
+   "q": "Leaving workouts aside, how active is your day?",
    "a": "Lightly Active"
   },
   {
-   "q": "Do you engage in any structured physical activities or sports?",
+   "q": "Do you do any sport or regular exercise?",
    "a": "Yes"
   },
   {
-   "q": "Which activities do you do regularly?",
+   "q": "What kinds of exercise do you do?",
    "a": "Mind-Body Wellness"
   },
   {
-   "q": "How many times per week?",
+   "q": "How many times a week do you train?",
    "a": "2"
   },
   {
-   "q": "Typical session length?",
+   "q": "How long is a usual session?",
    "a": "30–60 min"
   },
   {
-   "q": "How intense?",
+   "q": "How hard do your sessions feel?",
    "a": "Moderate"
   },
   {
-   "q": "Let's discuss your weekly eating habits. Which description fits you best?",
+   "q": "How would you describe the way you usually eat?",
    "a": "Balanced diet with occasional processed or sugary foods"
   },
   {
-   "q": "Do any of the following dietary preferences or restrictions apply to you?",
+   "q": "Do you follow any of these ways of eating?",
    "a": "Vegetarian"
   },
   {
-   "q": "What meals and snacks do you usually eat throughout the day?",
+   "q": "Which meals and snacks do you usually have?",
    "a": "Breakfast, Lunch, Dinner, Afternoon Snack",
    "parts": [
     "Breakfast",
@@ -202,7 +202,7 @@
    "a": "Sometimes"
   },
   {
-   "q": "What size are your usual portions?",
+   "q": "How big are your usual portions?",
    "a": "Average"
   },
   {
@@ -210,19 +210,19 @@
    "a": "I want to maximise personalisation"
   },
   {
-   "q": "How often do you eat meat and poultry?",
+   "q": "How often do you eat meat or poultry?",
    "a": "Never"
   },
   {
-   "q": "How often do you eat fish and seafood?",
+   "q": "How often do you eat fish or seafood?",
    "a": "Never"
   },
   {
-   "q": "How many eggs do you eat on average per week?",
+   "q": "How many eggs do you eat in a week?",
    "a": "1–5 eggs"
   },
   {
-   "q": "How often do you eat dairy products?",
+   "q": "How often do you have dairy?",
    "a": "Daily"
   },
   {
@@ -238,7 +238,7 @@
    "a": "Daily"
   },
   {
-   "q": "How often do you eat plant-based meat alternatives?",
+   "q": "How often do you eat meat alternatives, such as tofu or veggie burgers?",
    "a": "Sometimes"
   },
   {
@@ -246,21 +246,21 @@
    "a": "Sometimes"
   },
   {
-   "q": "How often do you eat sweets and desserts?",
+   "q": "How often do you have sweets or desserts?",
    "a": "Rarely"
   },
   {
-   "q": "How often do you eat fast food and ready-made meals?",
+   "q": "How often do you have takeaways or ready meals?",
    "a": "Rarely"
   },
   {
-   "q": "How many drinks other than water do you have on a typical day?",
+   "q": "Apart from water, how many drinks do you have on a typical day?",
    "a": "2 to 3 a day"
   },
   {
-   "q": "How many alcoholic drinks do you have per week?",
+   "q": "How many alcoholic drinks do you have in a week?",
    "a": "None"
   }
  ],
- "_how": "Alex's 44 answers as the live demo stored them, read back from GET .../submissions/2bc00a32-12c3-435f-836f-08684ccd8d52 on 2026-11-27 after the replay recorded in sample-report-alex.json. Regenerated by tools/replay-sample-report.mjs, not edited by hand."
+ "_how": "Alex's 44 answers as the live demo stored them, read back from GET .../submissions/78e1793b-7ef5-49fe-b1bc-795a5edeb19c on 2026-12-03 after the replay recorded in sample-report-alex.json. Regenerated by tools/replay-sample-report.mjs, not edited by hand."
 }

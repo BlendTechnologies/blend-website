@@ -376,6 +376,20 @@ account, and nothing in this repository can see it go.
   it. The three looks are the page's three example brands and did not move:
   none of them is the demo's look, which is why Alex's dark report still has
   gold buttons while the live demo's are white.
+- **And a reason in parts since 2026-12-03** (met on that day's replay, the
+  first after the engine began sending it so). The expanded card of a new
+  recommendation no longer has one paragraph labelled "Why:": it sets the
+  reason out under "Why it's for you", "What it does" and "How it fits", and
+  the row keeps one line. The reader refused every pick of all three
+  personas ("no why read"), as it should, AFTER the three submissions had
+  been made, because `--report` replays before it reads. It was mended
+  against those submissions and they were written with
+  `--write alex=<submission>:<recommendation> ... --runs <dir>`: no fourth
+  submission. **Before a replay, run `--extract` first** (a read of the
+  recorded pages): it catches a page whose words or layout moved, though not
+  this, which only a new recommendation shows. A product records its parts
+  (`why_parts`), the expanded card draws them above the description as the
+  product does, and the check holds each heading and sentence to the file.
 - **The ground behind a report is the product's own, drawn by the product's
   code** (2026-12-03; founder: "Make sure the designs are up to date and are
   sick. Use some of the new effects on background"). Since webapp #1879 to

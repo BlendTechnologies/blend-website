@@ -68,6 +68,8 @@ reports.forEach((r, i) => {
   const card = (p, what) => {
     need(what, p.name);
     need(`${p.name}'s reason`, p.why);
+    /* the reason in parts, where the engine sent it so (2026-12-03): each heading and each sentence is on the page */
+    (p.why_parts || []).forEach(x => { need(`${p.name}'s "${x.heading}"`, x.heading); need(`${p.name}'s "${x.heading}" sentence`, x.text); });
     need(`${p.name}'s form`, p.form);
     need(`${p.name}'s timing`, p.timing);
     if (p.description) need(`${p.name}'s description`, p.description);

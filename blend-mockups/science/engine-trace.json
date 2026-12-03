@@ -37,7 +37,7 @@
   },
   "counts": {
     "scored": 114,
-    "passed_the_checks": 82,
+    "passed_the_checks": 81,
     "recommended": 10
   },
   "nutrients_reported": {
@@ -875,7 +875,7 @@
         },
         {
           "text": "Survived the checks and entered the ranking",
-          "value": 82
+          "value": 81
         },
         {
           "text": "Recommended",
@@ -1244,6 +1244,14 @@
           "why": "Chromium is a ceiling / no-DRV nutrient, not recommended on a deficiency basis."
         },
         {
+          "product": "Norwegian Kelp Extract",
+          "check": "Tolerable upper limit",
+          "group": "upper limits",
+          "kind": "safety check",
+          "why": "Her diet already supplies 175.7 mcg. The engine works to 90% of the 600.0 mcg upper limit, which leaves 364.3 mcg of headroom, and one serving of this product is 435.0 mcg.",
+          "upper_limit": 600.0
+        },
+        {
           "product": "Selenium",
           "check": "Tolerable upper limit",
           "group": "upper limits",
@@ -1270,7 +1278,7 @@
         "Declared medication conflict": 7,
         "Hard medication conflict": 5,
         "No reference intake ceiling": 2,
-        "Tolerable upper limit": 1,
+        "Tolerable upper limit": 2,
         "Multivitamin against standalone": 1
       }
     },
