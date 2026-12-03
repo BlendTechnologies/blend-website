@@ -721,9 +721,9 @@
       "refresh": "node tools/screens/build.mjs results, with the webapp running locally from the workspace (development database, its seeded test account, every write refused). Read every frame's difference figure and every beat (tools/screens/filmcap.mjs) before showing it. Its rules are in product-screens.css between the screen:results markers.",
       "checked_by": "tools/screens/capture.mjs compares each frame with the product's own picture when it is drawn (0.03% to 0.6% of pixels, the development server's indicator); nothing holds it to the product between runs; the tour's script names five parts of it (index.html, FROM and AT), and a part the capture no longer has leaves its card where it stands",
       "last_refreshed": {
-        "date": "2026-12-02",
-        "workspace_commit": "602547ae3ccc4f87f5ffc396402cc59c82d9d5e4",
-        "note": "Captured again on 2 December, late, after webapp #1899 to #1910, in the product's own Demo layout (the live demo's report). The tour's cards over it were brought to the product's words and counts by hand: About you, Goals, Score; seven layouts to start from."
+        "date": "2026-12-03",
+        "workspace_commit": "d7ace0b5ea7f318a6515f2e4fb51f63775c42e30",
+        "note": "Captured again on 3 December with the Recommend film: the demo's own wording of the top of its report (the first name beside the logo, regular headings, a grey sentence that counts the three products shown)."
       }
     },
     {
@@ -893,9 +893,9 @@
       "refresh": "node tools/screens/build.mjs recommend, with the webapp running locally from the workspace (development database, its seeded test account, every write refused). Read every frame's difference figure and every beat (tools/screens/filmcap.mjs) before showing it.",
       "checked_by": "tools/screens/capture.mjs compares each frame with the product's own picture when it is drawn (0.03% to 0.6% of pixels, the development server's indicator); nothing holds it to the product between runs",
       "last_refreshed": {
-        "date": "2026-12-02",
-        "workspace_commit": "602547ae3ccc4f87f5ffc396402cc59c82d9d5e4",
-        "note": "Captured again on 2 December, late, after webapp #1899 to #1910 (the report's sections renamed and rearranged, the title beside the logo, a fade that is a mask, a Background group, the Demo layout). The report is now the product's own Demo layout, picked on the Style tab, which is the live demo's. The plan's first three products that the demo store also sells (Ashwagandha is not one, so it is the one left out), under the demo store's names, descriptions and photographs. Three alternatives the demo store has no equivalent of keep their development names. Mended on the way: the breakdown's Iron row had read \"Core Iron\" since the morning, because a nutrient was renamed as if it were the product of the same name."
+        "date": "2026-12-03",
+        "workspace_commit": "d7ace0b5ea7f318a6515f2e4fb51f63775c42e30",
+        "note": "Captured again on 3 December (founder, with two pictures: \"What it shows, what it should show\"). The demo's results page had been reworded hours after the capture of 2 December: its title is the customer's first name in a light italic beside the logo, its section headings regular weight, its sentence grey. demo-look.json now keeps that wording (read from the demo's rendered results page) and the capture sets it on the product's own elements; in the editor the name is the product's own preview person's, Alice since webapp #1922 of the same day (it was Sample that morning, and the film was captured a second time to follow it). The sentence counts the three products the plan shows, where it said four."
       }
     },
     {
@@ -1147,7 +1147,7 @@
     {
       "id": "demo-brand",
       "page": "how-it-works.html",
-      "what": "The brand every captured screen and the tour's quiz builder show: Blend Demo, the demo store /try and /sample-report already show. Nothing about it is typed in: its look is the live demo quiz's theme and the colour each of its sections carries (tools/screens/demo-look.json, read from the quiz's public page and its published definition), its report is the product's own Demo layout, its products are the demo store's (names, euro prices, descriptions, forms), and its pictures are the demo store's photographs, one per serving form (images/demo-*.jpg). The one invented thing is the shop's address, blend-demo.example.",
+      "what": "The brand every captured screen and the tour's quiz builder show: Blend Demo, the demo store /try and /sample-report already show. Nothing about it is typed in: its look is the live demo quiz's theme, the colour each of its sections carries and the wording of the top of its results page (tools/screens/demo-look.json, read from the quiz's public page, its published definition and the rendered results page of a recorded submission), its report is the product's own Demo layout, its products are the demo store's (names, euro prices, descriptions, forms), and its pictures are the demo store's photographs, one per serving form (images/demo-*.jpg). The one invented thing is the shop's address, blend-demo.example.",
       "ui": "captured",
       "data": "generated",
       "anchors": [
@@ -1163,12 +1163,12 @@
       "sources": [
         "apps/webapp/scripts/demo-catalogue.json"
       ],
-      "refresh": "node tools/screens/demo-look.mjs says whether the live demo quiz's look has moved since demo-look.json was read (one GET of its public page, one of its published definition), and --write takes it; tools/screens/brand.mjs reads the look and the demo catalogue file. Then node tools/screens/build.mjs, and the tour's quiz builder by hand.",
+      "refresh": "node tools/screens/demo-look.mjs says whether the live demo quiz's look has moved since demo-look.json was read (one GET of its public page, one of its published definition, one of a recorded submission's results page), and --write takes it; tools/screens/brand.mjs reads the look and the demo catalogue file. Then node tools/screens/build.mjs, and the tour's quiz builder by hand.",
       "checked_by": "node tools/screens/demo-look.mjs compares demo-look.json with the live demo quiz's theme and its screens' colours; tools/screens/brand.mjs refuses to run when the demo catalogue file no longer has a product it names; each capture says how the editor's draft compares with the demo's theme",
       "last_refreshed": {
-        "date": "2026-12-02",
-        "workspace_commit": "602547ae3ccc4f87f5ffc396402cc59c82d9d5e4",
-        "note": "Blend Demo since 2 December. Read again late that day (\"Last demo is now online, check it out and update\"): the theme had not moved, and is the product's Demo template exactly; each section of the quiz now has a colour of its own, kept as tints; the report is the product's Demo layout."
+        "date": "2026-12-03",
+        "workspace_commit": "d7ace0b5ea7f318a6515f2e4fb51f63775c42e30",
+        "note": "Blend Demo since 2 December. On 3 December the look gained a third part: the results page's own words as the brand saved them (the title, the sentence under it, the section headings and their emphasis), read from the demo's rendered results page, because the theme and the quiz's definition hold none of it."
       }
     }
   ],

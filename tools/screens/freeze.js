@@ -103,7 +103,9 @@ window.__fz = function (opt) {
     const deco = dcs ? dcs.textDecorationLine + ' ' + col(dcs.textDecorationColor) + (dcs.textUnderlineOffset && dcs.textUnderlineOffset !== 'auto' ? ';text-underline-offset:' + dcs.textUnderlineOffset : '') + (dcs.textDecorationThickness && !/auto|from-font/.test(dcs.textDecorationThickness) ? ';text-decoration-thickness:' + dcs.textDecorationThickness : '') : c.deco;
     let out = '';
     for (const ln of lines) {
-      const s = /^pre/.test(cs.whiteSpace) ? t.slice(ln.a, ln.b) : t.slice(ln.a, ln.b).replace(/\s+/g, ' ');
+      /* only the spaces a browser collapses: a non-breaking space is drawn at its full width, and \s would have folded it
+         into its neighbours (the demo's title is "- " + a non-breaking space + " Sample": three spaces wide, drawn as one until 2026-12-03) */
+      const s = /^pre/.test(cs.whiteSpace) ? t.slice(ln.a, ln.b) : t.slice(ln.a, ln.b).replace(/[ \t\n\r\f]+/g, ' ');
       const k = cls(fontDecl(cs, (ln.bottom - ln.top) / c.sx, deco));
       const lg = (ln.left - cl) / c.sx, rg = (cr - ln.right) / c.sx, y = n2((ln.top - c.oy) / c.sx);
       const one = lines.length === 1;
