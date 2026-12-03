@@ -72,24 +72,12 @@
 /* ---- the opening band ------------------------------------------------- */
 .sr-report .rp-band{display:flex;flex-direction:column;gap:20px}
 .sr-report .rp-s-hero{display:flex;flex-direction:column;gap:12px;text-align:var(--rp-hero-align,left)}
-/* THE LOGO AND THE TITLE, as the product sets them (ReportHero, since webapp #1921 of 2026-12-03): one row that
-   wraps only when the title has no room beside the logo, 12px apart and 16 from 640; the logo 40px tall on a phone and
-   as tall as the brand's heading size from 640, never wider than 40% and then 25% of the row; the title takes the rest
-   of the row and keeps its own alignment, so on a centred header it is centred in what the logo leaves.
-   The logo is the demo's (founder, 2026-12-03: "Change logos on website"): the three reports are three looks of one
-   store, Blend Demo, whose logo is the Blend wordmark. It is the site's own six-path drawing, which measures the same
-   as the picture the demo shows (its ink fills the same part of the same box), light on the dark report and dark on
-   the two light ones. Until then Alex's report carried a square "B." and the other two no logo at all. */
-.sr-report .rp-top{flex-direction:row;flex-wrap:wrap;align-items:center;justify-content:var(--rp-hero-justify,flex-start);gap:12px}
-@container report (min-width:640px){.sr-report .rp-top{flex-wrap:nowrap;gap:16px}}
-.sr-report .rp-mark{display:block;flex:0 0 auto;width:auto;height:40px;max-width:40%}
-@container report (min-width:640px){.sr-report .rp-mark{height:var(--rp-head-size,32px);max-width:25%}}
-.sr-report .rp-top h4{flex:1 1 9em;min-width:0}
-/* In its frame on a phone the report's top right corner is under the Fullscreen control (a 31px circle, 14px in, and
-   the report is drawn at half scale, so 90px of the report's own width). A title that takes the rest of the row ran
-   under it once a logo stood to its left (Helen's, 2026-12-03). The row keeps clear of it there; opened full size
-   the control is the window's and the row is whole. */
-@media(max-width:560px){.report-frame:not(:fullscreen):not(:-webkit-full-screen):not(.is-pseudo-fs) .sr-report .rp-top{padding-right:90px}}
+/* THE TITLE, ON ITS OWN. No report here carries a logo (founder, 2026-12-03: "you gave the blend logo. Remove
+   everywhere."), so the row that would hold a logo and the title holds the title: at the left, or in the middle on a
+   centred header. A brand's logo, where a report has one, stands beside the title in the product (ReportHero); these
+   three have none. */
+.sr-report .rp-top{flex-direction:column;align-items:var(--rp-hero-justify,flex-start);gap:12px}
+@container report (min-width:640px){.sr-report .rp-top{flex-direction:row;align-items:center;gap:16px;justify-content:var(--rp-hero-justify,flex-start)}}
 /* The title is the brand's heading size and a quarter, a section heading three quarters of it and never under 22px,
    both bold, and the sentence under the title 18px (webapp #1899, 2026-12-02: ReportHero's
    `calc(var(--quiz-font-size-heading)*1.25)`, SectionHeading's `max(1.375rem, calc(...*0.75))`, `text-lg
