@@ -427,13 +427,38 @@ function readPage() {
     const top = tile.children[0], bottom = tile.children[1];
     const ps = top ? [...top.querySelectorAll(':scope > p')] : [];
     const vs = ps[1] ? [...ps[1].querySelectorAll('span')].map(T) : [];
-    const bar = tile.querySelector('[style*="width"]');
-    const pctT = bottom ? [...bottom.querySelectorAll('span')].map(T).find(t => /%$/.test(t.replace(/\s/g, ''))) : null;
+    /* Carbs and fat are drawn against the engine's range since webapp #1936, when the engine sends one: no
+       percentage, but a bar whose lighter band is the range with a notch at each end and whose fill is the reading,
+       and beside it a word for where the reading sits ("Below", "In range", "Above"). The bar's four parts are read
+       where the product put them, in percent of its length. */
+    const rb = tile.querySelector('[data-range-bar]');
+    const pos = (el, prop) => { const m = style(el).match(new RegExp('(?:^|;)\\s*' + prop + ':\\s*([\\d.]+)%')); return m ? Number(m[1]) : NaN; };
+    const range = rb ? { parts: rb.children.length, low: pos(rb.children[2], 'left'), high: pos(rb.children[3], 'left'), at: pos(rb.children[1], 'width'), band: pos(rb.children[0], 'left') } : null;
+    const bar = rb ? rb.children[1] : tile.querySelector('[style*="width"]');
+    const words = bottom ? [...bottom.querySelectorAll('span')].map(T).filter(Boolean) : [];
+    const pctT = words.find(t => /%$/.test(t.replace(/\s/g, ''))) || null;
+    const position = rb ? (words.find(t => !/%$/.test(t.replace(/\s/g, ''))) || '') : '';
     /* a tile's note: the fourth paragraph of its figures since webapp #1768, a block of its own under the bar before */
     const note = ps.slice(3).map(T).filter(Boolean).join(' ') || [...tile.children].slice(2).map(T).filter(Boolean).join(' ') || null;
     /* a third word beside the figure: water's "from food" (webapp #1699) */
-    return { label: T(ps[0]), value: vs[0] || '', unit: vs[1] || '', suffix: vs[2] || '', target: T(ps[2]), pct: pctT ? parseInt(pctT) : NaN, w: (style(bar).match(/width:\s*([^;]+)/) || [])[1] || '', bg: bgOf(bar), note, cart: cartOf(tile) };
+    return { label: T(ps[0]), value: vs[0] || '', unit: vs[1] || '', suffix: vs[2] || '', target: T(ps[2]), pct: pctT ? parseInt(pctT) : NaN, range, position, w: (style(bar).match(/width:\s*([^;]+)/) || [])[1] || '', bg: bgOf(bar), note, cart: cartOf(tile) };
   }) : [];
+  /* Under its tiles the macro section may say two more things, each a block of lines. What to cut back on when a
+     limit is well passed (data-excess-signposts: "Free sugars look well over your limit: ..."), which a brand can
+     turn off; and the engine's own macro notices (data-macro-notices, webapp #1938), reviewed safety wording the
+     product never drops. Until 2026-12-03 this reader read neither and nothing said so: Sam's report here was two
+     lines short of the demo's. So anything else with words under the tiles is reported as unread, and a third kind
+     cannot go missing the same way. */
+  const linesIn = sel => mac ? [...mac.sec.querySelectorAll(sel)].flatMap(b => [...b.querySelectorAll('p')].map(T).filter(Boolean)) : [];
+  const macro_cutbacks = linesIn('[data-excess-signposts]');
+  const macro_notices = linesIn('[data-macro-notices]');
+  const macro_unread = mac && grid ? [...mac.sec.querySelectorAll('p')]
+    .filter(p => !grid.contains(p) && !p.closest('[data-excess-signposts],[data-macro-notices]') && (grid.compareDocumentPosition(p) & Node.DOCUMENT_POSITION_FOLLOWING) && T(p))
+    .map(p => T(p).slice(0, 120)) : [];
+  /* how many such blocks the whole page holds: one outside the macro section (the product moves the notices to the
+     safety notes when a brand turns the macro cards off) would be read by nothing here */
+  const macro_blocks_page = document.querySelectorAll('[data-excess-signposts],[data-macro-notices]').length;
+  const macro_blocks_read = mac ? mac.sec.querySelectorAll('[data-excess-signposts],[data-macro-notices]').length : 0;
 
   /* The breakdown draws the nutrients that need attention. Since webapp #1759 it also carries every nutrient that is
      on track, hidden (a wrapper with `hidden`), so that a cart which takes one over its safe limit can show it; a
@@ -479,7 +504,7 @@ function readPage() {
     }
   }
   const disclaimer = T([...document.querySelectorAll('p')].find(x => /effectiveness and suitability/.test(T(x))));
-  return { heading, intro, intro_accent, profile, goals, subgoals, products, others, othersHeading, othersFirst, othersMoreLabel, macros, breakdown, notices, disclaimer, health_score, health_band, health_text, health_bg };
+  return { heading, intro, intro_accent, profile, goals, subgoals, products, others, othersHeading, othersFirst, othersMoreLabel, macros, macro_cutbacks, macro_notices, macro_unread, macro_blocks_page, macro_blocks_read, breakdown, notices, disclaimer, health_score, health_band, health_text, health_bg };
 }
 
 async function extract(browser, sid) {
@@ -574,9 +599,19 @@ function shape(raw, old) {
     const cls = colourClass(m.bg);
     need(cls, `${m.label}: bar colour ${JSON.stringify(m.bg)} is none the page draws (m-g, m-gr, m-b, m-r, m-o)`);
     need(LABEL[key], `macro label ${JSON.stringify(m.label)} is new to this tool`);
-    need(Number.isFinite(m.pct), `${m.label}: no percentage read`);
+    /* a tile says how far along its reading is in one of two ways: a percentage, or (carbs and fat against the
+       engine's range, webapp #1936) a place on a range bar and a word for it. One or the other, read whole. */
+    const g = m.range;
+    if (g) {
+      const ok = g.parts === 4 && [g.low, g.high, g.at, g.band].every(v => Number.isFinite(v) && v >= 0 && v <= 100) && g.low < g.high && Math.abs(g.band - g.low) < 0.01;
+      need(ok, `${m.label}: its range bar is not the four parts this tool knows (${JSON.stringify(g)})`);
+      need(m.position, `${m.label}: no word read for where the reading sits against its range`);
+      need(!Number.isFinite(m.pct), `${m.label}: a range bar and a percentage on one tile`);
+      need(/\d\D+\d/.test(m.target || ''), `${m.label}: a range bar, and its figure ${JSON.stringify(m.target)} does not name two ends`);
+    } else need(Number.isFinite(m.pct), `${m.label}: no percentage read`);
     need(m.value && m.unit && m.target, `${m.label}: value, unit or target not read`);
-    const out = { label: LABEL[key] || m.label, value: m.value, unit: m.unit, target: m.target, pct: m.pct, cls };
+    const r2 = v => Math.round(v * 100) / 100;
+    const out = { label: LABEL[key] || m.label, value: m.value, unit: m.unit, target: m.target, ...(g ? { bar: { low: r2(g.low), high: r2(g.high), at: r2(g.at) }, position: m.position } : { pct: m.pct }), cls };
     if (m.suffix) out.suffix = m.suffix;
     if (m.note) out.note = m.note;
     const cart = shapeCart(m.cart, m.label);
@@ -615,6 +650,11 @@ function shape(raw, old) {
     breakdown, notices: raw.notices, disclaimer: raw.disclaimer,
     other_products: { heading: raw.othersHeading, first: raw.othersFirst, more_label: raw.othersMoreLabel, count: others.length, items: others },
   };
+  /* the lines under the macro tiles, kept only where the page has them */
+  need(!(raw.macro_unread || []).length, `the macro section says something under its tiles this tool does not read: ${JSON.stringify(raw.macro_unread)}`);
+  need((raw.macro_blocks_page || 0) === (raw.macro_blocks_read || 0), `the page holds ${raw.macro_blocks_page} block(s) of macro lines and ${raw.macro_blocks_read} sit in the macro section: the rest would be drawn nowhere`);
+  if ((raw.macro_cutbacks || []).length) report.macro_cutbacks = raw.macro_cutbacks;
+  if ((raw.macro_notices || []).length) report.macro_notices = raw.macro_notices;
   if (raw.health_score != null) {
     report.health_score = raw.health_score;
     report.health_band = raw.health_band;
@@ -656,10 +696,13 @@ function compare(a, b) {
   for (const [l, m] of MA) {
     const n = MB.get(l);
     if (!n) { out.push(`macro gone: ${l}`); continue; }
-    const ch = ['value', 'unit', 'suffix', 'target', 'pct', 'cls', 'note'].filter(k => !same(m[k], n[k])).map(k => `${k} ${m[k]} -> ${n[k]}`);
+    const say = v => (v && typeof v === 'object' ? JSON.stringify(v) : v);
+    const ch = ['value', 'unit', 'suffix', 'target', 'pct', 'bar', 'position', 'cls', 'note'].filter(k => !same(m[k], n[k])).map(k => `${k} ${say(m[k])} -> ${say(n[k])}`);
     if (ch.length) out.push(`${l}: ${ch.join(', ')}`);
   }
   for (const l of MB.keys()) if (!MA.has(l)) out.push(`macro new: ${l}`);
+  sets('lines under the macros, what to cut back on', a.macro_cutbacks || [], b.macro_cutbacks || []);
+  sets("lines under the macros, the engine's notices", a.macro_notices || [], b.macro_notices || []);
   /* the rows a reader sees; the ones drawn hidden for the cart are counted, not listed */
   const rows = g => new Map(g.flatMap(x => x.rows.filter(r => !r.hidden).map(r => [r.name, { ...r, group: x.group }])));
   const hiddenRows = g => g.reduce((n, x) => n + x.rows.filter(r => r.hidden).length, 0);
@@ -869,7 +912,11 @@ const canGoOver = c => !!c && !!c.shares.ul && c.shares.ids.length >= 2 && c.sha
    fixed height runs out, and the bar under it, always in view (the note joined the figures in webapp #1768). */
 const macro = (m, ctx) => { const c = cartFor(m, ctx); return `<div class="rp-mac"><div class="rp-mi"><p class="rp-ml">${esc(m.label)}</p><p class="rp-mv">${m.value}<em>${m.unit}</em>${m.suffix ? `<small>${esc(m.suffix)}</small>` : ''}</p>`
   + `<p class="rp-mt">${esc(m.target)}</p>${m.note ? `<p class="rp-mn">${esc(m.note)}</p>` : ''}</div>`
-  + `<div class="rp-mb ${m.cls}"${cartAttrs(c)}><b><i style="width:${Math.min(m.pct, 100)}%"></i>${c ? '<u></u>' : ''}</b><span>${m.pct}%</span></div></div>`; };
+  + (m.bar
+    /* carbs or fat against the engine's range (webapp #1936, RangeBar): the band, the reading over it, a notch at
+       each end of the band cut through both, and the word where a percentage would be. It does not follow the cart. */
+    ? `<div class="rp-rg rp-mb ${m.cls}"><b><i class="rp-rb" style="left:${m.bar.low}%;width:${Math.round((m.bar.high - m.bar.low) * 100) / 100}%"></i><i style="width:${m.bar.at}%"></i><s style="left:${m.bar.low}%"></s><s style="left:${m.bar.high}%"></s></b><span>${esc(m.position)}</span></div></div>`
+    : `<div class="rp-mb ${m.cls}"${cartAttrs(c)}><b><i style="width:${Math.min(m.pct, 100)}%"></i>${c ? '<u></u>' : ''}</b><span>${m.pct}%</span></div></div>`); };
 
 /* A breakdown row. One that is on track is drawn inside a wrapper with `hidden` and without a sources line, as the
    webapp draws it, so that a cart which takes it over its limit can show it. Where no cart on this page could ever
@@ -958,7 +1005,10 @@ function redrawBlock(blk, rep, w) {
   const ctx = { cta, pids: new Set([...rep.products, ...items].map(p => p.pid).filter(Boolean)) };
   const m0 = at(blk, '<div class="rp-macs">', 0, 'the macros');
   const m1 = at(blk, '<!--/macs-->', m0, 'the end of the macros');
-  blk = blk.slice(0, m0) + `<div class="rp-macs">${rep.macros.map(m => macro(m, ctx)).join('')}</div>` + blk.slice(m1);
+  /* under the tiles, the lines the product sets there: what to cut back on, then the engine's notices */
+  const under = (cls, lines, more) => (lines && lines.length ? `<div class="${cls}"${more}>${lines.map(l => `<p>${esc(l)}</p>`).join('')}</div>` : '');
+  blk = blk.slice(0, m0) + `<div class="rp-macs">${rep.macros.map(m => macro(m, ctx)).join('')}</div>`
+    + under('rp-mcut', rep.macro_cutbacks, '') + under('rp-mnote', rep.macro_notices, ' role="note"') + blk.slice(m1);
 
   /* the breakdown: its families, between its own markers */
   const d0 = at(blk, '<div class="rp-bds">', m0, 'the breakdown');

@@ -420,6 +420,20 @@
 .sr-report .m-r i{background:#D8614A}.sr-report .m-r span{color:#D8614A}
 .sr-report .m-b i{background:#4A72AC}.sr-report .m-b span{color:#4A72AC}
 .sr-report .m-g i{background:color-mix(in srgb,var(--rp-text,#403B34) 35%,transparent)}.sr-report .m-g span{color:color-mix(in srgb,var(--rp-text,#403B34) 35%,transparent)}
+/* Carbs and fat against the engine's range (webapp #1936, RangeBar): the
+   range is a lighter band of the bar's own colour with a notch at each end,
+   and the reading is the solid fill. The notches are the card's colour and
+   lie over both, so they still show once the reading has passed them. */
+.sr-report .rp-rg > b{position:relative}
+.sr-report .rp-rg > b > i{position:relative}
+.sr-report .rp-rg > b > i.rp-rb{position:absolute;top:0;bottom:0;opacity:.3}
+.sr-report .rp-rg > b > s{position:absolute;top:0;bottom:0;width:2px;margin-left:-1px;background:var(--rp-card,#FFFFFF)}
+/* The lines under the tiles, as the product sets them (14px, 16px below the
+   tiles, 6px apart): what to cut back on when a limit is well passed, at 80%
+   of the text colour, and the engine's own macro notices in the text colour. */
+.sr-report .rp-mcut,.sr-report .rp-mnote{display:flex;flex-direction:column;gap:6px;margin:16px 0 0;font-size:14px;line-height:20px;color:var(--rp-text,#403B34)}
+.sr-report .rp-mcut{color:color-mix(in srgb,var(--rp-text,#403B34) 80%,transparent)}
+.sr-report .rp-mcut p,.sr-report .rp-mnote p{margin:0}
 .sr-report .rp-bt{display:flex;overflow:hidden;margin:0;background:color-mix(in srgb,var(--rp-text,#403B34) 10%,transparent)}
 .sr-report .rp-bt b{flex:0 0 auto;border-radius:0;transition:background-color .5s}
 .sr-report .rp-bt.m-gr b{background:#6AA84F}.sr-report .rp-bp.m-gr{color:#6AA84F}
