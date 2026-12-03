@@ -78,6 +78,28 @@ Rules a captured screen keeps, each learnt the hard way:
   and photograph fit, so nothing of the report's look is typed either. The
   live demo's theme is that template exactly; `demo-look.mjs` still reads the
   demo, never the template, because the demo is what a visitor sees.
+- **And more than the theme and the template since 2026-12-03: the words at
+  the top of the report are the brand's too.** Hours after the films were
+  captured the demo's results page was reworded in its editor: the title
+  became the customer's first name in a light italic beside the logo, the
+  section headings regular weight, the sentence grey. The founder sent two
+  pictures ("What it shows, what it should show"). That wording is the
+  brand's (`report_config.labels` and `labelStyles`), it is in neither the
+  theme nor the quiz's definition, and no public payload holds it as data, so
+  `demo-look.mjs` reads it as the page renders it: a third GET, of the
+  results page of a submission this site already records (nothing is
+  submitted), kept in `demo-look.json` as `report`. The development brand has
+  the product's default words and the door refuses a save, so the capture
+  COMPOSES it, as it does the demo store's product names
+  (`brand.mjs`, `demoReportWords`, run whenever a preview settles): the
+  title's markup with the name the product's own editor shows for its sample
+  customer ("Sample", read from the workspace's `lib/report/persona-answers.ts`;
+  a live customer's page carries their own), the sentence with the number of
+  products the plan SHOWS (it said four over three cards until then), and
+  each heading's emphasis, found by its words. `node tools/screens/demo-look.mjs`
+  says when any of the three parts has moved. Run it before believing a film
+  is current: the demo's editor is used daily and nothing in a repository
+  says so.
 - **What the engine computed is kept; only what belongs to a brand is put
   in.** The Recommend film's plan is the product's sample customer: its
   products, tiers, reasons, macros and breakdown stay, and each product

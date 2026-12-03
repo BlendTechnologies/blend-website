@@ -26,6 +26,55 @@ const LOOK_FILE = JSON.parse(readFileSync(join(SITE, 'tools/screens/demo-look.js
 export const LOOK = LOOK_FILE.theme;
 /** The colour the live demo gives each tinted screen, by the screen's stable id (a section's screens share one). */
 export const TINTS = LOOK_FILE.tints || {};
+/** The results page's own words as the live demo's customers see them: the title, the sentence under it and each
+ *  section heading, with the brand's emphasis (demo-look.mjs reads them from the demo's rendered results page). */
+export const REPORT = LOOK_FILE.report || null;
+/** The first name the product's results editor gives its sample customer: the answer its preview person gives to the
+ *  name question (apps/webapp/lib/report/persona-answers.ts). The demo's title is "- {name}", so in the editor it
+ *  reads "- Sample", which is what the founder's own screenshot of the demo's editor shows (2026-12-03). Read from
+ *  the product, not typed: a live customer's page carries their own name, and the films show the editor. */
+const PREVIEW_NAME = WORKSPACE ? (/question_id:\s*"004XWHAT",\s*type:\s*"text",\s*value:\s*"([^"]+)"/.exec(readFileSync(join(WORKSPACE, 'apps/webapp/lib/report/persona-answers.ts'), 'utf8')) || [])[1] || null : null;
+/**
+ * The demo's wording of the top of its report, put on the report the editor is previewing.
+ *
+ * COMPOSED, and why. A brand words and styles these in the results editor and the product keeps them with the
+ * brand (report_config.labels, labelStyles). The development brand has the product's defaults, and giving it the
+ * demo's would mean saving to a database, which the door refuses. So, like the demo store's product names, what the
+ * live demo's customers see is measured (demo-look.json, `report`) and set on the product's own elements after it has
+ * drawn them: the title's markup with the editor's sample customer's first name where the demo has {name} (PREVIEW_NAME),
+ * the sentence's with the number of products the plan shows, and each section heading's emphasis, found by its words. Nothing else of the report is
+ * touched. The preview redraws on every change to the draft, so this runs after each one (settle).
+ */
+export async function demoReportWords(page, say = console.log) {
+  if (!REPORT) { say('  demo-look.json holds no results wording: the report keeps the product\'s own'); return null; }
+  if (!PREVIEW_NAME) throw new Error('the product no longer names its preview customer where this reads it (lib/report/persona-answers.ts, the answer to 004XWHAT): the demo\'s title could not be filled');
+  const r = await page.evaluate(([R, NAME]) => {
+    const f = document.querySelector('iframe'), d = f && f.contentDocument; if (!d) return 'NO REPORT FRAME';
+    const out = [], add = (el, css) => { if (css) el.style.cssText += ';' + css; };
+    const h1 = d.querySelector('h1');
+    if (!h1) return 'NO TITLE in the report';
+    h1.innerHTML = R.title.html.split('{name}').join(NAME); add(h1, R.title.style); out.push('title "' + h1.textContent.trim() + '"');
+    const lead = [...d.querySelectorAll('p')].find(p => /\d+ products? for you/.test(p.textContent));
+    if (lead) {
+      /* the sentence counts the products the plan SHOWS. The films keep three of the development plan's four (the
+         demo store sells no Ashwagandha), and until 2026-12-03 the sentence above them still said four. */
+      const said = /(\d+) products? for you/.exec(lead.textContent)[1];
+      const plan = [...d.querySelectorAll('h2')].find(h => /^Your plan$/.test(h.textContent.trim()));
+      const sec = plan && plan.closest('section');
+      const shown = sec ? [...sec.querySelectorAll('li')].filter(li => /Add to cart|View product/.test(li.textContent) && !li.parentElement.closest('li')).length : 0;
+      const n = shown || Number(said);
+      lead.innerHTML = R.intro.html.split('{count}').join(String(n)).replace(/\b1 products\b/, '1 product'); add(lead, R.intro.style);
+      out.push('the sentence, counting ' + n + (shown && String(shown) !== said ? ' (the plan shows ' + shown + '; the product\'s sentence said ' + said + ')' : ''));
+    }
+    else out.push('NO SENTENCE with a count');
+    let k = 0; const missed = [];
+    for (const h2 of d.querySelectorAll('h2')) { const t = h2.textContent.trim(); if (!t || h2.closest('.sr-only') || /sr-only/.test(h2.className)) continue; if (t in R.headings) { add(h2, R.headings[t]); k++; } else missed.push(t); }
+    out.push(k + ' section headings' + (missed.length ? ' (not on the live demo\'s page, left as the product draws them: ' + missed.join(', ') + ')' : ''));
+    return out.join(', ');
+  }, [REPORT, PREVIEW_NAME]);
+  say('  the demo\'s results wording: ' + r);
+  return r;
+}
 /** The twelve colours, by the editor's own field names and in its order. */
 export const THEME = {
   Background: LOOK.colors.background, 'Card background': LOOK.colors.cardBackground, Heading: LOOK.colors.heading,

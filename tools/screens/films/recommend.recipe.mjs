@@ -19,7 +19,7 @@
 //     sells, and the others are removed from the DOM (whole list item).
 //   - a product the demo store has no equivalent of keeps the development catalogue's name and words, and takes the
 //     photograph of its serving form.
-import { BRAND, DOMAIN, RANGE, TODAY, brandWords, applyTheme, picUrl } from '../brand.mjs';
+import { BRAND, DOMAIN, RANGE, TODAY, brandWords, applyTheme, picUrl, demoReportWords } from '../brand.mjs';
 
 /* The one edit in this film that is not the demo's own: the report can carry colours of its own, and the film shows
    that by setting the page a shade deeper than the quiz and its text to the demo's heading white. Both are typed in
@@ -104,7 +104,9 @@ export async function brandify(page, h) {
   }, mapping());
   console.log('  brandify: ' + r);
 }
-export const settle = async (page, h) => { await h.wait(4500); await brandify(page, h); await h.wait(1200); await brandify(page, h); };
+/* the last thing done to a preview before it is drawn: the demo store's products, then the demo's own wording of the
+   top of its report (brand.mjs, demoReportWords), because the preview redraws whenever the draft changes */
+export const settle = async (page, h) => { await h.wait(4500); await brandify(page, h); await h.wait(1200); await brandify(page, h); await demoReportWords(page); };
 /**
  * The Demo layout, picked on the Style tab: the arrangement, colours and photograph fit of the live demo's report
  * (webapp lib/report/report-templates.ts, id "demo"; lib/theme/demo-look.ts, DEMO_REPORT_LOOK). One press in the

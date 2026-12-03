@@ -1,6 +1,6 @@
 {
   "_": "The look of the live Blend Demo quiz: the theme its public page carries (https://app.blend-technologies.com/quiz/<the demo's embed key>, the key tools/replay-sample-report.mjs holds), and the colour each tinted screen carries in the quiz's published definition (`tints`, by the screen's stable id). Read with node tools/screens/demo-look.mjs, which is a GET of that page and a GET of the definition and nothing else; never edit by hand.",
-  "read": "2026-12-02",
+  "read": "2026-12-03",
   "theme": {
     "colors": {
       "text": "#E4E4E7",
@@ -175,5 +175,25 @@
     "048XWHAT": "#DEA050",
     "051XSHOR": "#DEA050",
     "052XNOPR": "#DEA050"
+  },
+  "report": {
+    "customer": "Alex",
+    "title": {
+      "style": "",
+      "html": "<span style=\"font-size:25px\"><strong style=\"font-weight:var(--rich-bold, 700)\"><em class=\"italic\">-   {name}</em></strong></span>"
+    },
+    "intro": {
+      "style": "font-weight:400;--rich-bold:700",
+      "html": "<span style=\"color:#A1A1AA\">Based on your answers, we have chosen {count} products for you. Your full plan is below.</span>"
+    },
+    "headings": {
+      "About you": "font-weight:400;--rich-bold:700",
+      "What you want to work on": "font-weight:400;--rich-bold:700",
+      "Your wellness score": "font-weight:400;--rich-bold:700",
+      "Your plan": "font-weight:400;--rich-bold:700",
+      "Your day at a glance": "font-weight:400;--rich-bold:700",
+      "Nutrients to focus on": "font-weight:400;--rich-bold:700",
+      "More from Blend Demo": "font-weight:400;--rich-bold:700"
+    }
   }
 }
