@@ -347,9 +347,21 @@ function readPage() {
        the brand's description, and the page drew the description, timing and ingredients run together, in the
        reason's place and colour. */
     const dlg = li.querySelector('dialog');
-    const dps = dlg ? [...dlg.querySelectorAll('p')] : [];
+    /* SINCE THE ENGINE SENDS THE REASON IN PARTS (first met on 2026-12-03, on the day's replay: every pick of a new
+       submission read "no why" and all three personas were refused, as they should be). The expanded card no longer
+       has one paragraph labelled "Why:". It sets the reason out under headings of its own ("Why it's for you", "What
+       it does", "How it fits": [data-why-parts], one [data-why-part] each), and the row keeps one line, labelled
+       "Why:" for a screen reader as the expanded card's used to be. So: the parts are read from the expanded card,
+       and the row's line is the reason only on a card that has parts. A recommendation made before the change still
+       has the one labelled paragraph in its expanded card, and is read as before. A product the engine did not
+       recommend has neither, and still has no reason. */
+    const partsBox = dlg ? dlg.querySelector('[data-why-parts]') : null;
+    const why_parts = partsBox ? [...partsBox.querySelectorAll('[data-why-part]')].map(sec => ({ part: sec.getAttribute('data-why-part') || '', heading: T(sec.querySelector('h3')), text: T(sec.querySelector('p')) })).filter(x => x.heading && x.text) : [];
+    /* the parts' own paragraphs are not the description, which is read below as the first long unlabelled paragraph */
+    const dps = dlg ? [...dlg.querySelectorAll('p')].filter(p => !partsBox || !partsBox.contains(p)) : [];
     const whyP = dps.find(p => /^Why\s*:/.test(T(p.querySelector('.sr-only'))));
-    const why = whyP ? visible(whyP) : '';
+    const rowWhyP = why_parts.length ? ps.find(p => /^Why\s*:/.test(T(p.querySelector('.sr-only')))) : null;
+    const why = whyP ? visible(whyP) : rowWhyP ? visible(rowWhyP) : '';
     /* the note's wording, one entry per line the page draws. The row draws it as a <span> (the webapp's CautionNote: an
        icon, then a column of lines, the first opening "Note:" unless the engine's line brings its own label); only the
        expanded card, cut from this clone above, has it as a <p>. Reading <p> alone found none on 2026-11-22, when Sam's
@@ -379,7 +391,7 @@ function readPage() {
     const xuls = dlg ? [...dlg.querySelectorAll('ul')] : [];
     const chips = ul => { const items = ul ? [...ul.children].map(T).filter(Boolean) : []; const more = items.map(t => /^\+(\d+)$/.exec(t)).find(Boolean); return { shown: items.filter(t => !/^\+\d+$/.test(t)), more: more ? Number(more[1]) : 0 }; };
     const xt = chips(xuls[0]), xs = chips(xuls[1]);
-    return { name, tier, tags, subtags, why, timing: labelled.When || '', form: labelled.Serving || '', price, note, pid, photo, match, description: descBlock,
+    return { name, tier, tags, subtags, why, why_parts, timing: labelled.When || '', form: labelled.Serving || '', price, note, pid, photo, match, description: descBlock,
       expanded: { tags: xt.shown, more_tags: xt.more, subtags: xs.shown, more_subtags: xs.more } };
   };
   const isCard = li => !!li.querySelector('dialog');
@@ -520,6 +532,11 @@ function shape(raw, old) {
     need(p.photo && PHOTO[p.photo], `${p.name || 'a product'}: its photograph is "${p.photo}", and the site has ${Object.keys(PHOTO).join(', ')}`);
     const d = { name: p.name, tier: p.tier, tags: p.tags, subtags: p.subtags, why: p.why, form: p.form, timing: p.timing, description: p.description || '', price: p.price, match: p.match && Number.isFinite(p.match.score) ? p.match : null, photo: p.photo, pid: p.pid || null };
     if (p.note && p.note.length) d.note = p.note;
+    /* the reason in parts, as the expanded card sets it out; a part is a known kind with a heading and a sentence */
+    if (p.why_parts && p.why_parts.length) {
+      for (const w of p.why_parts) need(/^(you|does|fits)$/.test(w.part) && w.heading && w.text, `${p.name || 'a product'}: a part of its reason the reader has not met (${JSON.stringify(w.part)}, ${JSON.stringify(w.heading)})`);
+      d.why_parts = p.why_parts;
+    }
     /* the expanded card's pills, kept where they say more than the row's own */
     const x = p.expanded;
     if (x && (x.more_tags || x.more_subtags || !same(x.tags, p.tags) || !same(x.subtags, p.subtags))) {
@@ -631,7 +648,7 @@ function compare(a, b) {
   for (const [n, p] of A) {
     const q = B.get(n);
     if (!q) continue;
-    for (const k of ['tier', 'tags', 'subtags', 'why', 'form', 'timing', 'description', 'price', 'match', 'photo']) if (!same(p[k] ?? null, q[k] ?? null)) out.push(`${n}: ${k} ${JSON.stringify(p[k])} -> ${JSON.stringify(q[k])}`);
+    for (const k of ['tier', 'tags', 'subtags', 'why', 'why_parts', 'form', 'timing', 'description', 'price', 'match', 'photo']) if (!same(p[k] ?? null, q[k] ?? null)) out.push(`${n}: ${k} ${JSON.stringify(p[k])} -> ${JSON.stringify(q[k])}`);
     if (!same(noteOf(p), noteOf(q))) out.push(`${n}: note ${JSON.stringify(noteOf(p))} -> ${JSON.stringify(noteOf(q))}`);
   }
   if (A.size === B.size && [...A.keys()].every(n => B.has(n)) && !same([...A.keys()], [...B.keys()])) out.push('products: same picks, new order');
@@ -781,6 +798,9 @@ function cardParts(p, add, w, goals, cta) {
   const img = `<img src="/images/${PHOTO[p.photo]}" alt="" loading="lazy" decoding="async">`;
   const badge = p.tier ? `<span class="${p.tier === 'Recommended' ? 'rp-badge is-rec' : 'rp-badge'}">${esc(p.tier)}</span>` : '';
   const why = p.why ? `<p class="rp-why"><span class="sr-only">Why: </span>${esc(p.why)}</p>` : '';
+  /* The reason in parts, on the expanded card only and above the description, where the product sets it out
+     (wellness-report.tsx, [data-why-parts]): a small heading and a sentence a part. The row keeps the one line. */
+  const parts = p.why_parts && p.why_parts.length ? `<div class="rp-wp">${p.why_parts.map(x => `<section data-part="${esc(x.part)}"><h6>${esc(x.heading)}</h6><p class="rp-why">${esc(x.text)}</p></section>`).join('')}</div>` : '';
   /* The note, every line the engine joined on a line of its own (CautionLines). A row draws it with the sign; a card
      draws a "Caution" pill in its head and the wording plain in its body and on its expanded floor (CautionPill, note). */
   const lines = p.note && p.note.length ? `<span class="sr-warn-l">${p.note.map(l => `<span>${esc(l)}</span>`).join('')}</span>` : '';
@@ -795,7 +815,7 @@ function cardParts(p, add, w, goals, cta) {
   /* the expanded face: photograph with the tier on it, the head (name, pill, pills), a scrolling middle, a pinned floor */
   const dialog = `<dialog class="rp-dialog" aria-label="${name}"><div class="rp-x"><button type="button" class="rp-x-close" aria-label="Close ${name}">${CLOSE}</button>`
     + `<div class="rp-x-media">${badge}${img}</div><div class="rp-x-body"><div class="rp-x-head"><p class="rp-x-name">${name}</p>${pill}${pillRow(p, goals, true)}</div>`
-    + `<div class="rp-x-main">${desc}<div class="rp-x-det">${why}${use}</div></div><div class="rp-x-floor">${warnPlain}${buy}</div></div></div></dialog>`;
+    + `<div class="rp-x-main">${parts ? `${parts}${desc}<div class="rp-x-det">${use}</div>` : `${desc}<div class="rp-x-det">${why}${use}</div>`}</div><div class="rp-x-floor">${warnPlain}${buy}</div></div></div></dialog>`;
   return { name, img, badge, why, warn, warnPlain, pill, desc, use, buy, expand, dialog };
 }
 

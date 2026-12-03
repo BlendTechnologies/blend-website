@@ -90,8 +90,8 @@
       "refresh": "node tools/refresh.mjs (runs export_engine_trace.py in the workspace, copies the export in, runs sync-science-facts.mjs)",
       "checked_by": "node tools/sync-science-facts.mjs --check, in this repository's CI.",
       "last_refreshed": {
-        "date": "2026-12-02",
-        "workspace_commit": "605cf16907dad10e3225acbbb62fca50b10d7368",
+        "date": "2026-12-03",
+        "workspace_commit": "d7ace0b5ea7f318a6515f2e4fb51f63775c42e30",
         "note": "website #101. A request to the algorithm lane for a regenerated run with the whole scored pool is open (workspace docs/algo-lane-engine-page-run-2026-11-14.md)."
       },
       "sanity": [
@@ -236,9 +236,9 @@
       "refresh_note": "Replayed by tools/replay-sample-report.mjs: --plan says whether her 44 recorded answers still fit the live quiz, --extract reads her recorded submission's page again, --report replays and compares, --write replays, writes this file, redraws her report and transcript and stamps this entry. Each replay is a real submission on the demo tenant. --redraw draws the page from the file with no network, and CI refuses a page that is not what the files draw.",
       "checked_by": "node tools/check-sample-report.mjs (the page may show nothing the file does not) and node tools/replay-sample-report.mjs --redraw --check (the report is what the file draws), both in CI.",
       "last_refreshed": {
-        "date": "2026-12-02",
-        "workspace_commit": "602547ae3ccc4f87f5ffc396402cc59c82d9d5e4",
-        "note": "Submission 2bc00a32-12c3-435f-836f-08684ccd8d52, of 2026-11-27, read again on 2 December after the results page was renamed and rearranged (webapp #1899 to #1908): no new submission. The picks, tiers, reasons, prices and figures had not moved; the words had."
+        "date": "2026-12-03",
+        "workspace_commit": null,
+        "note": "Submission 78e1793b-7ef5-49fe-b1bc-795a5edeb19c, of 2026-12-03: replayed on the founder's word (\"replay when both are live\") once the production engine ran blend-os #1916 and #1917 (it reported commit 25a7873a). Five picks where there were four: Core Vegan Vitamin D3 comes in as Essential and Core Daily Multivitamin replaces Core Advanced Multivitamins. Her iron notice cites the adult guideline, not the antenatal ones. The reader was mended the same day for a reason sent in parts, against the day's own submissions, with no further one."
       }
     },
     {
@@ -271,9 +271,9 @@
       "refresh_note": "As for Alex: tools/replay-sample-report.mjs, with his 30 answers.",
       "checked_by": "node tools/check-sample-report.mjs (the page may show nothing the file does not) and node tools/replay-sample-report.mjs --redraw --check (the report is what the file draws), both in CI.",
       "last_refreshed": {
-        "date": "2026-12-02",
-        "workspace_commit": "602547ae3ccc4f87f5ffc396402cc59c82d9d5e4",
-        "note": "Submission 00e74032-e7f9-4be0-bc76-0f2230ec58a9, of 2026-11-27, read again on 2 December after the results page was renamed and rearranged (webapp #1899 to #1908): no new submission. The picks, tiers, reasons, prices and figures had not moved; the words had."
+        "date": "2026-12-03",
+        "workspace_commit": null,
+        "note": "Submission a6a8330d-5419-48e5-a803-58655365e1fe, of 2026-12-03, with Alex's. Five picks where there were six: Core Pure Vitamin D3 in as Essential, the multivitamin and the omega-3 out. His vitamin D line no longer names fish he never eats (#1916). A hydration notice is new."
       }
     },
     {
@@ -306,9 +306,9 @@
       "refresh_note": "As for Alex: tools/replay-sample-report.mjs, with her 51 answers.",
       "checked_by": "node tools/check-sample-report.mjs (the page may show nothing the file does not) and node tools/replay-sample-report.mjs --redraw --check (the report is what the file draws), both in CI.",
       "last_refreshed": {
-        "date": "2026-12-02",
-        "workspace_commit": "602547ae3ccc4f87f5ffc396402cc59c82d9d5e4",
-        "note": "Submission 70442afb-bb96-4804-b7f9-04003972792b, of 2026-11-27, read again on 2 December after the results page was renamed and rearranged (webapp #1899 to #1908): no new submission. The picks, tiers, reasons, prices and figures had not moved; the words had."
+        "date": "2026-12-03",
+        "workspace_commit": null,
+        "note": "Submission 226f4291-5088-4b0b-bc5f-6dd26f402f39, of 2026-12-03, with Alex's. Nine picks where there were eight: Renew Multivitamins Complex takes Core Advanced Multivitamins' place (#1917: food plus that product passed a limit on its label), Coenzyme Q10 and NAC come in, Alpha Lipoic Acid goes."
       }
     },
     {

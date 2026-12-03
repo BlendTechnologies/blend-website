@@ -376,6 +376,32 @@ account, and nothing in this repository can see it go.
   it. The three looks are the page's three example brands and did not move:
   none of them is the demo's look, which is why Alex's dark report still has
   gold buttons while the live demo's are white.
+- **And a reason in parts since 2026-12-03** (met on that day's replay, the
+  first after the engine began sending it so). The expanded card of a new
+  recommendation no longer has one paragraph labelled "Why:": it sets the
+  reason out under "Why it's for you", "What it does" and "How it fits", and
+  the row keeps one line. The reader refused every pick of all three
+  personas ("no why read"), as it should, AFTER the three submissions had
+  been made, because `--report` replays before it reads. It was mended
+  against those submissions and they were written with
+  `--write alex=<submission>:<recommendation> ... --runs <dir>`: no fourth
+  submission. **Before a replay, run `--extract` first** (a read of the
+  recorded pages): it catches a page whose words or layout moved, though not
+  this, which only a new recommendation shows. A product records its parts
+  (`why_parts`), the expanded card draws them above the description as the
+  product does, and the check holds each heading and sentence to the file.
+- **The logo beside each title is the demo's: the Blend wordmark**
+  (founder, 2026-12-03: "Change logos on website"). The three reports are
+  three looks of one store, Blend Demo, so they carry one logo, light on
+  Alex's dark report and dark on the two light ones, where Alex's had a
+  square "B." and the others none. It is the site's six-path drawing (held by
+  `tools/check-wordmark.mjs`, so its fill is a hex colour, never
+  `currentColor`), which measures the same as the picture the demo shows. It
+  is sized as the product sizes a brand's logo (40px tall on a phone, the
+  brand's heading size from 640, at most 40% then 25% of the row), and the
+  title takes the rest of the row, so on a centred header it is centred in
+  what the logo leaves, as the product has it. In its frame on a phone the
+  row keeps clear of the Fullscreen control.
 - **The ground behind a report is the product's own, drawn by the product's
   code** (2026-12-03; founder: "Make sure the designs are up to date and are
   sick. Use some of the new effects on background"). Since webapp #1879 to
