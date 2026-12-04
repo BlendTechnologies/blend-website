@@ -127,9 +127,15 @@ reports.forEach((r, i) => {
       if ('pct' in m) failures.push(`${who}'s report: ${m.label} records a band and a percentage`);
       if (m.cls !== 'm-gr' && m.cls !== 'm-o') failures.push(`${who}'s report: ${m.label}'s tick is ${m.cls}, neither inside (m-gr) nor outside (m-o) its band`);
       if ((m.cls === 'm-o') !== !!m.info) failures.push(`${who}'s report: ${m.label} is ${m.cls === 'm-o' ? 'outside its band and records no i' : 'inside its band and records an i'}`);
+    } else if ('fill' in m) {
+      /* a bar that fills with no figure beside it (water, since webapp #1945): the width is the file's, and no figure is drawn */
+      if (!tile.includes(`<div class="rp-mb rp-nofig ${m.cls}"`) || !tile.includes(`<b><i style="width:${Math.min(m.fill, 100)}%"></i>`)) failures.push(`${who}'s report: ${m.label}'s bar is not drawn as its file records it (filled to ${m.fill}%, ${m.cls}, no figure)`);
+      if (/<span>[^<]*%<\/span>/.test(tile)) failures.push(`${who}'s report: ${m.label} draws a percentage and its file records none`);
+      if ('pct' in m) failures.push(`${who}'s report: ${m.label} records a bar with no figure and a percentage`);
+      if (m.info) failures.push(`${who}'s report: ${m.label} records an i and no band`);
     } else {
       need(`${m.label}'s share`, `${m.pct}%`);
-      if (!tile.includes(`rp-mb ${m.cls}"`)) failures.push(`${who}'s report: ${m.label} has no bar in its colour (${m.cls})`);
+      if (!tile.includes(`<div class="rp-mb ${m.cls}"`) || !tile.includes(`<span>${m.pct}%</span>`)) failures.push(`${who}'s report: ${m.label} has no bar in its colour (${m.cls}) with its figure (${m.pct}%)`);
       if (m.info) failures.push(`${who}'s report: ${m.label} records an i and no band`);
     }
     /* the i of a tile outside its band: its name, how far out the reading is, the tip; and no i the file lacks */

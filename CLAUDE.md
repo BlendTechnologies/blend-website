@@ -413,11 +413,16 @@ account, and nothing in this repository can see it go.
   and the tick, in percent of the track) in place of `pct`, and `info` when it
   has an i; the drawing is `.rp-mband` and `.rp-minf`; the check holds both to
   the file, tile by tile. The tiles are 160px and their bars 8px since then
-  (the breakdown's stay 5px). **The reader broke on the recorded pages, with
+  (the breakdown's stay 5px). Water's bar fills and prints no figure since
+  webapp #1945 (founder, 2026-12-04: "remove percentage from water"): such a
+  tile records `fill`, the width the product gave the bar, in place of `pct`,
+  and is taken as having no figure only when the line beside the bar holds no
+  words at all. **The reader broke on the recorded pages, with
   no engine change at all**: the i is the tile's first child, and the figures
   were read as the first two. `--extract` found it before a replay, which is
-  what it is for; run it again on the day, since the product's cards changed
-  five times in a day and a half.
+  what it is for; run it again on the day, and again just before the replay:
+  the product's cards changed six times in a day and a half, twice inside one
+  hour while this was being written.
 - **Check a class name is free before drawing with it.** The band was first
   drawn as `.rp-bd`, which is a row of the breakdown, then as `.rp-band`,
   which is the header's band; both times the check passed, because it holds

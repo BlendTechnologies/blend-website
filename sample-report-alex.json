@@ -541,7 +541,7 @@
     "value": "1,339",
     "unit": "ml",
     "target": "Need 2,631 ml",
-    "pct": 51,
+    "fill": 51,
     "cls": "m-b",
     "suffix": "from food and drinks"
    },

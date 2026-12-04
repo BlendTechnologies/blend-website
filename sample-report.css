@@ -435,6 +435,8 @@
 .sr-report .rp-mb > b{grid-area:1/1;display:flex;height:8px;border-radius:4px;overflow:hidden}
 .sr-report .rp-mb > b > i{grid-area:auto;display:block;flex:0 0 auto;height:100%;border-radius:0;transition:background-color .5s}
 .sr-report .rp-mb > span{font-size:12px;font-weight:600;line-height:16px;white-space:nowrap;font-variant-numeric:tabular-nums}
+/* water's bar carries no figure since webapp #1945, so its track runs the tile's whole width */
+.sr-report .rp-mb.rp-nofig{grid-template-columns:minmax(0,1fr)}
 .sr-report .m-gr i{background:#6AA84F}.sr-report .m-gr span{color:#6AA84F}
 .sr-report .m-o i{background:#C77E2F}.sr-report .m-o span{color:#C77E2F}
 .sr-report .m-r i{background:#D8614A}.sr-report .m-r span{color:#D8614A}

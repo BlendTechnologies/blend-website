@@ -454,7 +454,7 @@ function readPage() {
     /* a tile's note: the fourth paragraph of its figures since webapp #1768, a block of its own under the bar before */
     const note = ps.slice(3).map(T).filter(Boolean).join(' ') || kids.slice(2).map(T).filter(Boolean).join(' ') || null;
     /* a third word beside the figure: water's "from food and drinks" (webapp #1699, reworded in #1939) */
-    return { label: T(ps[0]), value: vs[0] || '', unit: vs[1] || '', suffix: vs[2] || '', target: T(ps[2]), pct: pctT ? parseInt(pctT) : NaN, band, info: tip, w: (style(bar).match(/width:\s*([^;]+)/) || [])[1] || '', bg: bgOf(bar), note, cart: cartOf(tile) };
+    return { label: T(ps[0]), value: vs[0] || '', unit: vs[1] || '', suffix: vs[2] || '', target: T(ps[2]), pct: pctT ? parseInt(pctT) : NaN, says: words.length, band, info: tip, w: (style(bar).match(/width:\s*([^;]+)/) || [])[1] || '', bg: bgOf(bar), note, cart: cartOf(tile) };
   }) : [];
   /* Under its tiles the macro section may say one more thing: the engine's own macro notices (data-macro-notices,
      webapp #1938), reviewed safety wording the product never drops. (The lines on what to cut back on,
@@ -648,12 +648,17 @@ function shape(raw, old) {
       /* the product draws the i exactly when the reading is outside the band, which is when the tick is amber */
       need((cls === 'm-o') === !!m.info, cls === 'm-o' ? `${m.label}: its tick is outside the band and no i was read on the tile` : `${m.label}: its tick is inside the band and the tile carries an i`);
     } else {
-      need(Number.isFinite(m.pct), `${m.label}: no percentage read`);
+      /* A bar that fills carries its figure beside it, except water's since webapp #1945 (founder, 2026-12-04:
+         "remove percentage from water"): there the bar fills and nothing is printed. A tile with no figure is taken
+         as such only when the line holds no words at all and the bar's own width was read; a figure that is there
+         and was not understood is still a refusal. */
+      const fillW = /^([\d.]+)%$/.exec(String(m.w || '').trim());
+      if (!Number.isFinite(m.pct)) need(fillW && m.says === 0, `${m.label}: no percentage read`);
       need(!m.info, `${m.label}: an i on a tile that has no band`);
     }
     need(m.value && m.unit && m.target, `${m.label}: value, unit or target not read`);
     const r2 = v => Math.round(v * 100) / 100;
-    const out = { label: LABEL[key] || m.label, value: m.value, unit: m.unit, target: m.target, ...(g ? { band: { low: r2(g.low), high: r2(g.low + g.width), at: r2(g.at) } } : { pct: m.pct }), cls };
+    const out = { label: LABEL[key] || m.label, value: m.value, unit: m.unit, target: m.target, ...(g ? { band: { low: r2(g.low), high: r2(g.low + g.width), at: r2(g.at) } } : Number.isFinite(m.pct) ? { pct: m.pct } : { fill: r2(parseFloat(m.w)) }), cls };
     if (m.info) {
       /* the i's panel: the tile's own name, how far out the reading is, and a tip where the product has one */
       const [name, distance, tipLine, ...rest] = m.info.lines;
@@ -757,7 +762,7 @@ function compare(a, b) {
     const n = MB.get(l);
     if (!n) { out.push(`macro gone: ${l}`); continue; }
     const say = v => (v && typeof v === 'object' ? JSON.stringify(v) : v);
-    const ch = ['value', 'unit', 'suffix', 'target', 'pct', 'band', 'info', 'cls', 'note'].filter(k => !same(m[k], n[k])).map(k => `${k} ${say(m[k])} -> ${say(n[k])}`);
+    const ch = ['value', 'unit', 'suffix', 'target', 'pct', 'fill', 'band', 'info', 'cls', 'note'].filter(k => !same(m[k], n[k])).map(k => `${k} ${say(m[k])} -> ${say(n[k])}`);
     if (ch.length) out.push(`${l}: ${ch.join(', ')}`);
   }
   for (const l of MB.keys()) if (!MA.has(l)) out.push(`macro new: ${l}`);
@@ -982,14 +987,17 @@ const macroInfo = m => (m.info
   : '');
 const macro = (m, ctx) => { const c = cartFor(m, ctx);
   /* a file written before option A records a range bar and a word (`bar`, `position`), which this draws no more */
-  if (!m.band && !Number.isFinite(m.pct)) throw new Error(`the ${m.label} tile records neither a band nor a percentage; its file was written for an earlier drawing, so write it again from its submission`);
+  if (!m.band && !Number.isFinite(m.pct) && !Number.isFinite(m.fill)) throw new Error(`the ${m.label} tile records neither a band nor a percentage; its file was written for an earlier drawing, so write it again from its submission`);
   return `<div class="rp-mac">${macroInfo(m)}<div class="rp-mi"><p class="rp-ml">${esc(m.label)}</p><p class="rp-mv">${m.value}<em>${m.unit}</em>${m.suffix ? `<small>${esc(m.suffix)}</small>` : ''}</p>`
   + `<p class="rp-mt">${esc(m.target)}</p>${m.note ? `<p class="rp-mn">${esc(m.note)}</p>` : ''}</div>`
   + (m.band
     /* a reading against a band (BandBar, option A): the track is the scale, the tint is where to be, the tick is the
        reading. Nothing fills, and it does not follow the cart. */
     ? `<div class="rp-mband ${m.cls}"><b><i style="left:${m.band.low}%;width:${Math.round((m.band.high - m.band.low) * 100) / 100}%"></i><s style="left:${m.band.at}%"></s></b></div></div>`
-    : `<div class="rp-mb ${m.cls}"${cartAttrs(c)}><b><i style="width:${Math.min(m.pct, 100)}%"></i>${c ? '<u></u>' : ''}</b><span>${m.pct}%</span></div></div>`); };
+    /* a bar that fills, with its figure beside it; or, for water since webapp #1945, with none */
+    : Number.isFinite(m.pct)
+      ? `<div class="rp-mb ${m.cls}"${cartAttrs(c)}><b><i style="width:${Math.min(m.pct, 100)}%"></i>${c ? '<u></u>' : ''}</b><span>${m.pct}%</span></div></div>`
+      : `<div class="rp-mb rp-nofig ${m.cls}"${cartAttrs(c)}><b><i style="width:${Math.min(m.fill, 100)}%"></i>${c ? '<u></u>' : ''}</b></div></div>`); };
 
 /* A breakdown row. One that is on track is drawn inside a wrapper with `hidden` and without a sources line, as the
    webapp draws it, so that a cart which takes it over its limit can show it. Where no cart on this page could ever
