@@ -413,9 +413,11 @@
 .sr-report .rp-mac{position:relative;display:flex;flex-direction:column;gap:6px;min-height:0;overflow:hidden;padding:16px;border-radius:var(--rp-radius,8px)}
 .sr-report .rp-mi{display:flex;flex:1 1 auto;flex-direction:column;gap:6px;min-height:0;overflow-y:auto;scrollbar-width:thin}
 .sr-report .rp-ml{font-size:12px;font-weight:600;letter-spacing:.025em;line-height:16px;color:color-mix(in srgb,var(--rp-strong,#000) 60%,transparent)}
-.sr-report .rp-mv{display:flex;align-items:baseline;gap:4px;margin:0 !important;font-size:24px;font-weight:700;line-height:32px}
+/* The figure wraps as a whole: on a phone water's "from food and drinks" drops under the number in one piece,
+   where a word a line beside it pushed the need off the tile (the product's own fix, webapp #1939). */
+.sr-report .rp-mv{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 4px;margin:0 !important;font-size:24px;font-weight:700;line-height:32px}
 .sr-report .rp-mv em{margin:0;font-size:12px;font-weight:600;line-height:16px;color:color-mix(in srgb,var(--rp-strong,#000) 70%,transparent)}
-.sr-report .rp-mv small{font-size:12px;font-weight:400;line-height:16px;color:color-mix(in srgb,var(--rp-strong,#000) 60%,transparent)}
+.sr-report .rp-mv small{font-size:12px;font-weight:400;line-height:16px;white-space:nowrap;color:color-mix(in srgb,var(--rp-strong,#000) 60%,transparent)}
 .sr-report .rp-mt{margin:0 !important;font-size:12px;line-height:16px;color:color-mix(in srgb,var(--rp-strong,#000) 60%,transparent)}
 .sr-report .rp-mn{margin:0 !important;padding-top:4px;font-size:12px;line-height:1.375;color:color-mix(in srgb,var(--rp-strong,#000) 80%,transparent)}
 
