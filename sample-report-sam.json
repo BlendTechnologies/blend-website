@@ -488,9 +488,9 @@
   "macros": [
    {
     "label": "Calories",
-    "value": "4243",
+    "value": "4,243",
     "unit": "kcal",
-    "target": "Target 3536 kcal",
+    "target": "Target 3,536 kcal",
     "pct": 120,
     "cls": "m-o"
    },
@@ -499,26 +499,15 @@
     "value": "241",
     "unit": "g",
     "target": "Up to 183 g",
-    "pct": 132,
-    "cls": "m-g",
-    "cart": {
-     "food": 100,
-     "shares": {
-      "ids": [
-       "19ddc90c-ec4a-43a8-90d5-c128e6776f23",
-       "f234dcaf-4727-4beb-a658-c9d0478c3821",
-       "64c62a09-eef8-4d70-8414-d41780c1912b",
-       "77f8e700-2e0b-40aa-8399-8e639f4ed16b"
-      ],
-      "pcts": [
-       16.4,
-       14.8,
-       10.9,
-       2.7
-      ],
-      "total": 44.800000000000004,
-      "ul": null
-     }
+    "band": {
+     "low": 58.41,
+     "high": 58.41,
+     "at": 76.92
+    },
+    "cls": "m-o",
+    "info": {
+     "label": "About your protein",
+     "distance": "58 g above the upper end of your range"
     }
    },
    {
@@ -526,59 +515,86 @@
     "value": "326",
     "unit": "g",
     "target": "Range 504 to 530 g",
-    "bar": {
-     "low": 76.08,
-     "high": 80,
-     "at": 49.21
+    "band": {
+     "low": 73.15,
+     "high": 76.92,
+     "at": 47.31
     },
-    "position": "Below",
-    "cls": "m-g"
+    "cls": "m-o",
+    "info": {
+     "label": "About your carbs",
+     "distance": "178 g below your range"
+    }
    },
    {
     "label": "Fat",
     "value": "204",
     "unit": "g",
     "target": "Range 79 to 138 g",
-    "bar": {
-     "low": 45.8,
-     "high": 80,
-     "at": 100
+    "band": {
+     "low": 29.79,
+     "high": 52.04,
+     "at": 76.92
     },
-    "position": "Above",
-    "cls": "m-o"
+    "cls": "m-o",
+    "info": {
+     "label": "About your fat",
+     "distance": "66 g above your range"
+    }
    },
    {
     "label": "Water",
-    "value": "2289",
+    "value": "2,289",
     "unit": "ml",
-    "target": "Drink 3295 ml",
+    "target": "Need 3,295 ml",
     "pct": 69,
     "cls": "m-b",
-    "suffix": "from food"
+    "suffix": "from food and drinks"
    },
    {
     "label": "Fibre",
     "value": "30",
     "unit": "g",
     "target": "At least 30 g",
-    "pct": 100,
+    "band": {
+     "low": 76.92,
+     "high": 100,
+     "at": 76.92
+    },
     "cls": "m-gr"
    },
    {
     "label": "Free sugars",
     "value": "70",
     "unit": "g",
-    "target": "Limit 44 g",
-    "pct": 159,
-    "cls": "m-r"
+    "target": "Up to 44 g",
+    "band": {
+     "low": 0,
+     "high": 48.35,
+     "at": 76.92
+    },
+    "cls": "m-o",
+    "info": {
+     "label": "About your free sugars",
+     "distance": "26 g over your limit",
+     "tip": "Swap sugary drinks and sweets for water or fruit."
+    }
    },
    {
     "label": "Saturated fat",
     "value": "84",
     "unit": "g",
-    "target": "Limit 40 g",
-    "pct": 210,
-    "cls": "m-r"
+    "target": "Up to 40 g",
+    "band": {
+     "low": 0,
+     "high": 36.63,
+     "at": 76.92
+    },
+    "cls": "m-o",
+    "info": {
+     "label": "About your saturated fat",
+     "distance": "44 g over your limit"
+    }
    }
   ],
   "breakdown": [
@@ -1182,10 +1198,6 @@
     }
    ]
   },
-  "macro_cutbacks": [
-   "Free sugars look well over your limit: swap sugary drinks and sweets for water or fruit.",
-   "Saturated fat looks well over your limit: choose lean meat, fish and vegetable oils over butter and pastry."
-  ],
   "health_score": 72,
   "health_band": "Good",
   "health_text": "Your answers suggest a generally strong wellness profile, with a few areas where targeted support may help.",

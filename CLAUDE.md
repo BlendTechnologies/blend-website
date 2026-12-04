@@ -399,30 +399,59 @@ account, and nothing in this repository can see it go.
   this, which only a new recommendation shows. A product records its parts
   (`why_parts`), the expanded card draws them above the description as the
   product does, and the check holds each heading and sentence to the file.
-- **And carbs and fat against a range since the second replay of 2026-12-03**
-  (engine #1935, webapp #1936). When the engine sends a range for carbs or
-  fat, the tile has no percentage: its figure reads "Range 242 to 322 g", its
-  bar is a lighter band with a notch at each end and the reading as the fill,
-  and a word says where the reading sits ("Below", "In range", "Above"). The
-  reader refused all three personas ("Carbs: no percentage read"), once more
-  AFTER the three submissions had been made, and was mended against them: no
-  fourth submission. Such a tile records `bar` (the three places along the
-  bar, in percent, where the product put them) and `position` in place of
-  `pct`; the drawing is `.rp-rg`; the check holds the bar to the file. Put
-  beside the product's own tiles, enlarged, the two agree.
-- **The lines under the macro tiles are read since the same day, and were
-  silently dropped before it.** The product sets two blocks there: what to cut
-  back on when a limit is well passed (`data-excess-signposts`, the file's
-  `macro_cutbacks`) and the engine's own macro notices (`data-macro-notices`,
-  webapp #1938, `macro_notices`; none had reached a page that day, so that
-  half is written from the product's source and has met no real page). Sam's
-  file was two lines short of the demo's page and nothing said so, because the
-  reader only read what it knew to look for; nobody saw it, because his look
-  hides its detail section. Anything else with words under the tiles is now
-  refused as unread, and a block of either kind outside the macro section too.
+- **A macro tile reads against a band since 2026-12-04** (the product's
+  option A, webapp #1939 to #1944; the range bar and its word of #1936 lasted
+  one evening). Where the engine sends a band, the tile has no percentage and
+  no word: the grey track is the scale, a green tint over part of it is where
+  to be, and a tick is the reading, green inside and amber outside. A tile
+  outside its band opens with an i, a native disclosure laid over the tile,
+  which says how far out the reading is and, where there is one, a tip (the
+  engine's `{prefix}_tip`, or the reviewed notice for protein above its upper
+  figure). A tile turns amber only past the engine's tip margin, so a tick can
+  sit just outside the tint and stay green: the reader takes the colour the
+  product painted, never the geometry. Such a tile records `band` (low, high
+  and the tick, in percent of the track) in place of `pct`, and `info` when it
+  has an i; the drawing is `.rp-mband` and `.rp-minf`; the check holds both to
+  the file, tile by tile. The tiles are 160px and their bars 8px since then
+  (the breakdown's stay 5px). **The reader broke on the recorded pages, with
+  no engine change at all**: the i is the tile's first child, and the figures
+  were read as the first two. `--extract` found it before a replay, which is
+  what it is for; run it again on the day, since the product's cards changed
+  five times in a day and a half.
+- **Check a class name is free before drawing with it.** The band was first
+  drawn as `.rp-bd`, which is a row of the breakdown, then as `.rp-band`,
+  which is the header's band; both times the check passed, because it holds
+  the page to the files and says nothing of what a stylesheet does to a
+  borrowed name. Measuring the drawing against the product in a browser showed
+  it (a track 200px wide where the product's is 254). `git grep` the name in
+  the stylesheets, the scripts and the page first, and measure after.
+- **The lines under the macro tiles are read since 2026-12-03, and were
+  silently dropped before it.** The engine's own macro notices sit there
+  (`data-macro-notices`, webapp #1938, the file's `macro_notices`); no page
+  has carried one yet, so that half is written from the product's source and
+  proved only on lines put into a file for the purpose. (The lines on what to
+  cut back on, `data-excess-signposts`, sat there too until option A moved
+  that advice into each tile's i; a file that still records `macro_cutbacks`
+  is refused.) Sam's file was two lines short of the demo's page and nothing
+  said so, because the reader only read what it knew to look for; nobody saw
+  it, because his look hides its detail section. Anything else with words
+  under the tiles is refused as unread, and a block outside the macro section
+  too. **On a look that draws no macro cards (Sam's), the notices are drawn
+  among the safety notes instead**, as the product does when a brand turns the
+  macro cards off: they are reviewed safety wording and must reach the person.
   **When a reader is mended for one new thing, look at what else sits beside
   it on the page**: `data-*` attributes name the product's blocks, and one the
   tool has never heard of is a block it is not drawing.
+- **The safety flags are read since 2026-12-04, before any page carried
+  them.** A nutrient over its safe upper limit, or (webapp #1944) one whose
+  food alone reaches it, in the engine's reviewed words, is set in a box of
+  its own after the boxed notes (`data-safety-flags`). Its heading is a pill
+  in an `h2`, and the reader found the boxed notes by `h3`, so the box would
+  have been dropped in silence the first time a report had one. It is read by
+  the product's mark, recorded as `safety_flags`, drawn as `.rp-flags` and
+  held to the file; and any line among the safety notes (`data-safety-wrap`)
+  that is none of the kinds the reader knows is refused as unread. It too has
+  met no real page: look at the first one beside the product's.
 - **No logo on any of the three reports, and Alex's title is not bold**
   (founder, 2026-12-03: "you gave the blend logo. Remove everywhere." and
   "Your wellness plan -No bold please"). Alex's report had a square "B." until

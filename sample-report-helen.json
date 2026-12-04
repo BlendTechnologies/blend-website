@@ -725,9 +725,9 @@
   "macros": [
    {
     "label": "Calories",
-    "value": "1958",
+    "value": "1,958",
     "unit": "kcal",
-    "target": "Target 2150 kcal",
+    "target": "Target 2,150 kcal",
     "pct": 91,
     "cls": "m-gr"
    },
@@ -736,92 +736,85 @@
     "value": "98",
     "unit": "g",
     "target": "At least 88 g",
-    "pct": 111,
-    "cls": "m-gr",
-    "cart": {
-     "food": 100,
-     "shares": {
-      "ids": [
-       "2b913888-f045-4fc5-a299-377dacb9948d",
-       "e8de1812-1490-442c-92de-8f7071f71449",
-       "2a089425-6bea-4ace-a45c-241c277825ae",
-       "0985e078-7bc8-4534-a904-8005ca8733f1",
-       "5c377afd-65ce-4301-9760-517422987ba1",
-       "9dba630b-df4d-41f5-bfec-e35ee4597b4d",
-       "8ccaa20c-953b-43f4-90cb-59feb97dcb99"
-      ],
-      "pcts": [
-       27.3,
-       27.3,
-       27.3,
-       27.3,
-       27.3,
-       22.7,
-       11.4
-      ],
-      "total": 170.6,
-      "ul": null
-     }
-    }
+    "band": {
+     "low": 52.88,
+     "high": 76.92,
+     "at": 58.89
+    },
+    "cls": "m-gr"
    },
    {
     "label": "Carbs",
     "value": "198",
     "unit": "g",
     "target": "Range 242 to 322 g",
-    "bar": {
-     "low": 60.12,
-     "high": 80,
-     "at": 49.19
+    "band": {
+     "low": 57.81,
+     "high": 76.92,
+     "at": 47.3
     },
-    "position": "Below",
-    "cls": "m-o"
+    "cls": "m-o",
+    "info": {
+     "label": "About your carbs",
+     "distance": "44 g below your range"
+    }
    },
    {
     "label": "Fat",
     "value": "72",
     "unit": "g",
     "target": "Range 48 to 84 g",
-    "bar": {
-     "low": 45.71,
-     "high": 80,
-     "at": 68.57
+    "band": {
+     "low": 43.96,
+     "high": 76.92,
+     "at": 65.93
     },
-    "position": "In range",
     "cls": "m-gr"
    },
    {
     "label": "Water",
-    "value": "1020",
+    "value": "1,020",
     "unit": "ml",
-    "target": "Drink 2250 ml",
+    "target": "Need 2,250 ml",
     "pct": 45,
     "cls": "m-b",
-    "suffix": "from food"
+    "suffix": "from food and drinks"
    },
    {
     "label": "Fibre",
     "value": "53",
     "unit": "g",
     "target": "At least 30 g",
-    "pct": 177,
+    "band": {
+     "low": 43.54,
+     "high": 100,
+     "at": 76.92
+    },
     "cls": "m-gr"
    },
    {
     "label": "Free sugars",
     "value": "14",
     "unit": "g",
-    "target": "Limit 27 g",
-    "pct": 52,
+    "target": "Up to 27 g",
+    "band": {
+     "low": 0,
+     "high": 76.92,
+     "at": 39.89
+    },
     "cls": "m-gr"
    },
    {
     "label": "Saturated fat",
     "value": "19",
     "unit": "g",
-    "target": "Limit 21 g",
-    "pct": 90,
-    "cls": "m-o"
+    "target": "Up to 21 g",
+    "band": {
+     "low": 0,
+     "high": 76.92,
+     "at": 69.6
+    },
+    "cls": "m-gr"
    }
   ],
   "breakdown": [

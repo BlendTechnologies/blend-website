@@ -350,6 +350,10 @@
 /* "Talk to a professional", "Health advisories": a title and one line a note,
    the lead in medium weight, and the "Source" a line cites behind a
    disclosure that opens under it. */
+/* The safety notes sit in one wrapper, 40px between its blocks (the product's
+   data-safety-wrap): the engine's macro notices on a look that draws no macro
+   cards, the boxed notes, the safety flags. */
+.sr-report .rp-s-notice{display:flex;flex-direction:column;gap:40px}
 .sr-report .rp-brief{border:1px solid var(--rp-line,#DEDEDE);border-radius:var(--rp-radius,8px);background:var(--rp-card,#FFFFFF)}
 .sr-report .rp-brief-g{padding:14px 16px}
 .sr-report .rp-brief-g + .rp-brief-g{border-top:1px solid var(--rp-line,#DEDEDE)}
@@ -357,6 +361,17 @@
 .sr-report .rp-brief ul{display:flex;flex-direction:column;gap:10px;margin:8px 0 0;padding:0;list-style:none}
 .sr-report .rp-brief li{font-size:13px;line-height:1.625;color:color-mix(in srgb,var(--rp-strong,#000) 75%,transparent)}
 .sr-report .rp-brief li b{font-weight:500}
+/* The safety flags (SafetyFlagsSection): a box of their own after the boxed
+   notes, for a nutrient over its safe upper limit or its daily ceiling. The
+   heading IS the pill, red on its own pale tint, a surface the product keeps
+   to itself on every theme; the lines are the card's own text colour. */
+.sr-report .rp-flags{display:flex;flex-direction:column;gap:10px;padding:14px 16px;border:1px solid var(--rp-line,#DEDEDE);border-radius:var(--rp-radius,8px);background:var(--rp-card,#FFFFFF)}
+.sr-report .rp-flags h5{display:inline-flex;align-items:center;gap:4px;width:fit-content;margin:0;padding:2px 8px;border:1px solid #FECACA;border-radius:999px;background:#FEF2F2;
+  font-family:inherit;font-size:11px;font-weight:600;line-height:14px;letter-spacing:.06em;text-transform:uppercase;text-align:left;color:#B91C1C}
+.sr-report .rp-flags h5 svg{flex:0 0 auto;width:12px;height:12px}
+.sr-report .rp-flags ul{display:flex;flex-direction:column;gap:6px;margin:0;padding:0;list-style:none}
+.sr-report .rp-flags li{font-size:13px;line-height:1.625;color:color-mix(in srgb,var(--rp-strong,#000) 75%,transparent)}
+.sr-report .rp-flags li b{font-weight:500;color:var(--rp-strong,#000)}
 .sr-report .rp-src{display:inline}
 .sr-report .rp-src > summary{display:inline;margin-left:4px;cursor:pointer;list-style:none;text-decoration:underline dotted;text-underline-offset:2px;color:color-mix(in srgb,var(--rp-strong,#000) 45%,transparent)}
 .sr-report .rp-src > summary::-webkit-details-marker{display:none}
@@ -385,16 +400,17 @@
 
 /* ---- the macro tiles (MacroCard) ------------------------------------------ */
 /* Two across, four across at 1000 where the detail runs full width (three until webapp #1899), in
-   rows of a fixed 144px. In a tile the label, the figure, the target and
+   rows of a fixed 160px (144px until the product's option A, webapp #1939).
+   In a tile the label, the figure, the target and
    any note sit in a part that scrolls when the height runs out (the note is
    what runs on, never the figures: webapp #1768), and the bar stays under
    it, always in view. When any tile carries a note, EVERY tile is 192px:
    the tiles stay one height and the note is seen rather than left below
    the fold of a box nobody scrolls (webapp #1769, 2026-11-28). */
-.sr-report .rp-macs{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:144px;gap:12px;margin:0}
+.sr-report .rp-macs{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:160px;gap:12px;margin:0}
 .sr-report .rp-macs:has(.rp-mn){grid-auto-rows:192px}
 @container report (min-width:1000px){.sr-report[data-detail-columns="1"] .rp-macs{grid-template-columns:repeat(4,minmax(0,1fr))}}
-.sr-report .rp-mac{display:flex;flex-direction:column;gap:6px;min-height:0;overflow:hidden;padding:16px;border-radius:var(--rp-radius,8px)}
+.sr-report .rp-mac{position:relative;display:flex;flex-direction:column;gap:6px;min-height:0;overflow:hidden;padding:16px;border-radius:var(--rp-radius,8px)}
 .sr-report .rp-mi{display:flex;flex:1 1 auto;flex-direction:column;gap:6px;min-height:0;overflow-y:auto;scrollbar-width:thin}
 .sr-report .rp-ml{font-size:12px;font-weight:600;letter-spacing:.025em;line-height:16px;color:color-mix(in srgb,var(--rp-strong,#000) 60%,transparent)}
 .sr-report .rp-mv{display:flex;align-items:baseline;gap:4px;margin:0 !important;font-size:24px;font-weight:700;line-height:32px}
@@ -404,15 +420,17 @@
 .sr-report .rp-mn{margin:0 !important;padding-top:4px;font-size:12px;line-height:1.375;color:color-mix(in srgb,var(--rp-strong,#000) 80%,transparent)}
 
 /* ---- the bars -------------------------------------------------------------- */
-/* 5px, in the colours the webapp paints (lib/nutrients/status). The neutral
+/* In the colours the webapp paints (lib/nutrients/status): 8px on a macro
+   tile since the product's option A (webapp #1939), 5px on a row of the
+   breakdown. The neutral
    one (calories, carbs, fat: a reading the webapp declines to judge) is the
    report's own text colour at 35%, as the webapp's is; written as a fixed
    dark ink it vanished on a dark report. A bar that follows the cart is in
    two parts: what the diet gives, solid, and after it what the cart adds,
    in a lighter shade of the same colour (sample-report.js). */
 .sr-report .rp-mb{flex:0 0 auto;gap:8px;margin-top:auto;padding-top:4px}
-.sr-report .rp-mb::before{height:5px;border-radius:3px;background:color-mix(in srgb,var(--rp-text,#403B34) 10%,transparent)}
-.sr-report .rp-mb > b{grid-area:1/1;display:flex;height:5px;border-radius:3px;overflow:hidden}
+.sr-report .rp-mb::before{height:8px;border-radius:4px;background:color-mix(in srgb,var(--rp-text,#403B34) 10%,transparent)}
+.sr-report .rp-mb > b{grid-area:1/1;display:flex;height:8px;border-radius:4px;overflow:hidden}
 .sr-report .rp-mb > b > i{grid-area:auto;display:block;flex:0 0 auto;height:100%;border-radius:0;transition:background-color .5s}
 .sr-report .rp-mb > span{font-size:12px;font-weight:600;line-height:16px;white-space:nowrap;font-variant-numeric:tabular-nums}
 .sr-report .m-gr i{background:#6AA84F}.sr-report .m-gr span{color:#6AA84F}
@@ -420,20 +438,43 @@
 .sr-report .m-r i{background:#D8614A}.sr-report .m-r span{color:#D8614A}
 .sr-report .m-b i{background:#4A72AC}.sr-report .m-b span{color:#4A72AC}
 .sr-report .m-g i{background:color-mix(in srgb,var(--rp-text,#403B34) 35%,transparent)}.sr-report .m-g span{color:color-mix(in srgb,var(--rp-text,#403B34) 35%,transparent)}
-/* Carbs and fat against the engine's range (webapp #1936, RangeBar): the
-   range is a lighter band of the bar's own colour with a notch at each end,
-   and the reading is the solid fill. The notches are the card's colour and
-   lie over both, so they still show once the reading has passed them. */
-.sr-report .rp-rg > b{position:relative}
-.sr-report .rp-rg > b > i{position:relative}
-.sr-report .rp-rg > b > i.rp-rb{position:absolute;top:0;bottom:0;opacity:.3}
-.sr-report .rp-rg > b > s{position:absolute;top:0;bottom:0;width:2px;margin-left:-1px;background:var(--rp-card,#FFFFFF)}
-/* The lines under the tiles, as the product sets them (14px, 16px below the
-   tiles, 6px apart): what to cut back on when a limit is well passed, at 80%
-   of the text colour, and the engine's own macro notices in the text colour. */
-.sr-report .rp-mcut,.sr-report .rp-mnote{display:flex;flex-direction:column;gap:6px;margin:16px 0 0;font-size:14px;line-height:20px;color:var(--rp-text,#403B34)}
-.sr-report .rp-mcut{color:color-mix(in srgb,var(--rp-text,#403B34) 80%,transparent)}
-.sr-report .rp-mcut p,.sr-report .rp-mnote p{margin:0}
+/* A reading against a band (the product's option A, BandBar, webapp #1939
+   to #1943): the grey track is the scale, the green tint over part of it is
+   where to be, and the tick is the reading, green inside the tint and amber
+   outside it. Nothing fills, and there is no word and no percentage. The
+   tick stands 4px proud of the track above and below, with a ring in the
+   card's colour that parts it from the tint on any theme. */
+.sr-report .rp-mband{flex:0 0 auto;margin-top:auto;padding-top:8px}
+.sr-report .rp-mband > b{position:relative;display:block;height:8px;border-radius:4px;background:color-mix(in srgb,var(--rp-text,#403B34) 10%,transparent)}
+.sr-report .rp-mband > b > i{position:absolute;top:0;bottom:0;border-radius:4px;background:color-mix(in srgb,#6AA84F 35%,transparent)}
+.sr-report .rp-mband > b > s{position:absolute;top:-4px;width:4px;height:16px;margin-left:-2px;border-radius:2px;box-shadow:0 0 0 2px var(--rp-card,#FFFFFF);text-decoration:none}
+.sr-report .rp-mband.m-gr > b > s{background:#6AA84F}
+.sr-report .rp-mband.m-o > b > s{background:#C77E2F}
+/* The i of a tile whose reading is outside its band (MacroCard, option A):
+   a native disclosure laid over the tile, so it opens on a tap, a click or
+   the keyboard with no script and the same i closes it. Open, its panel
+   covers the tile in the card's own colour and says the tile's name, how
+   far out the reading is, and a tip where the product has one. The tile's
+   label leaves the i its corner. */
+.sr-report .rp-minf{position:absolute;inset:0;z-index:1;pointer-events:none}
+.sr-report .rp-minf > summary{position:absolute;top:8px;right:8px;z-index:2;display:flex;align-items:center;justify-content:center;width:28px;height:28px;border-radius:50%;cursor:pointer;list-style:none;pointer-events:auto}
+.sr-report .rp-minf > summary::-webkit-details-marker{display:none}
+.sr-report .rp-minf > summary:focus-visible{outline:2px solid color-mix(in srgb,var(--rp-strong,#000) 40%,transparent);outline-offset:0}
+.sr-report .rp-minf.m-o > summary{color:#C77E2F}
+.sr-report .rp-minf.m-gr > summary{color:#6AA84F}
+.sr-report .rp-minf > summary > svg{display:block}
+.sr-report .rp-minf > div{position:absolute;inset:0;display:flex;flex-direction:column;gap:6px;min-height:0;overflow-y:auto;scrollbar-width:thin;padding:16px 40px 16px 16px;background:var(--rp-card,#FFFFFF);text-align:left;pointer-events:auto}
+.sr-report .rp-mdist{font-size:14px;font-weight:500;line-height:20px}
+.sr-report .rp-minf.m-o .rp-mdist{color:#C77E2F}
+.sr-report .rp-minf.m-gr .rp-mdist{color:#6AA84F}
+.sr-report .rp-mtip{font-size:14px;line-height:20px;color:color-mix(in srgb,var(--rp-strong,#000) 80%,transparent)}
+.sr-report .rp-mac:has(> .rp-minf) > .rp-mi > .rp-ml{padding-right:28px}
+/* The lines under the tiles, as the product sets them (14px, 6px apart, and
+   16px below the tiles, which is the gap of the column they sit in): the
+   engine's own macro notices, in the text colour. On a look that draws no
+   macro cards the same block sits among the safety notes instead. */
+.sr-report .rp-mnote{display:flex;flex-direction:column;gap:6px;margin:0;font-size:14px;line-height:20px;color:var(--rp-text,#403B34)}
+.sr-report .rp-mnote p{margin:0}
 .sr-report .rp-bt{display:flex;overflow:hidden;margin:0;background:color-mix(in srgb,var(--rp-text,#403B34) 10%,transparent)}
 .sr-report .rp-bt b{flex:0 0 auto;border-radius:0;transition:background-color .5s}
 .sr-report .rp-bt.m-gr b{background:#6AA84F}.sr-report .rp-bp.m-gr{color:#6AA84F}
@@ -472,7 +513,7 @@
    card colour at reduced opacity with a thin light edge, so the ground shows through them (webapp globals.css,
    `.quiz-card-surface`; no blur behind them, #1892). The expanded card stays solid: it sits over a dimmed page.
    The opacity and the edge are the product's (--rp-card-alpha, --rp-edge), written with each ground below. */
-.report-frame[data-ground]:not([data-ground="plain"]) .sr-report :is(.rp-card,.rp-mac,.rp-score,.rp-brief){
+.report-frame[data-ground]:not([data-ground="plain"]) .sr-report :is(.rp-card,.rp-mac,.rp-score,.rp-brief,.rp-flags){
   background-color:color-mix(in srgb,var(--rp-card,#FFFFFF) var(--rp-card-alpha,82%),transparent);
   box-shadow:inset 0 0 0 1px var(--rp-edge,rgb(255 255 255 / .7))}
 

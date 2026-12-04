@@ -424,41 +424,56 @@ function readPage() {
   const mac = headed(/^Your macros|Daily intake|^Your day at a glance/i);
   const grid = mac ? [...mac.sec.querySelectorAll('div')].find(d => d.children.length >= 4 && [...d.children].every(ch => ch.querySelector('[style*="width"]'))) : null;
   const macros = grid ? [...grid.children].map(tile => {
-    const top = tile.children[0], bottom = tile.children[1];
+    /* Since the product's option A (webapp #1939 to #1943) a tile whose reading is outside its band opens with an i:
+       a <details data-macro-info> laid over the card, the tile's FIRST child, holding how far out the reading is and,
+       where there is one, a tip. The figures and the bar are counted from after it; read as the first two children,
+       as before, every such tile came back with no label (2026-12-04, found on the recorded pages, before a replay). */
+    const info = tile.querySelector(':scope > details[data-macro-info]');
+    const kids = [...tile.children].filter(ch => ch !== info);
+    const top = kids[0], bottom = kids[1];
     const ps = top ? [...top.querySelectorAll(':scope > p')] : [];
     const vs = ps[1] ? [...ps[1].querySelectorAll('span')].map(T) : [];
-    /* Carbs and fat are drawn against the engine's range since webapp #1936, when the engine sends one: no
-       percentage, but a bar whose lighter band is the range with a notch at each end and whose fill is the reading,
-       and beside it a word for where the reading sits ("Below", "In range", "Above"). The bar's four parts are read
-       where the product put them, in percent of its length. */
-    const rb = tile.querySelector('[data-range-bar]');
+    /* A tile says where its reading sits in one of two ways. A band (BandBar): the grey track is the scale, a green
+       tint over part of it is where to be, and a tick is the reading, green inside the tint and amber outside it;
+       nothing fills, and there is no word and no percentage. Or, where the engine sends no band (calories and water
+       until it does), a bar that fills and a percentage beside it. The band's two parts are read where the product
+       put them, in percent of the track. */
+    const bb = tile.querySelector('[data-band-bar]');
+    const tick = bb ? bb.querySelector(':scope > [data-band-tick]') : null;
+    const shade = bb ? [...bb.children].find(ch => ch !== tick) : null;
     const pos = (el, prop) => { const m = style(el).match(new RegExp('(?:^|;)\\s*' + prop + ':\\s*([\\d.]+)%')); return m ? Number(m[1]) : NaN; };
-    const range = rb ? { parts: rb.children.length, low: pos(rb.children[2], 'left'), high: pos(rb.children[3], 'left'), at: pos(rb.children[1], 'width'), band: pos(rb.children[0], 'left') } : null;
-    const bar = rb ? rb.children[1] : tile.querySelector('[style*="width"]');
+    const band = bb ? { parts: bb.children.length, low: pos(shade, 'left'), width: pos(shade, 'width'), at: pos(tick, 'left'), tint: bgOf(shade) } : null;
+    const bar = bb ? tick : (bottom ? bottom.querySelector('[style*="width"]') : null);
     const words = bottom ? [...bottom.querySelectorAll('span')].map(T).filter(Boolean) : [];
     const pctT = words.find(t => /%$/.test(t.replace(/\s/g, ''))) || null;
-    const position = rb ? (words.find(t => !/%$/.test(t.replace(/\s/g, ''))) || '') : '';
+    /* the i: its name for a screen reader, its colour, and the lines of its panel in order (the tile's name, the
+       distance, then a tip when there is one) */
+    const sum = info ? info.querySelector(':scope > summary') : null;
+    const panel = info ? [...info.children].find(ch => ch !== sum) : null;
+    const tip = info ? { label: sum ? sum.getAttribute('aria-label') || '' : '', colour: (style(sum).match(/(?:^|;)\s*color:\s*([^;]+)/) || [])[1] || '', lines: panel ? [...panel.querySelectorAll('p')].map(T) : [] } : null;
     /* a tile's note: the fourth paragraph of its figures since webapp #1768, a block of its own under the bar before */
-    const note = ps.slice(3).map(T).filter(Boolean).join(' ') || [...tile.children].slice(2).map(T).filter(Boolean).join(' ') || null;
-    /* a third word beside the figure: water's "from food" (webapp #1699) */
-    return { label: T(ps[0]), value: vs[0] || '', unit: vs[1] || '', suffix: vs[2] || '', target: T(ps[2]), pct: pctT ? parseInt(pctT) : NaN, range, position, w: (style(bar).match(/width:\s*([^;]+)/) || [])[1] || '', bg: bgOf(bar), note, cart: cartOf(tile) };
+    const note = ps.slice(3).map(T).filter(Boolean).join(' ') || kids.slice(2).map(T).filter(Boolean).join(' ') || null;
+    /* a third word beside the figure: water's "from food and drinks" (webapp #1699, reworded in #1939) */
+    return { label: T(ps[0]), value: vs[0] || '', unit: vs[1] || '', suffix: vs[2] || '', target: T(ps[2]), pct: pctT ? parseInt(pctT) : NaN, band, info: tip, w: (style(bar).match(/width:\s*([^;]+)/) || [])[1] || '', bg: bgOf(bar), note, cart: cartOf(tile) };
   }) : [];
-  /* Under its tiles the macro section may say two more things, each a block of lines. What to cut back on when a
-     limit is well passed (data-excess-signposts: "Free sugars look well over your limit: ..."), which a brand can
-     turn off; and the engine's own macro notices (data-macro-notices, webapp #1938), reviewed safety wording the
-     product never drops. Until 2026-12-03 this reader read neither and nothing said so: Sam's report here was two
-     lines short of the demo's. So anything else with words under the tiles is reported as unread, and a third kind
-     cannot go missing the same way. */
+  /* Under its tiles the macro section may say one more thing: the engine's own macro notices (data-macro-notices,
+     webapp #1938), reviewed safety wording the product never drops. (The lines on what to cut back on,
+     data-excess-signposts, sat here until option A moved that advice into each tile's i; the product no longer draws
+     the block.) Until 2026-12-03 this reader read nothing under the tiles and nothing said so: Sam's report here was
+     two lines short of the demo's. So anything else with words under the tiles is reported as unread, and another
+     kind cannot go missing the same way. */
   const linesIn = sel => mac ? [...mac.sec.querySelectorAll(sel)].flatMap(b => [...b.querySelectorAll('p')].map(T).filter(Boolean)) : [];
-  const macro_cutbacks = linesIn('[data-excess-signposts]');
   const macro_notices = linesIn('[data-macro-notices]');
   const macro_unread = mac && grid ? [...mac.sec.querySelectorAll('p')]
-    .filter(p => !grid.contains(p) && !p.closest('[data-excess-signposts],[data-macro-notices]') && (grid.compareDocumentPosition(p) & Node.DOCUMENT_POSITION_FOLLOWING) && T(p))
+    .filter(p => !grid.contains(p) && !p.closest('[data-macro-notices]') && (grid.compareDocumentPosition(p) & Node.DOCUMENT_POSITION_FOLLOWING) && T(p))
     .map(p => T(p).slice(0, 120)) : [];
   /* how many such blocks the whole page holds: one outside the macro section (the product moves the notices to the
-     safety notes when a brand turns the macro cards off) would be read by nothing here */
-  const macro_blocks_page = document.querySelectorAll('[data-excess-signposts],[data-macro-notices]').length;
-  const macro_blocks_read = mac ? mac.sec.querySelectorAll('[data-excess-signposts],[data-macro-notices]').length : 0;
+     safety notes when a brand turns the macro cards off) would be read by nothing here. The same count for the i's:
+     one that is not the first child of a tile in the grid would be read by nothing either. */
+  const macro_blocks_page = document.querySelectorAll('[data-macro-notices]').length;
+  const macro_blocks_read = mac ? mac.sec.querySelectorAll('[data-macro-notices]').length : 0;
+  const macro_infos_page = document.querySelectorAll('[data-macro-info]').length;
+  const macro_infos_read = macros.filter(m => m.info).length;
 
   /* The breakdown draws the nutrients that need attention. Since webapp #1759 it also carries every nutrient that is
      on track, hidden (a wrapper with `hidden`), so that a cart which takes one over its safe limit can show it; a
@@ -487,10 +502,12 @@ function readPage() {
      their shape, a heading whose box holds a list, never by a list of titles, which missed "Health advisories" the day
      it appeared. A line may open with a lead in its own span and may end in a "Source" disclosure. */
   const notices = [];
+  const readLines = new Set();
   for (const h of document.querySelectorAll('h3')) {
     const ul = h.parentElement ? h.parentElement.querySelector('ul') : null;
     if (!ul || (bd && bd.sec.contains(h))) continue;
     for (const li of ul.children) {
+      readLines.add(li);
       const c = li.cloneNode(true);
       const d = c.querySelector('details');
       let source = null;
@@ -503,8 +520,27 @@ function readPage() {
       notices.push(n);
     }
   }
-  const disclaimer = T([...document.querySelectorAll('p')].find(x => /effectiveness and suitability/.test(T(x))));
-  return { heading, intro, intro_accent, profile, goals, subgoals, products, others, othersHeading, othersFirst, othersMoreLabel, macros, macro_cutbacks, macro_notices, macro_unread, macro_blocks_page, macro_blocks_read, breakdown, notices, disclaimer, health_score, health_band, health_text, health_bg };
+  /* The safety flags (SafetyFlagsSection): a box of its own after those notes, for a nutrient over its safe upper
+     limit or its daily ceiling, and (webapp #1944) for one whose food alone reaches the upper limit, in the engine's
+     reviewed words. Its heading is a pill in an h2, so the loop above, which goes by h3, never sees it: read here, by
+     the product's own mark. Each line opens with the nutrient's name in its own span, the colon inside it. */
+  const flagBoxes = [...document.querySelectorAll('[data-safety-flags]')];
+  const safety_flags = flagBoxes.flatMap(sec => [...sec.querySelectorAll('ul > li')].map(li => {
+    readLines.add(li);
+    const leadEl = li.querySelector(':scope > span');
+    const leadT = T(leadEl);
+    return { title: T(sec.querySelector('h2')), lead: leadT.replace(/\s*:$/, ''), text: T(li).slice(leadT.length).trim() };
+  }));
+  /* Everything the product sets among its safety notes (one wrapper, data-safety-wrap) is one of the kinds read
+     above or the macro notices, which move there when a brand turns the macro cards off. A line of any other kind
+     (a referral note, a block that does not exist yet) is reported as unread: a safety line is the last thing this
+     reader may drop in silence. */
+  const safety_unread = [...document.querySelectorAll('[data-safety-wrap] li, [data-safety-wrap] p')]
+    .filter(el => T(el) && !readLines.has(el) && !(el.closest('li') && readLines.has(el.closest('li'))) && !el.closest('[data-macro-notices]'))
+    .map(el => T(el).slice(0, 120));
+  const safety_flag_boxes = flagBoxes.length;
+  const disclaimer =T([...document.querySelectorAll('p')].find(x => /effectiveness and suitability/.test(T(x))));
+  return { heading, intro, intro_accent, profile, goals, subgoals, products, others, othersHeading, othersFirst, othersMoreLabel, macros, macro_notices, macro_unread, macro_blocks_page, macro_blocks_read, macro_infos_page, macro_infos_read, breakdown, notices, safety_flags, safety_flag_boxes, safety_unread, disclaimer, health_score, health_band, health_text, health_bg };
 }
 
 async function extract(browser, sid) {
@@ -599,19 +635,36 @@ function shape(raw, old) {
     const cls = colourClass(m.bg);
     need(cls, `${m.label}: bar colour ${JSON.stringify(m.bg)} is none the page draws (m-g, m-gr, m-b, m-r, m-o)`);
     need(LABEL[key], `macro label ${JSON.stringify(m.label)} is new to this tool`);
-    /* a tile says how far along its reading is in one of two ways: a percentage, or (carbs and fat against the
-       engine's range, webapp #1936) a place on a range bar and a word for it. One or the other, read whole. */
-    const g = m.range;
+    /* a tile says where its reading sits in one of two ways: a band with a tick on it (the product's option A,
+       webapp #1939 to #1943), or a bar that fills and a percentage. One or the other, read whole. */
+    const g = m.band;
     if (g) {
-      const ok = g.parts === 4 && [g.low, g.high, g.at, g.band].every(v => Number.isFinite(v) && v >= 0 && v <= 100) && g.low < g.high && Math.abs(g.band - g.low) < 0.01;
-      need(ok, `${m.label}: its range bar is not the four parts this tool knows (${JSON.stringify(g)})`);
-      need(m.position, `${m.label}: no word read for where the reading sits against its range`);
-      need(!Number.isFinite(m.pct), `${m.label}: a range bar and a percentage on one tile`);
-      need(/\d\D+\d/.test(m.target || ''), `${m.label}: a range bar, and its figure ${JSON.stringify(m.target)} does not name two ends`);
-    } else need(Number.isFinite(m.pct), `${m.label}: no percentage read`);
+      /* a band of no width is drawn by the product where a stored report's two ends are one figure, so it is read */
+      const ok = g.parts === 2 && [g.low, g.width, g.at].every(v => Number.isFinite(v) && v >= 0 && v <= 100) && g.low + g.width <= 100.01;
+      need(ok, `${m.label}: its band is not the two parts this tool knows, a tint and a tick (${JSON.stringify(g)})`);
+      need(/#6aa84f\s+35%/i.test(g.tint || ''), `${m.label}: its band is tinted ${JSON.stringify(g.tint)}, not the green at 35% this page draws`);
+      need(!Number.isFinite(m.pct), `${m.label}: a band and a percentage on one tile`);
+      need(cls === 'm-gr' || cls === 'm-o', `${m.label}: the tick on its band is neither the green of inside nor the amber of outside (${JSON.stringify(m.bg)})`);
+      /* the product draws the i exactly when the reading is outside the band, which is when the tick is amber */
+      need((cls === 'm-o') === !!m.info, cls === 'm-o' ? `${m.label}: its tick is outside the band and no i was read on the tile` : `${m.label}: its tick is inside the band and the tile carries an i`);
+    } else {
+      need(Number.isFinite(m.pct), `${m.label}: no percentage read`);
+      need(!m.info, `${m.label}: an i on a tile that has no band`);
+    }
     need(m.value && m.unit && m.target, `${m.label}: value, unit or target not read`);
     const r2 = v => Math.round(v * 100) / 100;
-    const out = { label: LABEL[key] || m.label, value: m.value, unit: m.unit, target: m.target, ...(g ? { bar: { low: r2(g.low), high: r2(g.high), at: r2(g.at) }, position: m.position } : { pct: m.pct }), cls };
+    const out = { label: LABEL[key] || m.label, value: m.value, unit: m.unit, target: m.target, ...(g ? { band: { low: r2(g.low), high: r2(g.low + g.width), at: r2(g.at) } } : { pct: m.pct }), cls };
+    if (m.info) {
+      /* the i's panel: the tile's own name, how far out the reading is, and a tip where the product has one */
+      const [name, distance, tipLine, ...rest] = m.info.lines;
+      need(m.info.label, `${m.label}: its i has no name for a screen reader`);
+      need(String(name || '').toUpperCase() === key, `${m.label}: its i opens on ${JSON.stringify(name)}, not on the tile's own name`);
+      need(distance, `${m.label}: its i says nothing of how far out the reading is`);
+      need(!rest.length, `${m.label}: its i holds more lines than this tool reads (${JSON.stringify(rest)})`);
+      need(colourClass(m.info.colour) === cls, `${m.label}: its i is in a colour (${JSON.stringify(m.info.colour)}) that is not its tick's`);
+      out.info = { label: m.info.label, distance: distance || '' };
+      if (tipLine) out.info.tip = tipLine;
+    }
     if (m.suffix) out.suffix = m.suffix;
     if (m.note) out.note = m.note;
     const cart = shapeCart(m.cart, m.label);
@@ -653,8 +706,15 @@ function shape(raw, old) {
   /* the lines under the macro tiles, kept only where the page has them */
   need(!(raw.macro_unread || []).length, `the macro section says something under its tiles this tool does not read: ${JSON.stringify(raw.macro_unread)}`);
   need((raw.macro_blocks_page || 0) === (raw.macro_blocks_read || 0), `the page holds ${raw.macro_blocks_page} block(s) of macro lines and ${raw.macro_blocks_read} sit in the macro section: the rest would be drawn nowhere`);
-  if ((raw.macro_cutbacks || []).length) report.macro_cutbacks = raw.macro_cutbacks;
+  need((raw.macro_infos_page || 0) === (raw.macro_infos_read || 0), `the page holds ${raw.macro_infos_page} i panel(s) and ${raw.macro_infos_read} were read on the macro tiles: the rest would be drawn nowhere`);
   if ((raw.macro_notices || []).length) report.macro_notices = raw.macro_notices;
+  /* the safety flags, kept only where the page has them: one box, under one title, each line a nutrient and a sentence */
+  need(!(raw.safety_unread || []).length, `the safety notes hold a line this tool does not read: ${JSON.stringify(raw.safety_unread)}`);
+  const flags = raw.safety_flags || [];
+  need((raw.safety_flag_boxes || 0) <= 1, `the page holds ${raw.safety_flag_boxes} boxes of safety flags; this tool draws one`);
+  need(!raw.safety_flag_boxes || flags.length, 'the page holds a box of safety flags and no line was read in it');
+  for (const f of flags) need(f.title && f.lead && f.text, `a safety flag was not read whole (${JSON.stringify(f)})`);
+  if (flags.length) report.safety_flags = { title: flags[0].title, items: flags.map(f => ({ lead: f.lead, text: f.text })) };
   if (raw.health_score != null) {
     report.health_score = raw.health_score;
     report.health_band = raw.health_band;
@@ -697,11 +757,12 @@ function compare(a, b) {
     const n = MB.get(l);
     if (!n) { out.push(`macro gone: ${l}`); continue; }
     const say = v => (v && typeof v === 'object' ? JSON.stringify(v) : v);
-    const ch = ['value', 'unit', 'suffix', 'target', 'pct', 'bar', 'position', 'cls', 'note'].filter(k => !same(m[k], n[k])).map(k => `${k} ${say(m[k])} -> ${say(n[k])}`);
+    const ch = ['value', 'unit', 'suffix', 'target', 'pct', 'band', 'info', 'cls', 'note'].filter(k => !same(m[k], n[k])).map(k => `${k} ${say(m[k])} -> ${say(n[k])}`);
     if (ch.length) out.push(`${l}: ${ch.join(', ')}`);
   }
   for (const l of MB.keys()) if (!MA.has(l)) out.push(`macro new: ${l}`);
-  sets('lines under the macros, what to cut back on', a.macro_cutbacks || [], b.macro_cutbacks || []);
+  /* a file written before option A may still hold the lines on what to cut back on; the product draws them no more */
+  if ((a.macro_cutbacks || []).length) out.push(`lines under the macros, what to cut back on: ${a.macro_cutbacks.length} on file, and the product no longer draws that block (the advice is in each tile's i)`);
   sets("lines under the macros, the engine's notices", a.macro_notices || [], b.macro_notices || []);
   /* the rows a reader sees; the ones drawn hidden for the cart are counted, not listed */
   const rows = g => new Map(g.flatMap(x => x.rows.filter(r => !r.hidden).map(r => [r.name, { ...r, group: x.group }])));
@@ -719,6 +780,7 @@ function compare(a, b) {
   }
   for (const [n, s] of RB) if (!RA.has(n)) out.push(`breakdown row new: ${n} (${s.pct}%)`);
   if (!same(a.notices || [], b.notices || [])) out.push(`notices: ${JSON.stringify(a.notices || [])} -> ${JSON.stringify(b.notices || [])}`);
+  if (!same(a.safety_flags || null, b.safety_flags || null)) out.push(`safety flags: ${JSON.stringify(a.safety_flags || null)} -> ${JSON.stringify(b.safety_flags || null)}`);
   if (a.disclaimer !== b.disclaimer) out.push('disclaimer: the wording changed');
   if ((a.health_score ?? null) !== (b.health_score ?? null)) out.push(`wellness score: ${a.health_score ?? 'none'} -> ${b.health_score ?? 'none'}`);
   const headA = a.other_products?.heading || 'Other products in this range', headB = b.other_products?.heading || 'Other products in this range';
@@ -910,12 +972,23 @@ const canGoOver = c => !!c && !!c.shares.ul && c.shares.ids.length >= 2 && c.sha
 
 /* A macro tile, as MacroCard: the label, the figure, the target and any note in a part that scrolls when the tile's
    fixed height runs out, and the bar under it, always in view (the note joined the figures in webapp #1768). */
-const macro = (m, ctx) => { const c = cartFor(m, ctx); return `<div class="rp-mac"><div class="rp-mi"><p class="rp-ml">${esc(m.label)}</p><p class="rp-mv">${m.value}<em>${m.unit}</em>${m.suffix ? `<small>${esc(m.suffix)}</small>` : ''}</p>`
+/* the i's glyph, as the product draws it (its "info" icon: a ring, a stem and a dot) */
+const INFO_GLYPH = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>';
+/* The i of a tile whose reading is outside its band (MacroCard, option A): a native disclosure laid over the tile,
+   which opens on a tap, a click or the keyboard with no script and which the same i closes. Its panel holds the
+   tile's name, how far out the reading is, and a tip where the product has one. */
+const macroInfo = m => (m.info
+  ? `<details class="rp-minf ${m.cls}"><summary aria-label="${attr(m.info.label)}">${INFO_GLYPH}</summary><div><p class="rp-ml">${esc(m.label)}</p><p class="rp-mdist">${esc(m.info.distance)}</p>${m.info.tip ? `<p class="rp-mtip">${esc(m.info.tip)}</p>` : ''}</div></details>`
+  : '');
+const macro = (m, ctx) => { const c = cartFor(m, ctx);
+  /* a file written before option A records a range bar and a word (`bar`, `position`), which this draws no more */
+  if (!m.band && !Number.isFinite(m.pct)) throw new Error(`the ${m.label} tile records neither a band nor a percentage; its file was written for an earlier drawing, so write it again from its submission`);
+  return `<div class="rp-mac">${macroInfo(m)}<div class="rp-mi"><p class="rp-ml">${esc(m.label)}</p><p class="rp-mv">${m.value}<em>${m.unit}</em>${m.suffix ? `<small>${esc(m.suffix)}</small>` : ''}</p>`
   + `<p class="rp-mt">${esc(m.target)}</p>${m.note ? `<p class="rp-mn">${esc(m.note)}</p>` : ''}</div>`
-  + (m.bar
-    /* carbs or fat against the engine's range (webapp #1936, RangeBar): the band, the reading over it, a notch at
-       each end of the band cut through both, and the word where a percentage would be. It does not follow the cart. */
-    ? `<div class="rp-rg rp-mb ${m.cls}"><b><i class="rp-rb" style="left:${m.bar.low}%;width:${Math.round((m.bar.high - m.bar.low) * 100) / 100}%"></i><i style="width:${m.bar.at}%"></i><s style="left:${m.bar.low}%"></s><s style="left:${m.bar.high}%"></s></b><span>${esc(m.position)}</span></div></div>`
+  + (m.band
+    /* a reading against a band (BandBar, option A): the track is the scale, the tint is where to be, the tick is the
+       reading. Nothing fills, and it does not follow the cart. */
+    ? `<div class="rp-mband ${m.cls}"><b><i style="left:${m.band.low}%;width:${Math.round((m.band.high - m.band.low) * 100) / 100}%"></i><s style="left:${m.band.at}%"></s></b></div></div>`
     : `<div class="rp-mb ${m.cls}"${cartAttrs(c)}><b><i style="width:${Math.min(m.pct, 100)}%"></i>${c ? '<u></u>' : ''}</b><span>${m.pct}%</span></div></div>`); };
 
 /* A breakdown row. One that is on track is drawn inside a wrapper with `hidden` and without a sources line, as the
@@ -940,15 +1013,24 @@ const group = (g, ctx) => {
   return `<div${g.rows.some(r => !r.hidden) ? '' : ' hidden data-reveal-group'}><p class="rp-grp">${esc(g.group)}</p>${rows}</div>`;
 };
 
-/* The boxed notes as the webapp draws them after the products: a title and one line per note, the lead in medium
-   weight, and the "Source" a line cites behind a disclosure that opens under it. */
-function noticeSections(notices) {
+/* The caution sign of the safety flags' pill, as the product draws it (CautionIcon). */
+const FLAG_SIGN = '<svg viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2.5L14.5 13.5h-13L8 2.5z"/><path d="M8 6.8v2.6M8 11.6h.01"/></svg>';
+/* The safety notes as the webapp sets them after the products, in its order (one wrapper, 40px between its blocks):
+   the engine's macro notices, only on a look that draws no macro cards, where the product moves them so that they
+   still reach the person; the boxed notes, a title and one line per note, the lead in medium weight, and the
+   "Source" a line cites behind a disclosure that opens under it; and the safety flags, a box of their own whose
+   heading is a pill. */
+function noticeSections(notices, flags, strayNotes) {
   const byTitle = new Map();
   for (const n of notices) { if (!byTitle.has(n.title)) byTitle.set(n.title, []); byTitle.get(n.title).push(n); }
-  if (!byTitle.size) return '';
-  return '<div class="rp-s rp-s-notice"><div class="rp-brief">' + [...byTitle].map(([title, ns]) => `<div class="rp-brief-g"><h5>${esc(title)}</h5><ul>`
+  const notes = strayNotes && strayNotes.length ? `<div class="rp-mnote" role="note">${strayNotes.map(l => `<p>${esc(l)}</p>`).join('')}</div>` : '';
+  const brief = byTitle.size ? '<div class="rp-brief">' + [...byTitle].map(([title, ns]) => `<div class="rp-brief-g"><h5>${esc(title)}</h5><ul>`
     + ns.map(n => `<li>${n.lead ? `<b>${esc(n.lead)}</b>: ` : ''}${esc(n.text)}`
-      + `${n.source ? `<details class="rp-src"><summary>${esc(n.source.label)}</summary><span>${esc(n.source.text)}</span></details>` : ''}</li>`).join('') + '</ul></div>').join('') + '</div></div><!--/notice-->';
+      + `${n.source ? `<details class="rp-src"><summary>${esc(n.source.label)}</summary><span>${esc(n.source.text)}</span></details>` : ''}</li>`).join('') + '</ul></div>').join('') + '</div>' : '';
+  const flagBox = flags && flags.items && flags.items.length
+    ? `<div class="rp-flags"><h5>${FLAG_SIGN}${esc(flags.title)}</h5><ul>${flags.items.map(f => `<li><b>${esc(f.lead)}: </b>${esc(f.text)}</li>`).join('')}</ul></div>` : '';
+  if (!notes && !brief && !flagBox) return '';
+  return `<div class="rp-s rp-s-notice">${notes}${brief}${flagBox}</div><!--/notice-->`;
 }
 
 const scoreBox = rep => `<div class="rp-score"><p><b>${rep.health_score}</b><em>/100</em></p><i class="${rep.health_cls || ''}"><b style="width:${Math.max(0, Math.min(100, rep.health_score))}%"></b></i>`
@@ -1005,10 +1087,15 @@ function redrawBlock(blk, rep, w) {
   const ctx = { cta, pids: new Set([...rep.products, ...items].map(p => p.pid).filter(Boolean)) };
   const m0 = at(blk, '<div class="rp-macs">', 0, 'the macros');
   const m1 = at(blk, '<!--/macs-->', m0, 'the end of the macros');
-  /* under the tiles, the lines the product sets there: what to cut back on, then the engine's notices */
+  /* under the tiles, the lines the product sets there: the engine's notices */
   const under = (cls, lines, more) => (lines && lines.length ? `<div class="${cls}"${more}>${lines.map(l => `<p>${esc(l)}</p>`).join('')}</div>` : '');
+  if ((rep.macro_cutbacks || []).length) throw new Error(`${cap(w)}'s report: its file still records lines on what to cut back on, a block the product no longer draws; write the file again from its submission`);
+  /* A look that draws no macro cards (Essentials, or the detail switched off) hides this whole section, and the
+     engine's macro notices are reviewed safety wording that must reach the person: the product moves them to the
+     safety notes when a brand turns the macro cards off, so this does the same, and draws them once. */
+  const noDetail = /^<div class="rp sr-report"[^>]*(?:data-template="essentials"|data-off="[^"]*\bdetail\b)/.test(blk);
   blk = blk.slice(0, m0) + `<div class="rp-macs">${rep.macros.map(m => macro(m, ctx)).join('')}</div>`
-    + under('rp-mcut', rep.macro_cutbacks, '') + under('rp-mnote', rep.macro_notices, ' role="note"') + blk.slice(m1);
+    + (noDetail ? '' : under('rp-mnote', rep.macro_notices, ' role="note"')) + blk.slice(m1);
 
   /* the breakdown: its families, between its own markers */
   const d0 = at(blk, '<div class="rp-bds">', m0, 'the breakdown');
@@ -1019,9 +1106,10 @@ function redrawBlock(blk, rep, w) {
   blk = once(blk, /(<div class="rp-s rp-s-foot"[^>]*><div class="sr-hr"><\/div><p class="rp-foot">)[^<]*(<\/p>)/, m => m[1] + esc(rep.disclaimer) + m[2], 'the legal footer');
 
   /* the boxed notes sit straight after the plan, before the brand's other products, as the webapp places them */
-  blk = blk.replace(/<div class="rp-s rp-s-notice">.*?<\/ul><\/div><\/div>(?:<\/div><!--\/notice-->)?/gs, '');
+  blk = blk.replace(/<div class="rp-s rp-s-notice">.*?<!--\/notice-->/gs, '');
+  if (blk.includes('class="rp-s rp-s-notice"')) throw new Error(`${cap(w)}'s report: a section of safety notes on the page does not end in its marker, so it cannot be redrawn`);
   const r0 = at(blk, '<!--/list--></div></div>', 0, 'the end of the products section') + '<!--/list--></div></div>'.length;
-  blk = blk.slice(0, r0) + noticeSections(rep.notices || []) + blk.slice(r0);
+  blk = blk.slice(0, r0) + noticeSections(rep.notices || [], rep.safety_flags || null, noDetail ? rep.macro_notices : null) + blk.slice(r0);
 
   /* a score the engine supplied replaces the stand-in; a block without a score section draws none */
   if (rep.health_score != null && blk.includes('<div class="rp-score"')) {
