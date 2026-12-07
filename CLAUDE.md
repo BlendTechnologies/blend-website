@@ -413,7 +413,7 @@ account, and nothing in this repository can see it go.
   and the tick, in percent of the track) in place of `pct`, and `info` when it
   has an i; the drawing is `.rp-mband` and `.rp-minf`; the check holds both to
   the file, tile by tile. The tiles are 160px and their bars 8px since then
-  (the breakdown's stay 5px). Water's bar fills and prints no figure since
+  (the breakdown's stayed 5px until #1946, below). Water's bar fills and prints no figure since
   webapp #1945 (founder, 2026-12-04: "remove percentage from water"): such a
   tile records `fill`, the width the product gave the bar, in place of `pct`,
   and is taken as having no figure only when the line beside the bar holds no
@@ -423,6 +423,51 @@ account, and nothing in this repository can see it go.
   what it is for; run it again on the day, and again just before the replay:
   the product's cards changed six times in a day and a half, twice inside one
   hour while this was being written.
+- **One bar everywhere, the i in the tile's own flow, and a band that follows
+  the cart, since 2026-12-04 as well** (webapp #1946 to #1949, drawn here on
+  2026-12-07). Every bar on a report is 8px and round at both ends, and its
+  track is the text colour of what it sits on at 15%: the card's
+  (`--rp-strong`) on a tile, the page's (`--rp-text`) on a row of the
+  breakdown. What the cart adds to a bar that fills sits BEHIND the diet's
+  part, from the start of the bar to the new total, so the script sets it to
+  food plus cart, not to the growth. The band's tint is 55% (35% before) and
+  the tick has no ring. The open i is no longer laid over the tile: it takes
+  the tile's place in the flow on the card's own surface, the figures and the
+  bar step aside, its lines are the size of the tile's target line, and the
+  row is a floor (`minmax(160px,auto)`) that grows if it must. And a band
+  whose tile has products behind it follows the cart: the product writes
+  everything its script needs on the bar (`data-band-cart`), puts a third
+  part between the tint and the tick, and marks the figure it rewrites. The
+  reader keeps it as `band_cart`; the drawing writes it on a report whose
+  button adds to a cart, for the products that report draws a button for
+  (`data-band-cart`, a `<u>` between the tint and the tick, `data-amt` on
+  the figure); `sample-report.js` moves the tick, shows the cart's part,
+  rewrites the figure and the i's distance, and hides the i once the reading
+  is inside the band, with the webapp's own arithmetic
+  (`lib/quiz/macro-card-cart.ts`); the check holds all three to the file.
+  Today only protein carries shares, so only Alex's protein tile moves.
+  Measured beside the product in a browser, tile for tile: track, tint, tick,
+  the open panel's lines and where the i sits.
+- **Those four changes landed the same morning as #1945 and went unseen for
+  three days.** The drawing was matched to #1945 at 10:36 on 4 December and
+  the product moved four more times by 11:55. On 2026-12-07 this session
+  asked "has the product moved since?" with a hand-written `git log --since`
+  on six paths and a noon cut-off, answered no, told the founder so, and was
+  wrong: `--extract` refused all three recorded pages minutes later, before
+  any submission, which is what it is for. **To ask whether the product has
+  moved under a report, run `--extract`; for anything else in
+  `sources.json`, `node tools/refresh.mjs`. Never a log written by hand**:
+  it checks the paths and the dates somebody thought of.
+- **Replayed a third time on 2026-12-07** (founder, shown the tiles:
+  "calories should show a range too"; the engine's batch of 4 December sends
+  it). Calories and protein read against a band on all three, every i
+  carries a tip, Sam's report has the protein notice and a zinc line in the
+  safety flags, and his protein products left the plan. These were the first
+  real pages to carry a calorie band, a macro notice or the safety flags box,
+  all three written here from the product's source beforehand, and the
+  reader read all three pages whole at the first attempt. The demo tenant is
+  now named Blend Wellness, so the heading over the other products is "More
+  from Blend Wellness": it is the file's, as read.
 - **Check a class name is free before drawing with it.** The band was first
   drawn as `.rp-bd`, which is a row of the breakdown, then as `.rp-band`,
   which is the header's band; both times the check passed, because it holds

@@ -1,6 +1,6 @@
 {
  "_": "The report /sample-report draws for Sam, from the engine's own output. tools/check-sample-report.mjs holds that report to this file.",
- "_how": "POST .../complete on the live demo (app.blend-technologies.com, the Blend Demo tenant, embed 928d8ad4333a4dc4b13e7d86f7557526, publication f8fe6e20-914b-498c-8c15-0661065f4643), 2026-12-03, replaying the request below through the public embed API exactly as the quiz runtime does: 30 answers by their stable ids, one PUT per question, then complete. Submission 6e01fddc-86c1-4394-a3a8-12c9c31cc243, recommendation 0492655d-29a7-4ac3-8e82-7d9ff7b20090, HTTP 200, 6 products from the demo catalogue. The figures below were read from that submission's rendered results page by tools/replay-sample-report.mjs (a headless browser over the live page), and each macro's colour is the bar colour it drew. The submission's country is whatever the server read from the request's origin; the embed API does not return it. The results page showed a wellness score of 72, recorded as health_score. The brand's description for each product is the whole paragraph its expanded card shows, the serving and the ingredients included, as the live card draws it. The page's goal pills, sub-goal pills and \"Fits your answers\" dots are recorded for each product (tags, subtags, match) and the goal pills under the heading (goals, subgoals), with the lines of its note as drawn (note), the form its photograph shows (photo) and the id its buy control carries (pid; none where the catalogue gives the product no shop link), and drawn as the webapp draws them on 2026-12-02. The brand's other products are recorded in full under other_products (the heading the page gave them, the ten it showed, how many it showed before its \"Show more\") and drawn the same way. A breakdown row records the line that says where the nutrient is found in food (sources, \"Found in ...\" since 2026-12-02) and anything the row says under it (notes). Each macro and breakdown row that follows the cart records what the page wrote on its bar (cart: the diet's share, each product's share by id, each one's share of the safe upper limit, the words for a cart over it), and a breakdown row the page drew hidden because it is on track is recorded as hidden. To refresh: node tools/replay-sample-report.mjs --write sam.",
+ "_how": "POST .../complete on the live demo (app.blend-technologies.com, the Blend Demo tenant, embed 928d8ad4333a4dc4b13e7d86f7557526, publication f8fe6e20-914b-498c-8c15-0661065f4643), 2026-12-07, replaying the request below through the public embed API exactly as the quiz runtime does: 30 answers by their stable ids, one PUT per question, then complete. Submission f10873b1-3210-4bb7-a406-56887d25d657, recommendation fe8b67ed-90bf-4bc4-9a25-36cab332b90d, HTTP 200, 5 products from the demo catalogue. The figures below were read from that submission's rendered results page by tools/replay-sample-report.mjs (a headless browser over the live page), and each macro's colour is the bar colour it drew. The submission's country is whatever the server read from the request's origin; the embed API does not return it. The results page showed a wellness score of 72, recorded as health_score. The brand's description for each product is the whole paragraph its expanded card shows, the serving and the ingredients included, as the live card draws it. The page's goal pills, sub-goal pills and \"Fits your answers\" dots are recorded for each product (tags, subtags, match) and the goal pills under the heading (goals, subgoals), with the lines of its note as drawn (note), the form its photograph shows (photo) and the id its buy control carries (pid; none where the catalogue gives the product no shop link), and drawn as the webapp draws them on 2026-12-02. The brand's other products are recorded in full under other_products (the heading the page gave them, the ten it showed, how many it showed before its \"Show more\") and drawn the same way. A breakdown row records the line that says where the nutrient is found in food (sources, \"Found in ...\" since 2026-12-02) and anything the row says under it (notes). Each macro and breakdown row that follows the cart records what the page wrote on its bar (cart: the diet's share, each product's share by id, each one's share of the safe upper limit, the words for a cart over it), and a breakdown row the page drew hidden because it is on track is recorded as hidden. To refresh: node tools/replay-sample-report.mjs --write sam.",
  "_display": "Three changes for the site's rules, not the engine's: the profile chip 'Healthy Weight*' loses its asterisk (the webapp's BMI footnote is not drawn here); the 'Caution' tag the demo puts on Core Vitamin D is drawn as the card's caution line instead of a tag; and no price is shown, as before (the demo lists US dollar prices; the sample report has no price slot). The photographs on the cards are the site's own.",
  "persona": "sam",
  "request": {
@@ -199,16 +199,16 @@
   ]
  },
  "run": {
-  "submission_id": "6e01fddc-86c1-4394-a3a8-12c9c31cc243",
-  "recommendation_id": "0492655d-29a7-4ac3-8e82-7d9ff7b20090",
+  "submission_id": "f10873b1-3210-4bb7-a406-56887d25d657",
+  "recommendation_id": "fe8b67ed-90bf-4bc4-9a25-36cab332b90d",
   "publication_id": "f8fe6e20-914b-498c-8c15-0661065f4643",
-  "completed": "2026-12-03T17:39:04Z"
+  "completed": "2026-12-07T21:52:58Z"
  },
  "report": {
-  "heading": "- Sam",
-  "intro": "Based on your answers, we have chosen 6 products for you. Your full plan is below.",
+  "heading": "Your wellness plan",
+  "intro": "Based on your answers, we have chosen 5 products for you. Your full plan is below.",
   "intro_accent": null,
-  "plan_count": 6,
+  "plan_count": 5,
   "profile": [
    "28 years old",
    "182 cm",
@@ -231,60 +231,6 @@
   ],
   "products": [
    {
-    "name": "Core Daily Omega 3",
-    "tier": "Essential",
-    "tags": [
-     "Heart Health",
-     "Cognitive Health"
-    ],
-    "subtags": [
-     "Difficulty concentrating",
-     "Reduced mental clarity",
-     "Forgetfulness or memory lapses"
-    ],
-    "why": "Your answers suggest your omega-3 intake is below your target, and you told us you train 7 times a week.",
-    "form": "Softgel",
-    "timing": "With meal",
-    "description": "The long chain fats EPA and DHA, concentrated from oily fish. The body converts very little of either from plant sources. EPA and DHA contribute to the normal function of the heart. The beneficial effect is obtained with a daily intake of 250mg of EPA and DHA.",
-    "price": "€13.90",
-    "match": {
-     "score": 5,
-     "of": 5
-    },
-    "photo": "softgel",
-    "pid": "5038ec81-7133-4055-a1d9-b048f73f03d7",
-    "why_parts": [
-     {
-      "part": "you",
-      "heading": "Why it's for you",
-      "text": "Your answers suggest your omega-3 intake is below your target, and you told us you train 7 times a week."
-     },
-     {
-      "part": "fits",
-      "heading": "How it fits",
-      "text": "An omega-3 source."
-     }
-    ],
-    "expanded": {
-     "tags": [
-      "Heart Health",
-      "Cognitive Health",
-      "Eye Health",
-      "Healthy Ageing & Longevity",
-      "Mood & Emotions"
-     ],
-     "subtags": [
-      "Difficulty concentrating",
-      "Reduced mental clarity",
-      "Aches after activity",
-      "Forgetfulness or memory lapses",
-      "Brain fog"
-     ],
-     "more_tags": 5,
-     "more_subtags": 17
-    }
-   },
-   {
     "name": "Core Pure Vitamin D3",
     "tier": "Essential",
     "tags": [
@@ -296,7 +242,7 @@
      "Joint stiffness or discomfort",
      "Bone density with age"
     ],
-    "why": "We estimate your vitamin D intake is below your target.",
+    "why": "Your answers suggest your vitamin D intake is below your target.",
     "form": "Softgel",
     "timing": "With meal",
     "description": "Made in skin from sunlight, which is why northern winters are a problem for it. D3 is the form animals produce. Vitamin D contributes to the normal function of the immune system and to the maintenance of normal bones.",
@@ -311,7 +257,7 @@
      {
       "part": "you",
       "heading": "Why it's for you",
-      "text": "We estimate your vitamin D intake is below your target."
+      "text": "Your answers suggest your vitamin D intake is below your target."
      },
      {
       "part": "fits",
@@ -339,56 +285,73 @@
     }
    },
    {
-    "name": "Core Recovery Shake",
-    "tier": "Recommended",
+    "name": "Core Daily Omega 3",
+    "tier": "Essential",
     "tags": [
-     "Hydration & Electrolytes",
-     "Recovery & Repair"
+     "Cognitive Health",
+     "Eye Health"
     ],
     "subtags": [
-     "Slow recovery between sessions",
-     "Soreness after training"
+     "Maintaining vision with age"
     ],
-    "why": "You told us you train 7 times a week.",
-    "form": "Scoop",
-    "timing": "After activity",
-    "description": "Carbohydrate and whey in one tin, the pairing normally reached for after long or hard training.",
-    "price": "€17.99",
+    "why": "We estimate your omega-3 intake is below your target.",
+    "form": "Softgel",
+    "timing": "With meal",
+    "description": "The long chain fats EPA and DHA, concentrated from oily fish. The body converts very little of either from plant sources. EPA and DHA contribute to the normal function of the heart. The beneficial effect is obtained with a daily intake of 250mg of EPA and DHA.",
+    "price": "€13.90",
     "match": {
-     "score": 5,
+     "score": 4,
      "of": 5
     },
-    "photo": "scoop",
-    "pid": "64c62a09-eef8-4d70-8414-d41780c1912b",
-    "note": [
-     "Note: Your protein from food is already above the upper end of the range used in this report."
-    ],
+    "photo": "softgel",
+    "pid": "5038ec81-7133-4055-a1d9-b048f73f03d7",
     "why_parts": [
      {
       "part": "you",
       "heading": "Why it's for you",
-      "text": "You told us you train 7 times a week."
+      "text": "We estimate your omega-3 intake is below your target."
+     },
+     {
+      "part": "does",
+      "heading": "What it does",
+      "text": "It contains EPA and DHA, which contribute to the normal function of the heart. The beneficial effect is obtained with a daily intake of 250 mg of EPA and DHA."
      },
      {
       "part": "fits",
       "heading": "How it fits",
-      "text": "A protein powder."
+      "text": "An omega-3 source."
      }
-    ]
+    ],
+    "expanded": {
+     "tags": [
+      "Cognitive Health",
+      "Eye Health",
+      "Heart Health",
+      "Prenatal Support",
+      "Postnatal Support"
+     ],
+     "subtags": [
+      "Maintaining vision with age",
+      "First trimester",
+      "Second trimester",
+      "Third trimester",
+      "Breastfeeding nutrition"
+     ]
+    }
    },
    {
     "name": "Peak Creatine Monohydrate",
     "tier": "Recommended",
     "tags": [
-     "Recovery & Repair",
-     "Strength & Power"
+     "Strength & Power",
+     "Recovery & Repair"
     ],
     "subtags": [
      "Strength plateau",
      "Soreness after training",
      "Slow recovery between sessions"
     ],
-    "why": "Shown because you train 7 times a week.",
+    "why": "You told us you train 7 times a week.",
     "form": "Scoop",
     "timing": "With meal",
     "description": "A compound muscles store naturally and red meat supplies in small amounts. Monohydrate is the form nearly every study has used. Creatine increases physical performance in successive bursts of short-term, high-intensity exercise. The beneficial effect is obtained with a daily intake of 3g of creatine.",
@@ -403,12 +366,17 @@
      {
       "part": "you",
       "heading": "Why it's for you",
-      "text": "Shown because you train 7 times a week."
+      "text": "You told us you train 7 times a week."
      },
      {
       "part": "does",
       "heading": "What it does",
       "text": "Creatine increases physical performance in successive bursts of short-term, high intensity exercise. The beneficial effect is obtained with a daily intake of 3 g of creatine."
+     },
+     {
+      "part": "fits",
+      "heading": "How it fits",
+      "text": "It is the only product in your plan with creatine monohydrate."
      }
     ]
    },
@@ -480,7 +448,7 @@
      {
       "part": "fits",
       "heading": "How it fits",
-      "text": "An amino acid."
+      "text": "An amino acid, and the only product in your plan with L-glutamine."
      }
     ]
    }
@@ -490,40 +458,78 @@
     "label": "Calories",
     "value": "4,243",
     "unit": "kcal",
-    "target": "Target 3,536 kcal",
-    "pct": 120,
-    "cls": "m-o"
+    "target": "Range 3,530 to 3,890 kcal",
+    "band": {
+     "low": 64,
+     "high": 70.52,
+     "at": 76.92
+    },
+    "cls": "m-o",
+    "info": {
+     "label": "About your calories",
+     "distance": "353 kcal above your range",
+     "tip": "Have sweets, crisps, pastries and sugary drinks less often, and swap some for fruit, vegetables or plain yoghurt."
+    }
    },
    {
     "label": "Protein",
     "value": "241",
     "unit": "g",
-    "target": "Up to 183 g",
+    "target": "At least 133 g",
     "band": {
-     "low": 58.41,
+     "low": 42.45,
      "high": 58.41,
      "at": 76.92
     },
     "cls": "m-o",
     "info": {
      "label": "About your protein",
-     "distance": "58 g above the upper end of your range"
+     "distance": "58 g above the upper end of your range",
+     "tip": "Your protein from food is above the upper end of the range used in this report. Evidence on the safety of intakes above about twice the reference intake is limited (EFSA, 2012). If you are concerned, speak to your GP or a registered dietitian."
+    },
+    "band_cart": {
+     "shares": {
+      "ids": [
+       "19ddc90c-ec4a-43a8-90d5-c128e6776f23",
+       "f234dcaf-4727-4beb-a658-c9d0478c3821",
+       "64c62a09-eef8-4d70-8414-d41780c1912b",
+       "77f8e700-2e0b-40aa-8399-8e639f4ed16b"
+      ],
+      "pcts": [
+       18.1,
+       16.3,
+       12,
+       3
+      ],
+      "total": 49.400000000000006
+     },
+     "current": 241,
+     "target": 166,
+     "scaleMax": 313.3,
+     "low": 133,
+     "high": 183,
+     "mBelow": 16.6,
+     "mAbove": 0,
+     "below": "{n} to go",
+     "above": "{n} above the upper end of your range",
+     "unit": "g"
     }
    },
    {
     "label": "Carbs",
     "value": "326",
     "unit": "g",
-    "target": "Range 504 to 530 g",
+    "target": "Range 504 to 541 g",
     "band": {
-     "low": 73.15,
+     "low": 71.66,
      "high": 76.92,
-     "at": 47.31
+     "at": 46.35
     },
     "cls": "m-o",
     "info": {
      "label": "About your carbs",
-     "distance": "178 g below your range"
+     "distance": "178 g below your range",
+     "tip": "Swap some fatty foods for starchy ones at meals and around training, such as oats, rice, potatoes or bread."
     }
    },
    {
@@ -539,15 +545,16 @@
     "cls": "m-o",
     "info": {
      "label": "About your fat",
-     "distance": "66 g above your range"
+     "distance": "66 g above your range",
+     "tip": "Eat fewer pastries, fried foods and fatty processed meats, and use a little vegetable oil instead of butter."
     }
    },
    {
     "label": "Water",
     "value": "2,289",
     "unit": "ml",
-    "target": "Need 3,295 ml",
-    "fill": 69,
+    "target": "Need 3,395 ml",
+    "fill": 67,
     "cls": "m-b",
     "suffix": "from food and drinks"
    },
@@ -577,7 +584,7 @@
     "info": {
      "label": "About your free sugars",
      "distance": "26 g over your limit",
-     "tip": "Swap sugary drinks and sweets for water or fruit."
+     "tip": "Swap sugary drinks for water or sugar-free drinks, and have sweets, cakes and biscuits less often."
     }
    },
    {
@@ -593,7 +600,8 @@
     "cls": "m-o",
     "info": {
      "label": "About your saturated fat",
-     "distance": "44 g over your limit"
+     "distance": "44 g over your limit",
+     "tip": "Have butter, cheese, pastries and fatty processed meats less often, and cook with a little vegetable oil."
     }
    }
   ],
@@ -785,24 +793,18 @@
        "food": 100,
        "shares": {
         "ids": [
-         "16b349df-61f7-4093-9ec7-51c8a7f4f658",
-         "b77fa460-8e16-4ed6-91ed-2738ea158ae9",
          "d737446d-4bec-4177-bc6a-094760ae0244",
          "489e6a9d-cdf8-4a9e-8748-55c6e15078a7",
          "3b32592b-38fa-4e46-93c4-f580272433d6"
         ],
         "pcts": [
-         115.9,
-         87,
          72.5,
          29,
          29
         ],
-        "total": 333.4,
+        "total": 130.5,
         "ul": {
          "shares": [
-          160,
-          120,
           100,
           40,
           40
@@ -858,7 +860,7 @@
   ],
   "disclaimer": "A varied and balanced diet and a healthy lifestyle are important. This is the brand's selection, not a health claim. The effectiveness and suitability of these recommendations depend on the accuracy of the information you submitted. Product information is supplied by the brand whose products appear in this report. Health claims shown are drawn from the authorised health claims registers and are subject to the dose and conditions of use for each claim. Dosages are based on publicly available clinical and nutritional data. This report is intended for general wellness guidance only and does not constitute medical advice, clinical diagnosis, or treatment guidance of any kind. Always consult a qualified healthcare professional before making changes to your supplement routine. Blend Technologies acts solely as a technology platform and accepts no liability for the accuracy of third-party product data or for any health outcomes resulting from its use.",
   "other_products": {
-   "heading": "More from Blend Demo",
+   "heading": "More from Blend Wellness",
    "first": 3,
    "more_label": "Show more",
    "count": 10,
@@ -875,22 +877,30 @@
       "Reduced mental clarity",
       "Forgetfulness or memory lapses"
      ],
-     "why": "From your answers, your omega-3 intake looks lower than your target, and you told us you train 7 times a week.",
+     "why": "From your answers, your omega-3 intake looks lower than your target.",
      "form": "Softgel",
      "timing": "With meal",
      "description": "Fish oil standardised for EPA and DHA separately rather than for total omega 3, which is what varies most between brands. EPA and DHA contribute to the normal function of the heart. The beneficial effect is obtained with a daily intake of 250mg of EPA and DHA.",
      "price": "€17.90",
      "match": {
-      "score": 5,
+      "score": 3,
       "of": 5
      },
      "photo": "softgel",
      "pid": "5e9a2232-6a8e-4b32-8149-def85f7e739a",
+     "note": [
+      "Note: Take this instead of Core Daily Omega 3, not alongside it."
+     ],
      "why_parts": [
       {
        "part": "you",
        "heading": "Why it's for you",
-       "text": "From your answers, your omega-3 intake looks lower than your target, and you told us you train 7 times a week."
+       "text": "From your answers, your omega-3 intake looks lower than your target."
+      },
+      {
+       "part": "does",
+       "heading": "What it does",
+       "text": "It contains EPA and DHA, which contribute to the normal function of the heart. The beneficial effect is obtained with a daily intake of 250 mg of EPA and DHA."
       },
       {
        "part": "fits",
@@ -918,30 +928,36 @@
      "name": "Core Super Strength Omega 3",
      "tier": "Essential",
      "tags": [
-      "Heart Health",
-      "Cognitive Health"
+      "Cognitive Health",
+      "Eye Health"
      ],
      "subtags": [
-      "Difficulty concentrating",
-      "Reduced mental clarity",
-      "Forgetfulness or memory lapses"
+      "Maintaining vision with age"
      ],
-     "why": "Your omega-3 intake looks low against your target, based on your answers, and you told us you train 7 times a week.",
+     "why": "Your omega-3 intake looks low against your target, based on your answers.",
      "form": "Softgel",
      "timing": "With meal",
      "description": "Fish oil concentrated so fewer softgels are needed, with a tocopherol extract to stop the oil oxidising. EPA and DHA contribute to the normal function of the heart. The beneficial effect is obtained with a daily intake of 250mg of EPA and DHA.",
      "price": "€19.90",
      "match": {
-      "score": 5,
+      "score": 3,
       "of": 5
      },
      "photo": "softgel",
      "pid": "15d30e76-0a4f-4105-a699-6af54ae5b86e",
+     "note": [
+      "Note: Take this instead of Core Daily Omega 3, not alongside it."
+     ],
      "why_parts": [
       {
        "part": "you",
        "heading": "Why it's for you",
-       "text": "Your omega-3 intake looks low against your target, based on your answers, and you told us you train 7 times a week."
+       "text": "Your omega-3 intake looks low against your target, based on your answers."
+      },
+      {
+       "part": "does",
+       "heading": "What it does",
+       "text": "It contains EPA and DHA, which contribute to the normal function of the heart. The beneficial effect is obtained with a daily intake of 250 mg of EPA and DHA."
       },
       {
        "part": "fits",
@@ -951,57 +967,20 @@
      ],
      "expanded": {
       "tags": [
-       "Heart Health",
        "Cognitive Health",
        "Eye Health",
-       "Healthy Ageing & Longevity",
-       "Mood & Emotions"
+       "Heart Health",
+       "Prenatal Support",
+       "Postnatal Support"
       ],
       "subtags": [
-       "Difficulty concentrating",
-       "Reduced mental clarity",
-       "Aches after activity",
-       "Forgetfulness or memory lapses",
-       "Brain fog"
-      ],
-      "more_tags": 5,
-      "more_subtags": 17
+       "Maintaining vision with age",
+       "First trimester",
+       "Second trimester",
+       "Third trimester",
+       "Breastfeeding nutrition"
+      ]
      }
-    },
-    {
-     "name": "Peak Whey Mass Gainer",
-     "tier": "Recommended",
-     "tags": [
-      "Strength & Power"
-     ],
-     "subtags": [],
-     "why": "We chose this product for your goal of Strength & Power.",
-     "form": "Scoop",
-     "timing": "After activity",
-     "description": "Oats with whey and milk protein, and creatine, for people who find eating enough harder than training enough.",
-     "price": "€51.90",
-     "match": {
-      "score": 4,
-      "of": 5
-     },
-     "photo": "scoop",
-     "pid": "19ddc90c-ec4a-43a8-90d5-c128e6776f23",
-     "note": [
-      "Note: This product is high in energy, and your answers suggest your food intake is already above your estimated energy target.",
-      "Your protein from food is already above the upper end of the range used in this report."
-     ],
-     "why_parts": [
-      {
-       "part": "you",
-       "heading": "Why it's for you",
-       "text": "We chose this product for your goal of Strength & Power."
-      },
-      {
-       "part": "fits",
-       "heading": "How it fits",
-       "text": "A protein powder."
-      }
-     ]
     },
     {
      "name": "Peak Electrolyte Complex",
@@ -1024,7 +1003,8 @@
      "photo": "sachet",
      "pid": "3b32592b-38fa-4e46-93c4-f580272433d6",
      "note": [
-      "Note: This is included because of the long, hard training you told us about, which loses sodium in sweat. Your food already gives you plenty of sodium, so take it around your sessions rather than with meals."
+      "Note: This is included because of the long, hard training you told us about, which loses sodium in sweat. Your food already gives you plenty of sodium, so take it around your sessions rather than with meals.",
+      "Take this instead of Peak Endurance Electrolyte Complex, not alongside it."
      ],
      "why_parts": [
       {
@@ -1045,42 +1025,26 @@
      ]
     },
     {
-     "name": "Peak Beef Protein Isolate 97",
-     "tier": "Recommended",
+     "name": "Core Recovery Shake",
+     "tier": "",
      "tags": [
-      "Recovery & Repair"
+      "Recovery & Repair",
+      "Hydration & Electrolytes"
      ],
-     "subtags": [],
-     "why": "Here because Recovery & Repair is one of the goals you chose.",
+     "subtags": [
+      "Slow recovery between sessions",
+      "Soreness after training"
+     ],
+     "why": "",
      "form": "Scoop",
      "timing": "After activity",
-     "description": "Hydrolysed beef protein, a non-dairy alternative to whey for people who avoid milk. Protein contributes to a growth in muscle mass and to the maintenance of normal bones.",
-     "price": "€32.99",
-     "match": {
-      "score": 4,
-      "of": 5
-     },
+     "description": "Carbohydrate and whey in one tin, the pairing normally reached for after long or hard training.",
+     "price": "€17.99",
+     "match": null,
      "photo": "scoop",
-     "pid": "f234dcaf-4727-4beb-a658-c9d0478c3821",
+     "pid": "64c62a09-eef8-4d70-8414-d41780c1912b",
      "note": [
       "Note: Your protein from food is already above the upper end of the range used in this report."
-     ],
-     "why_parts": [
-      {
-       "part": "you",
-       "heading": "Why it's for you",
-       "text": "Here because Recovery & Repair is one of the goals you chose."
-      },
-      {
-       "part": "does",
-       "heading": "What it does",
-       "text": "It contains protein, which contributes to the maintenance of muscle mass."
-      },
-      {
-       "part": "fits",
-       "heading": "How it fits",
-       "text": "A protein powder."
-      }
      ]
     },
     {
@@ -1098,6 +1062,26 @@
      "match": null,
      "photo": "scoop",
      "pid": "ff965264-4a78-4041-aed5-605510d9f2a4"
+    },
+    {
+     "name": "Peak Whey Mass Gainer",
+     "tier": "",
+     "tags": [
+      "Strength & Power"
+     ],
+     "subtags": [],
+     "why": "",
+     "form": "Scoop",
+     "timing": "After activity",
+     "description": "Oats with whey and milk protein, and creatine, for people who find eating enough harder than training enough.",
+     "price": "€51.90",
+     "match": null,
+     "photo": "scoop",
+     "pid": "19ddc90c-ec4a-43a8-90d5-c128e6776f23",
+     "note": [
+      "Note: This product is high in energy, and your answers suggest your food intake is already above your estimated energy target.",
+      "Your protein from food is already above the upper end of the range used in this report."
+     ]
     },
     {
      "name": "Core Boron",
@@ -1136,7 +1120,7 @@
      "photo": "tablet",
      "pid": "d737446d-4bec-4177-bc6a-094760ae0244",
      "note": [
-      "Note: Taken with Peak Endurance Electrolyte Complex, this would take your magnesium from supplements above the upper limit for safe intake. Choose one or the other, not both."
+      "Note: Taken with Peak Endurance Electrolyte Complex, this would take your magnesium from supplements above the daily upper limit. Choose one or the other, not both."
      ]
     },
     {
@@ -1195,6 +1179,18 @@
        "Desire or libido"
       ]
      }
+    }
+   ]
+  },
+  "macro_notices": [
+   "Your protein from food is above the upper end of the range used in this report. Evidence on the safety of intakes above about twice the reference intake is limited (EFSA, 2012). If you are concerned, speak to your GP or a registered dietitian."
+  ],
+  "safety_flags": {
+   "title": "Important safety notes",
+   "items": [
+    {
+     "lead": "Zinc",
+     "text": "Zinc from food alone is at or above the daily upper limit. Intakes this high over a long period may affect how the body absorbs copper. If you are concerned, speak to your GP, pharmacist or a registered dietitian."
     }
    ]
   },

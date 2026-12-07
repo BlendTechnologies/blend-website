@@ -236,9 +236,9 @@
       "refresh_note": "Replayed by tools/replay-sample-report.mjs: --plan says whether her 44 recorded answers still fit the live quiz, --extract reads her recorded submission's page again, --report replays and compares, --write replays, writes this file, redraws her report and transcript and stamps this entry. Each replay is a real submission on the demo tenant. --redraw draws the page from the file with no network, and CI refuses a page that is not what the files draw.",
       "checked_by": "node tools/check-sample-report.mjs (the page may show nothing the file does not) and node tools/replay-sample-report.mjs --redraw --check (the report is what the file draws), both in CI.",
       "last_refreshed": {
-        "date": "2026-12-03",
+        "date": "2026-12-07",
         "workspace_commit": null,
-        "note": "Submission dcf17353-5abb-422d-a8a0-5f680b3c7df8."
+        "note": "Submission d5f4fcc6-c80e-48ce-8516-240ae5b5aded."
       }
     },
     {
@@ -271,9 +271,9 @@
       "refresh_note": "As for Alex: tools/replay-sample-report.mjs, with his 30 answers.",
       "checked_by": "node tools/check-sample-report.mjs (the page may show nothing the file does not) and node tools/replay-sample-report.mjs --redraw --check (the report is what the file draws), both in CI.",
       "last_refreshed": {
-        "date": "2026-12-03",
+        "date": "2026-12-07",
         "workspace_commit": null,
-        "note": "Submission 6e01fddc-86c1-4394-a3a8-12c9c31cc243."
+        "note": "Submission f10873b1-3210-4bb7-a406-56887d25d657."
       }
     },
     {
@@ -306,9 +306,9 @@
       "refresh_note": "As for Alex: tools/replay-sample-report.mjs, with her 51 answers.",
       "checked_by": "node tools/check-sample-report.mjs (the page may show nothing the file does not) and node tools/replay-sample-report.mjs --redraw --check (the report is what the file draws), both in CI.",
       "last_refreshed": {
-        "date": "2026-12-03",
+        "date": "2026-12-07",
         "workspace_commit": null,
-        "note": "Submission e09612b5-d755-42b3-890e-43f312d4d7ec."
+        "note": "Submission 42d6ae32-bdfe-43e6-9eb9-8c61dfe5215c."
       }
     },
     {
