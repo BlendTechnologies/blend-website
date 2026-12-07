@@ -497,11 +497,12 @@ depending on their brand").
 
 ## Klaviyo
 
-The site says Blend works with Klaviyo in four places (founder, 2026-12-07:
+The site says Blend works with Klaviyo in five places (founder, 2026-12-07:
 "a little logo showing we work with klaviyo", then "keep the pill, add the
 compare sentence"): the pill under the Contacts step of the homepage tour
 (`.tour-works`), the answer to "Can I export my contacts?", the Pro plan's
-list, and the integrations answer on `use-cases/compare.html`.
+list, the integrations answer on `use-cases/compare.html`, and its row in
+the integrations block on `/how-it-works` (next section).
 
 - **The pill is text, not Klaviyo's logo, and not a drawing of it.** As
   read on 7 December 2026, Klaviyo's API terms allow its brand only as its
@@ -524,6 +525,31 @@ list, and the integrations answer on `use-cases/compare.html`.
   step's questions stay where they are from 1024 wide up. A taller pill,
   or a fourth line in that step's description, pushes the step past the
   screen's foot at 1440.
+
+## Integrations
+
+`/how-it-works#integrations` is the one place the site lists what Blend
+connects to (founder, 2026-12-07: "Somewhere we will continously add
+integrations", "Maybe in the how it works?", then "build the integrations
+block"). It sits after the six steps and before the closing card, on the
+steps' own grid: the words where a step's words are, a white hairline card
+where its screen is.
+
+- **A new integration is one more row; a new kind is one more group.** A
+  row is a name, one sentence and the plan it comes with. The groups say
+  which way the data goes: "Your catalogue, in", "Your contacts, out".
+- **Names in the site's type, no logos.** A logo is the other company's to
+  grant; see "Klaviyo" above for what that takes.
+- **A row says only what is true in the product today**, in words another
+  page already uses where it can: the plans are the homepage's (Shopify and
+  CSV on every plan; Klaviyo and the CSV export on Pro and Enterprise). Ask
+  the webapp lane before adding or rewording one.
+- **"Next" is for what the site already says is coming** (WooCommerce and
+  BigCommerce, from the catalogue answer in the homepage FAQ). It is not a
+  date and not a roadmap: nothing goes in as "Next" because it is being
+  built.
+- **Below 1180 wide a row stacks**: name and plan on one line, the
+  sentence under them. Three columns at 1024 left the sentence 120px.
 
 ## Agreement between pages
 

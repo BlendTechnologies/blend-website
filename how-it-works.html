@@ -1833,6 +1833,43 @@ body{background:var(--ground)}
    (validated 2026-11-01). */
 @media(max-width:900px){.ph + .hw-steps{padding-top:80px}.hw-steps{padding-bottom:120px}.footer{padding-top:80px}}
 @media(max-width:560px){.ph + .hw-steps{padding-top:72px}.hw-steps{padding-bottom:96px}.footer{padding-top:96px}}
+/* INTEGRATIONS (founder, 2026-12-07: "Somewhere we will continously add integrations", "Maybe in the how it
+   works?"). One list after the six steps, on the steps' own grid: the words where a step's words are, a white
+   card where its screen is. A new integration is one more row; a new kind is one more group. Names are set in
+   the site's type and there are no logos: a logo is the other company's to grant (CLAUDE.md, "Klaviyo").
+   Every row says only what another page of this site or the product already says. */
+.hw-int{padding:0 0 144px;scroll-margin-top:calc(var(--nav-h) + 16px)}
+.hw-int-grid{display:grid;grid-template-columns:minmax(260px,1fr) minmax(0,72%);gap:72px;align-items:start}
+.hw-int-text{padding-top:30px}
+.hw-int-text h2{margin:0;font-size:clamp(26px,2.5vw,36px);line-height:1.1667;letter-spacing:-.02em;font-weight:400;text-wrap:balance}
+.hw-int-text .hw-lead{margin-top:10px;font-size:15px;line-height:1.5;letter-spacing:-.013em;color:var(--ink-80)}
+.hw-int-text .hw-lead a{color:var(--ink);text-decoration:underline;text-decoration-color:var(--line-strong);text-underline-offset:3px}
+.hw-int-text .hw-lead a:hover{text-decoration-color:var(--gold)}
+.hw-int-card{padding:10px 36px 12px;background:var(--surface);border:1px solid var(--line);border-radius:16px}
+.hw-int-label{margin:0;padding:24px 0 12px;font-size:12px;line-height:1.5;font-weight:500;letter-spacing:0;color:var(--n-600)}
+.hw-int-list{list-style:none;margin:0;padding:0}
+.hw-int-row{display:grid;grid-template-columns:minmax(0,252px) minmax(0,1fr) minmax(128px,auto);gap:8px 28px;align-items:baseline;
+  padding:17px 0;border-top:1px solid var(--line)}
+.hw-int-name{margin:0;font-size:17px;line-height:1.4;font-weight:500;letter-spacing:-.012em;color:var(--ink)}
+.hw-int-what{margin:0;font-size:14.5px;line-height:1.55;color:var(--ink-80);text-wrap:pretty}
+.hw-int-plan{justify-self:end;font-size:13px;line-height:1.5;color:var(--n-600);white-space:nowrap}
+.hw-int-row.is-next .hw-int-name{color:var(--n-600)}
+.hw-int-row.is-next .hw-int-plan{padding:2px 10px;border:1px solid var(--line-strong);border-radius:999px;font-size:12px}
+/* Below 1180 the card is too narrow for three columns (at 1024 the sentence had 120px and a row stood 260
+   tall): the name and the plan share a line and the sentence takes the next. */
+@media(max-width:1180px){
+  .hw-int-row{grid-template-columns:minmax(0,1fr) auto;gap:6px 16px}
+  .hw-int-what{grid-column:1 / -1;grid-row:2}
+}
+@media(max-width:900px){
+  .hw-int{padding-bottom:120px}
+  .hw-int-grid{grid-template-columns:minmax(0,1fr);gap:28px}
+  .hw-int-text{padding-top:0}
+  .hw-int-card{padding:6px 22px 8px}
+}
+@media(max-width:560px){.hw-int{padding-bottom:96px}.hw-int-card{padding:4px 18px 6px}}
+@media(min-width:1920px){.hw-int-text h2{font-size:clamp(24px,2.5vw,34px)}.hw-int-text .hw-lead{font-size:16.5px}}
+@media(min-width:2300px){.hw-int-text h2{font-size:clamp(24px,2.5vw,38px)}.hw-int-text .hw-lead{font-size:17.5px}}
 </style>
 <!-- After the page's own styles, as on the homepage, so the screens win every
      tie: both pages carry an older .rp-name and .rp-badge from another component. -->
@@ -1918,6 +1955,30 @@ body{background:var(--ground)}
     </div>
   </div>
 </div>
+<section class="hw-int" id="integrations" aria-labelledby="int-title">
+  <div class="wrap">
+    <div class="hw-int-grid">
+      <div class="hw-int-text">
+        <p class="hw-n">Integrations</p>
+        <h2 id="int-title">Works with the tools you already use.</h2>
+        <p class="hw-lead">Blend connects to the platforms around your shop, and the list keeps growing. Missing yours? <a href="mailto:contact@blend-technologies.com">Tell us</a>.</p>
+      </div>
+      <div class="hw-int-card">
+        <h3 class="hw-int-label">Your catalogue, in</h3>
+        <ul class="hw-int-list">
+          <li class="hw-int-row"><h4 class="hw-int-name">Shopify</h4><p class="hw-int-what">Connects to your store and re-syncs on a schedule, so price and stock changes flow through on their own.</p><span class="hw-int-plan">Every plan</span></li>
+          <li class="hw-int-row"><h4 class="hw-int-name">CSV upload</h4><p class="hw-int-what">For any other platform: upload a spreadsheet and Blend works out what goes where.</p><span class="hw-int-plan">Every plan</span></li>
+          <li class="hw-int-row is-next"><h4 class="hw-int-name">WooCommerce, BigCommerce</h4><p class="hw-int-what">Planned. Until then, a CSV brings your catalogue in.</p><span class="hw-int-plan">Next</span></li>
+        </ul>
+        <h3 class="hw-int-label">Your contacts, out</h3>
+        <ul class="hw-int-list">
+          <li class="hw-int-row"><h4 class="hw-int-name">Klaviyo</h4><p class="hw-int-what">New contacts who opt in are added to your Klaviyo account as they come in, with a &#8220;Completed Blend quiz&#8221; event to build a flow on.</p><span class="hw-int-plan">Pro and Enterprise</span></li>
+          <li class="hw-int-row"><h4 class="hw-int-name">CSV export</h4><p class="hw-int-what">For any other email platform: each contact&#8217;s name, email and the date they opted in.</p><span class="hw-int-plan">Pro and Enterprise</span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
 <section class="theme-dark closer sc-reveal" id="contact">
   <div class="wrap">
     <h2 class="h1">Put the engine to work on your store.</h2>
