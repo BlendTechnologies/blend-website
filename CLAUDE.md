@@ -213,6 +213,15 @@ tour and the films use the whole recipe; /how-it-works leaves out the
 backdrop blur, which over the ground light changes nothing visible and made
 the phone capture of that page flaky.
 
+**The engine's window is not a screen and has no frame** (founder,
+2026-12-07, of the homepage's terminal: "Remove the weird border of this
+engine"). It wore the glass frame from 2026-10-31. Round a screenshot the
+frame says "this is a picture of the product"; round a window that is
+already a dark card on a white page it was a pale band with a grey line in
+it. The homepage's is now the window alone on a 20px corner, as /science's
+has always been. The frame stays on the tour, the films and the sample
+report.
+
 **The bar is a pill once the page moves** (2026-10-31, founder, from
 superpower.com: "stays like it is on page load, and as soon as you scroll,
 becomes like this"). `nav.css`: at rest the bar is as it was; with `.scrolled`
@@ -472,6 +481,12 @@ depending on their brand").
   `/try` is the first. Link to those from elsewhere, never to the app.
 - **The frame's address is changed with `location.replace`, never `src`:**
   Back has to leave the page, not walk through every demo looked at.
+- **The loader is square and nothing is drawn under it.** It runs on every
+  change of demo, over a dark demo that is being left. With a corner of
+  its own (`border-radius:inherit`, 24px inside a border where the clip
+  turns on 23) a dark sliver showed at each corner (founder, 2026-12-07:
+  "there's weird corners appearing"). The frame's clip rounds it, and the
+  frame it covers is `visibility:hidden` until the next demo has loaded.
 - **The closing card here is silver.** Every demo opens on gold and fills
   the screen above it (founder, the same day: "make sure the footer is not
   the same colour as the demo page"; offered silver or a light card, he

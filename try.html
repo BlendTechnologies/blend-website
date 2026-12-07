@@ -93,7 +93,12 @@ img,svg{display:block;max-width:100%}
    to the other three demos, so it stays down to 860, where the field at
    the end of this sheet takes over. */
 @media(max-width:960px){.demo-ix{display:grid}}
-.try-embed-frame{position:relative;max-width:100%;margin:0 auto;background:var(--surface);border:1px solid var(--line);border-radius:var(--r-xl);overflow:hidden;box-shadow:var(--shadow-lg);height:80vh}
+/* `isolation` is for Safari. A rounded box that clips a frame from another
+   origin can lose the rounding for a moment while something over it is
+   fading, which the loader does on every change of demo: the box becomes
+   its own layer and the clip holds. Not seen to fail in the WebKit this
+   was measured in; a real Safari draws on a GPU that one does not have. */
+.try-embed-frame{position:relative;isolation:isolate;max-width:100%;margin:0 auto;background:var(--surface);border:1px solid var(--line);border-radius:var(--r-xl);overflow:hidden;box-shadow:var(--shadow-lg);height:80vh}
 .try-embed-frame iframe{width:100%;height:100%;border:0;display:block}
 /* After the frame's own rule, which it has to beat. The index takes 68px
    above the frame. The section gives 24 of them back and the frame the
@@ -184,10 +189,29 @@ html,body{max-width:100%;overflow-x:clip}
      distributed INTO the rows, so the spinner sat near the top of a 728px
      box and its label near the bottom, 200px apart and reading as two
      unrelated things. */
+  /* NO CORNER OF ITS OWN. It had `border-radius:inherit`, which is the
+     frame's 24px, on a box that sits INSIDE the frame's 1px border, where
+     the frame's own clip turns on 23. The two curves do not meet, and
+     between them, at each of the four corners, a sliver of whatever the
+     frame holds showed past the loader. Nothing held anything while this
+     only ran before the first demo arrived. Since the index it also runs
+     over a dark demo that is being left, and the sliver is dark on white
+     (founder, 2026-12-07: "when you switch from one type of demo to the
+     other, there's weird corners appearing"). Square, the loader fills
+     the frame and the frame's clip rounds it, as it rounds the demo. */
   .embed-loading{position:absolute;inset:0;display:flex;flex-direction:column;
     align-items:center;justify-content:center;gap:12px;
-    background:var(--surface);border-radius:inherit;
+    background:var(--surface);
     transition:opacity .25s ease;z-index:2}
+  /* And nothing under it while it is up. With the loader square, Chromium
+     showed no dark at any corner and WebKit still drew a third of a pixel
+     of the demo's edge along each curve, where it smooths the clip. The
+     demo being left is not drawn at all until the one asked for has
+     arrived: what is under the loader is then the frame's own white.
+     `visibility`, not `opacity`: nothing to fade, so no layer of its own
+     for Safari to round late. The script puts this class on the frame
+     when it arms the loader and takes it off when the frame has loaded. */
+  .try-embed-frame.is-embed-loading iframe{visibility:hidden}
   .embed-loading[hidden]{display:none}
   .embed-spinner{width:26px;height:26px;border-radius:50%;
     border:2px solid var(--line-strong);border-top-color:var(--gold);

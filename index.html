@@ -2581,11 +2581,17 @@ section[id^="step-"]{scroll-margin-top:var(--nav-h)}
    the same thing in a language nothing else on the site spoke.
 
    Only placement belongs here. The component brings its own palette, which
-   is what lets it sit in this dark card on an otherwise light page. */
-.eng-term{margin-top:28px;border:var(--glass-rim) solid var(--frame-rim);border-radius:calc(18px + var(--glass-rim));
-  background-clip:padding-box;box-shadow:var(--frame-shadow);
-  outline:1px solid rgba(28,25,23,.10);outline-offset:calc(-1 * var(--glass-rim) - 1px);
-  -webkit-backdrop-filter:var(--frame-blur);backdrop-filter:var(--frame-blur)}
+   is what lets it sit in this dark card on an otherwise light page.
+
+   NO FRAME (founder, 2026-12-07, of a picture of this window: "Remove the
+   weird border of this engine"). From 2026-10-31 it wore the frosted frame
+   the product screens wear: a 5px rim of white glass, a hairline inside it,
+   a ring and a drop shadow outside. Round a screenshot that frame says
+   "this is a picture of the product". Round a window that is already a
+   dark card on a white page it was a pale band with a grey line in it. It
+   is the window alone now, on the corner /science gives the same window,
+   which never had the frame. */
+.eng-term{margin-top:28px;border-radius:20px}
 /* Shorter on the homepage (founder, 2026-10-20). The run is 16s against
    /science's 25 (data-tm-hold on the card), with the profile held 3.5s in
    both. The matrix is 20 across and 8 down rather than 16 by 10, the same
@@ -2661,16 +2667,14 @@ section[id^="step-"]{scroll-margin-top:var(--nav-h)}
    - the "running" light is the system green (founder, 2026-10-20): it says
      the engine is live, which is a status, not a control
    The panel was the hero's dark smoked glass while the band was a dark
-   card. On the page's white (2026-10-31) it is a solid near-black window in
-   the frosted frame the other screens wear: the frost is the border, the
-   fill is clipped inside it, and the blur only shows through the rim. */
+   card. On the page's white (2026-10-31) it is a solid window, and from
+   then until 2026-12-07 it stood in the frosted frame the other screens
+   wear; the founder had that taken off (see .eng-term above), so nothing
+   here draws a border, a shadow or a blur any more. */
 #science .tm{
   --t-ink:#F5F5F4;--t-dim:#A8A29E;--t-line:rgba(255,255,255,.1);
   --t-ok:#4ADE80;--t-bad:#F87171;--t-short:#FDE047;--t-data:rgba(255,255,255,.55);
-  background:var(--deep);background-clip:padding-box;
-  -webkit-backdrop-filter:var(--frame-blur);backdrop-filter:var(--frame-blur);
-  border-color:var(--frame-rim);
-  box-shadow:var(--frame-shadow)}
+  background:var(--deep)}
 /* the engine, lit slate on the one recipe (2026-11-13); after the shorthand above */
 #science .tm{background-color:#1B2D48;background-image:var(--wash-deep)}
 #science .tm-k{color:var(--t-dim)}
