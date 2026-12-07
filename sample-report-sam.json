@@ -1,6 +1,6 @@
 {
  "_": "The report /sample-report draws for Sam, from the engine's own output. tools/check-sample-report.mjs holds that report to this file.",
- "_how": "POST .../complete on the live demo (app.blend-technologies.com, the Blend Demo tenant, embed 928d8ad4333a4dc4b13e7d86f7557526, publication f8fe6e20-914b-498c-8c15-0661065f4643), 2026-12-03, replaying the request below through the public embed API exactly as the quiz runtime does: 30 answers by their stable ids, one PUT per question, then complete. Submission a6a8330d-5419-48e5-a803-58655365e1fe, recommendation c54bac1c-ca8f-4d00-88e3-11e20267e68f, HTTP 200, 5 products from the demo catalogue. The figures below were read from that submission's rendered results page by tools/replay-sample-report.mjs (a headless browser over the live page), and each macro's colour is the bar colour it drew. The submission's country is whatever the server read from the request's origin; the embed API does not return it. The results page showed a wellness score of 72, recorded as health_score. The brand's description for each product is the whole paragraph its expanded card shows, the serving and the ingredients included, as the live card draws it. The page's goal pills, sub-goal pills and \"Fits your answers\" dots are recorded for each product (tags, subtags, match) and the goal pills under the heading (goals, subgoals), with the lines of its note as drawn (note), the form its photograph shows (photo) and the id its buy control carries (pid; none where the catalogue gives the product no shop link), and drawn as the webapp draws them on 2026-12-02. The brand's other products are recorded in full under other_products (the heading the page gave them, the ten it showed, how many it showed before its \"Show more\") and drawn the same way. A breakdown row records the line that says where the nutrient is found in food (sources, \"Found in ...\" since 2026-12-02) and anything the row says under it (notes). Each macro and breakdown row that follows the cart records what the page wrote on its bar (cart: the diet's share, each product's share by id, each one's share of the safe upper limit, the words for a cart over it), and a breakdown row the page drew hidden because it is on track is recorded as hidden. To refresh: node tools/replay-sample-report.mjs --write sam.",
+ "_how": "POST .../complete on the live demo (app.blend-technologies.com, the Blend Demo tenant, embed 928d8ad4333a4dc4b13e7d86f7557526, publication f8fe6e20-914b-498c-8c15-0661065f4643), 2026-12-03, replaying the request below through the public embed API exactly as the quiz runtime does: 30 answers by their stable ids, one PUT per question, then complete. Submission 6e01fddc-86c1-4394-a3a8-12c9c31cc243, recommendation 0492655d-29a7-4ac3-8e82-7d9ff7b20090, HTTP 200, 6 products from the demo catalogue. The figures below were read from that submission's rendered results page by tools/replay-sample-report.mjs (a headless browser over the live page), and each macro's colour is the bar colour it drew. The submission's country is whatever the server read from the request's origin; the embed API does not return it. The results page showed a wellness score of 72, recorded as health_score. The brand's description for each product is the whole paragraph its expanded card shows, the serving and the ingredients included, as the live card draws it. The page's goal pills, sub-goal pills and \"Fits your answers\" dots are recorded for each product (tags, subtags, match) and the goal pills under the heading (goals, subgoals), with the lines of its note as drawn (note), the form its photograph shows (photo) and the id its buy control carries (pid; none where the catalogue gives the product no shop link), and drawn as the webapp draws them on 2026-12-02. The brand's other products are recorded in full under other_products (the heading the page gave them, the ten it showed, how many it showed before its \"Show more\") and drawn the same way. A breakdown row records the line that says where the nutrient is found in food (sources, \"Found in ...\" since 2026-12-02) and anything the row says under it (notes). Each macro and breakdown row that follows the cart records what the page wrote on its bar (cart: the diet's share, each product's share by id, each one's share of the safe upper limit, the words for a cart over it), and a breakdown row the page drew hidden because it is on track is recorded as hidden. To refresh: node tools/replay-sample-report.mjs --write sam.",
  "_display": "Three changes for the site's rules, not the engine's: the profile chip 'Healthy Weight*' loses its asterisk (the webapp's BMI footnote is not drawn here); the 'Caution' tag the demo puts on Core Vitamin D is drawn as the card's caution line instead of a tag; and no price is shown, as before (the demo lists US dollar prices; the sample report has no price slot). The photographs on the cards are the site's own.",
  "persona": "sam",
  "request": {
@@ -199,16 +199,16 @@
   ]
  },
  "run": {
-  "submission_id": "a6a8330d-5419-48e5-a803-58655365e1fe",
-  "recommendation_id": "c54bac1c-ca8f-4d00-88e3-11e20267e68f",
+  "submission_id": "6e01fddc-86c1-4394-a3a8-12c9c31cc243",
+  "recommendation_id": "0492655d-29a7-4ac3-8e82-7d9ff7b20090",
   "publication_id": "f8fe6e20-914b-498c-8c15-0661065f4643",
-  "completed": "2026-12-03T09:29:21Z"
+  "completed": "2026-12-03T17:39:04Z"
  },
  "report": {
   "heading": "- Sam",
-  "intro": "Based on your answers, we have chosen 5 products for you. Your full plan is below.",
+  "intro": "Based on your answers, we have chosen 6 products for you. Your full plan is below.",
   "intro_accent": null,
-  "plan_count": 5,
+  "plan_count": 6,
   "profile": [
    "28 years old",
    "182 cm",
@@ -231,6 +231,60 @@
   ],
   "products": [
    {
+    "name": "Core Daily Omega 3",
+    "tier": "Essential",
+    "tags": [
+     "Heart Health",
+     "Cognitive Health"
+    ],
+    "subtags": [
+     "Difficulty concentrating",
+     "Reduced mental clarity",
+     "Forgetfulness or memory lapses"
+    ],
+    "why": "Your answers suggest your omega-3 intake is below your target, and you told us you train 7 times a week.",
+    "form": "Softgel",
+    "timing": "With meal",
+    "description": "The long chain fats EPA and DHA, concentrated from oily fish. The body converts very little of either from plant sources. EPA and DHA contribute to the normal function of the heart. The beneficial effect is obtained with a daily intake of 250mg of EPA and DHA.",
+    "price": "€13.90",
+    "match": {
+     "score": 5,
+     "of": 5
+    },
+    "photo": "softgel",
+    "pid": "5038ec81-7133-4055-a1d9-b048f73f03d7",
+    "why_parts": [
+     {
+      "part": "you",
+      "heading": "Why it's for you",
+      "text": "Your answers suggest your omega-3 intake is below your target, and you told us you train 7 times a week."
+     },
+     {
+      "part": "fits",
+      "heading": "How it fits",
+      "text": "An omega-3 source."
+     }
+    ],
+    "expanded": {
+     "tags": [
+      "Heart Health",
+      "Cognitive Health",
+      "Eye Health",
+      "Healthy Ageing & Longevity",
+      "Mood & Emotions"
+     ],
+     "subtags": [
+      "Difficulty concentrating",
+      "Reduced mental clarity",
+      "Aches after activity",
+      "Forgetfulness or memory lapses",
+      "Brain fog"
+     ],
+     "more_tags": 5,
+     "more_subtags": 17
+    }
+   },
+   {
     "name": "Core Pure Vitamin D3",
     "tier": "Essential",
     "tags": [
@@ -242,7 +296,7 @@
      "Joint stiffness or discomfort",
      "Bone density with age"
     ],
-    "why": "Your answers suggest your vitamin D intake is below your target.",
+    "why": "We estimate your vitamin D intake is below your target.",
     "form": "Softgel",
     "timing": "With meal",
     "description": "Made in skin from sunlight, which is why northern winters are a problem for it. D3 is the form animals produce. Vitamin D contributes to the normal function of the immune system and to the maintenance of normal bones.",
@@ -257,7 +311,7 @@
      {
       "part": "you",
       "heading": "Why it's for you",
-      "text": "Your answers suggest your vitamin D intake is below your target."
+      "text": "We estimate your vitamin D intake is below your target."
      },
      {
       "part": "fits",
@@ -306,6 +360,9 @@
     },
     "photo": "scoop",
     "pid": "64c62a09-eef8-4d70-8414-d41780c1912b",
+    "note": [
+     "Note: Your protein from food is already above the upper end of the range used in this report."
+    ],
     "why_parts": [
      {
       "part": "you",
@@ -431,18 +488,18 @@
   "macros": [
    {
     "label": "Calories",
-    "value": "4375",
+    "value": "4243",
     "unit": "kcal",
-    "target": "Target 3535 kcal",
-    "pct": 124,
+    "target": "Target 3536 kcal",
+    "pct": 120,
     "cls": "m-o"
    },
    {
     "label": "Protein",
-    "value": "249",
+    "value": "241",
     "unit": "g",
-    "target": "Target 183 g",
-    "pct": 136,
+    "target": "Up to 183 g",
+    "pct": 132,
     "cls": "m-g",
     "cart": {
      "food": 100,
@@ -466,51 +523,61 @@
    },
    {
     "label": "Carbs",
-    "value": "336",
+    "value": "326",
     "unit": "g",
-    "target": "Target 504 g",
-    "pct": 67,
+    "target": "Range 504 to 530 g",
+    "bar": {
+     "low": 76.08,
+     "high": 80,
+     "at": 49.21
+    },
+    "position": "Below",
     "cls": "m-g"
    },
    {
     "label": "Fat",
-    "value": "210",
+    "value": "204",
     "unit": "g",
-    "target": "Target 87 g",
-    "pct": 241,
+    "target": "Range 79 to 138 g",
+    "bar": {
+     "low": 45.8,
+     "high": 80,
+     "at": 100
+    },
+    "position": "Above",
     "cls": "m-o"
    },
    {
     "label": "Water",
-    "value": "2338",
+    "value": "2289",
     "unit": "ml",
     "target": "Drink 3295 ml",
-    "pct": 71,
+    "pct": 69,
     "cls": "m-b",
     "suffix": "from food"
    },
    {
     "label": "Fibre",
-    "value": "31",
+    "value": "30",
     "unit": "g",
-    "target": "Target 30 g",
-    "pct": 103,
+    "target": "At least 30 g",
+    "pct": 100,
     "cls": "m-gr"
    },
    {
     "label": "Free sugars",
-    "value": "71",
+    "value": "70",
     "unit": "g",
     "target": "Limit 44 g",
-    "pct": 161,
+    "pct": 159,
     "cls": "m-r"
    },
    {
     "label": "Saturated fat",
-    "value": "86",
+    "value": "84",
     "unit": "g",
-    "target": "Limit 39 g",
-    "pct": 221,
+    "target": "Limit 40 g",
+    "pct": 210,
     "cls": "m-r"
    }
   ],
@@ -520,11 +587,11 @@
     "rows": [
      {
       "name": "Vitamin D",
-      "pct": 55,
+      "pct": 54,
       "sources": "Found in eggs, vitamin-D-fortified foods and UV-exposed mushrooms. Food alone rarely covers vitamin D, particularly in winter.",
       "cls": "m-r",
       "cart": {
-       "food": 55,
+       "food": 54,
        "shares": {
         "ids": [
          "283e7186-5fbb-41ff-87a4-3940097772f3"
@@ -537,7 +604,7 @@
          "shares": [
           25
          ],
-         "food": 5.6
+         "food": 5.5
         }
        },
        "over": "Over limit"
@@ -563,7 +630,7 @@
          "shares": [
           11.7
          ],
-         "food": 30.9
+         "food": 30
         }
        },
        "over": "Over limit"
@@ -592,7 +659,7 @@
           6,
           4
          ],
-         "food": 6.6
+         "food": 6.4
         }
        },
        "over": "Over limit"
@@ -618,10 +685,38 @@
          "shares": [
           3.4
          ],
-         "food": 5.7
+         "food": 5.6
         }
        },
        "over": "Over limit"
+      }
+     }
+    ]
+   },
+   {
+    "group": "Other nutrients",
+    "rows": [
+     {
+      "name": "Omega 3",
+      "pct": 96,
+      "sources": "Found in omega-3-enriched eggs and seaweed.",
+      "cls": "m-o",
+      "cart": {
+       "food": 96,
+       "shares": {
+        "ids": [
+         "15d30e76-0a4f-4105-a699-6af54ae5b86e",
+         "5038ec81-7133-4055-a1d9-b048f73f03d7",
+         "5e9a2232-6a8e-4b32-8149-def85f7e739a"
+        ],
+        "pcts": [
+         560,
+         440,
+         440
+        ],
+        "total": 1440,
+        "ul": null
+       }
       }
      }
     ]
@@ -658,7 +753,7 @@
           8,
           8
          ],
-         "food": 73.7
+         "food": 71.5
         }
        },
        "over": "Over limit"
@@ -725,7 +820,7 @@
           2,
           2
          ],
-         "food": 57.3
+         "food": 55.6
         }
        },
        "over": "Over limit"
@@ -738,10 +833,10 @@
    {
     "title": "Health advisories",
     "lead": "",
-    "text": "Drinking regularly through the day matters, and thirst can be a poor guide, especially as we get older. Sipping fluids at meals and between them can help. If you often feel dizzy, confused or pass little urine, speak to your GP or pharmacist.",
+    "text": "Drinking regularly through the day matters, and thirst can be a poor guide. Sipping fluids at meals and between them can help. If you often feel dizzy, confused or pass little urine, speak to your GP or pharmacist.",
     "source": {
      "label": "Source",
-     "text": "NHS, Dehydration; ESPEN guideline on clinical nutrition and hydration in geriatrics (Volkert et al., 2022)."
+     "text": "NHS, Dehydration."
     }
    }
   ],
@@ -752,6 +847,111 @@
    "more_label": "Show more",
    "count": 10,
    "items": [
+    {
+     "name": "Core Omega 3 Complex",
+     "tier": "Essential",
+     "tags": [
+      "Heart Health",
+      "Cognitive Health"
+     ],
+     "subtags": [
+      "Difficulty concentrating",
+      "Reduced mental clarity",
+      "Forgetfulness or memory lapses"
+     ],
+     "why": "From your answers, your omega-3 intake looks lower than your target, and you told us you train 7 times a week.",
+     "form": "Softgel",
+     "timing": "With meal",
+     "description": "Fish oil standardised for EPA and DHA separately rather than for total omega 3, which is what varies most between brands. EPA and DHA contribute to the normal function of the heart. The beneficial effect is obtained with a daily intake of 250mg of EPA and DHA.",
+     "price": "€17.90",
+     "match": {
+      "score": 5,
+      "of": 5
+     },
+     "photo": "softgel",
+     "pid": "5e9a2232-6a8e-4b32-8149-def85f7e739a",
+     "why_parts": [
+      {
+       "part": "you",
+       "heading": "Why it's for you",
+       "text": "From your answers, your omega-3 intake looks lower than your target, and you told us you train 7 times a week."
+      },
+      {
+       "part": "fits",
+       "heading": "How it fits",
+       "text": "An omega-3 source."
+      }
+     ],
+     "expanded": {
+      "tags": [
+       "Heart Health",
+       "Cognitive Health",
+       "Eye Health"
+      ],
+      "subtags": [
+       "Difficulty concentrating",
+       "Reduced mental clarity",
+       "Forgetfulness or memory lapses",
+       "Brain fog",
+       "Dry or tired eyes"
+      ],
+      "more_subtags": 5
+     }
+    },
+    {
+     "name": "Core Super Strength Omega 3",
+     "tier": "Essential",
+     "tags": [
+      "Heart Health",
+      "Cognitive Health"
+     ],
+     "subtags": [
+      "Difficulty concentrating",
+      "Reduced mental clarity",
+      "Forgetfulness or memory lapses"
+     ],
+     "why": "Your omega-3 intake looks low against your target, based on your answers, and you told us you train 7 times a week.",
+     "form": "Softgel",
+     "timing": "With meal",
+     "description": "Fish oil concentrated so fewer softgels are needed, with a tocopherol extract to stop the oil oxidising. EPA and DHA contribute to the normal function of the heart. The beneficial effect is obtained with a daily intake of 250mg of EPA and DHA.",
+     "price": "€19.90",
+     "match": {
+      "score": 5,
+      "of": 5
+     },
+     "photo": "softgel",
+     "pid": "15d30e76-0a4f-4105-a699-6af54ae5b86e",
+     "why_parts": [
+      {
+       "part": "you",
+       "heading": "Why it's for you",
+       "text": "Your omega-3 intake looks low against your target, based on your answers, and you told us you train 7 times a week."
+      },
+      {
+       "part": "fits",
+       "heading": "How it fits",
+       "text": "An omega-3 source."
+      }
+     ],
+     "expanded": {
+      "tags": [
+       "Heart Health",
+       "Cognitive Health",
+       "Eye Health",
+       "Healthy Ageing & Longevity",
+       "Mood & Emotions"
+      ],
+      "subtags": [
+       "Difficulty concentrating",
+       "Reduced mental clarity",
+       "Aches after activity",
+       "Forgetfulness or memory lapses",
+       "Brain fog"
+      ],
+      "more_tags": 5,
+      "more_subtags": 17
+     }
+    },
     {
      "name": "Peak Whey Mass Gainer",
      "tier": "Recommended",
@@ -770,6 +970,10 @@
      },
      "photo": "scoop",
      "pid": "19ddc90c-ec4a-43a8-90d5-c128e6776f23",
+     "note": [
+      "Note: This product is high in energy, and your answers suggest your food intake is already above your estimated energy target.",
+      "Your protein from food is already above the upper end of the range used in this report."
+     ],
      "why_parts": [
       {
        "part": "you",
@@ -842,6 +1046,9 @@
      },
      "photo": "scoop",
      "pid": "f234dcaf-4727-4beb-a658-c9d0478c3821",
+     "note": [
+      "Note: Your protein from food is already above the upper end of the range used in this report."
+     ],
      "why_parts": [
       {
        "part": "you",
@@ -895,7 +1102,7 @@
      "price": "€11.99",
      "match": null,
      "photo": "capsule",
-     "pid": null
+     "pid": "80be3ea4-a802-48d4-8d2c-e9af97afd724"
     },
     {
      "name": "Core Daily Magnesium",
@@ -972,61 +1179,13 @@
        "Desire or libido"
       ]
      }
-    },
-    {
-     "name": "Core Magnesium Bisglycinate",
-     "tier": "",
-     "tags": [
-      "Hydration & Electrolytes"
-     ],
-     "subtags": [],
-     "why": "",
-     "form": "Capsule",
-     "timing": "Before bed",
-     "description": "Magnesium chelated to glycine and buffered with oxide, which holds a higher dose per tablet than glycinate alone. The mineral itself comes from leafy greens, nuts and wholegrains. Magnesium contributes to a reduction of tiredness and fatigue, and to normal muscle function.",
-     "price": "€12.90",
-     "match": null,
-     "photo": "tablet",
-     "pid": "b77fa460-8e16-4ed6-91ed-2738ea158ae9",
-     "note": [
-      "Note: This product provides 300 mg of magnesium per day at the label dose, above the 250 mg a day that the European Food Safety Authority gives as the upper level for magnesium from supplements. Higher amounts can cause loose stools. Consider a smaller serving, or check with your pharmacist or doctor."
-     ]
-    },
-    {
-     "name": "Core Magnesium Complex",
-     "tier": "",
-     "tags": [
-      "Energy & Tiredness",
-      "Bone & Joint Health"
-     ],
-     "subtags": [
-      "Ongoing tiredness"
-     ],
-     "why": "",
-     "form": "Tablet",
-     "timing": "Before bed",
-     "description": "Three magnesium forms in one tablet, for people who find a single form sits poorly. Magnesium contributes to a reduction of tiredness and fatigue, and to normal muscle function.",
-     "price": "€23.90",
-     "match": null,
-     "photo": "tablet",
-     "pid": "16b349df-61f7-4093-9ec7-51c8a7f4f658",
-     "note": [
-      "Note: This product provides 400 mg of magnesium per day at the label dose, above the 250 mg a day that the European Food Safety Authority gives as the upper level for magnesium from supplements. Higher amounts can cause loose stools. Consider a smaller serving, or check with your pharmacist or doctor."
-     ],
-     "expanded": {
-      "tags": [
-       "Energy & Tiredness",
-       "Bone & Joint Health",
-       "Stress",
-       "Sleep"
-      ],
-      "subtags": [
-       "Ongoing tiredness"
-      ]
-     }
     }
    ]
   },
+  "macro_cutbacks": [
+   "Free sugars look well over your limit: swap sugary drinks and sweets for water or fruit.",
+   "Saturated fat looks well over your limit: choose lean meat, fish and vegetable oils over butter and pastry."
+  ],
   "health_score": 72,
   "health_band": "Good",
   "health_text": "Your answers suggest a generally strong wellness profile, with a few areas where targeted support may help.",
