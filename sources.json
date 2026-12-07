@@ -763,7 +763,7 @@
     {
       "id": "tour-contacts",
       "page": "index.html",
-      "what": "Tour screen 04, Contacts (.cx): invented shoppers on the reserved example domains, and the button is Remove, never Erase.",
+      "what": "Tour screen 04, Contacts (.cx): invented shoppers on the reserved example domains, the button is Remove, never Erase, and Connect sits to the left of Export CSV as a brand sees it before connecting.",
       "ui": "drawn",
       "data": "invented",
       "anchors": [
@@ -774,15 +774,17 @@
       ],
       "sources": [
         "apps/webapp/app/dashboard/contacts",
+        "apps/webapp/components/dashboard/connections-dialog.tsx",
+        "apps/webapp/components/dashboard/klaviyo-panel.tsx",
         "apps/webapp/components/dashboard/erase-data-subject-panel.tsx",
         "apps/webapp/lib/copy.ts"
       ],
       "refresh": "By hand in index.html; product-screens.css under 04. Compare its words with the Contacts page of the product run locally.",
       "checked_by": "as tour-quiz-builder",
       "last_refreshed": {
-        "date": "2026-12-01",
-        "workspace_commit": "46b0c9b579fc5f929f0f2a78e6674fc6cbd9f583",
-        "note": "Compared with the Contacts page of the product run locally: word for word the same. Nothing changed."
+        "date": "2026-12-07",
+        "workspace_commit": "88e10077b844aa1e6257a7afeea3cd7a7622fa5d",
+        "note": "Connect added to the left of Export CSV, from the product's code (connections-dialog.tsx, the secondary button in lib/ui/styles.ts, the label in lib/copy.ts), not from a local run. The page's other words were compared with lib/copy.ts: the same."
       }
     },
     {
