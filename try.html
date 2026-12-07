@@ -81,16 +81,17 @@ img,svg{display:block;max-width:100%}
    back further than a hero's do: there they are links to read, here they
    are the other three of four.
 
-   Below the desktop it stands two by two: the rules for that are the last
-   in this sheet. */
+   Below the desktop it folds into one field that opens: the rules for that
+   are the last in this sheet. */
 .demo-ix{--ph-ix:4;max-width:none;margin:0 0 24px}
 .demo-ix .ph-ix-item{padding:16px 4px 0}
 .demo-ix .ph-ix-name{color:var(--ink-60)}
 .demo-ix .ph-ix-item[aria-selected="true"] .ph-ix-line{transform:scaleX(1)}
 .demo-ix .ph-ix-item[aria-selected="true"] .ph-ix-name{color:var(--ink)}
 /* page-hero.css takes the index away under 960: in a hero it is a way to
-   skip ahead, and a phone can do without. Here it is the only way to the
-   other three demos. */
+   skip ahead, and a small screen can do without. Here it is the only way
+   to the other three demos, so it stays down to 860, where the field at
+   the end of this sheet takes over. */
 @media(max-width:960px){.demo-ix{display:grid}}
 .try-embed-frame{position:relative;max-width:100%;margin:0 auto;background:var(--surface);border:1px solid var(--line);border-radius:var(--r-xl);overflow:hidden;box-shadow:var(--shadow-lg);height:80vh}
 .try-embed-frame iframe{width:100%;height:100%;border:0;display:block}
@@ -228,38 +229,48 @@ html,body{max-width:100%;overflow-x:clip}
    above 860 gives it further up.
 
    Four names do not fit four columns once a column is under about 220px:
-   "Dietitians and nutritionists" is the long one. So a narrow desktop
-   window sets the names a size smaller, and from 860 down the four stand
-   two by two, each on its own hairline, so the gold rule still has a line
-   to be drawn over. On a phone they read from the left: centred, a name on
-   two lines beside names on one looked like a mistake.
+   "Dietitians and nutritionists" is the long one. A narrow desktop window
+   sets the names a size smaller. From 860 down the index gives way to ONE
+   field that opens: the four stood two by two there for an hour, and the
+   founder, shown it: "more like a dropdown, otherwise looks weird".
 
-   The frame gives up what the index takes, as on the desktop: its foot is
-   on the first screen of a phone as it was before there was an index. svh
-   where a browser has it, so the address bar's coming and going does not
-   resize the demo under a thumb. */
+   The field is drawn here and a real <select> lies over it, clear: so a
+   phone opens its own picker and a keyboard gets a control it knows, and
+   nothing has to be built to float, close on a tap elsewhere, or trap a
+   focus. It carries the index's number and name so it is the same thing
+   folded up, not a second control. 16px on the select itself, or iOS
+   zooms the page when it is touched.
+
+   The frame gives up what stands above it, as on the desktop: its foot is
+   on the first screen of a tablet, and a phone's frame is as much taller
+   than its screen as it was before there was anything above it. svh where
+   a browser has it, so the address bar's coming and going does not resize
+   the demo under a thumb. */
+.demo-dd{display:none}
 @media(min-width:861px) and (max-width:1100px){
   .demo-ix .ph-ix-item{gap:6px}
   .demo-ix .ph-ix-name{font-size:14px}
 }
 @media(max-width:860px){
-  .demo-ix{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:16px;border-top:0;margin-bottom:16px}
-  .demo-ix .ph-ix-item{border-top:1px solid var(--line);padding:14px 4px}
-  .try-embed-frame{height:clamp(440px,calc(100vh - 272px),85vh)}
+  .demo-ix{display:none}
+  .demo-dd{position:relative;display:flex;align-items:center;gap:10px;max-width:420px;height:48px;margin:0 auto 16px;padding:0 14px 0 16px;background:var(--surface);border:1px solid var(--line-strong);border-radius:12px}
+  .demo-dd-n{flex:0 0 auto;font-size:12px;font-weight:500;color:var(--gold-active);font-variant-numeric:tabular-nums;font-feature-settings:"tnum"}
+  .demo-dd-name{flex:1 1 auto;min-width:0;font-size:15px;font-weight:500;letter-spacing:-.005em;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .demo-dd-chev{flex:0 0 auto;width:16px;height:16px;color:var(--ink-60)}
+  .demo-dd select{position:absolute;inset:0;width:100%;height:100%;margin:0;padding:0;border:0;opacity:0;font-size:16px;cursor:pointer;-webkit-appearance:none;appearance:none}
+  .demo-dd:focus-within{outline:2px solid var(--gold);outline-offset:2px}
+  .try-embed-frame{height:clamp(440px,calc(100vh - 212px),85vh)}
 }
 @supports (height:100svh){
-  @media(max-width:860px){.try-embed-frame{height:clamp(440px,calc(100svh - 272px),85vh)}}
+  @media(max-width:860px){.try-embed-frame{height:clamp(440px,calc(100svh - 212px),85vh)}}
 }
 /* A phone's frame was already a little taller than its first screen and
-   stays exactly as much so: 245 where a tablet has 272. */
+   stays exactly as much so: 186 where a tablet has 212. */
 @media(max-width:560px){
-  .try-embed-frame{height:clamp(440px,calc(100vh - 245px),85vh)}
-  .demo-ix{column-gap:12px}
-  .demo-ix .ph-ix-item{justify-content:flex-start;text-align:left;padding:13px 2px}
-  .demo-ix .ph-ix-name{font-size:14px;line-height:1.35}
+  .try-embed-frame{height:clamp(440px,calc(100vh - 186px),85vh)}
 }
 @supports (height:100svh){
-  @media(max-width:560px){.try-embed-frame{height:clamp(440px,calc(100svh - 245px),85vh)}}
+  @media(max-width:560px){.try-embed-frame{height:clamp(440px,calc(100svh - 186px),85vh)}}
 }
 </style>
 <link rel="stylesheet" href="cookie-consent.css">
@@ -305,6 +316,18 @@ html,body{max-width:100%;overflow-x:clip}
       <button type="button" role="tab" class="ph-ix-item" id="demo-gym" data-demo="gym" data-src="https://app.blend-technologies.com/quiz/e476d7ef72db4bc09c6d2da313e78eba" aria-selected="false" aria-controls="quizEmbed" tabindex="-1"><span class="ph-ix-line" aria-hidden="true"></span><span class="ph-ix-n" aria-hidden="true">02</span><span class="ph-ix-name">Gyms and studios</span></button>
       <button type="button" role="tab" class="ph-ix-item" id="demo-nutrition" data-demo="nutrition" data-src="https://app.blend-technologies.com/quiz/5b4aae4a23f642c9b3c5622244dd5af1" aria-selected="false" aria-controls="quizEmbed" tabindex="-1"><span class="ph-ix-line" aria-hidden="true"></span><span class="ph-ix-n" aria-hidden="true">03</span><span class="ph-ix-name">Dietitians and nutritionists</span></button>
       <button type="button" role="tab" class="ph-ix-item" id="demo-retail" data-demo="retail" data-src="https://app.blend-technologies.com/quiz/5ad325bf5cf84c92b4cbd40a615e58aa" aria-selected="false" aria-controls="quizEmbed" tabindex="-1"><span class="ph-ix-line" aria-hidden="true"></span><span class="ph-ix-n" aria-hidden="true">04</span><span class="ph-ix-name">Wellness retail</span></button>
+    </div>
+    <!-- The same four, folded into one field, for a tablet and a phone. -->
+    <div class="demo-dd">
+      <span class="demo-dd-n" id="demoDdN" aria-hidden="true">01</span>
+      <span class="demo-dd-name" id="demoDdName" aria-hidden="true">Wellness brands</span>
+      <svg class="demo-dd-chev" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6l4 4 4-4"/></svg>
+      <select id="demoSelect" aria-label="Choose a demo">
+        <option value="wellness" selected>Wellness brands</option>
+        <option value="gym">Gyms and studios</option>
+        <option value="nutrition">Dietitians and nutritionists</option>
+        <option value="retail">Wellness retail</option>
+      </select>
     </div>
     <div class="try-embed-frame" id="quizEmbed" role="tabpanel" aria-labelledby="demo-wellness">
       <button type="button" class="fs-btn" id="fsBtn" aria-label="View fullscreen">
@@ -376,6 +399,15 @@ html,body{max-width:100%;overflow-x:clip}
   var sw = document.getElementById('demoSwitch');
   if (!sw) return;
   var tabs = [].slice.call(sw.querySelectorAll('[role="tab"]'));
+  /* The field a small screen shows in the index's place. One state, two
+     faces: whichever is used, the other is told. */
+  var sel = document.getElementById('demoSelect');
+  var ddN = document.getElementById('demoDdN'), ddName = document.getElementById('demoDdName');
+  function fold(tab){
+    if (sel) sel.value = tab.getAttribute('data-demo');
+    if (ddN) ddN.textContent = tab.querySelector('.ph-ix-n').textContent;
+    if (ddName) ddName.textContent = tab.querySelector('.ph-ix-name').textContent;
+  }
   function show(tab, quiet){
     if (!tab || tab.getAttribute('aria-selected') === 'true') return;
     tabs.forEach(function(t){
@@ -383,6 +415,7 @@ html,body{max-width:100%;overflow-x:clip}
       t.setAttribute('aria-selected', String(on));
       t.tabIndex = on ? 0 : -1;
     });
+    fold(tab);
     box.setAttribute('aria-labelledby', tab.id);
     arm();
     var to = tab.getAttribute('data-src');
@@ -411,6 +444,12 @@ html,body{max-width:100%;overflow-x:clip}
     tabs[to].focus();
     show(tabs[to]);
   });
+  if (sel) sel.addEventListener('change', function(){
+    show(tabs.filter(function(t){ return t.getAttribute('data-demo') === sel.value; })[0]);
+  });
+  /* A browser may bring a form control back as it was left. The page opens
+     on the first demo or on ?demo=, never on a remembered field. */
+  fold(tabs[0]);
   var want = '';
   try { want = new URLSearchParams(location.search).get('demo') || ''; } catch (_) {}
   var first = tabs.filter(function(t){ return t.getAttribute('data-demo') === want; })[0];

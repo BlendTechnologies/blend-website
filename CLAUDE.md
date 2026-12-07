@@ -461,8 +461,13 @@ depending on their brand").
   standing on the page's own ground. A pill switch like pricing's was
   built first; shown it, the founder sent a picture of the six steps:
   "This is more the vibe we used before no?" Offered it on the page or in
-  a dark strip, he chose the page. From 860 down the four stand two by
-  two, because four names do not fit four columns.
+  a dark strip, he chose the page.
+- **From 860 down the index folds into one field that opens.** Four names
+  do not fit four columns there. They stood two by two for an hour; shown
+  that, he said: "more like a dropdown, otherwise looks weird". The field
+  is drawn in the page and a real `<select>` lies over it, clear, so a
+  phone opens its own picker. The index and the field are one state: use
+  either and the other follows.
 - **`?demo=gym`, `nutrition` or `retail` opens on that demo;** the bare
   `/try` is the first. Link to those from elsewhere, never to the app.
 - **The frame's address is changed with `location.replace`, never `src`:**
