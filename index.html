@@ -1098,6 +1098,13 @@ button{font:inherit;border:0;cursor:pointer;background:none;color:inherit}
 .tour-panel{display:flex;flex-direction:column;justify-content:space-between;gap:40px}
 .tour-h{margin:36px 0 0;font-size:clamp(24px,2.1vw,30px);line-height:1.1875;letter-spacing:-.02em;font-weight:400;color:var(--ink);text-wrap:balance}
 .tour-sub{margin:12px 0 0;font-size:16px;line-height:1.5;letter-spacing:-.01em;color:var(--ink);max-width:none;text-wrap:pretty}
+/* "Works with Klaviyo" is set in the site's own type and carries the plan lists' tick. It is not Klaviyo's logo
+   and must not become a drawing of it. As read on 7 December 2026, Klaviyo's API terms allow its brand only as
+   its newsroom sets out, and nothing that suggests it is associated with an integration without its written
+   consent; its logo files sit behind a login on its brand portal. The real mark goes here only with that
+   consent in hand. Its height is set so the step's questions stay where they are from 1024 wide up. */
+.tour-works{display:inline-flex;align-items:center;gap:7px;margin:12px 0 0;padding:4px 12px 4px 9px;border:1px solid var(--line);border-radius:999px;background:var(--n-0);font-size:13px;line-height:17px;color:var(--ink-80);white-space:nowrap}
+.tour-works::before{content:"";width:14px;height:14px;flex:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 14' fill='none'%3E%3Cpath d='M3 7l3 3 5-6' stroke='%23B47F39' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/contain no-repeat}
 /* One system for the four steps (founder's brief, 2026-10-21). Side by side,
    each headline breaks where it is written to and holds two lines, so a
    one-line headline does not lift its description above the others, and the
@@ -3059,10 +3066,10 @@ a.vrow:hover,a.vrow:focus-visible{
               </div>
             </div>
             <div class="tour-panel" id="tour-p4" role="tabpanel" aria-labelledby="tour-t4">
-              <div><h3 class="tour-h">Turn quiz completions into<br class="tour-br"> lasting relationships.</h3><p class="tour-sub">Build your audience with shoppers who opt in to hear from you. Keep their contact details organised, export them to your email platform and manage your list with ease.</p></div>
+              <div><h3 class="tour-h">Turn quiz completions into<br class="tour-br"> lasting relationships.</h3><p class="tour-sub">Build your audience with shoppers who opt in to hear from you. Keep their contact details organised, export them to your email platform and manage your list with ease.</p><p class="tour-works">Works with Klaviyo</p></div>
               <div class="tq-list">
                 <details class="tq" name="tour-q4"><summary>Who appears in Contacts?<span class="tq-pm" aria-hidden="true"></span></summary><p>Only shoppers who separately ticked the marketing opt-in. Without it, nobody appears, and a contact is never more than a name, an email and the date: no quiz answers, no recommendations.</p></details>
-                <details class="tq" name="tour-q4"><summary>Can I export my contacts?<span class="tq-pm" aria-hidden="true"></span></summary><p>On Pro and Enterprise: a CSV with each contact&#8217;s name, email and the date they opted in.</p></details>
+                <details class="tq" name="tour-q4"><summary>Can I export my contacts?<span class="tq-pm" aria-hidden="true"></span></summary><p>On Pro and Enterprise: a CSV with each contact&#8217;s name, email and the date they opted in. Or connect your Klaviyo account, and new contacts are added there as they come in, with a &#8220;Completed Blend quiz&#8221; event to build a flow on.</p></details>
                 <details class="tq" name="tour-q4"><summary>How do I remove a contact?<span class="tq-pm" aria-hidden="true"></span></summary><p>Press Remove beside their name: it takes them off your list and out of the export, while their quiz submission and report stay. For a full erasure request, send their email address or quiz submission ID to contact@blend-technologies.com.</p></details>
               </div>
             </div>
@@ -3218,7 +3225,7 @@ a.vrow:hover,a.vrow:focus-visible{
           <span class="tier-annual" style="display:none;"></span>
         </div>
         <p class="tier-blurb">More capacity, deeper customer insights and advanced tools for growing brands.</p>
-        <ul class="tier-list"><li>Everything in Starter</li><li>2,500 quiz responses <span class="hint">/ month</span></li><li>Up to 250 products</li><li>Your branding <span class="hint">no Blend badge</span></li><li>User Analytics</li><li>Quiz Analytics</li><li>Product Analytics</li><li>Market Analytics</li></ul>
+        <ul class="tier-list"><li>Everything in Starter</li><li>2,500 quiz responses <span class="hint">/ month</span></li><li>Up to 250 products</li><li>Your branding <span class="hint">no Blend badge</span></li><li>Klaviyo connection</li><li>User Analytics</li><li>Quiz Analytics</li><li>Product Analytics</li><li>Market Analytics</li></ul>
         <a href="https://app.blend-technologies.com/api/checkout?plan=pro&cycle=monthly" class="tier-cta gold" data-plan="pro">Start free trial</a>
       </div>
       <div class="tier tier-enterprise" data-tier="enterprise">
