@@ -436,13 +436,20 @@ function readPage() {
     /* A tile says where its reading sits in one of two ways. A band (BandBar): the grey track is the scale, a green
        tint over part of it is where to be, and a tick is the reading, green inside the tint and amber outside it;
        nothing fills, and there is no word and no percentage. Or, where the engine sends no band (calories and water
-       until it does), a bar that fills and a percentage beside it. The band's two parts are read where the product
-       put them, in percent of the track. */
+       until it does), a bar that fills and a percentage beside it. The band's parts are read where the product
+       put them, in percent of the track.
+       Since webapp #1949 a band whose tile has products behind it follows the cart, and says so three ways at once:
+       a third part between the tint and the tick (data-band-cart-seg), empty until something is added; everything
+       its script needs, on the bar (data-band-cart); and a mark on the figure it rewrites (data-band-amount). The
+       product's script has run by the time the page is read, so on such a tile the tick's place and colour are as
+       the script wrote them (a place to four decimals, a colour as rgb), which is the same reading. */
     const bb = tile.querySelector('[data-band-bar]');
     const tick = bb ? bb.querySelector(':scope > [data-band-tick]') : null;
-    const shade = bb ? [...bb.children].find(ch => ch !== tick) : null;
+    const seg = bb ? bb.querySelector(':scope > [data-band-cart-seg]') : null;
+    const shade = bb ? [...bb.children].find(ch => ch !== tick && ch !== seg) : null;
     const pos = (el, prop) => { const m = style(el).match(new RegExp('(?:^|;)\\s*' + prop + ':\\s*([\\d.]+)%')); return m ? Number(m[1]) : NaN; };
-    const band = bb ? { parts: bb.children.length, low: pos(shade, 'left'), width: pos(shade, 'width'), at: pos(tick, 'left'), tint: bgOf(shade) } : null;
+    const band = bb ? { parts: bb.children.length, low: pos(shade, 'left'), width: pos(shade, 'width'), at: pos(tick, 'left'), tint: bgOf(shade),
+      seg: !!seg, segAt: seg ? pos(seg, 'left') : null, segWidth: seg ? pos(seg, 'width') : null, spec: bb.getAttribute('data-band-cart'), amount: !!tile.querySelector('[data-band-amount]') } : null;
     const bar = bb ? tick : (bottom ? bottom.querySelector('[style*="width"]') : null);
     const words = bottom ? [...bottom.querySelectorAll('span')].map(T).filter(Boolean) : [];
     const pctT = words.find(t => /%$/.test(t.replace(/\s/g, ''))) || null;
@@ -630,6 +637,26 @@ function shape(raw, old) {
     if (c.over) out.over = c.over;
     return out;
   };
+  /* What a band needs to follow the cart (webapp #1949, lib/quiz/macro-card-cart.ts, BandCartSpec), as the product
+     wrote it on the bar: the shares of the tile's products as a percentage of its target, the food reading and the
+     target in the tile's unit, the scale, the band's two ends (null where it is open on that side), how far past
+     an end before amber, and the two distance lines with {n} where the amount goes. Kept as read; the limit shares
+     are left out, since a band never reads them. */
+  const shapeBandCart = (rawSpec, what) => {
+    let s = null;
+    try { s = JSON.parse(rawSpec); } catch (e) { s = null; }
+    const num = v => typeof v === 'number' && Number.isFinite(v);
+    const end = v => v === null || num(v);
+    const line = v => v === null || (typeof v === 'string' && v.includes('{n}'));
+    const sh = s && s.shares;
+    const ok = !!sh && Array.isArray(sh.ids) && sh.ids.length > 0 && (sh.pcts === null || (Array.isArray(sh.pcts) && sh.pcts.length === sh.ids.length && sh.pcts.every(num))) && num(sh.total)
+      && [s.current, s.target, s.scaleMax, s.mBelow, s.mAbove].every(num) && s.scaleMax > 0 && end(s.low) && end(s.high) && line(s.below) && line(s.above)
+      && (s.unit === null || typeof s.unit === 'string');
+    need(ok, `${what}: what its band needs to follow the cart is not in the shape the webapp's own script reads (${String(rawSpec).slice(0, 160)})`);
+    if (!ok) return null;
+    return { shares: { ids: sh.ids, pcts: sh.pcts, total: sh.total }, current: s.current, target: s.target, scaleMax: s.scaleMax, low: s.low, high: s.high,
+      mBelow: s.mBelow, mAbove: s.mAbove, below: s.below, above: s.above, unit: s.unit };
+  };
   const macros = raw.macros.map(m => {
     const key = String(m.label || '').toUpperCase();
     const cls = colourClass(m.bg);
@@ -639,10 +666,15 @@ function shape(raw, old) {
        webapp #1939 to #1943), or a bar that fills and a percentage. One or the other, read whole. */
     const g = m.band;
     if (g) {
-      /* a band of no width is drawn by the product where a stored report's two ends are one figure, so it is read */
-      const ok = g.parts === 2 && [g.low, g.width, g.at].every(v => Number.isFinite(v) && v >= 0 && v <= 100) && g.low + g.width <= 100.01;
-      need(ok, `${m.label}: its band is not the two parts this tool knows, a tint and a tick (${JSON.stringify(g)})`);
-      need(/#6aa84f\s+35%/i.test(g.tint || ''), `${m.label}: its band is tinted ${JSON.stringify(g.tint)}, not the green at 35% this page draws`);
+      /* a band of no width is drawn by the product where a stored report's two ends are one figure, so it is read.
+         Two parts, a tint and a tick; or three since webapp #1949, where the tile's bar follows the cart. */
+      const ok = g.parts === (g.seg ? 3 : 2) && [g.low, g.width, g.at].every(v => Number.isFinite(v) && v >= 0 && v <= 100) && g.low + g.width <= 100.01;
+      need(ok, `${m.label}: its band is not the parts this tool knows, a tint, a tick and, where it follows the cart, the cart's part between them (${JSON.stringify(g)})`);
+      /* the tint is stronger since webapp #1946 (35% until then) */
+      need(/#6aa84f\s+55%/i.test(g.tint || ''), `${m.label}: its band is tinted ${JSON.stringify(g.tint)}, not the green at 55% this page draws`);
+      /* a band follows the cart whole or not at all: the specification, the cart's part and the mark on the figure */
+      need(!!g.spec === g.seg && g.seg === g.amount, `${m.label}: its band follows the cart by halves (its specification ${!!g.spec}, the cart's part ${g.seg}, the mark on its figure ${g.amount})`);
+      if (g.seg) need(g.segWidth === 0 && Math.abs(g.segAt - g.at) < 0.01, `${m.label}: the cart's part of its band is not empty at the tick, though nothing is in the cart (${JSON.stringify(g)})`);
       need(!Number.isFinite(m.pct), `${m.label}: a band and a percentage on one tile`);
       need(cls === 'm-gr' || cls === 'm-o', `${m.label}: the tick on its band is neither the green of inside nor the amber of outside (${JSON.stringify(m.bg)})`);
       /* the product draws the i exactly when the reading is outside the band, which is when the tick is amber */
@@ -674,6 +706,8 @@ function shape(raw, old) {
     if (m.note) out.note = m.note;
     const cart = shapeCart(m.cart, m.label);
     if (cart) out.cart = cart;
+    const bandCart = g && g.spec ? shapeBandCart(g.spec, m.label) : null;
+    if (bandCart) out.band_cart = bandCart;
     return out;
   });
   const breakdown = raw.breakdown.map(g => {
@@ -694,7 +728,8 @@ function shape(raw, old) {
     need(!g.hidden || grp.rows.every(r => r.hidden), `the ${g.group} family is hidden and one of its rows is not`);
     return grp;
   });
-  const carts = [...macros, ...breakdown.flatMap(g => g.rows)].filter(r => r.cart);
+  /* a band that follows the cart is keyed like a bar that does, and counts with them */
+  const carts = [...macros, ...breakdown.flatMap(g => g.rows), ...macros.filter(m => m.band_cart).map(m => ({ cart: m.band_cart }))].filter(r => r.cart);
   need(carts.length, 'no bar carries cart shares: the page was read before the report could grow its bars, or the webapp changed how it says so');
   /* The bars and the buttons must speak of the same products: at least one button's id moves a bar. The reverse does
      not hold and is not asked: the engine keys a bar by every product it could show, and the page draws the plan and
@@ -762,7 +797,7 @@ function compare(a, b) {
     const n = MB.get(l);
     if (!n) { out.push(`macro gone: ${l}`); continue; }
     const say = v => (v && typeof v === 'object' ? JSON.stringify(v) : v);
-    const ch = ['value', 'unit', 'suffix', 'target', 'pct', 'fill', 'band', 'info', 'cls', 'note'].filter(k => !same(m[k], n[k])).map(k => `${k} ${say(m[k])} -> ${say(n[k])}`);
+    const ch = ['value', 'unit', 'suffix', 'target', 'pct', 'fill', 'band', 'band_cart', 'info', 'cls', 'note'].filter(k => !same(m[k], n[k])).map(k => `${k} ${say(m[k])} -> ${say(n[k])}`);
     if (ch.length) out.push(`${l}: ${ch.join(', ')}`);
   }
   for (const l of MB.keys()) if (!MA.has(l)) out.push(`macro new: ${l}`);
@@ -985,15 +1020,27 @@ const INFO_GLYPH = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" 
 const macroInfo = m => (m.info
   ? `<details class="rp-minf ${m.cls}"><summary aria-label="${attr(m.info.label)}">${INFO_GLYPH}</summary><div><p class="rp-ml">${esc(m.label)}</p><p class="rp-mdist">${esc(m.info.distance)}</p>${m.info.tip ? `<p class="rp-mtip">${esc(m.info.tip)}</p>` : ''}</div></details>`
   : '');
-const macro = (m, ctx) => { const c = cartFor(m, ctx);
+/* What a band needs to follow the cart (webapp #1949), as the product writes it on the bar, with the shares of the
+   products this page draws a button for and no others, by the rule cartFor keeps for a bar that fills. Only on a
+   report whose button adds to a cart. */
+const bandCartFor = (m, ctx) => {
+  if (!m.band_cart || ctx.cta !== 'cart') return null;
+  const s = m.band_cart.shares;
+  const keep = s.ids.map((id, i) => i).filter(i => ctx.pids.has(s.ids[i]));
+  if (!keep.length || (!s.pcts && keep.length !== s.ids.length)) return null;
+  return { ...m.band_cart, shares: { ids: keep.map(i => s.ids[i]), pcts: s.pcts ? keep.map(i => s.pcts[i]) : null, total: s.total } };
+};
+const macro = (m, ctx) => { const c = cartFor(m, ctx); const bc = m.band ? bandCartFor(m, ctx) : null;
   /* a file written before option A records a range bar and a word (`bar`, `position`), which this draws no more */
   if (!m.band && !Number.isFinite(m.pct) && !Number.isFinite(m.fill)) throw new Error(`the ${m.label} tile records neither a band nor a percentage; its file was written for an earlier drawing, so write it again from its submission`);
-  return `<div class="rp-mac">${macroInfo(m)}<div class="rp-mi"><p class="rp-ml">${esc(m.label)}</p><p class="rp-mv">${m.value}<em>${m.unit}</em>${m.suffix ? `<small>${esc(m.suffix)}</small>` : ''}</p>`
+  /* the figure a band's script rewrites is marked, as the product marks it (data-band-amount) */
+  return `<div class="rp-mac">${macroInfo(m)}<div class="rp-mi"><p class="rp-ml">${esc(m.label)}</p><p class="rp-mv">${bc ? `<span data-amt>${m.value}</span>` : m.value}<em>${m.unit}</em>${m.suffix ? `<small>${esc(m.suffix)}</small>` : ''}</p>`
   + `<p class="rp-mt">${esc(m.target)}</p>${m.note ? `<p class="rp-mn">${esc(m.note)}</p>` : ''}</div>`
   + (m.band
     /* a reading against a band (BandBar, option A): the track is the scale, the tint is where to be, the tick is the
-       reading. Nothing fills, and it does not follow the cart. */
-    ? `<div class="rp-mband ${m.cls}"><b><i style="left:${m.band.low}%;width:${Math.round((m.band.high - m.band.low) * 100) / 100}%"></i><s style="left:${m.band.at}%"></s></b></div></div>`
+       reading. Nothing fills. Where the tile has products behind it the band follows the cart (webapp #1949): the
+       part between the tint and the tick is what the cart adds, empty until something is added. */
+    ? `<div class="rp-mband ${m.cls}"${bc ? ` data-band-cart="${attr(JSON.stringify(bc))}"` : ''}><b><i style="left:${m.band.low}%;width:${Math.round((m.band.high - m.band.low) * 100) / 100}%"></i>${bc ? `<u style="left:${m.band.at}%"></u>` : ''}<s style="left:${m.band.at}%"></s></b></div></div>`
     /* a bar that fills, with its figure beside it; or, for water since webapp #1945, with none */
     : Number.isFinite(m.pct)
       ? `<div class="rp-mb ${m.cls}"${cartAttrs(c)}><b><i style="width:${Math.min(m.pct, 100)}%"></i>${c ? '<u></u>' : ''}</b><span>${m.pct}%</span></div></div>`

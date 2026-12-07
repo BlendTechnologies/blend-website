@@ -106,7 +106,14 @@ reports.forEach((r, i) => {
     if (!s || !Array.isArray(s.ids)) { failures.push(`${who}'s report: a bar carries cart shares that do not parse`); continue; }
     for (const id of s.ids) if (!drawn.has(id)) failures.push(`${who}'s report: a bar carries a share for ${id}, and no button on the report can add it`);
   }
-  if (!cart && (drawn.size || /data-shares=/.test(r))) failures.push(`${who}'s report: its button is a link, and it draws cart buttons or cart shares`);
+  /* a band that follows the cart (webapp #1949) carries its shares in data-band-cart: the same rule */
+  for (const m of r.matchAll(/data-band-cart="([^"]*)"/g)) {
+    let s = null;
+    try { s = JSON.parse(m[1].replace(/&quot;/g, '"').replace(/&amp;/g, '&')); } catch { s = null; }
+    if (!s || !s.shares || !Array.isArray(s.shares.ids)) { failures.push(`${who}'s report: a band carries a cart specification that does not parse`); continue; }
+    for (const id of s.shares.ids) if (!drawn.has(id)) failures.push(`${who}'s report: a band carries a share for ${id}, and no button on the report can add it`);
+  }
+  if (!cart && (drawn.size || /data-shares=/.test(r) || /data-band-cart=/.test(r))) failures.push(`${who}'s report: its button is a link, and it draws cart buttons or cart shares`);
   if (cart && known.size && !/data-shares=/.test(r)) failures.push(`${who}'s report: its button adds to a cart and no bar follows it`);
   /* each tile's own markup, by the label it draws: two tiles can hold the same band, so a tile is checked in itself */
   const macs = (/<div class="rp-macs">([\s\S]*?)<!--\/macs-->/.exec(r) || [])[1] || '';
@@ -122,8 +129,23 @@ reports.forEach((r, i) => {
     if (!tile) failures.push(`${who}'s report: no tile is drawn for ${m.label}`);
     if (m.band) {
       const width = Math.round((m.band.high - m.band.low) * 100) / 100;
-      const drawn = `<div class="rp-mband ${m.cls}"><b><i style="left:${m.band.low}%;width:${width}%"></i><s style="left:${m.band.at}%"></s></b></div>`;
-      if (!tile.includes(drawn)) failures.push(`${who}'s report: ${m.label}'s band is not drawn where its file puts it (band ${m.band.low}% to ${m.band.high}%, tick at ${m.band.at}%, ${m.cls})`);
+      /* A band whose file records what it needs to follow the cart (band_cart, webapp #1949) is drawn with it on a
+         report whose button adds to a cart, for the products that report draws a button for: the specification on
+         the bar, the cart's part between the tint and the tick, and the figure marked for the script. Anywhere else
+         it is the plain band, and a plain band carries none of the three. */
+      const bc = m.band_cart || null;
+      const keep = bc && cart ? bc.shares.ids.map((id, i) => i).filter(i => drawn.has(bc.shares.ids[i])) : [];
+      const follows = !!bc && cart && keep.length > 0 && (!!bc.shares.pcts || keep.length === bc.shares.ids.length);
+      const spec = follows ? { ...bc, shares: { ids: keep.map(i => bc.shares.ids[i]), pcts: bc.shares.pcts ? keep.map(i => bc.shares.pcts[i]) : null, total: bc.shares.total } } : null;
+      const on = /data-band-cart="([^"]*)"/.exec(tile);
+      const drawnBand = `<b><i style="left:${m.band.low}%;width:${width}%"></i>${follows ? `<u style="left:${m.band.at}%"></u>` : ''}<s style="left:${m.band.at}%"></s></b></div>`;
+      if (!tile.includes(`<div class="rp-mband ${m.cls}"`) || !tile.includes(drawnBand)) failures.push(`${who}'s report: ${m.label}'s band is not drawn where its file puts it (band ${m.band.low}% to ${m.band.high}%, tick at ${m.band.at}%, ${m.cls}${follows ? ', following the cart' : ''})`);
+      if (follows) {
+        let got = null;
+        try { got = on ? JSON.parse(on[1].replace(/&quot;/g, '"').replace(/&amp;/g, '&')) : null; } catch { got = null; }
+        if (JSON.stringify(got) !== JSON.stringify(spec)) failures.push(`${who}'s report: ${m.label}'s band does not carry what its file records for the cart`);
+        if (!tile.includes(`<span data-amt>${m.value}</span>`)) failures.push(`${who}'s report: ${m.label}'s band follows the cart and its figure is not marked for it`);
+      } else if (on || /data-amt/.test(tile) || /<u /.test(tile)) failures.push(`${who}'s report: ${m.label}'s band is drawn as following the cart and ${bc ? 'no button on this report can add its products' : 'its file records nothing for it'}`);
       if ('pct' in m) failures.push(`${who}'s report: ${m.label} records a band and a percentage`);
       if (m.cls !== 'm-gr' && m.cls !== 'm-o') failures.push(`${who}'s report: ${m.label}'s tick is ${m.cls}, neither inside (m-gr) nor outside (m-o) its band`);
       if ((m.cls === 'm-o') !== !!m.info) failures.push(`${who}'s report: ${m.label} is ${m.cls === 'm-o' ? 'outside its band and records no i' : 'inside its band and records an i'}`);
