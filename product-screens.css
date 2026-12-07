@@ -486,6 +486,13 @@
 .cx-btn{display:inline-flex;align-items:center;height:45px;margin-top:6px;padding:0 17px;border-radius:8px;background:#93652F;
   color:#FFFFFF;font-size:15px;font-weight:500;transition:background .3s ease,box-shadow .3s ease}
 .cx-btn.is-on{background:#7A5426;box-shadow:0 0 0 5px rgba(147,101,47,.16)}
+/* Connect sits to the left of Export CSV, as on the page since the Klaviyo connection (workspace #1996 and
+   #1997, 2026-12-07): the product's secondary button, the same height as Export, 12px from it there. It never
+   names a tool; the tools are a list in the dialog it opens. Drawn as a brand sees it before connecting. */
+.cx-acts{display:flex;flex:none;align-items:center;gap:13px;margin-top:6px}
+.cx-acts .cx-btn{margin-top:0}
+.cx-con{display:inline-flex;align-items:center;box-sizing:border-box;height:45px;padding:0 17px;border:1px solid #E7E5E4;border-radius:8px;
+  background:#FFFFFF;color:#1C1917;font-size:15px;font-weight:500}
 .cx-tb{margin-top:40px;overflow:hidden;border:1px solid #E7E5E4;border-radius:12px;background:#FFFFFF;
   box-shadow:0 1px 2px rgba(28,25,23,.04),0 4px 14px rgba(28,25,23,.03)}
 .cx-h,.cx-r{display:grid;grid-template-columns:209px 521px minmax(0,1fr) auto;align-items:center;padding:0 21px 0 18px}

@@ -495,6 +495,36 @@ depending on their brand").
   product pictures and no buy links, by the founder's decision. The page
   says nothing about shopping and nothing about review by a dietitian.
 
+## Klaviyo
+
+The site says Blend works with Klaviyo in four places (founder, 2026-12-07:
+"a little logo showing we work with klaviyo", then "keep the pill, add the
+compare sentence"): the pill under the Contacts step of the homepage tour
+(`.tour-works`), the answer to "Can I export my contacts?", the Pro plan's
+list, and the integrations answer on `use-cases/compare.html`.
+
+- **The pill is text, not Klaviyo's logo, and not a drawing of it.** As
+  read on 7 December 2026, Klaviyo's API terms allow its brand only as its
+  newsroom sets out, and nothing that suggests Klaviyo is associated with
+  an integration without its written consent. Its logo files sit behind a
+  login on its brand portal. The real mark replaces the pill only when the
+  founder has that consent, or a partner listing, and supplies the file.
+- **What the words may promise is what the connection does**, and the
+  webapp lane is the one to ask before changing them:
+  - only shoppers who tick the marketing opt-in, from the moment the brand
+    connects. Existing contacts are not sent, and it does not sync back;
+  - a profile (email, first name, the opt-in record) and one event named
+    "Completed Blend quiz". The homepage quotes that name;
+  - nobody is subscribed to a list, and nothing covers SMS;
+  - no products, goals, answers or results cross over;
+  - Pro and Enterprise only. Not Starter, not the trial.
+- **Say "new contacts", never "every contact" or "your contacts".** A send
+  is best effort and there is no backfill.
+- **The pill's height is set**, so the tour keeps its height and the
+  step's questions stay where they are from 1024 wide up. A taller pill,
+  or a fourth line in that step's description, pushes the step past the
+  screen's foot at 1440.
+
 ## Agreement between pages
 
 The visual-diff suite compares each page against its own baseline, so
