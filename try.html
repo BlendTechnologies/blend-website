@@ -21,6 +21,7 @@
 <link rel="stylesheet" href="/scroll-cards.css">
 <link rel="stylesheet" href="/nav.css">
   <link rel="stylesheet" href="/nav-mobile.css">
+<link rel="stylesheet" href="/page-hero.css">
 <style>
 :root{--content:1200px}
 *{box-sizing:border-box}
@@ -59,8 +60,49 @@ img,svg{display:block;max-width:100%}
    had silently become `.footer .try-embed-section`, which matches nothing.
    tools/check-css-shape.mjs refuses that shape now. */
 .try-embed-section{padding:56px 0 112px;background:transparent}
+/* THE DEMO SWITCH (founder, 2026-12-07: "add a selector that looks good where
+   users can chose what kind of quiz they want to take depending on their
+   brand"). There is one demo brand per kind of business the product knows,
+   and each opens with its own line: "This is Blend, live for ...". The four
+   names are those audiences in those words, so the index and the screen
+   under it say the same thing.
+
+   It is the site's index, .ph-ix in page-hero.css: a hairline, a number and
+   a name to a column, a gold rule drawn over the one that is chosen. The
+   six steps on How it works wear it, the three legal documents, the
+   engine's categories. It was a pill switch like pricing's for an hour;
+   shown that, the founder sent a picture of the six steps: "This is more
+   the vibe we used before no?"
+
+   Here it stands on the page's own ground and not in a hero: the tokens it
+   is drawn with turn with the ground, and this page has no hero by his
+   choice (the embed opens it). It is the frame's width, so its hairline and
+   the frame's edges are one column. The names that are not chosen step
+   back further than a hero's do: there they are links to read, here they
+   are the other three of four.
+
+   Below the desktop it folds into one field that opens: the rules for that
+   are the last in this sheet. */
+.demo-ix{--ph-ix:4;max-width:none;margin:0 0 24px}
+.demo-ix .ph-ix-item{padding:16px 4px 0}
+.demo-ix .ph-ix-name{color:var(--ink-60)}
+.demo-ix .ph-ix-item[aria-selected="true"] .ph-ix-line{transform:scaleX(1)}
+.demo-ix .ph-ix-item[aria-selected="true"] .ph-ix-name{color:var(--ink)}
+/* page-hero.css takes the index away under 960: in a hero it is a way to
+   skip ahead, and a small screen can do without. Here it is the only way
+   to the other three demos, so it stays down to 860, where the field at
+   the end of this sheet takes over. */
+@media(max-width:960px){.demo-ix{display:grid}}
 .try-embed-frame{position:relative;max-width:100%;margin:0 auto;background:var(--surface);border:1px solid var(--line);border-radius:var(--r-xl);overflow:hidden;box-shadow:var(--shadow-lg);height:80vh}
 .try-embed-frame iframe{width:100%;height:100%;border:0;display:block}
+/* After the frame's own rule, which it has to beat. The index takes 68px
+   above the frame. The section gives 24 of them back and the frame the
+   rest, so the line under the frame is still on the first screen of a 900px
+   window, as it was. Never above 80vh, which it was. */
+@media(min-width:861px){
+  .try-embed-section{padding-top:32px}
+  .try-embed-frame{height:clamp(520px,calc(100vh - 236px),80vh)}
+}
 /* Fullscreen state, strip frame chrome and fill viewport */
 .try-embed-frame:fullscreen,
 .try-embed-frame:-webkit-full-screen{border:0;border-radius:0;box-shadow:none;height:100vh;max-width:none;width:100vw;background:var(--surface)}
@@ -82,6 +124,14 @@ body.is-fs-locked{overflow:hidden;touch-action:none}
    either side of it while it is still a card is the page it sits on. The
    border-top went with the background — it was the divider between a cream
    block and the page, and on the dark card it is a hairline across it. */
+/* SILVER, NOT GOLD, ON THIS PAGE (founder, 2026-12-07, of this card: "make
+   sure the footer is not the same colour as the demo page"). Every demo opens
+   on Blend's own gold and sand, the hero's light, and it fills the screen
+   above this card: two gold slabs, one over the other. The homepage had the
+   same thing with its trust band on 2026-11-13 and the answer there was
+   silver; these are that hue (theme.css, .hc-quiet), at the closing card's
+   own positions. */
+.after.sc-reveal{--isle-1:rgba(226,230,236,.34);--isle-1b:rgba(200,206,216,.14);--isle-2:rgba(128,134,146,.26);--isle-3:rgba(10,12,16,.62)}
 .after{padding:96px 0 112px;background:transparent;text-align:center}
 .after h2{font-size:clamp(30px,4vw,46px);line-height:1.08;letter-spacing:-.022em;font-weight:400;margin:0 auto 14px;max-width:640px}
 .after p{margin:0 auto 28px;max-width:520px;color:var(--muted-on-dark);font-size:16px;line-height:1.55}
@@ -136,7 +186,7 @@ html,body{max-width:100%;overflow-x:clip}
      unrelated things. */
   .embed-loading{position:absolute;inset:0;display:flex;flex-direction:column;
     align-items:center;justify-content:center;gap:12px;
-    background:rgb(var(--quiz-bg,250 248 242));border-radius:inherit;
+    background:var(--surface);border-radius:inherit;
     transition:opacity .25s ease;z-index:2}
   .embed-loading[hidden]{display:none}
   .embed-spinner{width:26px;height:26px;border-radius:50%;
@@ -173,6 +223,55 @@ html,body{max-width:100%;overflow-x:clip}
    (validated 2026-11-01). */
 @media(max-width:860px){.try-embed-section{padding-bottom:120px}.footer{padding-top:80px}}
 @media(max-width:560px){.try-embed-section{padding-bottom:96px}.footer{padding-top:96px}}
+/* ---- THE INDEX AND THE FRAME UNDER IT, BELOW THE DESKTOP -----------------
+   (validated on desktop by the founder, 2026-12-07: "1, silver"). Last in
+   the sheet because the frame's height has to beat the 85vh the block
+   above 860 gives it further up.
+
+   Four names do not fit four columns once a column is under about 220px:
+   "Dietitians and nutritionists" is the long one. A narrow desktop window
+   sets the names a size smaller. From 860 down the index gives way to ONE
+   field that opens: the four stood two by two there for an hour, and the
+   founder, shown it: "more like a dropdown, otherwise looks weird".
+
+   The field is drawn here and a real <select> lies over it, clear: so a
+   phone opens its own picker and a keyboard gets a control it knows, and
+   nothing has to be built to float, close on a tap elsewhere, or trap a
+   focus. It carries the index's number and name so it is the same thing
+   folded up, not a second control. 16px on the select itself, or iOS
+   zooms the page when it is touched.
+
+   The frame gives up what stands above it, as on the desktop: its foot is
+   on the first screen of a tablet, and a phone's frame is as much taller
+   than its screen as it was before there was anything above it. svh where
+   a browser has it, so the address bar's coming and going does not resize
+   the demo under a thumb. */
+.demo-dd{display:none}
+@media(min-width:861px) and (max-width:1100px){
+  .demo-ix .ph-ix-item{gap:6px}
+  .demo-ix .ph-ix-name{font-size:14px}
+}
+@media(max-width:860px){
+  .demo-ix{display:none}
+  .demo-dd{position:relative;display:flex;align-items:center;gap:10px;max-width:420px;height:48px;margin:0 auto 16px;padding:0 14px 0 16px;background:var(--surface);border:1px solid var(--line-strong);border-radius:12px}
+  .demo-dd-n{flex:0 0 auto;font-size:12px;font-weight:500;color:var(--gold-active);font-variant-numeric:tabular-nums;font-feature-settings:"tnum"}
+  .demo-dd-name{flex:1 1 auto;min-width:0;font-size:15px;font-weight:500;letter-spacing:-.005em;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .demo-dd-chev{flex:0 0 auto;width:16px;height:16px;color:var(--ink-60)}
+  .demo-dd select{position:absolute;inset:0;width:100%;height:100%;margin:0;padding:0;border:0;opacity:0;font-size:16px;cursor:pointer;-webkit-appearance:none;appearance:none}
+  .demo-dd:focus-within{outline:2px solid var(--gold);outline-offset:2px}
+  .try-embed-frame{height:clamp(440px,calc(100vh - 212px),85vh)}
+}
+@supports (height:100svh){
+  @media(max-width:860px){.try-embed-frame{height:clamp(440px,calc(100svh - 212px),85vh)}}
+}
+/* A phone's frame was already a little taller than its first screen and
+   stays exactly as much so: 186 where a tablet has 212. */
+@media(max-width:560px){
+  .try-embed-frame{height:clamp(440px,calc(100vh - 186px),85vh)}
+}
+@supports (height:100svh){
+  @media(max-width:560px){.try-embed-frame{height:clamp(440px,calc(100svh - 186px),85vh)}}
+}
 </style>
 <link rel="stylesheet" href="cookie-consent.css">
   <link rel="stylesheet" href="/theme.css">
@@ -206,7 +305,31 @@ html,body{max-width:100%;overflow-x:clip}
          so the heading is there for the document outline and for a screen
          reader arriving at a page whose content is all inside an iframe. -->
     <h1 class="sr-only">Try the Blend quiz</h1>
-    <div class="try-embed-frame" id="quizEmbed">
+    <!-- One demo brand per kind of business. Each address is that brand's
+         live quiz on production: a finished run is a real submission in its
+         analytics, as it always was for the one that stood here alone.
+         The first is what the page loads with and what a browser with no
+         script shows; ?demo=gym, ?demo=nutrition or ?demo=retail opens on
+         another, so a link from elsewhere can land on the right one. -->
+    <div class="ph-ix demo-ix" id="demoSwitch" role="tablist" aria-label="Choose a demo">
+      <button type="button" role="tab" class="ph-ix-item" id="demo-wellness" data-demo="wellness" data-src="https://app.blend-technologies.com/quiz/928d8ad4333a4dc4b13e7d86f7557526" aria-selected="true" aria-controls="quizEmbed" tabindex="0"><span class="ph-ix-line" aria-hidden="true"></span><span class="ph-ix-n" aria-hidden="true">01</span><span class="ph-ix-name">Wellness brands</span></button>
+      <button type="button" role="tab" class="ph-ix-item" id="demo-gym" data-demo="gym" data-src="https://app.blend-technologies.com/quiz/e476d7ef72db4bc09c6d2da313e78eba" aria-selected="false" aria-controls="quizEmbed" tabindex="-1"><span class="ph-ix-line" aria-hidden="true"></span><span class="ph-ix-n" aria-hidden="true">02</span><span class="ph-ix-name">Gyms and studios</span></button>
+      <button type="button" role="tab" class="ph-ix-item" id="demo-nutrition" data-demo="nutrition" data-src="https://app.blend-technologies.com/quiz/5b4aae4a23f642c9b3c5622244dd5af1" aria-selected="false" aria-controls="quizEmbed" tabindex="-1"><span class="ph-ix-line" aria-hidden="true"></span><span class="ph-ix-n" aria-hidden="true">03</span><span class="ph-ix-name">Dietitians and nutritionists</span></button>
+      <button type="button" role="tab" class="ph-ix-item" id="demo-retail" data-demo="retail" data-src="https://app.blend-technologies.com/quiz/5ad325bf5cf84c92b4cbd40a615e58aa" aria-selected="false" aria-controls="quizEmbed" tabindex="-1"><span class="ph-ix-line" aria-hidden="true"></span><span class="ph-ix-n" aria-hidden="true">04</span><span class="ph-ix-name">Wellness retail</span></button>
+    </div>
+    <!-- The same four, folded into one field, for a tablet and a phone. -->
+    <div class="demo-dd">
+      <span class="demo-dd-n" id="demoDdN" aria-hidden="true">01</span>
+      <span class="demo-dd-name" id="demoDdName" aria-hidden="true">Wellness brands</span>
+      <svg class="demo-dd-chev" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6l4 4 4-4"/></svg>
+      <select id="demoSelect" aria-label="Choose a demo">
+        <option value="wellness" selected>Wellness brands</option>
+        <option value="gym">Gyms and studios</option>
+        <option value="nutrition">Dietitians and nutritionists</option>
+        <option value="retail">Wellness retail</option>
+      </select>
+    </div>
+    <div class="try-embed-frame" id="quizEmbed" role="tabpanel" aria-labelledby="demo-wellness">
       <button type="button" class="fs-btn" id="fsBtn" aria-label="View fullscreen">
         <svg id="fsIconExpand" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3H5a2 2 0 0 0-2 2v3"/><path d="M21 8V5a2 2 0 0 0-2-2h-3"/><path d="M3 16v3a2 2 0 0 0 2 2h3"/><path d="M16 21h3a2 2 0 0 0 2-2v-3"/></svg>
         <svg id="fsIconExit" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:none"><path d="M8 3v3a2 2 0 0 1-2 2H3"/><path d="M21 8h-3a2 2 0 0 1-2-2V3"/><path d="M3 16h3a2 2 0 0 1 2 2v3"/><path d="M16 21v-3a2 2 0 0 1 2-2h3"/></svg>
@@ -239,17 +362,98 @@ html,body{max-width:100%;overflow-x:clip}
   var frame = veil && veil.parentElement.querySelector('iframe');
   if (!veil || !frame) return;
   var box = veil.parentElement;
-  box.classList.add('is-embed-loading');
-  var done = false;
+  var done = false, timer = 0;
   function reveal(){
     if (done) return;
     done = true;
+    clearTimeout(timer);
     box.classList.remove('is-embed-loading');
     veil.style.opacity = '0';
-    setTimeout(function(){ veil.hidden = true; }, 260);
+    setTimeout(function(){ if (done) veil.hidden = true; }, 260);
+  }
+  /* Armed once for the page, and again each time the switch changes the
+     address: the frame is then showing the demo that was just left, and the
+     loader covers it until the one that was asked for has arrived. */
+  function arm(){
+    done = false;
+    veil.hidden = false;
+    veil.style.opacity = '';
+    box.classList.add('is-embed-loading');
+    clearTimeout(timer);
+    timer = setTimeout(reveal, 4000);
   }
   frame.addEventListener('load', reveal);
-  setTimeout(reveal, 4000);
+  arm();
+
+  /* THE DEMO SWITCH. Here and not at the end of the body for the loader's
+     own reason, and one more: a visitor arriving on ?demo=gym should be sent
+     to that demo before the first one has had time to answer.
+
+     The address is changed with location.replace on the frame's window, one
+     of the few things a page may do to a document from another origin. It
+     leaves no entry in the history, so Back still leaves the page; setting
+     `src` would have made Back step through every demo that was looked at.
+
+     The address bar follows, without an entry either: the first demo is the
+     bare /try, the others carry ?demo=. */
+  var sw = document.getElementById('demoSwitch');
+  if (!sw) return;
+  var tabs = [].slice.call(sw.querySelectorAll('[role="tab"]'));
+  /* The field a small screen shows in the index's place. One state, two
+     faces: whichever is used, the other is told. */
+  var sel = document.getElementById('demoSelect');
+  var ddN = document.getElementById('demoDdN'), ddName = document.getElementById('demoDdName');
+  function fold(tab){
+    if (sel) sel.value = tab.getAttribute('data-demo');
+    if (ddN) ddN.textContent = tab.querySelector('.ph-ix-n').textContent;
+    if (ddName) ddName.textContent = tab.querySelector('.ph-ix-name').textContent;
+  }
+  function show(tab, quiet){
+    if (!tab || tab.getAttribute('aria-selected') === 'true') return;
+    tabs.forEach(function(t){
+      var on = t === tab;
+      t.setAttribute('aria-selected', String(on));
+      t.tabIndex = on ? 0 : -1;
+    });
+    fold(tab);
+    box.setAttribute('aria-labelledby', tab.id);
+    arm();
+    var to = tab.getAttribute('data-src');
+    try { frame.contentWindow.location.replace(to); } catch (_) { frame.src = to; }
+    if (quiet) return;
+    try {
+      var u = new URL(location.href);
+      if (tab === tabs[0]) u.searchParams.delete('demo'); else u.searchParams.set('demo', tab.getAttribute('data-demo'));
+      history.replaceState(null, '', u.pathname + u.search + u.hash);
+    } catch (_) {}
+  }
+  sw.addEventListener('click', function(e){
+    var t = e.target.closest ? e.target.closest('[role="tab"]') : null;
+    if (t) show(t);
+  });
+  /* Arrows move and choose, as a tab list's do; Home and End go to the ends. */
+  sw.addEventListener('keydown', function(e){
+    var i = tabs.indexOf(document.activeElement), to = -1;
+    if (i < 0) return;
+    if (e.key === 'ArrowRight' || e.key === 'ArrowDown') to = (i + 1) % tabs.length;
+    else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') to = (i + tabs.length - 1) % tabs.length;
+    else if (e.key === 'Home') to = 0;
+    else if (e.key === 'End') to = tabs.length - 1;
+    if (to < 0) return;
+    e.preventDefault();
+    tabs[to].focus();
+    show(tabs[to]);
+  });
+  if (sel) sel.addEventListener('change', function(){
+    show(tabs.filter(function(t){ return t.getAttribute('data-demo') === sel.value; })[0]);
+  });
+  /* A browser may bring a form control back as it was left. The page opens
+     on the first demo or on ?demo=, never on a remembered field. */
+  fold(tabs[0]);
+  var want = '';
+  try { want = new URLSearchParams(location.search).get('demo') || ''; } catch (_) {}
+  var first = tabs.filter(function(t){ return t.getAttribute('data-demo') === want; })[0];
+  if (first) show(first, true);
 })();
 </script>
     </div>
