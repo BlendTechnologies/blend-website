@@ -21,6 +21,7 @@
 <link rel="stylesheet" href="/scroll-cards.css">
 <link rel="stylesheet" href="/nav.css">
   <link rel="stylesheet" href="/nav-mobile.css">
+<link rel="stylesheet" href="/page-hero.css">
 <style>
 :root{--content:1200px}
 *{box-sizing:border-box}
@@ -63,28 +64,39 @@ img,svg{display:block;max-width:100%}
    users can chose what kind of quiz they want to take depending on their
    brand"). There is one demo brand per kind of business the product knows,
    and each opens with its own line: "This is Blend, live for ...". The four
-   labels are those audiences in those words, so the pill and the screen
+   names are those audiences in those words, so the index and the screen
    under it say the same thing.
 
-   It is the site's own switch and not a new control: the pricing one on the
-   homepage (.billing-toggle), a white pill track on a hairline, the chosen
-   option in ink on the ground with a stronger line. Every option carries a
-   border, clear until chosen, so choosing one does not move the others by
-   the two pixels the pricing switch moves.
+   It is the site's index, .ph-ix in page-hero.css: a hairline, a number and
+   a name to a column, a gold rule drawn over the one that is chosen. The
+   six steps on How it works wear it, the three legal documents, the
+   engine's categories. It was a pill switch like pricing's for an hour;
+   shown that, the founder sent a picture of the six steps: "This is more
+   the vibe we used before no?"
+
+   Here it stands on the page's own ground and not in a hero: the tokens it
+   is drawn with turn with the ground, and this page has no hero by his
+   choice (the embed opens it). It is the frame's width, so its hairline and
+   the frame's edges are one column. The names that are not chosen step
+   back further than a hero's do: there they are links to read, here they
+   are the other three of four.
 
    Desktop only so far: he sees it there first. */
-.demo-pick{display:flex;align-items:center;justify-content:center;gap:14px;margin:0 0 20px}
-.demo-pick-q{margin:0;font-size:14px;line-height:1.5;letter-spacing:-.005em;color:var(--muted)}
-.demo-switch{display:inline-flex;background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:4px}
-.demo-switch button{padding:8px 16px;border:1px solid transparent;border-radius:999px;font-size:14px;font-weight:500;line-height:20px;letter-spacing:-.005em;color:var(--muted);background:transparent;white-space:nowrap;transition:color .18s ease,background .18s ease,border-color .18s ease}
-.demo-switch button[aria-selected="true"]{color:var(--ink);background:var(--ground);border-color:var(--line-strong)}
-.demo-switch button:not([aria-selected="true"]):hover{color:var(--ink-80)}
-.demo-switch button:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.demo-ix{--ph-ix:4;max-width:none;margin:0 0 24px}
+.demo-ix .ph-ix-item{padding:16px 4px 0}
+.demo-ix .ph-ix-name{color:var(--ink-60)}
+.demo-ix .ph-ix-item[aria-selected="true"] .ph-ix-line{transform:scaleX(1)}
+.demo-ix .ph-ix-item[aria-selected="true"] .ph-ix-name{color:var(--ink)}
+/* page-hero.css takes the index away under 960: in a hero it is a way to
+   skip ahead, and a phone can do without. Here it is the only way to the
+   other three demos. */
+@media(max-width:960px){.demo-ix{display:grid}}
 .try-embed-frame{position:relative;max-width:100%;margin:0 auto;background:var(--surface);border:1px solid var(--line);border-radius:var(--r-xl);overflow:hidden;box-shadow:var(--shadow-lg);height:80vh}
 .try-embed-frame iframe{width:100%;height:100%;border:0;display:block}
-/* After the frame's own rule, which it has to beat. The switch takes 68px above the frame. The section gives 24 of them back
-   and the frame the rest, so the line under the frame is still on the first
-   screen of a 900px window, as it was. Never above 80vh, which it was. */
+/* After the frame's own rule, which it has to beat. The index takes 68px
+   above the frame. The section gives 24 of them back and the frame the
+   rest, so the line under the frame is still on the first screen of a 900px
+   window, as it was. Never above 80vh, which it was. */
 @media(min-width:861px){
   .try-embed-section{padding-top:32px}
   .try-embed-frame{height:clamp(520px,calc(100vh - 236px),80vh)}
@@ -248,14 +260,11 @@ html,body{max-width:100%;overflow-x:clip}
          The first is what the page loads with and what a browser with no
          script shows; ?demo=gym, ?demo=nutrition or ?demo=retail opens on
          another, so a link from elsewhere can land on the right one. -->
-    <div class="demo-pick">
-      <p class="demo-pick-q" id="demoPickQ">Show the demo for</p>
-      <div class="demo-switch" id="demoSwitch" role="tablist" aria-labelledby="demoPickQ">
-        <button type="button" role="tab" id="demo-wellness" data-demo="wellness" data-src="https://app.blend-technologies.com/quiz/928d8ad4333a4dc4b13e7d86f7557526" aria-selected="true" aria-controls="quizEmbed" tabindex="0">Wellness brands</button>
-        <button type="button" role="tab" id="demo-gym" data-demo="gym" data-src="https://app.blend-technologies.com/quiz/e476d7ef72db4bc09c6d2da313e78eba" aria-selected="false" aria-controls="quizEmbed" tabindex="-1">Gyms and studios</button>
-        <button type="button" role="tab" id="demo-nutrition" data-demo="nutrition" data-src="https://app.blend-technologies.com/quiz/5b4aae4a23f642c9b3c5622244dd5af1" aria-selected="false" aria-controls="quizEmbed" tabindex="-1">Dietitians and nutritionists</button>
-        <button type="button" role="tab" id="demo-retail" data-demo="retail" data-src="https://app.blend-technologies.com/quiz/5ad325bf5cf84c92b4cbd40a615e58aa" aria-selected="false" aria-controls="quizEmbed" tabindex="-1">Wellness retail</button>
-      </div>
+    <div class="ph-ix demo-ix" id="demoSwitch" role="tablist" aria-label="Choose a demo">
+      <button type="button" role="tab" class="ph-ix-item" id="demo-wellness" data-demo="wellness" data-src="https://app.blend-technologies.com/quiz/928d8ad4333a4dc4b13e7d86f7557526" aria-selected="true" aria-controls="quizEmbed" tabindex="0"><span class="ph-ix-line" aria-hidden="true"></span><span class="ph-ix-n" aria-hidden="true">01</span><span class="ph-ix-name">Wellness brands</span></button>
+      <button type="button" role="tab" class="ph-ix-item" id="demo-gym" data-demo="gym" data-src="https://app.blend-technologies.com/quiz/e476d7ef72db4bc09c6d2da313e78eba" aria-selected="false" aria-controls="quizEmbed" tabindex="-1"><span class="ph-ix-line" aria-hidden="true"></span><span class="ph-ix-n" aria-hidden="true">02</span><span class="ph-ix-name">Gyms and studios</span></button>
+      <button type="button" role="tab" class="ph-ix-item" id="demo-nutrition" data-demo="nutrition" data-src="https://app.blend-technologies.com/quiz/5b4aae4a23f642c9b3c5622244dd5af1" aria-selected="false" aria-controls="quizEmbed" tabindex="-1"><span class="ph-ix-line" aria-hidden="true"></span><span class="ph-ix-n" aria-hidden="true">03</span><span class="ph-ix-name">Dietitians and nutritionists</span></button>
+      <button type="button" role="tab" class="ph-ix-item" id="demo-retail" data-demo="retail" data-src="https://app.blend-technologies.com/quiz/5ad325bf5cf84c92b4cbd40a615e58aa" aria-selected="false" aria-controls="quizEmbed" tabindex="-1"><span class="ph-ix-line" aria-hidden="true"></span><span class="ph-ix-n" aria-hidden="true">04</span><span class="ph-ix-name">Wellness retail</span></button>
     </div>
     <div class="try-embed-frame" id="quizEmbed" role="tabpanel" aria-labelledby="demo-wellness">
       <button type="button" class="fs-btn" id="fsBtn" aria-label="View fullscreen">
