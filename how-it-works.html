@@ -1846,22 +1846,26 @@ body{background:var(--ground)}
 .hw-int-text .hw-lead a{color:var(--ink);text-decoration:underline;text-decoration-color:var(--line-strong);text-underline-offset:3px}
 .hw-int-text .hw-lead a:hover{text-decoration-color:var(--gold)}
 .hw-int-card{padding:10px 36px 12px;background:var(--surface);border:1px solid var(--line);border-radius:16px}
-.hw-int-label{margin:0;padding:24px 0 12px;font-size:12px;font-weight:500;color:var(--n-600)}
+.hw-int-label{margin:0;padding:24px 0 12px;font-size:12px;line-height:1.5;font-weight:500;letter-spacing:0;color:var(--n-600)}
 .hw-int-list{list-style:none;margin:0;padding:0}
 .hw-int-row{display:grid;grid-template-columns:minmax(0,252px) minmax(0,1fr) minmax(128px,auto);gap:8px 28px;align-items:baseline;
   padding:17px 0;border-top:1px solid var(--line)}
-.hw-int-row b{font-size:17px;font-weight:500;letter-spacing:-.012em;color:var(--ink)}
-.hw-int-row span{font-size:14.5px;line-height:1.55;color:var(--ink-80);text-wrap:pretty}
-.hw-int-row em{justify-self:end;font-style:normal;font-size:13px;color:var(--n-600);white-space:nowrap}
-.hw-int-row.is-next b{color:var(--n-600)}
-.hw-int-row.is-next em{padding:2px 10px;border:1px solid var(--line-strong);border-radius:999px;font-size:12px}
+.hw-int-name{margin:0;font-size:17px;line-height:1.4;font-weight:500;letter-spacing:-.012em;color:var(--ink)}
+.hw-int-what{margin:0;font-size:14.5px;line-height:1.55;color:var(--ink-80);text-wrap:pretty}
+.hw-int-plan{justify-self:end;font-size:13px;line-height:1.5;color:var(--n-600);white-space:nowrap}
+.hw-int-row.is-next .hw-int-name{color:var(--n-600)}
+.hw-int-row.is-next .hw-int-plan{padding:2px 10px;border:1px solid var(--line-strong);border-radius:999px;font-size:12px}
+/* Below 1180 the card is too narrow for three columns (at 1024 the sentence had 120px and a row stood 260
+   tall): the name and the plan share a line and the sentence takes the next. */
+@media(max-width:1180px){
+  .hw-int-row{grid-template-columns:minmax(0,1fr) auto;gap:6px 16px}
+  .hw-int-what{grid-column:1 / -1;grid-row:2}
+}
 @media(max-width:900px){
   .hw-int{padding-bottom:120px}
   .hw-int-grid{grid-template-columns:minmax(0,1fr);gap:28px}
   .hw-int-text{padding-top:0}
   .hw-int-card{padding:6px 22px 8px}
-  .hw-int-row{grid-template-columns:minmax(0,1fr) auto;gap:6px 16px}
-  .hw-int-row span{grid-column:1 / -1;grid-row:2}
 }
 @media(max-width:560px){.hw-int{padding-bottom:96px}.hw-int-card{padding:4px 18px 6px}}
 @media(min-width:1920px){.hw-int-text h2{font-size:clamp(24px,2.5vw,34px)}.hw-int-text .hw-lead{font-size:16.5px}}
@@ -1960,16 +1964,16 @@ body{background:var(--ground)}
         <p class="hw-lead">Blend connects to the platforms around your shop, and the list keeps growing. Missing yours? <a href="mailto:contact@blend-technologies.com">Tell us</a>.</p>
       </div>
       <div class="hw-int-card">
-        <p class="hw-int-label">Your catalogue, in</p>
+        <h3 class="hw-int-label">Your catalogue, in</h3>
         <ul class="hw-int-list">
-          <li class="hw-int-row"><b>Shopify</b><span>Connects to your store and re-syncs on a schedule, so price and stock changes flow through on their own.</span><em>Every plan</em></li>
-          <li class="hw-int-row"><b>CSV upload</b><span>For any other platform: upload a spreadsheet and Blend works out what goes where.</span><em>Every plan</em></li>
-          <li class="hw-int-row is-next"><b>WooCommerce, BigCommerce</b><span>Planned. Until then, a CSV brings your catalogue in.</span><em>Next</em></li>
+          <li class="hw-int-row"><h4 class="hw-int-name">Shopify</h4><p class="hw-int-what">Connects to your store and re-syncs on a schedule, so price and stock changes flow through on their own.</p><span class="hw-int-plan">Every plan</span></li>
+          <li class="hw-int-row"><h4 class="hw-int-name">CSV upload</h4><p class="hw-int-what">For any other platform: upload a spreadsheet and Blend works out what goes where.</p><span class="hw-int-plan">Every plan</span></li>
+          <li class="hw-int-row is-next"><h4 class="hw-int-name">WooCommerce, BigCommerce</h4><p class="hw-int-what">Planned. Until then, a CSV brings your catalogue in.</p><span class="hw-int-plan">Next</span></li>
         </ul>
-        <p class="hw-int-label">Your contacts, out</p>
+        <h3 class="hw-int-label">Your contacts, out</h3>
         <ul class="hw-int-list">
-          <li class="hw-int-row"><b>Klaviyo</b><span>New contacts who opt in are added to your Klaviyo account as they come in, with a &#8220;Completed Blend quiz&#8221; event to build a flow on.</span><em>Pro and Enterprise</em></li>
-          <li class="hw-int-row"><b>CSV export</b><span>For any other email platform: each contact&#8217;s name, email and the date they opted in.</span><em>Pro and Enterprise</em></li>
+          <li class="hw-int-row"><h4 class="hw-int-name">Klaviyo</h4><p class="hw-int-what">New contacts who opt in are added to your Klaviyo account as they come in, with a &#8220;Completed Blend quiz&#8221; event to build a flow on.</p><span class="hw-int-plan">Pro and Enterprise</span></li>
+          <li class="hw-int-row"><h4 class="hw-int-name">CSV export</h4><p class="hw-int-what">For any other email platform: each contact&#8217;s name, email and the date they opted in.</p><span class="hw-int-plan">Pro and Enterprise</span></li>
         </ul>
       </div>
     </div>
