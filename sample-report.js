@@ -71,7 +71,20 @@
    at 100; and when two or more products in the cart, with food, pass a
    nutrient's safe upper limit, the bar turns red, the figure says so, and a
    nutrient that was hidden as on track shows while it is over. One product
-   alone never warns. A second press takes the product back out. */
+   alone never warns. A second press takes the product back out. The cart's
+   part is drawn behind the diet's, from the start of the bar to the new
+   total, so both tones keep round ends (webapp #1946).
+
+   A macro tile that reads against a band follows the cart too since
+   2026-12-04 (webapp #1949, lib/quiz/macro-card-cart.ts): the bar carries
+   what the product's carries (data-band-cart: the shares as a percentage of
+   the tile's target, the food reading, the scale, the band's ends, the
+   margin before amber and the two distance lines), and the arithmetic is
+   again the webapp's own. The tick moves to food plus cart, the cart's part
+   shows between the two in the lighter tone, the figure becomes the new
+   total, and the i follows the new reading: gone once it is inside the band,
+   its distance rewritten while it is not. With nothing of the tile's in the
+   cart, the tile is put back exactly as it was drawn. */
 (function(){
   var GOOD = '#6AA84F', SHORT = '#C77E2F', BAD = '#D8614A';
   var earned = function(total){ return total >= 100 ? GOOD : total >= 70 ? SHORT : BAD; };
@@ -87,6 +100,18 @@
         fill: bar.querySelector(row ? 'b' : 'i'), grow: bar.querySelector('u'), label: label, text: label ? label.textContent : '',
         reveal: bar.closest('[data-reveal]') };
     }).filter(function(x){ return x.shares && x.fill && x.grow; });
+    var bands = [].slice.call(report.querySelectorAll('[data-band-cart]')).map(function(bar){
+      var spec = null;
+      try { spec = JSON.parse(bar.getAttribute('data-band-cart')); } catch (e) { spec = null; }
+      var tile = bar.closest('.rp-mac');
+      var amt = tile ? tile.querySelector('[data-amt]') : null;
+      var info = tile ? tile.querySelector('.rp-minf') : null;
+      var dist = info ? info.querySelector('.rp-mdist') : null;
+      var tick = bar.querySelector('s');
+      return { spec: spec, tick: tick, seg: bar.querySelector('u'), at: tick ? tick.style.left : '', amt: amt, text: amt ? amt.textContent : '',
+        info: info, dist: dist, line: dist ? dist.textContent : '' };
+    }).filter(function(x){ return x.spec && x.spec.shares && x.tick && x.seg; });
+    var amount = function(v){ return Math.abs(v) >= 1000 ? v.toLocaleString('en-GB', { maximumFractionDigits: 2 }) : String(v); };
     var added = {};
     var update = function(){
       bars.forEach(function(x){
@@ -108,12 +133,49 @@
           if (group) group.hidden = !group.querySelector('[data-reveal]:not([hidden])');
         }
         var colour = over ? BAD : grow > 0 ? earned(total) : '';
-        x.grow.style.width = grow + '%';
+        x.grow.style.width = grow > 0 ? Math.min(100, x.food + grow) + '%' : '0%';
         x.grow.style.background = colour ? 'color-mix(in srgb, ' + colour + ' 45%, transparent)' : '';
         x.fill.style.background = colour;
         if (x.label) {
           x.label.textContent = over ? x.over : grow > 0 ? total + '%' : x.text;
           x.label.style.color = colour;
+        }
+      });
+      bands.forEach(function(x){
+        var s = x.spec, sh = s.shares, sum = 0, inCart = 0;
+        sh.ids.forEach(function(id, i){
+          if (!added[id]) return;
+          inCart++;
+          if (sh.pcts) sum += sh.pcts[i] || 0;
+        });
+        if (!sh.pcts) sum = (sh.ids.length > 0 && inCart === sh.ids.length) ? sh.total : 0;
+        var value = s.current + Math.max(0, Math.min(sum, sh.total)) / 100 * s.target;
+        if (value === s.current) {
+          /* nothing of this tile's in the cart: as drawn */
+          x.tick.style.left = x.at; x.tick.style.background = '';
+          x.seg.style.left = x.at; x.seg.style.width = '0%'; x.seg.style.background = '';
+          if (x.amt) x.amt.textContent = x.text;
+          if (x.info) { x.info.hidden = false; if (x.dist) x.dist.textContent = x.line; }
+          return;
+        }
+        var pos = function(v){ return Math.max(0, Math.min(100, v / s.scaleMax * 100)); };
+        var belowBy = s.low === null ? 0 : s.low - value;
+        var aboveBy = s.high === null ? 0 : value - s.high;
+        var side = belowBy > s.mBelow ? 'below' : aboveBy > s.mAbove ? 'above' : null;
+        var gap = side === 'below' ? belowBy : side === 'above' ? aboveBy : 0;
+        var template = side === 'below' ? s.below : side === 'above' ? s.above : null;
+        var colour = side === null ? GOOD : SHORT;
+        var from = pos(s.current), at = pos(value);
+        x.tick.style.left = at + '%';
+        x.tick.style.background = colour;
+        x.seg.style.left = from + '%';
+        x.seg.style.width = Math.max(0, at - from) + '%';
+        x.seg.style.background = 'color-mix(in srgb, ' + colour + ' 45%, transparent)';
+        if (x.amt) x.amt.textContent = amount(Math.round(value));
+        if (x.info) {
+          x.info.hidden = side === null;
+          if (x.info.hidden) x.info.open = false;
+          if (x.dist && template) x.dist.textContent = template.replace('{n}', Math.max(1, Math.round(gap)).toLocaleString('en-GB') + (s.unit ? ' ' + s.unit : ''));
         }
       });
     };

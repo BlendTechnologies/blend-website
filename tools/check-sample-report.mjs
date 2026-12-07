@@ -106,28 +106,96 @@ reports.forEach((r, i) => {
     if (!s || !Array.isArray(s.ids)) { failures.push(`${who}'s report: a bar carries cart shares that do not parse`); continue; }
     for (const id of s.ids) if (!drawn.has(id)) failures.push(`${who}'s report: a bar carries a share for ${id}, and no button on the report can add it`);
   }
-  if (!cart && (drawn.size || /data-shares=/.test(r))) failures.push(`${who}'s report: its button is a link, and it draws cart buttons or cart shares`);
+  /* a band that follows the cart (webapp #1949) carries its shares in data-band-cart: the same rule */
+  for (const m of r.matchAll(/data-band-cart="([^"]*)"/g)) {
+    let s = null;
+    try { s = JSON.parse(m[1].replace(/&quot;/g, '"').replace(/&amp;/g, '&')); } catch { s = null; }
+    if (!s || !s.shares || !Array.isArray(s.shares.ids)) { failures.push(`${who}'s report: a band carries a cart specification that does not parse`); continue; }
+    for (const id of s.shares.ids) if (!drawn.has(id)) failures.push(`${who}'s report: a band carries a share for ${id}, and no button on the report can add it`);
+  }
+  if (!cart && (drawn.size || /data-shares=/.test(r) || /data-band-cart=/.test(r))) failures.push(`${who}'s report: its button is a link, and it draws cart buttons or cart shares`);
   if (cart && known.size && !/data-shares=/.test(r)) failures.push(`${who}'s report: its button adds to a cart and no bar follows it`);
+  /* each tile's own markup, by the label it draws: two tiles can hold the same band, so a tile is checked in itself */
+  const macs = (/<div class="rp-macs">([\s\S]*?)<!--\/macs-->/.exec(r) || [])[1] || '';
+  const tiles = new Map(macs.split('<div class="rp-mac">').slice(1).map(t => [textOf((/<div class="rp-mi"><p class="rp-ml">([\s\S]*?)<\/p>/.exec(t) || [])[1] || '').trim(), t]));
+  if (tiles.size !== R.macros.length) failures.push(`${who}'s report: ${tiles.size} macro tile(s) drawn and sample-report-${who}.json records ${R.macros.length}`);
   R.macros.forEach(m => {
     need(m.label, `${m.value}${m.unit}`.replace(/(\d)([a-z])/, '$1 $2'));
     need(`${m.label}'s target`, m.target);
-    /* a tile says how far along its reading is as a percentage or, for carbs and fat against the engine's range
-       (webapp #1936), as a place on a range bar and a word for it: whichever the file records is what is drawn */
-    if (m.bar) {
-      need(`${m.label}'s place against its range`, m.position);
-      const drawn = `<i style="width:${m.bar.at}%"></i><s style="left:${m.bar.low}%"></s><s style="left:${m.bar.high}%"></s></b><span>${m.position}</span>`;
-      if (!r.includes(drawn)) failures.push(`${who}'s report: ${m.label}'s range bar is not drawn where its file puts it (reading ${m.bar.at}%, range ${m.bar.low}% to ${m.bar.high}%, "${m.position}")`);
-      if ('pct' in m) failures.push(`${who}'s report: ${m.label} records a range bar and a percentage`);
-    } else need(`${m.label}'s share`, `${m.pct}%`);
-    if (!r.includes(`rp-mb ${m.cls}"`)) failures.push(`${who}'s report: ${m.label} has no bar in its colour (${m.cls})`);
+    /* a tile says where its reading sits as a band with a tick on it (the product's option A, webapp #1939 to
+       #1943) or as a bar that fills and a percentage: whichever the file records is what is drawn. The tile is
+       found by its own label, since two tiles can hold the same band. */
+    const tile = tiles.get(m.label) || '';
+    if (!tile) failures.push(`${who}'s report: no tile is drawn for ${m.label}`);
+    if (m.band) {
+      const width = Math.round((m.band.high - m.band.low) * 100) / 100;
+      /* A band whose file records what it needs to follow the cart (band_cart, webapp #1949) is drawn with it on a
+         report whose button adds to a cart, for the products that report draws a button for: the specification on
+         the bar, the cart's part between the tint and the tick, and the figure marked for the script. Anywhere else
+         it is the plain band, and a plain band carries none of the three. */
+      const bc = m.band_cart || null;
+      const keep = bc && cart ? bc.shares.ids.map((id, i) => i).filter(i => drawn.has(bc.shares.ids[i])) : [];
+      const follows = !!bc && cart && keep.length > 0 && (!!bc.shares.pcts || keep.length === bc.shares.ids.length);
+      const spec = follows ? { ...bc, shares: { ids: keep.map(i => bc.shares.ids[i]), pcts: bc.shares.pcts ? keep.map(i => bc.shares.pcts[i]) : null, total: bc.shares.total } } : null;
+      const on = /data-band-cart="([^"]*)"/.exec(tile);
+      const drawnBand = `<b><i style="left:${m.band.low}%;width:${width}%"></i>${follows ? `<u style="left:${m.band.at}%"></u>` : ''}<s style="left:${m.band.at}%"></s></b></div>`;
+      if (!tile.includes(`<div class="rp-mband ${m.cls}"`) || !tile.includes(drawnBand)) failures.push(`${who}'s report: ${m.label}'s band is not drawn where its file puts it (band ${m.band.low}% to ${m.band.high}%, tick at ${m.band.at}%, ${m.cls}${follows ? ', following the cart' : ''})`);
+      if (follows) {
+        let got = null;
+        try { got = on ? JSON.parse(on[1].replace(/&quot;/g, '"').replace(/&amp;/g, '&')) : null; } catch { got = null; }
+        if (JSON.stringify(got) !== JSON.stringify(spec)) failures.push(`${who}'s report: ${m.label}'s band does not carry what its file records for the cart`);
+        if (!tile.includes(`<span data-amt>${m.value}</span>`)) failures.push(`${who}'s report: ${m.label}'s band follows the cart and its figure is not marked for it`);
+      } else if (on || /data-amt/.test(tile) || /<u /.test(tile)) failures.push(`${who}'s report: ${m.label}'s band is drawn as following the cart and ${bc ? 'no button on this report can add its products' : 'its file records nothing for it'}`);
+      if ('pct' in m) failures.push(`${who}'s report: ${m.label} records a band and a percentage`);
+      if (m.cls !== 'm-gr' && m.cls !== 'm-o') failures.push(`${who}'s report: ${m.label}'s tick is ${m.cls}, neither inside (m-gr) nor outside (m-o) its band`);
+      if ((m.cls === 'm-o') !== !!m.info) failures.push(`${who}'s report: ${m.label} is ${m.cls === 'm-o' ? 'outside its band and records no i' : 'inside its band and records an i'}`);
+    } else if ('fill' in m) {
+      /* a bar that fills with no figure beside it (water, since webapp #1945): the width is the file's, and no figure is drawn */
+      if (!tile.includes(`<div class="rp-mb rp-nofig ${m.cls}"`) || !tile.includes(`<b><i style="width:${Math.min(m.fill, 100)}%"></i>`)) failures.push(`${who}'s report: ${m.label}'s bar is not drawn as its file records it (filled to ${m.fill}%, ${m.cls}, no figure)`);
+      if (/<span>[^<]*%<\/span>/.test(tile)) failures.push(`${who}'s report: ${m.label} draws a percentage and its file records none`);
+      if ('pct' in m) failures.push(`${who}'s report: ${m.label} records a bar with no figure and a percentage`);
+      if (m.info) failures.push(`${who}'s report: ${m.label} records an i and no band`);
+    } else {
+      need(`${m.label}'s share`, `${m.pct}%`);
+      if (!tile.includes(`<div class="rp-mb ${m.cls}"`) || !tile.includes(`<span>${m.pct}%</span>`)) failures.push(`${who}'s report: ${m.label} has no bar in its colour (${m.cls}) with its figure (${m.pct}%)`);
+      if (m.info) failures.push(`${who}'s report: ${m.label} records an i and no band`);
+    }
+    /* the i of a tile outside its band: its name, how far out the reading is, the tip; and no i the file lacks */
+    const inf = /<details class="rp-minf ([a-z-]+)"><summary aria-label="([^"]*)">[\s\S]*?<\/summary><div>([\s\S]*?)<\/div><\/details>/.exec(tile);
+    if (m.info) {
+      const lines = inf ? [...inf[3].matchAll(/<p class="[^"]*">([\s\S]*?)<\/p>/g)].map(x => textOf(x[1]).trim()) : [];
+      const want = [m.label, m.info.distance, ...(m.info.tip ? [m.info.tip] : [])];
+      if (!inf) failures.push(`${who}'s report: ${m.label} records an i ("${m.info.distance}") and its tile draws none`);
+      else if (inf[1] !== m.cls || textOf(inf[2]).trim() !== m.info.label || lines.join('\n') !== want.join('\n')) failures.push(`${who}'s report: ${m.label}'s i is not drawn as its file records it (${JSON.stringify(m.info)})`);
+    } else if (inf) failures.push(`${who}'s report: ${m.label}'s tile draws an i its file does not record`);
   });
-  /* the lines under the macro tiles: what to cut back on, and the engine's notices; none drawn that the file lacks */
-  (R.macro_cutbacks || []).forEach(l => need('line under the macros', l));
+  if ((r.match(/<details class="rp-minf/g) || []).length !== R.macros.filter(m => m.info).length) failures.push(`${who}'s report: ${(r.match(/<details class="rp-minf/g) || []).length} i panel(s) drawn and sample-report-${who}.json records ${R.macros.filter(m => m.info).length}`);
+  /* the lines under the macro tiles, the engine's notices; none drawn that the file lacks. The lines on what to cut
+     back on were drawn here until the product moved that advice into each tile's i: a file that still holds them
+     was written for the earlier drawing. */
+  if ((R.macro_cutbacks || []).length) failures.push(`${who}'s report: sample-report-${who}.json still records lines on what to cut back on, a block the product no longer draws`);
+  if (/class="rp-mcut"/.test(r)) failures.push(`${who}'s report: lines on what to cut back on are drawn under the macros, a block the product no longer draws`);
   (R.macro_notices || []).forEach(l => need("engine's macro notice", l));
-  for (const [cls, key] of [['rp-mcut', 'macro_cutbacks'], ['rp-mnote', 'macro_notices']]) {
-    const drawn = (new RegExp(`<div class="${cls}"[^>]*>([\\s\\S]*?)</div>`).exec(r) || [])[1] || '';
-    const n = (drawn.match(/<p>/g) || []).length;
-    if (n !== (R[key] || []).length) failures.push(`${who}'s report: ${n} line(s) drawn under the macros (${cls}) and sample-report-${who}.json records ${(R[key] || []).length}`);
+  {
+    /* drawn once, and where a reader of this look will see them: under the macro tiles, or, on a look that draws no
+       macro cards (Essentials, or the detail switched off), among the safety notes, where the product moves them */
+    const blocks = [...r.matchAll(/<div class="rp-mnote"[^>]*>([\s\S]*?)<\/div>/g)];
+    const n = blocks.reduce((a, b) => a + (b[1].match(/<p>/g) || []).length, 0);
+    const want = (R.macro_notices || []).length;
+    if (n !== want) failures.push(`${who}'s report: ${n} macro notice(s) drawn and sample-report-${who}.json records ${want}`);
+    if (blocks.length > 1) failures.push(`${who}'s report: the macro notices are drawn in ${blocks.length} places`);
+    const noDetail = /^[^>]*(?:data-template="essentials"|data-off="[^"]*\bdetail\b)/.test(r);
+    const noticeEnd = r.indexOf('<!--/notice-->');
+    if (blocks.length === 1 && noDetail !== (noticeEnd >= 0 && blocks[0].index < noticeEnd)) failures.push(`${who}'s report: its macro notices are drawn ${noDetail ? 'under macro tiles this look does not show' : 'among the safety notes, and this look shows its macro tiles'}`);
+  }
+  /* the safety flags: the box, its title, each nutrient and its sentence; none drawn that the file lacks */
+  {
+    const box = /<div class="rp-flags"><h5>(?:<svg[\s\S]*?<\/svg>)?([\s\S]*?)<\/h5><ul>([\s\S]*?)<\/ul><\/div>/.exec(r);
+    const lines = box ? [...box[2].matchAll(/<li><b>([\s\S]*?): <\/b>([\s\S]*?)<\/li>/g)].map(x => [textOf(x[1]).trim(), textOf(x[2]).trim()].join('\n')) : [];
+    const want = R.safety_flags ? R.safety_flags.items.map(f => [f.lead, f.text].join('\n')) : [];
+    if (!!box !== !!R.safety_flags) failures.push(`${who}'s report: ${box ? 'a box of safety flags is drawn and its file records none' : 'its file records safety flags and no box is drawn'}`);
+    else if (box && (textOf(box[1]).trim() !== R.safety_flags.title || lines.join('\n\n') !== want.join('\n\n'))) failures.push(`${who}'s report: its safety flags are not drawn as sample-report-${who}.json records them`);
+    if ((r.match(/class="rp-flags"/g) || []).length > 1) failures.push(`${who}'s report: more than one box of safety flags is drawn`);
   }
   /* the rows that need attention; one the live page drew hidden, as on track, is drawn only where a cart could show it */
   R.breakdown.forEach(g => g.rows.filter(b => !b.hidden).forEach(b => { need(b.name, `${b.pct}%`); need(`${b.name}'s sources`, b.sources); (b.notes || []).forEach(n => need(`${b.name}'s note`, n)); }));

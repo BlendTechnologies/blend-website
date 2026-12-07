@@ -1,6 +1,6 @@
 {
  "_": "The report /sample-report draws for Helen, from the engine's own output. tools/check-sample-report.mjs holds that report to this file.",
- "_how": "POST .../complete on the live demo (app.blend-technologies.com, the Blend Demo tenant, embed 928d8ad4333a4dc4b13e7d86f7557526, publication f8fe6e20-914b-498c-8c15-0661065f4643), 2026-12-03, replaying the request below through the public embed API exactly as the quiz runtime does: 51 answers by their stable ids, one PUT per question, then complete. Submission e09612b5-d755-42b3-890e-43f312d4d7ec, recommendation 260bcdca-d9bd-4af3-8d38-83fb78755b6f, HTTP 200, 10 products from the demo catalogue. The figures below were read from that submission's rendered results page by tools/replay-sample-report.mjs (a headless browser over the live page), and each macro's colour is the bar colour it drew. The submission's country is whatever the server read from the request's origin; the embed API does not return it. The results page showed a wellness score of 98, recorded as health_score. The brand's description for each product is the whole paragraph its expanded card shows, the serving and the ingredients included, as the live card draws it. The page's goal pills, sub-goal pills and \"Fits your answers\" dots are recorded for each product (tags, subtags, match) and the goal pills under the heading (goals, subgoals), with the lines of its note as drawn (note), the form its photograph shows (photo) and the id its buy control carries (pid; none where the catalogue gives the product no shop link), and drawn as the webapp draws them on 2026-12-02. The brand's other products are recorded in full under other_products (the heading the page gave them, the ten it showed, how many it showed before its \"Show more\") and drawn the same way. A breakdown row records the line that says where the nutrient is found in food (sources, \"Found in ...\" since 2026-12-02) and anything the row says under it (notes). Each macro and breakdown row that follows the cart records what the page wrote on its bar (cart: the diet's share, each product's share by id, each one's share of the safe upper limit, the words for a cart over it), and a breakdown row the page drew hidden because it is on track is recorded as hidden. To refresh: node tools/replay-sample-report.mjs --write helen.",
+ "_how": "POST .../complete on the live demo (app.blend-technologies.com, the Blend Demo tenant, embed 928d8ad4333a4dc4b13e7d86f7557526, publication f8fe6e20-914b-498c-8c15-0661065f4643), 2026-12-07, replaying the request below through the public embed API exactly as the quiz runtime does: 51 answers by their stable ids, one PUT per question, then complete. Submission 42d6ae32-bdfe-43e6-9eb9-8c61dfe5215c, recommendation 3262bf35-f854-4ca8-a2b1-52806bbe66a0, HTTP 200, 9 products from the demo catalogue. The figures below were read from that submission's rendered results page by tools/replay-sample-report.mjs (a headless browser over the live page), and each macro's colour is the bar colour it drew. The submission's country is whatever the server read from the request's origin; the embed API does not return it. The results page showed a wellness score of 98, recorded as health_score. The brand's description for each product is the whole paragraph its expanded card shows, the serving and the ingredients included, as the live card draws it. The page's goal pills, sub-goal pills and \"Fits your answers\" dots are recorded for each product (tags, subtags, match) and the goal pills under the heading (goals, subgoals), with the lines of its note as drawn (note), the form its photograph shows (photo) and the id its buy control carries (pid; none where the catalogue gives the product no shop link), and drawn as the webapp draws them on 2026-12-02. The brand's other products are recorded in full under other_products (the heading the page gave them, the ten it showed, how many it showed before its \"Show more\") and drawn the same way. A breakdown row records the line that says where the nutrient is found in food (sources, \"Found in ...\" since 2026-12-02) and anything the row says under it (notes). Each macro and breakdown row that follows the cart records what the page wrote on its bar (cart: the diet's share, each product's share by id, each one's share of the safe upper limit, the words for a cart over it), and a breakdown row the page drew hidden because it is on track is recorded as hidden. To refresh: node tools/replay-sample-report.mjs --write helen.",
  "_display": "Three changes for the site's rules, not the engine's: the profile chip 'Healthy Weight*' loses its asterisk (the webapp's BMI footnote is not drawn here); the 'Caution' tag the demo puts on Core Vitamin D is drawn as the card's caution line instead of a tag; and no price is shown, as before (the demo lists US dollar prices; the sample report has no price slot). The photographs on the cards are the site's own.",
  "persona": "helen",
  "request": {
@@ -328,16 +328,16 @@
   ]
  },
  "run": {
-  "submission_id": "e09612b5-d755-42b3-890e-43f312d4d7ec",
-  "recommendation_id": "260bcdca-d9bd-4af3-8d38-83fb78755b6f",
+  "submission_id": "42d6ae32-bdfe-43e6-9eb9-8c61dfe5215c",
+  "recommendation_id": "3262bf35-f854-4ca8-a2b1-52806bbe66a0",
   "publication_id": "f8fe6e20-914b-498c-8c15-0661065f4643",
-  "completed": "2026-12-03T17:39:35Z"
+  "completed": "2026-12-07T21:53:23Z"
  },
  "report": {
-  "heading": "- Helen",
-  "intro": "Based on your answers, we have chosen 10 products for you. Your full plan is below.",
+  "heading": "Your wellness plan",
+  "intro": "Based on your answers, we have chosen 9 products for you. Your full plan is below.",
   "intro_accent": null,
-  "plan_count": 10,
+  "plan_count": 9,
   "profile": [
    "58 years old",
    "165 cm",
@@ -359,97 +359,6 @@
    "Slow to bounce back"
   ],
   "products": [
-   {
-    "name": "Core Pure Vitamin D3",
-    "tier": "Essential",
-    "tags": [
-     "Bone & Joint Health",
-     "Immunity"
-    ],
-    "subtags": [
-     "Joint stiffness or discomfort",
-     "Bone density with age",
-     "Maintaining muscle"
-    ],
-    "why": "Your answers suggest your vitamin D intake is below your target, and you told us you get little sun. You chose Bone & Joint Health and Immunity as goals.",
-    "form": "Softgel",
-    "timing": "With meal",
-    "description": "Made in skin from sunlight, which is why northern winters are a problem for it. D3 is the form animals produce. Vitamin D contributes to the normal function of the immune system and to the maintenance of normal bones.",
-    "price": "€7.90",
-    "match": {
-     "score": 5,
-     "of": 5
-    },
-    "photo": "softgel",
-    "pid": "283e7186-5fbb-41ff-87a4-3940097772f3",
-    "why_parts": [
-     {
-      "part": "you",
-      "heading": "Why it's for you",
-      "text": "Your answers suggest your vitamin D intake is below your target, and you told us you get little sun. You chose Bone & Joint Health and Immunity as goals."
-     },
-     {
-      "part": "does",
-      "heading": "What it does",
-      "text": "It contains vitamin D, which contributes to the maintenance of normal bones. It contains vitamin D, which contributes to the normal function of the immune system."
-     },
-     {
-      "part": "fits",
-      "heading": "How it fits",
-      "text": "A vitamin. We checked it against the pescatarian diet you told us about."
-     }
-    ],
-    "expanded": {
-     "tags": [
-      "Bone & Joint Health",
-      "Immunity",
-      "Healthy Ageing & Longevity"
-     ],
-     "subtags": [
-      "Joint stiffness or discomfort",
-      "Bone density with age",
-      "Maintaining muscle",
-      "Slow to bounce back"
-     ]
-    }
-   },
-   {
-    "name": "Renew Curcumin Complex",
-    "tier": "Recommended",
-    "tags": [
-     "Healthy Ageing & Longevity",
-     "Bone & Joint Health"
-    ],
-    "subtags": [
-     "Joint stiffness or discomfort"
-    ],
-    "why": "We chose this product for your goal of Bone & Joint Health.",
-    "form": "Capsule",
-    "timing": "Morning",
-    "description": "The yellow pigment in turmeric root, and the reason curry stains. It absorbs poorly alone, so black pepper extract usually travels with it.",
-    "price": "€28.90",
-    "match": {
-     "score": 5,
-     "of": 5
-    },
-    "photo": "capsule",
-    "pid": "f7cc9a60-1905-4b08-b1ea-744d67f74c20",
-    "note": [
-     "Note: Turmeric and curcumin supplements have, in rare cases, been linked to liver problems. If you have a liver condition, or take medicines that affect the liver, please check with your GP or pharmacist before taking this."
-    ],
-    "why_parts": [
-     {
-      "part": "you",
-      "heading": "Why it's for you",
-      "text": "We chose this product for your goal of Bone & Joint Health."
-     },
-     {
-      "part": "fits",
-      "heading": "How it fits",
-      "text": "A herbal extract. We checked it against the pescatarian diet you told us about."
-     }
-    ]
-   },
    {
     "name": "Renew Daily Marine Collagen",
     "tier": "Recommended",
@@ -491,64 +400,39 @@
     ]
    },
    {
-    "name": "Core Lycopene",
+    "name": "Renew Curcumin Complex",
     "tier": "Recommended",
     "tags": [
+     "Bone & Joint Health",
      "Healthy Ageing & Longevity"
     ],
-    "subtags": [],
-    "why": "We chose this product for your goal of Healthy Ageing & Longevity.",
-    "form": "Softgel",
-    "timing": "Empty stomach",
-    "description": "The red pigment of the tomato, which the body takes up more readily once the fruit has been cooked.",
-    "price": "€10.90",
+    "subtags": [
+     "Joint stiffness or discomfort"
+    ],
+    "why": "We chose this product for your goal of Bone & Joint Health.",
+    "form": "Capsule",
+    "timing": "Morning",
+    "description": "The yellow pigment in turmeric root, and the reason curry stains. It absorbs poorly alone, so black pepper extract usually travels with it.",
+    "price": "€28.90",
     "match": {
-     "score": 4,
+     "score": 5,
      "of": 5
     },
-    "photo": "softgel",
-    "pid": "c3e28355-f07d-4473-a33d-9eb562b1851c",
+    "photo": "capsule",
+    "pid": "f7cc9a60-1905-4b08-b1ea-744d67f74c20",
+    "note": [
+     "Note: Turmeric and curcumin supplements have, in rare cases, been linked to liver problems. If you have a liver condition, or take medicines that affect the liver, please check with your GP or pharmacist before taking this."
+    ],
     "why_parts": [
      {
       "part": "you",
       "heading": "Why it's for you",
-      "text": "We chose this product for your goal of Healthy Ageing & Longevity."
+      "text": "We chose this product for your goal of Bone & Joint Health."
      },
      {
       "part": "fits",
       "heading": "How it fits",
-      "text": "A pigment found in some foods, and the only product in your plan with lycopene. We checked it against the pescatarian diet you told us about."
-     }
-    ]
-   },
-   {
-    "name": "Flora Coenzyme Q10",
-    "tier": "Recommended",
-    "tags": [
-     "Healthy Ageing & Longevity"
-    ],
-    "subtags": [],
-    "why": "We chose this product for your goal of Healthy Ageing & Longevity.",
-    "form": "Softgel",
-    "timing": "With meal",
-    "description": "A compound every cell makes in order to release energy. The body's own output falls with age.",
-    "price": "€9.90",
-    "match": {
-     "score": 4,
-     "of": 5
-    },
-    "photo": "softgel",
-    "pid": "f1a8c1f9-b891-4db3-a619-3efe8408f62d",
-    "why_parts": [
-     {
-      "part": "you",
-      "heading": "Why it's for you",
-      "text": "We chose this product for your goal of Healthy Ageing & Longevity."
-     },
-     {
-      "part": "fits",
-      "heading": "How it fits",
-      "text": "A compound your body also makes, and the only product in your plan with coenzyme Q10. We checked it against the pescatarian diet you told us about."
+      "text": "A herbal extract. We checked it against the pescatarian diet you told us about."
      }
     ]
    },
@@ -584,27 +468,23 @@
     ]
    },
    {
-    "name": "Focus Quercetin Complex",
+    "name": "Flora Coenzyme Q10",
     "tier": "Recommended",
     "tags": [
-     "Healthy Ageing & Longevity",
-     "Immunity"
+     "Healthy Ageing & Longevity"
     ],
-    "subtags": [
-     "Frequent colds or sniffles",
-     "Seasonal sensitivities"
-    ],
+    "subtags": [],
     "why": "We chose this product for your goal of Healthy Ageing & Longevity.",
-    "form": "Capsule",
-    "timing": "Morning",
-    "description": "A plant pigment found in onion skin, capers and apple peel, paired here with the vitamin C it is usually taken alongside.",
-    "price": "€21.90",
+    "form": "Softgel",
+    "timing": "With meal",
+    "description": "A compound every cell makes in order to release energy. The body's own output falls with age.",
+    "price": "€9.90",
     "match": {
      "score": 4,
      "of": 5
     },
-    "photo": "capsule",
-    "pid": "820686cf-6cff-4c6d-84ca-adf586af5d7d",
+    "photo": "softgel",
+    "pid": "f1a8c1f9-b891-4db3-a619-3efe8408f62d",
     "why_parts": [
      {
       "part": "you",
@@ -614,7 +494,7 @@
      {
       "part": "fits",
       "heading": "How it fits",
-      "text": "It is the only product in your plan with quercetin. We checked it against the pescatarian diet you told us about."
+      "text": "A compound your body also makes, and the only product in your plan with coenzyme Q10. We checked it against the pescatarian diet you told us about."
      }
     ]
    },
@@ -627,7 +507,7 @@
     "subtags": [
      "Slow to bounce back"
     ],
-    "why": "Included because you picked Immunity as a goal.",
+    "why": "Your answers suggest your vitamin D intake is below your target, and you told us you get little sun. You chose Immunity as a goal.",
     "form": "Tablet",
     "timing": "With meal",
     "description": "A multivitamin built around what skin, hair and nails draw on: vitamins A and E, biotin and folate, alongside the everyday basics. Biotin contributes to the maintenance of normal hair and skin and to normal psychological function.",
@@ -642,7 +522,7 @@
      {
       "part": "you",
       "heading": "Why it's for you",
-      "text": "Included because you picked Immunity as a goal."
+      "text": "Your answers suggest your vitamin D intake is below your target, and you told us you get little sun. You chose Immunity as a goal."
      },
      {
       "part": "does",
@@ -653,6 +533,106 @@
       "part": "fits",
       "heading": "How it fits",
       "text": "A multi-nutrient blend. We checked it against the pescatarian diet you told us about."
+     }
+    ]
+   },
+   {
+    "name": "Core Lycopene",
+    "tier": "Recommended",
+    "tags": [
+     "Healthy Ageing & Longevity"
+    ],
+    "subtags": [],
+    "why": "We chose this product for your goal of Healthy Ageing & Longevity.",
+    "form": "Softgel",
+    "timing": "Empty stomach",
+    "description": "The red pigment of the tomato, which the body takes up more readily once the fruit has been cooked.",
+    "price": "€10.90",
+    "match": {
+     "score": 4,
+     "of": 5
+    },
+    "photo": "softgel",
+    "pid": "c3e28355-f07d-4473-a33d-9eb562b1851c",
+    "why_parts": [
+     {
+      "part": "you",
+      "heading": "Why it's for you",
+      "text": "We chose this product for your goal of Healthy Ageing & Longevity."
+     },
+     {
+      "part": "fits",
+      "heading": "How it fits",
+      "text": "A pigment found in some foods, and the only product in your plan with lycopene. We checked it against the pescatarian diet you told us about."
+     }
+    ]
+   },
+   {
+    "name": "Focus Quercetin Complex",
+    "tier": "Recommended",
+    "tags": [
+     "Immunity",
+     "Healthy Ageing & Longevity"
+    ],
+    "subtags": [
+     "Frequent colds or sniffles",
+     "Seasonal sensitivities"
+    ],
+    "why": "We chose this product for your goal of Immunity.",
+    "form": "Capsule",
+    "timing": "Morning",
+    "description": "A plant pigment found in onion skin, capers and apple peel, paired here with the vitamin C it is usually taken alongside.",
+    "price": "€21.90",
+    "match": {
+     "score": 4,
+     "of": 5
+    },
+    "photo": "capsule",
+    "pid": "820686cf-6cff-4c6d-84ca-adf586af5d7d",
+    "why_parts": [
+     {
+      "part": "you",
+      "heading": "Why it's for you",
+      "text": "We chose this product for your goal of Immunity."
+     },
+     {
+      "part": "fits",
+      "heading": "How it fits",
+      "text": "It is the only product in your plan with quercetin. We checked it against the pescatarian diet you told us about."
+     }
+    ]
+   },
+   {
+    "name": "Renew Hyaluronic Acid",
+    "tier": "Recommended",
+    "tags": [
+     "Bone & Joint Health",
+     "Healthy Ageing & Longevity"
+    ],
+    "subtags": [
+     "Joint stiffness or discomfort"
+    ],
+    "why": "We chose this product for your goal of Bone & Joint Health.",
+    "form": "Capsule",
+    "timing": "Morning",
+    "description": "A molecule the body makes that holds many times its own weight in water, concentrated in skin, joints and the eye.",
+    "price": "€9.90",
+    "match": {
+     "score": 4,
+     "of": 5
+    },
+    "photo": "capsule",
+    "pid": "e366b7e4-f106-4f76-8b72-d8f420e171a3",
+    "why_parts": [
+     {
+      "part": "you",
+      "heading": "Why it's for you",
+      "text": "We chose this product for your goal of Bone & Joint Health."
+     },
+     {
+      "part": "fits",
+      "heading": "How it fits",
+      "text": "We checked it against the pescatarian diet you told us about."
      }
     ]
    },
@@ -686,60 +666,33 @@
       "text": "A herbal extract, and the only product in your plan with garlic. We checked it against the pescatarian diet you told us about."
      }
     ]
-   },
-   {
-    "name": "Renew Hyaluronic Acid",
-    "tier": "Recommended",
-    "tags": [
-     "Healthy Ageing & Longevity",
-     "Bone & Joint Health"
-    ],
-    "subtags": [
-     "Joint stiffness or discomfort"
-    ],
-    "why": "We chose this product for your goal of Bone & Joint Health.",
-    "form": "Capsule",
-    "timing": "Morning",
-    "description": "A molecule the body makes that holds many times its own weight in water, concentrated in skin, joints and the eye.",
-    "price": "€9.90",
-    "match": {
-     "score": 4,
-     "of": 5
-    },
-    "photo": "capsule",
-    "pid": "e366b7e4-f106-4f76-8b72-d8f420e171a3",
-    "why_parts": [
-     {
-      "part": "you",
-      "heading": "Why it's for you",
-      "text": "We chose this product for your goal of Bone & Joint Health."
-     },
-     {
-      "part": "fits",
-      "heading": "How it fits",
-      "text": "We checked it against the pescatarian diet you told us about."
-     }
-    ]
    }
   ],
   "macros": [
    {
     "label": "Calories",
-    "value": "1958",
+    "value": "1,958",
     "unit": "kcal",
-    "target": "Target 2150 kcal",
-    "pct": 91,
+    "target": "Range 1,940 to 2,150 kcal",
+    "band": {
+     "low": 69.41,
+     "high": 76.92,
+     "at": 70.05
+    },
     "cls": "m-gr"
    },
    {
     "label": "Protein",
     "value": "98",
     "unit": "g",
-    "target": "At least 88 g",
-    "pct": 111,
+    "target": "At least 77 g",
+    "band": {
+     "low": 42.01,
+     "high": 76.92,
+     "at": 53.46
+    },
     "cls": "m-gr",
-    "cart": {
-     "food": 100,
+    "band_cart": {
      "shares": {
       "ids": [
        "2b913888-f045-4fc5-a299-377dacb9948d",
@@ -759,9 +712,18 @@
        22.7,
        11.4
       ],
-      "total": 170.6,
-      "ul": null
-     }
+      "total": 170.6
+     },
+     "current": 98,
+     "target": 88,
+     "scaleMax": 183.3,
+     "low": 77,
+     "high": 141,
+     "mBelow": 8.8,
+     "mAbove": 0,
+     "below": "{n} to go",
+     "above": "{n} above the upper end of your range",
+     "unit": "g"
     }
    },
    {
@@ -769,59 +731,74 @@
     "value": "198",
     "unit": "g",
     "target": "Range 242 to 322 g",
-    "bar": {
-     "low": 60.12,
-     "high": 80,
-     "at": 49.19
+    "band": {
+     "low": 57.81,
+     "high": 76.92,
+     "at": 47.3
     },
-    "position": "Below",
-    "cls": "m-o"
+    "cls": "m-o",
+    "info": {
+     "label": "About your carbs",
+     "distance": "44 g below your range",
+     "tip": "Base each meal on a starchy food."
+    }
    },
    {
     "label": "Fat",
     "value": "72",
     "unit": "g",
     "target": "Range 48 to 84 g",
-    "bar": {
-     "low": 45.71,
-     "high": 80,
-     "at": 68.57
+    "band": {
+     "low": 43.96,
+     "high": 76.92,
+     "at": 65.93
     },
-    "position": "In range",
     "cls": "m-gr"
    },
    {
     "label": "Water",
-    "value": "1020",
+    "value": "1,020",
     "unit": "ml",
-    "target": "Drink 2250 ml",
-    "pct": 45,
+    "target": "Need 2,128 ml",
+    "fill": 48,
     "cls": "m-b",
-    "suffix": "from food"
+    "suffix": "from food and drinks"
    },
    {
     "label": "Fibre",
     "value": "53",
     "unit": "g",
     "target": "At least 30 g",
-    "pct": 177,
+    "band": {
+     "low": 43.54,
+     "high": 100,
+     "at": 76.92
+    },
     "cls": "m-gr"
    },
    {
     "label": "Free sugars",
     "value": "14",
     "unit": "g",
-    "target": "Limit 27 g",
-    "pct": 52,
+    "target": "Up to 27 g",
+    "band": {
+     "low": 0,
+     "high": 76.92,
+     "at": 39.89
+    },
     "cls": "m-gr"
    },
    {
     "label": "Saturated fat",
     "value": "19",
     "unit": "g",
-    "target": "Limit 21 g",
-    "pct": 90,
-    "cls": "m-o"
+    "target": "Up to 21 g",
+    "band": {
+     "low": 0,
+     "high": 76.92,
+     "at": 69.6
+    },
+    "cls": "m-gr"
    }
   ],
   "breakdown": [
@@ -838,16 +815,19 @@
        "shares": {
         "ids": [
          "283e7186-5fbb-41ff-87a4-3940097772f3",
+         "8e2aa4c4-b94f-4e00-a93c-b0eaff13faeb",
          "d6b45dff-b81b-4b87-a6f4-80e0a667f59c"
         ],
         "pcts": [
          250,
+         100,
          50
         ],
-        "total": 300,
+        "total": 400,
         "ul": {
          "shares": [
           25,
+          10,
           5
          ],
          "food": 6
@@ -866,14 +846,17 @@
        "food": 100,
        "shares": {
         "ids": [
-         "d6b45dff-b81b-4b87-a6f4-80e0a667f59c"
+         "d6b45dff-b81b-4b87-a6f4-80e0a667f59c",
+         "8e2aa4c4-b94f-4e00-a93c-b0eaff13faeb"
         ],
         "pcts": [
+         133.3,
          133.3
         ],
-        "total": 133.3,
+        "total": 266.6,
         "ul": {
          "shares": [
+          53.4,
           53.4
          ],
          "food": 18.1
@@ -946,8 +929,9 @@
         "ids": [
          "e6086305-53a3-4d3f-9e00-f497590d1fc1",
          "f9f48a69-c137-4ad9-98e5-9a84de0873a0",
-         "820686cf-6cff-4c6d-84ca-adf586af5d7d",
          "d6b45dff-b81b-4b87-a6f4-80e0a667f59c",
+         "820686cf-6cff-4c6d-84ca-adf586af5d7d",
+         "8e2aa4c4-b94f-4e00-a93c-b0eaff13faeb",
          "209e4731-a158-411b-a951-ab05b59be85a"
         ],
         "pcts": [
@@ -955,13 +939,15 @@
          296.8,
          197.9,
          197.9,
+         197.9,
          123.7
         ],
-        "total": 2053.1,
+        "total": 2251,
         "ul": {
          "shares": [
           25,
           6,
+          4,
           4,
           4,
           2.5
@@ -1054,20 +1040,23 @@
          "16b349df-61f7-4093-9ec7-51c8a7f4f658",
          "b77fa460-8e16-4ed6-91ed-2738ea158ae9",
          "d737446d-4bec-4177-bc6a-094760ae0244",
+         "8e2aa4c4-b94f-4e00-a93c-b0eaff13faeb",
          "489e6a9d-cdf8-4a9e-8748-55c6e15078a7"
         ],
         "pcts": [
          143.5,
          107.7,
          89.7,
+         35.9,
          35.9
         ],
-        "total": 376.79999999999995,
+        "total": 412.69999999999993,
         "ul": {
          "shares": [
           160,
           120,
           100,
+          40,
           40
          ],
          "food": 0
@@ -1112,14 +1101,17 @@
        "food": 100,
        "shares": {
         "ids": [
+         "8e2aa4c4-b94f-4e00-a93c-b0eaff13faeb",
          "209e4731-a158-411b-a951-ab05b59be85a"
         ],
         "pcts": [
+         135.6,
          40.7
         ],
-        "total": 40.7,
+        "total": 176.3,
         "ul": {
          "shares": [
+          40,
           12
          ],
          "food": 55.6
@@ -1140,43 +1132,11 @@
   ],
   "disclaimer": "A varied and balanced diet and a healthy lifestyle are important. This is the brand's selection, not a health claim. The effectiveness and suitability of these recommendations depend on the accuracy of the information you submitted. Product information is supplied by the brand whose products appear in this report. Health claims shown are drawn from the authorised health claims registers and are subject to the dose and conditions of use for each claim. Dosages are based on publicly available clinical and nutritional data. This report is intended for general wellness guidance only and does not constitute medical advice, clinical diagnosis, or treatment guidance of any kind. Always consult a qualified healthcare professional before making changes to your supplement routine. Blend Technologies acts solely as a technology platform and accepts no liability for the accuracy of third-party product data or for any health outcomes resulting from its use.",
   "other_products": {
-   "heading": "More from Blend Demo",
+   "heading": "More from Blend Wellness",
    "first": 3,
    "more_label": "Show more",
    "count": 10,
    "items": [
-    {
-     "name": "Renew Marine Collagen & Vitamin C",
-     "tier": "Recommended",
-     "tags": [
-      "Healthy Ageing & Longevity",
-      "Immunity"
-     ],
-     "subtags": [],
-     "why": "We chose this product for your goal of Healthy Ageing & Longevity.",
-     "form": "Scoop",
-     "timing": "Morning",
-     "description": "Marine collagen and vitamin C in one capsule, since the body cannot form collagen without the vitamin. Vitamin C contributes to the normal function of the immune system and to the reduction of tiredness and fatigue.",
-     "price": "€9.90",
-     "match": {
-      "score": 4,
-      "of": 5
-     },
-     "photo": "capsule",
-     "pid": "e6086305-53a3-4d3f-9e00-f497590d1fc1",
-     "why_parts": [
-      {
-       "part": "you",
-       "heading": "Why it's for you",
-       "text": "We chose this product for your goal of Healthy Ageing & Longevity."
-      },
-      {
-       "part": "fits",
-       "heading": "How it fits",
-       "text": "A collagen. We checked it against the pescatarian diet you told us about."
-      }
-     ]
-    },
     {
      "name": "Renew Marine Collagen Complex",
      "tier": "Recommended",
@@ -1195,6 +1155,11 @@
      },
      "photo": "scoop",
      "pid": "209e4731-a158-411b-a951-ab05b59be85a",
+     "note": [
+      "Note: Biotin can affect some blood test results. If you are having a blood test, tell the doctor or nurse that you take it.",
+      "Take this instead of Renew Daily Marine Collagen, not alongside it.",
+      "This product contains zinc, and zinc from food and other supplements adds up. Do not take it with zinc supplements or other multivitamins that contain zinc, and do not exceed the stated dose. If you are unsure, ask a pharmacist or doctor."
+     ],
      "why_parts": [
       {
        "part": "you",
@@ -1230,7 +1195,8 @@
      "photo": "capsule",
      "pid": "2b57a456-2fd4-4a63-88f5-60c3501662ee",
      "note": [
-      "Note: Turmeric and curcumin supplements have, in rare cases, been linked to liver problems. If you have a liver condition, or take medicines that affect the liver, please check with your GP or pharmacist before taking this."
+      "Note: Turmeric and curcumin supplements have, in rare cases, been linked to liver problems. If you have a liver condition, or take medicines that affect the liver, please check with your GP or pharmacist before taking this.",
+      "Take this instead of Renew Curcumin Complex, not alongside it."
      ],
      "why_parts": [
       {
@@ -1244,6 +1210,109 @@
        "text": "A spice extract. We checked it against the pescatarian diet you told us about."
       }
      ]
+    },
+    {
+     "name": "Renew Marine Collagen & Vitamin C",
+     "tier": "Recommended",
+     "tags": [
+      "Healthy Ageing & Longevity",
+      "Immunity"
+     ],
+     "subtags": [],
+     "why": "We chose this product for your goal of Healthy Ageing & Longevity.",
+     "form": "Scoop",
+     "timing": "Morning",
+     "description": "Marine collagen and vitamin C in one capsule, since the body cannot form collagen without the vitamin. Vitamin C contributes to the normal function of the immune system and to the reduction of tiredness and fatigue.",
+     "price": "€9.90",
+     "match": {
+      "score": 4,
+      "of": 5
+     },
+     "photo": "capsule",
+     "pid": "e6086305-53a3-4d3f-9e00-f497590d1fc1",
+     "note": [
+      "Note: Take this instead of Renew Daily Marine Collagen, not alongside it."
+     ],
+     "why_parts": [
+      {
+       "part": "you",
+       "heading": "Why it's for you",
+       "text": "We chose this product for your goal of Healthy Ageing & Longevity."
+      },
+      {
+       "part": "fits",
+       "heading": "How it fits",
+       "text": "A collagen. We checked it against the pescatarian diet you told us about."
+      }
+     ]
+    },
+    {
+     "name": "Renew Collagen Complex",
+     "tier": "",
+     "tags": [
+      "Bone & Joint Health",
+      "Immunity"
+     ],
+     "subtags": [
+      "Joint stiffness or discomfort",
+      "Bone density with age"
+     ],
+     "why": "",
+     "form": "Scoop",
+     "timing": "Morning",
+     "description": "Marine collagen built out with the vitamins and minerals skin and joints draw on, so it stands alone rather than beside a multivitamin. Vitamin C contributes to the normal function of the immune system and to the reduction of tiredness and fatigue.",
+     "price": "€21.90",
+     "match": null,
+     "photo": "scoop",
+     "pid": "8e2aa4c4-b94f-4e00-a93c-b0eaff13faeb",
+     "note": [
+      "Note: Taken with Renew Multivitamins Complex, this would take your vitamin A above the daily upper limit. Choose one or the other, not both."
+     ],
+     "expanded": {
+      "tags": [
+       "Bone & Joint Health",
+       "Immunity",
+       "Healthy Ageing & Longevity"
+      ],
+      "subtags": [
+       "Joint stiffness or discomfort",
+       "Bone density with age"
+      ]
+     }
+    },
+    {
+     "name": "Core Pure Vitamin D3",
+     "tier": "",
+     "tags": [
+      "Immunity",
+      "Bone & Joint Health"
+     ],
+     "subtags": [
+      "Joint stiffness or discomfort",
+      "Bone density with age",
+      "Maintaining muscle"
+     ],
+     "why": "",
+     "form": "Softgel",
+     "timing": "With meal",
+     "description": "Made in skin from sunlight, which is why northern winters are a problem for it. D3 is the form animals produce. Vitamin D contributes to the normal function of the immune system and to the maintenance of normal bones.",
+     "price": "€7.90",
+     "match": null,
+     "photo": "softgel",
+     "pid": "283e7186-5fbb-41ff-87a4-3940097772f3",
+     "expanded": {
+      "tags": [
+       "Immunity",
+       "Bone & Joint Health",
+       "Healthy Ageing & Longevity"
+      ],
+      "subtags": [
+       "Joint stiffness or discomfort",
+       "Bone density with age",
+       "Maintaining muscle",
+       "Slow to bounce back"
+      ]
+     }
     },
     {
      "name": "Core Alpha Lipoic Acid",
@@ -1278,22 +1347,6 @@
      "match": null,
      "photo": "capsule",
      "pid": "0ca1a116-e2bb-4c1d-8e58-e74309ec6365"
-    },
-    {
-     "name": "Peak Endurance Electrolyte Complex",
-     "tier": "",
-     "tags": [
-      "Bone & Joint Health"
-     ],
-     "subtags": [],
-     "why": "",
-     "form": "Sachet",
-     "timing": "During activity",
-     "description": "Sodium, potassium, magnesium and calcium in an effervescent tablet that dissolves in a bottle of water, made for long sessions and hot days. Magnesium contributes to a reduction of tiredness and fatigue, and to normal muscle function.",
-     "price": "€12.99",
-     "match": null,
-     "photo": "tablet",
-     "pid": "489e6a9d-cdf8-4a9e-8748-55c6e15078a7"
     },
     {
      "name": "Peak Brown Rice Protein",
@@ -1354,26 +1407,6 @@
      "match": null,
      "photo": "scoop",
      "pid": "2a089425-6bea-4ace-a45c-241c277825ae"
-    },
-    {
-     "name": "Peak Soya Protein Isolate",
-     "tier": "",
-     "tags": [
-      "Bone & Joint Health",
-      "Healthy Ageing & Longevity"
-     ],
-     "subtags": [
-      "Slower recovery",
-      "Maintaining muscle"
-     ],
-     "why": "",
-     "form": "Scoop",
-     "timing": "With meal",
-     "description": "Protein isolated from the soya bean, one of the few plant sources that carries all nine essential amino acids. Protein contributes to a growth in muscle mass and to the maintenance of normal bones.",
-     "price": "€17.99",
-     "match": null,
-     "photo": "scoop",
-     "pid": "0985e078-7bc8-4534-a904-8005ca8733f1"
     }
    ]
   },
