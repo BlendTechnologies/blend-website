@@ -440,6 +440,41 @@ account, and nothing in this repository can see it go.
   "Increase average order value"); that was raised then and the founder
   specified it anyway.
 
+## The demo page
+
+`/try` is the embed, and nothing above it but the index that chooses which
+demo it shows (founder, 2026-10-17: no intro; 2026-12-07: "add a selector
+that looks good where users can chose what kind of quiz they want to take
+depending on their brand").
+
+- **Four demos, one per kind of business the product knows.** Each is a
+  demo brand's live quiz on production. Its address lives in `try.html`
+  and nowhere else on the site (`data-src` on each entry of `#demoSwitch`).
+  They came from the webapp lane, which opened each one that day: ask it
+  before changing or adding one. A finished run is a real submission in
+  that brand's analytics.
+- **The names are the demos' own words.** Each demo opens "This is Blend,
+  live for ..."; the index names the same audience in the same words
+  (Wellness brands, Gyms and studios, Dietitians and nutritionists,
+  Wellness retail). If a demo's opening line changes, its name follows.
+- **The index is `.ph-ix`**, the hero's bottom strip from `page-hero.css`,
+  standing on the page's own ground. A pill switch like pricing's was
+  built first; shown it, the founder sent a picture of the six steps:
+  "This is more the vibe we used before no?" Offered it on the page or in
+  a dark strip, he chose the page. From 860 down the four stand two by
+  two, because four names do not fit four columns.
+- **`?demo=gym`, `nutrition` or `retail` opens on that demo;** the bare
+  `/try` is the first. Link to those from elsewhere, never to the app.
+- **The frame's address is changed with `location.replace`, never `src`:**
+  Back has to leave the page, not walk through every demo looked at.
+- **The closing card here is silver.** Every demo opens on gold and fills
+  the screen above it (founder, the same day: "make sure the footer is not
+  the same colour as the demo page"; offered silver or a light card, he
+  chose silver).
+- **Promise nothing the four do not all do.** Gym and Nutrition have no
+  product pictures and no buy links, by the founder's decision. The page
+  says nothing about shopping and nothing about review by a dietitian.
+
 ## Agreement between pages
 
 The visual-diff suite compares each page against its own baseline, so

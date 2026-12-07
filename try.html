@@ -81,7 +81,8 @@ img,svg{display:block;max-width:100%}
    back further than a hero's do: there they are links to read, here they
    are the other three of four.
 
-   Desktop only so far: he sees it there first. */
+   Below the desktop it stands two by two: the rules for that are the last
+   in this sheet. */
 .demo-ix{--ph-ix:4;max-width:none;margin:0 0 24px}
 .demo-ix .ph-ix-item{padding:16px 4px 0}
 .demo-ix .ph-ix-name{color:var(--ink-60)}
@@ -221,6 +222,45 @@ html,body{max-width:100%;overflow-x:clip}
    (validated 2026-11-01). */
 @media(max-width:860px){.try-embed-section{padding-bottom:120px}.footer{padding-top:80px}}
 @media(max-width:560px){.try-embed-section{padding-bottom:96px}.footer{padding-top:96px}}
+/* ---- THE INDEX AND THE FRAME UNDER IT, BELOW THE DESKTOP -----------------
+   (validated on desktop by the founder, 2026-12-07: "1, silver"). Last in
+   the sheet because the frame's height has to beat the 85vh the block
+   above 860 gives it further up.
+
+   Four names do not fit four columns once a column is under about 220px:
+   "Dietitians and nutritionists" is the long one. So a narrow desktop
+   window sets the names a size smaller, and from 860 down the four stand
+   two by two, each on its own hairline, so the gold rule still has a line
+   to be drawn over. On a phone they read from the left: centred, a name on
+   two lines beside names on one looked like a mistake.
+
+   The frame gives up what the index takes, as on the desktop: its foot is
+   on the first screen of a phone as it was before there was an index. svh
+   where a browser has it, so the address bar's coming and going does not
+   resize the demo under a thumb. */
+@media(min-width:861px) and (max-width:1100px){
+  .demo-ix .ph-ix-item{gap:6px}
+  .demo-ix .ph-ix-name{font-size:14px}
+}
+@media(max-width:860px){
+  .demo-ix{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:16px;border-top:0;margin-bottom:16px}
+  .demo-ix .ph-ix-item{border-top:1px solid var(--line);padding:14px 4px}
+  .try-embed-frame{height:clamp(440px,calc(100vh - 272px),85vh)}
+}
+@supports (height:100svh){
+  @media(max-width:860px){.try-embed-frame{height:clamp(440px,calc(100svh - 272px),85vh)}}
+}
+/* A phone's frame was already a little taller than its first screen and
+   stays exactly as much so: 245 where a tablet has 272. */
+@media(max-width:560px){
+  .try-embed-frame{height:clamp(440px,calc(100vh - 245px),85vh)}
+  .demo-ix{column-gap:12px}
+  .demo-ix .ph-ix-item{justify-content:flex-start;text-align:left;padding:13px 2px}
+  .demo-ix .ph-ix-name{font-size:14px;line-height:1.35}
+}
+@supports (height:100svh){
+  @media(max-width:560px){.try-embed-frame{height:clamp(440px,calc(100svh - 245px),85vh)}}
+}
 </style>
 <link rel="stylesheet" href="cookie-consent.css">
   <link rel="stylesheet" href="/theme.css">
