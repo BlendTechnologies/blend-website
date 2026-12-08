@@ -13,7 +13,7 @@
 // The scan and Apply are server actions, which the door refuses, so c to g are composed from
 // apps/webapp/components/dashboard/catalogue/match-assistant.tsx and components/dashboard/ai-generating.tsx, inside
 // the real open window, with the classes and wording those files give each state. Source lines are quoted where used.
-import { DOMAIN, TODAY, brandWords, picUrl, picFile, product } from '../brand.mjs';
+import { DOMAIN, TODAY, brandWords, picUrl, picFile, product, cataloguePages } from '../brand.mjs';
 
 const R = product;
 const cap = s => s[0].toUpperCase() + s.slice(1);
@@ -140,11 +140,10 @@ async function compose(page, mode, real) {
 /* the real matched cards the film turns into the six, read from the Catalogue's own pages (GET only) */
 async function harvest(page, h) {
   const want = SIX.map(p => p.real), got = {};
-  for (const pg of [1, 2, 3]) {
-    await page.goto(h.base + '/dashboard/catalogue?page=' + pg, { waitUntil: 'networkidle' });
+  await cataloguePages(page, h, async () => {
     const found = await page.evaluate(want => { const o = {}; for (const li of document.querySelectorAll('main ul.grid > li')) { const n = li.querySelector('p.line-clamp-2')?.textContent; if (want.includes(n) && /Matched/.test(li.textContent)) o[n] = li.outerHTML; } return o; }, want);
     Object.assign(got, found);
-  }
+  });
   const missing = want.filter(w => !got[w]); if (missing.length) console.log('  NO REAL MATCHED CARD FOR: ' + missing.join(', '));
   return got;
 }

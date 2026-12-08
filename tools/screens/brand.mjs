@@ -23,9 +23,25 @@ export const PICS = PICS_DIR + '/';
 /* ---- the look ------------------------------------------------------------------ */
 const LOOK_FILE = JSON.parse(readFileSync(join(SITE, 'tools/screens/demo-look.json'), 'utf8'));
 /** The live demo quiz's theme, whole, as its page carries it. */
-export const LOOK = LOOK_FILE.theme;
+export const DEMO_THEME = LOOK_FILE.theme;
 /** The colour the live demo gives each tinted screen, by the screen's stable id (a section's screens share one). */
 export const TINTS = LOOK_FILE.tints || {};
+/**
+ * The one thing the screens do not take from the demo's theme: its accent (founder, 2026-12-08, with three pictures
+ * of the live demo's rose, violet and green sections: "in demonstration videos and screenshots, instead of using
+ * that lit brown, use any of the three colours attached"). The demo's accent is a brown, and on a Lit ground the
+ * accent is also the light: every screen outside a tinted section (the welcome, the editor's Design tab, the whole
+ * report) glowed brown. The screens take one of the demo's own section colours as the brand's accent instead: the
+ * violet of its Goals section, read from demo-look.json by the goals question's id and never typed. Violet, of his
+ * three, because the report says things in green and red (a bar in range, a nutrient short) and an accent of
+ * either would blur that. Everything else is the demo's theme, value for value. The live demo is not changed.
+ */
+export const ACCENT_FROM = '021XHERE';
+const accent = TINTS[ACCENT_FROM];
+if (!/^#[0-9A-Fa-f]{6}$/.test(accent || '')) throw new Error('demo-look.json gives the screen ' + ACCENT_FROM + ' no colour: the screens take their accent from the live demo\'s Goals section (run node tools/screens/demo-look.mjs)');
+if (accent.toLowerCase() === String(DEMO_THEME.colors.accent).toLowerCase()) console.log('note: the live demo\'s accent is now its Goals colour; ACCENT_FROM in brand.mjs changes nothing and can go');
+/** The look every drawn screen shows: the demo's theme with that accent. */
+export const LOOK = { ...DEMO_THEME, colors: { ...DEMO_THEME.colors, accent } };
 /** The results page's own words as the live demo's customers see them: the title, the sentence under it and each
  *  section heading, with the brand's emphasis (demo-look.mjs reads them from the demo's rendered results page). */
 export const REPORT = LOOK_FILE.report || null;
@@ -57,7 +73,11 @@ export async function demoReportWords(page, say = console.log) {
     const out = [], add = (el, css) => { if (css) el.style.cssText += ';' + css; };
     const h1 = d.querySelector('h1');
     if (!h1) return 'NO TITLE in the report';
-    h1.innerHTML = R.title.html.split('{name}').join(NAME); add(h1, R.title.style); out.push('title "' + h1.textContent.trim() + '"');
+    h1.innerHTML = R.title.html.split('{name}').join(NAME);
+    /* a title the brand has hidden: the product's own class for that state, and nothing else on the heading
+       (components/wellness-report.tsx: hideTitle ? "sr-only" : the heading's classes) */
+    if (R.title.hidden) { h1.className = 'sr-only'; h1.removeAttribute('style'); out.push('title hidden, as the demo has it ("' + h1.textContent.trim() + '" for screen readers)'); }
+    else { add(h1, R.title.style); out.push('title "' + h1.textContent.trim() + '"'); }
     const lead = [...d.querySelectorAll('p')].find(p => /\d+ products? for you/.test(p.textContent));
     if (lead) {
       /* the sentence counts the products the plan SHOWS. The films keep three of the development plan's four (the
@@ -169,6 +189,24 @@ export const PICTURES = {
 export const brandWords = {};
 /** Stale names the development database still carries, and what the product says today (apps/webapp, engine at main). */
 export const TODAY = { 'Boost Energy': 'Energy & Tiredness', 'Healthy Aging': 'Healthy Ageing' };
+
+/* ---- the development catalogue's pages --------------------------------------------- */
+/**
+ * Every page of the Catalogue, in order, each handed to `read` once it has settled; reads only. It stops where the
+ * product's own pager stops: a page is asked for only when the page before links to it. Until 2026-12-08 the recipes
+ * asked for pages 1 to 5 and stopped at an empty one, and the product has since stopped drawing an empty page: one
+ * past the end is now an error from the database ("An offset of 60 was requested, but there are only 54 rows"),
+ * which reloads the development server's page and takes the next three frames down with it.
+ */
+export async function cataloguePages(page, h, read) {
+  for (let pg = 1; pg <= 40; pg++) {
+    await page.goto(h.base + '/dashboard/catalogue?page=' + pg, { waitUntil: 'networkidle' });
+    await read(pg);
+    const next = await page.evaluate(pg => [...document.querySelectorAll('main a[href*="page="]')].some(a => { const m = /[?&]page=(\d+)/.exec(a.getAttribute('href') || ''); return m && +m[1] === pg + 1; }), pg);
+    if (!next) return pg;
+  }
+  throw new Error('the Catalogue has more than 40 pages, or its pager links to itself: cataloguePages stopped');
+}
 
 /* ---- the look, put into the editor's unsaved draft -------------------------------- */
 export const panelOf = page => page.locator('aside').last();

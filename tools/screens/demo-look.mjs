@@ -72,7 +72,10 @@ if (rres.status !== 200 || !who || !h1 || !lead || h2s.length < 4 || !/\d+ produ
 const titleHtml = h1[2].includes(who) ? h1[2].split(who).join('{name}') : h1[2];
 const report = {
   customer: who,
-  title: { style: attr(h1[1], 'style'), html: titleHtml },
+  /* `hidden`: the brand has switched the title off (the report editor's "Hide title" on the top section). The product
+     keeps the heading for screen readers and draws nothing: its h1 carries sr-only (components/wellness-report.tsx,
+     hideTitle). Until 2026-12-08 this read the words and not the class, and a film drew a title no customer sees. */
+  title: { style: attr(h1[1], 'style'), html: titleHtml, hidden: /(^|\s)sr-only(\s|$)/.test(attr(h1[1], 'class')) },
   intro: { style: attr(lead[1], 'style'), html: lead[2].replace(/(\d+)( products? for you)/, '{count}$2') },
   headings: Object.fromEntries(h2s.map(m => [words(m[2]), attr(m[1], 'style')])),
 };
