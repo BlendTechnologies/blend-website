@@ -24,6 +24,7 @@ import { readFileSync, writeFileSync, existsSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { findWorkspace } from './workspace.mjs';
+import { BITMAP, seamless } from './grain.mjs';
 
 const SITE = join(dirname(fileURLToPath(import.meta.url)), '..');
 const PAGE = join(SITE, 'sample-report.html'), SHEET = join(SITE, 'sample-report.css');
@@ -85,9 +86,13 @@ async function product() {
   const seen = new Set(GROUNDS.map(g => m.washFor(g, probe)));
   if (seen.size !== GROUNDS.length || seen.has(null) || m.washFor('plain', probe) !== null) return { no: 'the product\'s washFor does not draw four different grounds and no plain one' };
   return { draw(f) {
-    const image = m.washFor(f.ground, f.colors, f.tint || null), g = m.washGeometry(f.ground, f.colors, f.tint || null);
-    if (!image || !g) return null;
-    return '#ex-' + f.who + ' .report-frame{--rp-wash:' + image + ';--rp-wash-size:' + g.size + ';--rp-wash-repeat:' + g.repeat + ';--rp-wash-position:' + g.position
+    const drawn = m.washFor(f.ground, f.colors, f.tint || null), g = m.washGeometry(f.ground, f.colors, f.tint || null);
+    if (!drawn || !g) return null;
+    /* a lit ground's grain goes out as a bitmap: a report here is drawn at 0.725 or a half, and the product's SVG tile
+       shows a line between its repeats in Safari once it is scaled (tools/grain.mjs). From the root: the value is a
+       custom property, and where an address inside one is resolved from is not something to lean on. */
+    const { image, size } = seamless(drawn, g.size, '/' + BITMAP);
+    return '#ex-' + f.who + ' .report-frame{--rp-wash:' + image + ';--rp-wash-size:' + size + ';--rp-wash-repeat:' + g.repeat + ';--rp-wash-position:' + g.position
       + ';--rp-edge:rgb(' + (dark(f.colors.background) ? edge[1] : edge[2]) + ');--rp-card-alpha:' + Math.round(m.TRANSLUCENT_CARD_ALPHA * 100) + '%}';
   } };
 }

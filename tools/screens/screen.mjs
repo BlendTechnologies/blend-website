@@ -6,6 +6,7 @@
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
+import { seamlessDecl } from '../grain.mjs';
 const argv = process.argv.slice(2);
 const spec = (await import(pathToFileURL(resolve(argv[0])).href + '?t=' + Date.now())).default;
 const dir = resolve(argv[1]), site = resolve(argv[2]);
@@ -13,7 +14,9 @@ const f = JSON.parse(readFileSync(join(dir, spec.recipe + '-' + spec.frame + '.j
 const classes = JSON.parse(readFileSync(join(dir, spec.recipe + '.classes.json'), 'utf8'));
 const used = new Set(); for (const m of (f.html + f.fixed).matchAll(/class="([^"]*)"/g)) for (const c of m[1].split(/\s+/)) used.add(c);
 const css = ['/* screen:' + spec.name + ':start', '   ' + spec.note.trim().split('\n').join('\n   '), '   Written by the screens rig (tools/screens) from the product run locally: change the recipe, not these rules. */'];
-for (const [decl, name] of classes) if (used.has(name)) css.push('.fz .' + name + '{' + decl + '}');
+/* a lit ground's grain goes out as a bitmap: the product's SVG tile shows a line between its repeats in Safari once a
+   screen is scaled, and every screen here is (tools/grain.mjs) */
+for (const [decl, name] of classes) if (used.has(name)) css.push('.fz .' + name + '{' + seamlessDecl(decl) + '}');
 if (spec.css) css.push(spec.css.trim());
 css.push('/* screen:' + spec.name + ':end */');
 let html = '<div class="bx fz" data-screen="' + spec.name + '" aria-hidden="true"><div class="fz-page" style="width:' + f.w + 'px;height:' + f.h + 'px">' + f.html + '</div><div class="fz-fix">' + f.fixed + '</div></div>';

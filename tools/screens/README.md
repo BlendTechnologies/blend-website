@@ -103,6 +103,13 @@ takes it in the editor, `plantScreen` stands it in the preview frame.
   id; people on `example.com`, `example.org`, `example.net` only. Never a development id, never `localhost`.
 - British English, no dash used as punctuation, no emoji.
 
+## The grain
+
+A Lit ground's grain is an SVG tile in the product. `assemble.mjs` and `screen.mjs` write it as a bitmap
+(`tools/grain.mjs`, `images/grain-lit.webp`): scaled, the tile shows a dark line between its repeats in Safari,
+small squares across the whole ground, which no comparison here can see because every one of them is Chromium's.
+The frames keep the product's own tile, so the comparison with the product's picture still compares like with like.
+
 ## After a run
 
 1. Read every frame's "differs from the product" line; look at `.diff.png` when it is above 0.4%.

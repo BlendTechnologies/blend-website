@@ -38,6 +38,12 @@ jobs:
       - name: The product screens are one copy everywhere
         run: node tools/check-screens.mjs
 
+      # A Lit ground's grain is an SVG tile in the product. Scaled, as every
+      # drawn screen here is, Safari leaves a dark line between its repeats:
+      # small squares across the films, which no Chromium capture showed.
+      - name: No scaled screen carries the grain as an SVG tile
+        run: node tools/check-grain.mjs
+
       # Five of thirteen pages carried no consent system at all — /sample-report
       # and all four under /use-cases. No capture of those pages ever showed a
       # banner, so no baseline was ever wrong: the same blind spot that hid the
