@@ -180,6 +180,23 @@ What is still drawn by hand, and what keeps it honest:
   tiles marked on) are changed by hand from a fresh capture's Design frames.
   A picture in it needs `.bx` in its selector: `.tour-media img` makes every
   picture fill the frame, and the logo was invisible for an hour because of it.
+- **The hero's plan cards keep their layout** (founder, 2026-12-08: "you
+  probably need to update hero product cards", then, of a card redrawn to
+  the product's own, "the layout was better before"). An update to a drawn
+  piece changes what is stale and nothing else. What the cards gained is
+  what the product's card has gained since they were drawn: the demo
+  store's photograph in the small frame, by serving form, and one line above
+  the button (`.pc-foot`) with the fit dots, in the product's greens and
+  darker for a closer fit, and the price. The line takes the card's free
+  space, so the button stays at the foot and a card is as tall as before
+  from 1280 up (301). Where the words already filled the card it grows: by
+  11 at 1200, by 33 on a phone of 390, and by 51 at 360 and below, where the
+  price drops under the dots. From 901 up the stage still ends inside its
+  frame (closest from 1199 to 1260, 5 short); below that the hero is
+  stacked and is simply that much taller. The products,
+  reasons, fit and prices are Jane's, invented like the rest of the hero
+  (two prices are the demo store's for the same product). The breakdown
+  slide is untouched.
 - **Analytics shows invented numbers that add up**: 1,284 starts, 912
   completions, 486 who clicked and 231 who added to cart (shares of the 912,
   as the product measures them since 2026-11-29), four products a plan,

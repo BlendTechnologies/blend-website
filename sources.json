@@ -1015,7 +1015,7 @@
     {
       "id": "hero-plan",
       "page": "index.html",
-      "what": "The hero's plan: the fictional client's report with its product cards, macros and percentages (iron at 39% of target, omega-3 at 8%), all invented.",
+      "what": "The hero's plan: the fictional client's report. Four product cards (each with the demo store's photograph for its serving form, a line with the fit dots and a price), then a breakdown with percentages (iron at 39% of target, omega-3 at 8%). The products, reasons, fit, prices and percentages are invented; the photographs are the demo store's.",
       "ui": "drawn",
       "data": "invented",
       "anchors": [
@@ -1032,9 +1032,9 @@
       "refresh": "Redraw. The hero does not change without the founder's word.",
       "checked_by": "nothing",
       "last_refreshed": {
-        "date": "2026-10-22",
-        "workspace_commit": null,
-        "note": "website #138."
+        "date": "2026-12-08",
+        "workspace_commit": "8d1cb5c1f15cb8b2a215c457e40590752b32763d",
+        "note": "The four cards keep the layout of website #138 and gain what the product's card has gained since: the demo store's photograph, the fit dots and a price (founder, 2026-12-08: \"you probably need to update hero product cards\", then of a redrawn card, \"the layout was better before\"). The breakdown slide is as website #138 left it."
       }
     },
     {
