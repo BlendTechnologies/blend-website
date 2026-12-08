@@ -102,6 +102,39 @@ Rules a captured screen keeps, each learnt the hard way:
   says when any of the three parts has moved. Run it before believing a film
   is current: the demo's editor is used daily and nothing in a repository
   says so.
+- **The accent is the one thing not taken from the demo's theme, since
+  2026-12-08.** The founder, with three pictures of the live demo's rose,
+  violet and green sections: "in demonstration videos and screenshots,
+  instead of using that lit brown, use any of the three colours attached".
+  The demo's accent is a brown, and under a Lit ground the accent is also the
+  light, so every screen outside a tinted section (the welcome, the editor's
+  Design tab, the whole report) glowed brown. The screens take the demo's own
+  Goals colour as the brand's accent (`brand.mjs`, `ACCENT_FROM`: read from
+  `demo-look.json` by the goals question's id, never typed), and the report's
+  Highlights takes the same once the Demo layout is picked (`demoLayout`).
+  Violet, of his three, because a report says things in green and red and an
+  accent of either would blur that. Tour 01 is typed, so its canvas, its
+  Colours panel and the two floating cards were changed by hand from the new
+  Design frames. The live demo is untouched: /try and Alex's sample report
+  still show its brown, because they show the demo as it is.
+- **A title the brand has hidden is hidden** (2026-12-08). The demo switched
+  its report's title off; the product keeps the heading for screen readers
+  (`sr-only`) and draws nothing. `demo-look.mjs` read the words and not the
+  class, and the first capture of that day drew "Your wellness plan" in bold
+  beside the logo, which no customer sees. It now records `title.hidden` and
+  the capture gives the heading the product's own class for that state.
+- **The films show the editor's sample customer, ranges and all, or not.**
+  A real customer's report gives calories, carbohydrate and fat a range since
+  the first week of December; the product's own sample customer
+  (`apps/webapp/lib/report/sample-recommendation.ts`) still carries one
+  target for each, so the editor's preview, and the Recommend film drawn from
+  it, say "Target 2,200 kcal". Protein, fibre, free sugars and saturated fat
+  show their bands. That file is the webapp lane's; when it moves, one run of
+  the rig brings the film with it. Do not type a range in.
+- **The Catalogue is read the way its pager walks it** (`cataloguePages`).
+  The recipes asked for pages 1 to 5 and stopped at an empty one; the product
+  now answers a page past the end with a database error, which reloads the
+  development server's page and takes the next frames down with it.
 - **What the engine computed is kept; only what belongs to a brand is put
   in.** The Recommend film's plan is the product's sample customer: its
   products, tiers, reasons, macros and breakdown stay, and each product

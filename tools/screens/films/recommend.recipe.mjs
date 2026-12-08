@@ -19,7 +19,7 @@
 //     sells, and the others are removed from the DOM (whole list item).
 //   - a product the demo store has no equivalent of keeps the development catalogue's name and words, and takes the
 //     photograph of its serving form.
-import { BRAND, DOMAIN, RANGE, TODAY, brandWords, applyTheme, picUrl, demoReportWords } from '../brand.mjs';
+import { BRAND, DOMAIN, RANGE, TODAY, LOOK, DEMO_THEME, brandWords, applyTheme, picUrl, demoReportWords, cataloguePages } from '../brand.mjs';
 
 /* The one edit in this film that is not the demo's own: the report can carry colours of its own, and the film shows
    that by setting the page a shade deeper than the quiz and its text to the demo's heading white. Both are typed in
@@ -29,15 +29,14 @@ const PAGE = { background: '#0E0F10', text: '#FAFAFA' };
 let DEV = null;
 async function devCatalogue(page, h) {
   const o = {};
-  for (const pg of [1, 2, 3, 4, 5]) {
-    await page.goto(h.base + '/dashboard/catalogue?page=' + pg, { waitUntil: 'networkidle' });
+  const pages = await cataloguePages(page, h, async () => {
     const got = await page.evaluate(() => [...document.querySelectorAll('main ul.grid > li')].map(li => {
       const d = li.querySelector('p.line-clamp-3'), dt = [...li.querySelectorAll('dt')].find(x => /^Serving form/.test(x.textContent.trim()));
       return [li.querySelector('p.line-clamp-2')?.textContent || '', ((d && (d.getAttribute('title') || d.textContent)) || '').trim(), dt ? dt.nextElementSibling.textContent.trim().toLowerCase() : ''];
     }));
-    if (!got.length) break;
     for (const [n, text, form] of got) if (n) o[n] = { text, form };
-  }
+  });
+  console.log('  the Catalogue has ' + pages + ' page' + (pages === 1 ? '' : 's'));
   return o;
 }
 /** The editor's address, reached after the development catalogue has been read (a frame's path may be a function). */
@@ -117,7 +116,22 @@ export async function demoLayout(page, h) {
   if (!(await tile.count())) return 'NO DEMO LAYOUT TILE';
   const was = await tile.getAttribute('aria-pressed').catch(() => null);
   await tile.click(); await h.wait(1800);
-  return 'Demo pressed (aria-pressed ' + was + ' to ' + await tile.getAttribute('aria-pressed').catch(() => null) + ')';
+  let said = 'Demo pressed (aria-pressed ' + was + ' to ' + await tile.getAttribute('aria-pressed').catch(() => null) + ')';
+  /* The Demo layout brings the demo's own highlight with it, the brown the screens no longer show (brand.mjs,
+     ACCENT_FROM; founder, 2026-12-08). The report's Highlights, and its ground's Tint where the layout set one, take
+     the accent the quiz has here, typed in the unsaved draft like every other edit. */
+  const panel = page.locator('aside').last(), top = await panel.evaluate(a => a.scrollTop);
+  for (const name of ['Highlights', 'Tint']) {
+    const f = page.locator('aside').last().getByLabel(name + ' hex', { exact: true });
+    if (!(await f.count())) { said += '; no ' + name + ' field'; continue; }
+    const before = (await f.first().inputValue()).trim();
+    if (name === 'Tint' && before.toLowerCase() !== DEMO_THEME.colors.accent.toLowerCase()) { said += '; Tint left at ' + (before || 'none'); continue; }
+    await f.first().fill(LOOK.colors.accent); await f.first().press('Tab'); await h.wait(900);
+    said += '; ' + name + ' ' + (before || 'none') + ' to ' + (await f.first().inputValue());
+  }
+  /* typing in a field brings it into view: the panel goes back to where the layouts are */
+  await panel.evaluate((a, y) => { a.scrollTop = y; }, top); await h.wait(300);
+  return said;
 }
 /* The panel is cut just below what it shows (a film that never scrolls a panel leaves the rest of it out); `whole`
    keeps all of it, for the frame the film scrolls through. The cut is measured, because the panel grows whenever

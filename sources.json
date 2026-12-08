@@ -607,8 +607,8 @@
       "refresh": "node tools/screens/build.mjs match. Never type a goal or a restriction in; never show a combined product's card with one ingredient's tags.",
       "checked_by": "nothing yet",
       "last_refreshed": {
-        "date": "2026-12-02",
-        "workspace_commit": "602547ae3ccc4f87f5ffc396402cc59c82d9d5e4",
+        "date": "2026-12-08",
+        "workspace_commit": "fab277ff9e4c9e7d4e7a40bb90f7664af8e7ba76",
         "note": "The Match film was captured again on 2 December, late; its cards are the product's own."
       }
     },
@@ -641,8 +641,8 @@
       "refresh": "node tools/screens/build.mjs design.",
       "checked_by": "the goal count above, by --report; the rest by nothing",
       "last_refreshed": {
-        "date": "2026-12-02",
-        "workspace_commit": "602547ae3ccc4f87f5ffc396402cc59c82d9d5e4",
+        "date": "2026-12-08",
+        "workspace_commit": "fab277ff9e4c9e7d4e7a40bb90f7664af8e7ba76",
         "note": "The Design film was captured again on 2 December, late."
       }
     },
@@ -693,8 +693,8 @@
       "refresh": "Run the webapp locally from main against the development database, signed in as the seeded test account with every write refused, put the demo's look into an unsaved draft (tools/screens/brand.mjs, applyTheme), and measure: boxes, sizes, colours, icons and thumbnails come from the browser, never by eye. The rules are in product-screens.css under ‘01, redrawn’.",
       "checked_by": "the labels and the question are held to the product by the webapp-words piece; nothing holds the layout to the product between measurements",
       "last_refreshed": {
-        "date": "2026-12-02",
-        "workspace_commit": "602547ae3ccc4f87f5ffc396402cc59c82d9d5e4",
+        "date": "2026-12-08",
+        "workspace_commit": "fab277ff9e4c9e7d4e7a40bb90f7664af8e7ba76",
         "note": "Checked on 2 December, late, against a fresh capture of the editor after webapp #1897 to #1910: nothing it draws has moved. The new \"Start from\" control sits at the top of Brand essentials, above the part of the panel this drawing shows, and the Design tab's canvas still shows the brand's own look, not a section's colour."
       }
     },
@@ -721,8 +721,8 @@
       "refresh": "node tools/screens/build.mjs results, with the webapp running locally from the workspace (development database, its seeded test account, every write refused). Read every frame's difference figure and every beat (tools/screens/filmcap.mjs) before showing it. Its rules are in product-screens.css between the screen:results markers.",
       "checked_by": "tools/screens/capture.mjs compares each frame with the product's own picture when it is drawn (0.03% to 0.6% of pixels, the development server's indicator); nothing holds it to the product between runs; the tour's script names five parts of it (index.html, FROM and AT), and a part the capture no longer has leaves its card where it stands",
       "last_refreshed": {
-        "date": "2026-12-03",
-        "workspace_commit": "d7ace0b5ea7f318a6515f2e4fb51f63775c42e30",
+        "date": "2026-12-08",
+        "workspace_commit": "fab277ff9e4c9e7d4e7a40bb90f7664af8e7ba76",
         "note": "Captured again on 3 December with the Recommend film: the demo's own wording of the top of its report (the first name beside the logo, regular headings, a grey sentence that counts the three products shown)."
       }
     },
@@ -810,8 +810,8 @@
       "refresh": "node tools/screens/build.mjs catalogue, with the webapp running locally from the workspace (development database, its seeded test account, every write refused). Read every frame's difference figure and every beat (tools/screens/filmcap.mjs) before showing it.",
       "checked_by": "tools/screens/capture.mjs compares each frame with the product's own picture when it is drawn (0.03% to 0.6% of pixels, the development server's indicator); nothing holds it to the product between runs",
       "last_refreshed": {
-        "date": "2026-12-02",
-        "workspace_commit": "602547ae3ccc4f87f5ffc396402cc59c82d9d5e4",
+        "date": "2026-12-08",
+        "workspace_commit": "fab277ff9e4c9e7d4e7a40bb90f7664af8e7ba76",
         "note": "Captured again on 2 December, late, from workspace main after webapp #1897 to #1910. Next to nothing moved."
       }
     },
@@ -839,8 +839,8 @@
       "refresh": "node tools/screens/build.mjs match, with the webapp running locally from the workspace (development database, its seeded test account, every write refused). Read every frame's difference figure and every beat (tools/screens/filmcap.mjs) before showing it.",
       "checked_by": "tools/screens/capture.mjs compares each frame with the product's own picture when it is drawn (0.03% to 0.6% of pixels, the development server's indicator); nothing holds it to the product between runs",
       "last_refreshed": {
-        "date": "2026-12-02",
-        "workspace_commit": "602547ae3ccc4f87f5ffc396402cc59c82d9d5e4",
+        "date": "2026-12-08",
+        "workspace_commit": "fab277ff9e4c9e7d4e7a40bb90f7664af8e7ba76",
         "note": "Captured again on 2 December, late, from workspace main after webapp #1897 to #1910. Next to nothing moved."
       }
     },
@@ -867,8 +867,8 @@
       "refresh": "node tools/screens/build.mjs design, with the webapp running locally from the workspace (development database, its seeded test account, every write refused). Read every frame's difference figure and every beat (tools/screens/filmcap.mjs) before showing it.",
       "checked_by": "tools/screens/capture.mjs compares each frame with the product's own picture when it is drawn (0.03% to 0.6% of pixels, the development server's indicator); nothing holds it to the product between runs",
       "last_refreshed": {
-        "date": "2026-12-02",
-        "workspace_commit": "602547ae3ccc4f87f5ffc396402cc59c82d9d5e4",
+        "date": "2026-12-08",
+        "workspace_commit": "fab277ff9e4c9e7d4e7a40bb90f7664af8e7ba76",
         "note": "Captured again on 2 December, late (\"Last demo is now online, check it out and update\"), after webapp #1897 to #1910: Brand essentials opens on the new \"Start from\" control (Basic, then blank once a colour changes, as the product has it), and the Goals section takes the colour the live demo gives it, which the Content beat shows. The edits still end on the live demo quiz's theme, value for value (the card text aside, which the editor lifts where the demo stores black)."
       }
     },
@@ -895,8 +895,8 @@
       "refresh": "node tools/screens/build.mjs recommend, with the webapp running locally from the workspace (development database, its seeded test account, every write refused). Read every frame's difference figure and every beat (tools/screens/filmcap.mjs) before showing it.",
       "checked_by": "tools/screens/capture.mjs compares each frame with the product's own picture when it is drawn (0.03% to 0.6% of pixels, the development server's indicator); nothing holds it to the product between runs",
       "last_refreshed": {
-        "date": "2026-12-03",
-        "workspace_commit": "d7ace0b5ea7f318a6515f2e4fb51f63775c42e30",
+        "date": "2026-12-08",
+        "workspace_commit": "fab277ff9e4c9e7d4e7a40bb90f7664af8e7ba76",
         "note": "Captured again on 3 December (founder, with two pictures: \"What it shows, what it should show\"). The demo's results page had been reworded hours after the capture of 2 December: its title is the customer's first name in a light italic beside the logo, its section headings regular weight, its sentence grey. demo-look.json now keeps that wording (read from the demo's rendered results page) and the capture sets it on the product's own elements; in the editor the name is the product's own preview person's, Alice since webapp #1922 of the same day (it was Sample that morning, and the film was captured a second time to follow it). The sentence counts the three products the plan shows, where it said four."
       }
     },
@@ -924,8 +924,8 @@
       "refresh": "node tools/screens/build.mjs launch, with the webapp running locally from the workspace (development database, its seeded test account, every write refused). Read every frame's difference figure and every beat (tools/screens/filmcap.mjs) before showing it.",
       "checked_by": "tools/screens/capture.mjs compares each frame with the product's own picture when it is drawn (0.03% to 0.6% of pixels, the development server's indicator); nothing holds it to the product between runs",
       "last_refreshed": {
-        "date": "2026-12-02",
-        "workspace_commit": "602547ae3ccc4f87f5ffc396402cc59c82d9d5e4",
+        "date": "2026-12-08",
+        "workspace_commit": "fab277ff9e4c9e7d4e7a40bb90f7664af8e7ba76",
         "note": "Captured again on 2 December, late, from workspace main after webapp #1897 to #1910. Next to nothing moved."
       }
     },
@@ -1168,8 +1168,8 @@
       "refresh": "node tools/screens/demo-look.mjs says whether the live demo quiz's look has moved since demo-look.json was read (one GET of its public page, one of its published definition, one of a recorded submission's results page), and --write takes it; tools/screens/brand.mjs reads the look and the demo catalogue file. Then node tools/screens/build.mjs, and the tour's quiz builder by hand.",
       "checked_by": "node tools/screens/demo-look.mjs compares demo-look.json with the live demo quiz's theme and its screens' colours; tools/screens/brand.mjs refuses to run when the demo catalogue file no longer has a product it names; each capture says how the editor's draft compares with the demo's theme",
       "last_refreshed": {
-        "date": "2026-12-03",
-        "workspace_commit": "d7ace0b5ea7f318a6515f2e4fb51f63775c42e30",
+        "date": "2026-12-08",
+        "workspace_commit": "fab277ff9e4c9e7d4e7a40bb90f7664af8e7ba76",
         "note": "Blend Demo since 2 December. On 3 December the look gained a third part: the results page's own words as the brand saved them (the title, the sentence under it, the section headings and their emphasis), read from the demo's rendered results page, because the theme and the quiz's definition hold none of it."
       }
     }
