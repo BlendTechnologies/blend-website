@@ -791,6 +791,32 @@ ResizeObserver writing a plain number into a custom property), with stepped
 media-query values as the no-script fallback. Check anything width-driven in
 both engines, and across a sweep of widths, not at three.
 
+## Scaled drawings are looked at in WebKit too
+
+On 2026-12-08 the founder sent a picture of the Design film with a grid of
+small squares across its ground ("careful it shows small squares"). A Lit
+ground's grain is an SVG tile, 160 by 160, in the product. Every drawing of
+the product here is scaled (a film by its camera, a tour screen by its frame,
+a sample report by 0.725 or a half), so a tile comes out 145.44 pixels wide,
+and Safari, which draws each repeat of an SVG tile as its own picture, leaves
+a dark line where two repeats do not meet. Chromium does not, and every
+capture, comparison and baseline this site has is Chromium's: it had been
+live since the films were first captured and nothing here could see it.
+
+- The grain goes out as a bitmap (`images/grain-lit.webp`, 320 square for a
+  tile of 160), which WebKit repeats without joins. `tools/grain.mjs` holds
+  the product's tile, the swap (`seamless`) and the measurement; the screens
+  rig and `tools/sample-report-grounds.mjs` call it as they write, and
+  `node tools/check-grain.mjs` refuses a sheet where the tile came back.
+- If the product changes its grain the swap refuses: `node tools/grain.mjs
+  --draw`, then bring `SVG` in that file up to date.
+- **Anything drawn under a `transform: scale` is looked at in Playwright's
+  WebKit before it is shown**, across a few widths, not only in Chromium.
+  WebKit is installed beside the workspace's Chromium
+  (`require('playwright').webkit`). This is the second time an engine the
+  founder uses drew what Chromium did not (the hero's pair, 2026-10-22,
+  below).
+
 ## Before merging
 
 - `node tools/check-prices.mjs`
@@ -799,6 +825,7 @@ both engines, and across a sweep of widths, not at three.
 - `node tools/check-wordmark.mjs`
 - `node tools/check-nav.mjs`
 - `node tools/check-screens.mjs`
+- `node tools/check-grain.mjs`
 - `node tools/check-cookie-consent.mjs`
 - `node tools/check-sample-report.mjs`
 - `node tools/replay-sample-report.mjs --redraw --check`

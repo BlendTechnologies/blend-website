@@ -10,6 +10,7 @@
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
+import { seamlessDecl } from '../grain.mjs';
 
 const argv = process.argv.slice(2), dry = argv.includes('--dry');
 const spec = (await import(pathToFileURL(resolve(argv[0])).href + '?t=' + Date.now())).default;
@@ -49,7 +50,9 @@ const css = [];
 css.push('/* film:' + spec.demo + ':start', '   ' + spec.note.trim().split('\n').join('\n   '), '   Written by the screens rig from the product run locally: the frames are what its pages showed, drawn by', '   measurement, and every number below is their geometry. Change the recipe or the film, not these rules. */');
 /* only the classes the film's own frames use: a recipe's throwaway frames (an editor visited to grab a screen) make classes too */
 const usedClasses = new Set(); for (const id of spec.frames) for (const m of (frames[id].html + frames[id].fixed).matchAll(/class="([^"]*)"/g)) for (const c of m[1].split(/\s+/)) usedClasses.add(c);
-for (const [decl, name] of classes) if (usedClasses.has(name)) css.push('.fz .' + name + '{' + decl + '}');
+/* a lit ground's grain goes out as a bitmap: the product's SVG tile shows a line between its repeats in Safari once a
+   screen is scaled, and every screen here is (tools/grain.mjs) */
+for (const [decl, name] of classes) if (usedClasses.has(name)) css.push('.fz .' + name + '{' + seamlessDecl(decl) + '}');
 css.push(S + ' .fz-f{left:0;top:0;width:' + W + 'px;height:' + H + 'px;opacity:0;visibility:hidden;transition:opacity .35s ease,visibility 0s linear .35s}');
 css.push(S + ' .fz-f' + spec.beats[0].frame + '{opacity:1;visibility:visible;transition:opacity .35s ease,visibility 0s}');
 for (const id of spec.frames) css.push(S + ' .fz-f' + id + ' > .fz-page{width:' + W + 'px;height:' + n2(frames[id].h) + 'px;transform:translateY(calc(var(--sy-' + id + ',0px) * -1));transition:transform 1.2s cubic-bezier(.65,0,.25,1)}');
