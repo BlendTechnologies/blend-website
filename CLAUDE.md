@@ -543,10 +543,25 @@ account, and nothing in this repository can see it go.
 - **It is a one-pager, and stays one** (founder, the evening of 2026-10-22,
   after a rebuild with a hero, a guide and a closing card that morning: "It
   was better before. Quick one pager for clients to open as before. No
-  hero."). The notice strip, the pitch card, then Alex's answers beside the
-  report, which is laid out at twice its frame's size and drawn at a half,
-  scrolling inside it, with a fullscreen button for reading it. It is the
-  page sent in cold outreach: one screen, no tour.
+  hero."). The notice strip, the pitch card, the three customers, then the
+  report across the page's whole measure, scrolling inside its frame, with a
+  fullscreen button for reading it. It is the page sent in cold outreach:
+  one screen, no tour.
+- **The report leads and the answers fold under it** (founder, 2026-12-08:
+  "Sample report has too much text", "maybe expand answers"). Each
+  customer's answers are one closed line under the report ("What Alex
+  answered", a native `details.answers-fold`) that opens the same card.
+  From 1001px the report is laid out at 1280 and drawn at 0.725 (`--rs`),
+  so its reasons, cautions and notes can be read in place; below that it
+  stays at a half. Do not add a sentence to this page to say what a plan
+  contains: the report is there to show it.
+- **"In-house nutritionist" is a comparison, never a claim** (founder,
+  2026-12-08). The site may say the engine explains a plan like an in-house
+  nutritionist would: the reason for each pick, its cautions and how to
+  take it, generated automatically. It sits inside a sentence that says it
+  is automatic (`/how-it-works`, the Recommend step), never as a label
+  alone, and the site never says a nutritionist or a dietitian reviews a
+  plan.
 - **The pitch card is the founder's copy of 2026-10-19, as written.** It
   carries outcome claims CONTENT_STATE.md forbids ("Convert more visitors",
   "Increase average order value"); that was raised then and the founder
