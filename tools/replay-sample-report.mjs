@@ -18,6 +18,7 @@
  *   node tools/replay-sample-report.mjs --write   [who ...]    replay, extract, write the files, redraw the page, stamp sources.json
  *   node tools/replay-sample-report.mjs --redraw [--check]     draw the page from the files here, no network; --check only says whether it would change
  *     --keep <dir>   save every results page, submission transcript and extract there
+ *     --pages <dir>  with --extract: read the results pages an earlier --keep saved there, not the live ones
  *     --runs <dir>   with a named submission: the folder an earlier --keep left run-<persona>.json in, so the file
  *                    records the publication and the time of the replay that made that submission
  *     alex=<submission id>[:<recommendation id>]   with --extract, --report or --write: read THAT
@@ -137,6 +138,11 @@ const keep = after('--keep');
    line is read back with the record of the replay that made it (its publication, when it completed), which the
    embed API does not return; without it the file would say "not recorded" of a run that was. */
 const runsDir = after('--runs');
+/* --pages <dir>: read the results pages kept by an earlier --keep (results-<persona>.html) instead of fetching them
+   again. The page is handed to the browser as the response for its own address, so the product's stylesheets still
+   load as they did (a bar's colour may come from one), but the results page itself is not requested: a reader being
+   mended is run again and again, and the live site is not a place to rehearse. */
+const pagesDir = after('--pages');
 const today = new Date().toISOString().slice(0, 10);
 
 const read = f => readFileSync(f, 'utf8');
@@ -301,10 +307,32 @@ async function openBrowser() {
   throw new Error('no headless browser. This site has no dependencies of its own and borrows the workspace\'s Playwright (tools/visual-diff: run npm install there), or set BLEND_PLAYWRIGHT to a playwright/index.mjs.');
 }
 
+/* Every `data-*` mark the results page carries that this tool has met, with what it does with it. The webapp names its
+   blocks this way, so a mark that is not in this list is a block the tool is not drawing (CLAUDE.md, "The sample
+   report": "one the tool has never heard of is a block it is not drawing"), and `shape` refuses the page naming it.
+   Marks read and drawn: the cards and their dots, price slot and reason parts; the bars and their cart; the bands, the
+   i and the notices; the safety boxes. Marks the tool deliberately does not draw: data-hero-logo (no report here has
+   a logo), data-ground and data-brand-themed (the page's own grounds, drawn by sample-report-grounds.mjs),
+   data-image-fit, data-detail-columns, data-section-rule, data-full-width and data-self-contained (layout the
+   drawing's own attributes carry), data-base-color and data-base-text (the bar's resting colours), and React's own
+   data-testid and data-precedence. A mark the webapp's source has and no recorded page has yet shown
+   (data-added-by, data-results-box, data-referral-note, data-eating-disorder-notice, data-rich-*, data-monogram,
+   data-frame, data-place, data-layout) is NOT in this list on purpose: the first page that carries one is refused. */
+const KNOWN_DATA = [
+  'data-main-photo', 'data-blend-price-for', 'data-blend-add-to-cart', 'data-blend-add-to-bundle', 'data-blend-pid', 'data-blend-group', 'data-blend-variant-id', 'data-blend-variant-name-for', 'data-blend-selling-plan',
+  'data-why-part', 'data-why-parts', 'data-match-dots', 'data-card',
+  'data-caution-row', 'data-caution-prefix', 'data-caution-partners', 'data-caution-line', 'data-caution-badge',
+  'data-cart-row', 'data-cart-fill', 'data-cart-label', 'data-cart-grow', 'data-cart-bar', 'data-cart-reveal', 'data-cart-reveal-group', 'data-shares', 'data-food', 'data-over-label',
+  'data-band-bar', 'data-band-tick', 'data-band-cart', 'data-band-cart-seg', 'data-band-amount',
+  'data-macro-info', 'data-macro-distance', 'data-macro-notices', 'data-safety-wrap', 'data-safety-flags',
+  'data-hero-logo', 'data-ground', 'data-brand-themed', 'data-image-fit', 'data-detail-columns', 'data-section-rule', 'data-full-width', 'data-self-contained', 'data-base-color', 'data-base-text',
+  'data-testid', 'data-precedence',
+];
+
 /* Runs inside the page. Self-contained: nothing from this file is in scope.
    Structural where it can be (headings, list items, the hidden labels, the
    aria-label of the dots), never a Tailwind class. */
-function readPage() {
+function readPage(knownData) {
   const T = el => (el ? el.textContent || '' : '').replace(/\s+/g, ' ').trim();
   const visible = el => { if (!el) return ''; const c = el.cloneNode(true); c.querySelectorAll('.sr-only').forEach(x => x.remove()); return T(c); };
   const headed = re => { for (const h of document.querySelectorAll('h1,h2,h3')) if (re.test(T(h))) return { h, sec: h.closest('section') || h.parentElement }; return null; };
@@ -547,16 +575,37 @@ function readPage() {
     .map(el => T(el).slice(0, 120));
   const safety_flag_boxes = flagBoxes.length;
   const disclaimer =T([...document.querySelectorAll('p')].find(x => /effectiveness and suitability/.test(T(x))));
-  return { heading, intro, intro_accent, profile, goals, subgoals, products, others, othersHeading, othersFirst, othersMoreLabel, macros, macro_notices, macro_unread, macro_blocks_page, macro_blocks_read, macro_infos_page, macro_infos_read, breakdown, notices, safety_flags, safety_flag_boxes, safety_unread, disclaimer, health_score, health_band, health_text, health_bg };
+  /* THE BUY CONTROL IS THE SHOP'S, NOT THE REPORT'S. The product draws it only where the brand's catalogue gives the
+     product a shop link AND the brand has a store connected (wellness-report.tsx, ProductCta: `href && storeConnected`).
+     On 2026-12-08 the demo's store links were removed by hand ("Cards show no Add to cart"), and every card of all three
+     recorded pages has been without one since: a card then carries the expand control and nothing else that is
+     labelled or links anywhere. That is read as a state, and proved from the cards themselves, never assumed from the
+     absence of an attribute: a renamed attribute would leave an anchor with words in it, and this counts those. (The "+N" chip on an expanded card's pills is a button with words in it too, and is not a buy control.) A page
+     where some card has a link or a labelled button and no product id is not this state, and is refused as before. */
+  const allCards = [...cards, ...moreCards];
+  const labelled = allCards.reduce((n, li) => n + [...li.querySelectorAll('a, button, [data-blend-add-to-cart], [data-blend-add-to-bundle]')].filter(x => x.hasAttribute('data-blend-add-to-cart') || x.hasAttribute('data-blend-add-to-bundle') || (T(x) && !/^\+\d+$/.test(T(x)))).length, 0);
+  const buy = { cards: allCards.length, controls: labelled, priceSlots: allCards.filter(li => li.querySelector('[data-blend-price-for]')).length };
+  /* every kind of mark the product puts on the page, against the ones this reader has met: one it has not is a block
+     it is not drawing (the rule since 2026-12-03), and is refused, never skipped */
+  const known = new Set(knownData || []);
+  const data_unknown = [...new Set([...document.querySelectorAll('*')].flatMap(el => [...el.attributes].map(a => a.name).filter(n => n.startsWith('data-'))))].filter(n => !known.has(n)).sort();
+  return { buy, data_unknown, heading, intro, intro_accent, profile, goals, subgoals, products, others, othersHeading, othersFirst, othersMoreLabel, macros, macro_notices, macro_unread, macro_blocks_page, macro_blocks_read, macro_infos_page, macro_infos_read, breakdown, notices, safety_flags, safety_flag_boxes, safety_unread, disclaimer, health_score, health_band, health_text, health_bg };
 }
 
-async function extract(browser, sid) {
+async function extract(browser, sid, who) {
   const page = await browser.newPage({ viewport: { width: 1280, height: 900 } });
   try {
-    await page.goto(`${BASE}/quiz/${KEY}/results/${sid}`, { waitUntil: 'load', timeout: 60000 });
+    const url = `${BASE}/quiz/${KEY}/results/${sid}`;
+    if (pagesDir) {
+      const kept = join(pagesDir, `results-${who}.html`);
+      if (!existsSync(kept)) throw new Error(`--pages ${pagesDir} holds no results-${who}.html`);
+      const body = read(kept);
+      await page.route(url, r => r.fulfill({ status: 200, contentType: 'text/html', body }));
+    }
+    await page.goto(url, { waitUntil: 'load', timeout: 60000 });
     await page.waitForSelector('[data-match-dots], dialog', { timeout: 30000 }).catch(() => {});
     await page.waitForLoadState('networkidle', { timeout: 15000 }).catch(() => {});
-    const raw = await page.evaluate(readPage);
+    const raw = await page.evaluate(readPage, KNOWN_DATA);
     const html = await page.content();
     return { raw, html };
   } finally { await page.close(); }
@@ -617,7 +666,14 @@ function shape(raw, old) {
   };
   const products = raw.products.map(p => shapeCard(p, true));
   need(products.some(p => p.description), 'no product carries a description: the expanded card was not read');
-  need(products.some(p => p.pid), 'no product carries a buy control with its id: the bars would have nothing to follow');
+  /* A buy control carries the product's id. Where none does, the page must show the state of a brand with no store
+     connected, proved by `buy`: every card read has its price and no link or labelled button besides the expand
+     control. Anything else (a card with a button and no id, a page whose cards were not all read) is the old refusal. */
+  const buyless = !products.some(p => p.pid);
+  const b = raw.buy || {};
+  if (buyless) need(b.cards > 0 && b.cards === products.length + raw.others.length && b.controls === 0 && b.priceSlots === b.cards, `no product carries a buy control with its id, and the page does not show a card without any (${JSON.stringify(b)}): the bars would have nothing to follow`);
+  else need(b.controls > 0, 'a product carries a buy control id, and no card holds a link or a labelled button: the page was read wrongly');
+  need(!(raw.data_unknown || []).length, `the page carries marks of the product this tool has never met, so a block of it is not drawn: ${(raw.data_unknown || []).join(', ')}`);
   /* the brand's other products under "More from {brand}": every card is read like a pick, and how many show before "Show more" */
   const others = raw.others.map(p => shapeCard(p, false));
   if (others.length) need(raw.othersHeading, 'other products were read under no heading');
@@ -736,13 +792,15 @@ function shape(raw, old) {
      the brand's top ten, so most bars also name products that have no button here (measured 2026-11-27: 11, 5 and 21
      such ids on the three reports). Those can never be added; the drawing leaves them off the page. */
   const keyed = [...new Set(carts.flatMap(r => r.cart.shares.ids))];
-  need(!carts.length || keyed.some(id => shown.has(id)), 'no buy control on the page carries an id that moves a bar');
+  need(buyless || !carts.length || keyed.some(id => shown.has(id)), 'no buy control on the page carries an id that moves a bar');
   const report = {
     heading: raw.heading, intro: raw.intro, intro_accent: raw.intro_accent || null, plan_count: ka ? Number(ka[1]) : null,
     profile: raw.profile.map(c => c.replace(/\*$/, '')), goals: raw.goals, subgoals: raw.subgoals, products, macros,
     breakdown, notices: raw.notices, disclaimer: raw.disclaimer,
     other_products: { heading: raw.othersHeading, first: raw.othersFirst, more_label: raw.othersMoreLabel, count: others.length, items: others },
   };
+  /* recorded only where it is so: the page's cards had no buy control at all (see `buy` in readPage) */
+  if (buyless) report.no_buy_controls = true;
   /* the lines under the macro tiles, kept only where the page has them */
   need(!(raw.macro_unread || []).length, `the macro section says something under its tiles this tool does not read: ${JSON.stringify(raw.macro_unread)}`);
   need((raw.macro_blocks_page || 0) === (raw.macro_blocks_read || 0), `the page holds ${raw.macro_blocks_page} block(s) of macro lines and ${raw.macro_blocks_read} sit in the macro section: the rest would be drawn nowhere`);
@@ -821,6 +879,7 @@ function compare(a, b) {
   for (const [n, s] of RB) if (!RA.has(n)) out.push(`breakdown row new: ${n} (${s.pct}%)`);
   if (!same(a.notices || [], b.notices || [])) out.push(`notices: ${JSON.stringify(a.notices || [])} -> ${JSON.stringify(b.notices || [])}`);
   if (!same(a.safety_flags || null, b.safety_flags || null)) out.push(`safety flags: ${JSON.stringify(a.safety_flags || null)} -> ${JSON.stringify(b.safety_flags || null)}`);
+  if (!!a.no_buy_controls !== !!b.no_buy_controls) out.push(b.no_buy_controls ? 'buy controls: the cards drew one each, and now draw none (no store connected on the demo)' : 'buy controls: the cards drew none, and now draw one each');
   if (a.disclaimer !== b.disclaimer) out.push('disclaimer: the wording changed');
   if ((a.health_score ?? null) !== (b.health_score ?? null)) out.push(`wellness score: ${a.health_score ?? 'none'} -> ${b.health_score ?? 'none'}`);
   const headA = a.other_products?.heading || 'Other products in this range', headB = b.other_products?.heading || 'Other products in this range';
@@ -1354,10 +1413,11 @@ async function main() {
       for (const w of todo) {
         const r = results[w];
         try {
-          const { raw, html } = await extract(browser, r.run.submission_id);
+          const { raw, html } = await extract(browser, r.run.submission_id, w);
           keepFile(`results-${w}.html`, html);
           keepFile(`extract-${w}.json`, JSON.stringify(raw, null, 1));
-          const sub = await submission(r.run.submission_id);
+          const keptSub = pagesDir ? join(pagesDir, `submission-${w}.json`) : null;
+          const sub = keptSub && existsSync(keptSub) ? JSON.parse(read(keptSub)) : await submission(r.run.submission_id);
           keepFile(`submission-${w}.json`, JSON.stringify(sub, null, 1));
           if (r.given) {
             /* the submission's own record of when and against which publication: the kept record of the replay that
