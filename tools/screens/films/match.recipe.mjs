@@ -8,7 +8,7 @@
 //   g  the applied summary (composed)
 //   h  the Catalogue again: the cards turned Matched, taken from real matched cards and renamed
 //   i  a combined product's Edit page: "A compound", a second ingredient added with real clicks (nothing saved)
-//   k  /dashboard/catalogue?synced=51: the real confirmation, the engine card as the page draws it once synced
+//   k  the Catalogue with the engine bar as the page draws it once synced (composed)
 //
 // The scan and Apply are server actions, which the door refuses, so c to g are composed from
 // apps/webapp/components/dashboard/catalogue/match-assistant.tsx and components/dashboard/ai-generating.tsx, inside
@@ -32,61 +32,73 @@ const editPath = async (page, h) => {
   return href;
 };
 
-/* One row of the proposals list. match-assistant.tsx 1233-1457. `multi` rows carry the "Recorded as N ingredients" box.
-   The names, ingredients and forms are the demo store's (demo-catalogue.json); the references are the product's own. */
+/* The scan's results, as the product lays them out since 14 December (webapp #2148): components/dashboard/catalogue/match-review.tsx
+   and lib/catalogue/match-review.ts. Two of its four sections, "Please check these" (doubtful, first) and "These look right",
+   each a card (CollapsiblePanel collapsible={false}: title, note, one "Accept all" box) over rows of one line each; a doubtful
+   row also says how sure and why, a right one keeps everything else behind "Details". Nothing is said about how the scan worked.
+   The names, ingredients and forms are the demo store's (demo-catalogue.json); the references are the product's own. The
+   counts in the two headings are the story's (38 ready, 13 to check, 51 in all); only the rows the film reaches are drawn. */
 const ROWS = [
-  { name: 'Flora Coenzyme Q10', master: 'Coenzyme Q10', tier: 'ok', pct: 100, src: 'det', tick: true },
-  { name: 'Peak Whey Protein Isolate', master: 'Whey Protein Isolate', tier: 'ok', pct: 100, src: 'det', tick: true },
-  { name: 'Core Daily Omega 3', master: 'Omega-3 (Fish Oil)', tier: 'ok', pct: 95, src: 'ai', tick: true, why: 'Fish oil providing EPA and DHA matches the fish oil reference.' },
-  { name: 'Core Pure Vitamin D3', master: 'Vitamin D3', tier: 'ok', pct: 95, src: 'ai', tick: true, why: 'Cholecalciferol is vitamin D3, the form the reference describes.' },
-  { name: 'Core Vitamin B Complex', master: 'B-Complex', tier: 'ok', pct: 95, src: 'ai', tick: true, why: 'The eight B vitamins in one tablet match the B-Complex reference as a single compound.' },
-  { name: 'Peak Instant BCAA', master: 'BCAA 2:1:1', tier: 'ok', pct: 95, src: 'ai', tick: true, why: 'Leucine, isoleucine and valine, the three branched chain amino acids, match the reference.' },
-  { name: 'Core Vitamin D3 & K2 Complex', parts: ['Vitamin D3', 'Vitamin K2', 'Calcium'], tier: 'look', pct: 80, src: 'ai', why: 'Vitamin D3 with K2 as MK-7 and calcium, each stated on the label.' },
-  { name: 'Core Zinc & Magnesium', parts: ['Zinc', 'Magnesium'], tier: 'look', pct: 80, src: 'ai', why: 'Zinc and magnesium, the two minerals the name gives, both on the label.' },
-  { name: 'Peak Creatine Complex', parts: ['Creatine Monohydrate', 'Magnesium'], tier: 'look', pct: 80, src: 'ai', why: 'Creatine monohydrate is the headline active, with magnesium alongside.' },
-  { name: 'Peak Electrolyte Complex', master: 'Electrolyte Complex', parts: ['Electrolyte Complex', 'Sodium', 'Potassium', 'Calcium', 'Magnesium'], found: ['Sodium', 'Potassium', 'Calcium', 'Magnesium'], tier: 'look', pct: 80, src: 'ai', why: 'A drink mix of sodium, potassium, calcium and magnesium, each named on the label.' },
-  { name: 'Renew Marine Collagen & Vitamin C', parts: ['Marine Collagen', 'Vitamin C'], tier: 'look', pct: 80, src: 'ai', why: 'Marine collagen with vitamin C, both stated on the label.' },
+  { name: 'Flora Coenzyme Q10', master: 'Coenzyme Q10', pct: 100, src: 'det', tick: true },
+  { name: 'Peak Whey Protein Isolate', master: 'Whey Protein Isolate', pct: 100, src: 'det', tick: true },
+  { name: 'Core Daily Omega 3', master: 'Omega-3 (Fish Oil)', pct: 95, src: 'ai', tick: true },
+  { name: 'Core Pure Vitamin D3', master: 'Vitamin D3', pct: 95, src: 'ai', tick: true },
+  { name: 'Core Vitamin B Complex', master: 'B-Complex', pct: 95, src: 'ai', tick: true },
+  { name: 'Peak Instant BCAA', master: 'BCAA 2:1:1', pct: 95, src: 'ai', tick: true },
+  { name: 'Core Vitamin D3 & K2 Complex', parts: ['Vitamin D3', 'Vitamin K2', 'Calcium'], pct: 80, src: 'ai', why: 'Vitamin D3 with K2 as MK-7 and calcium, each stated on the label.' },
+  { name: 'Core Zinc & Magnesium', parts: ['Zinc', 'Magnesium'], pct: 80, src: 'ai', why: 'Zinc and magnesium, the two minerals the name gives, both on the label.' },
+  { name: 'Peak Creatine Complex', parts: ['Creatine Monohydrate', 'Magnesium'], pct: 80, src: 'ai', why: 'Creatine monohydrate is the headline active, with magnesium alongside.' },
+  { name: 'Peak Electrolyte Complex', parts: ['Electrolyte Complex', 'Sodium', 'Potassium', 'Calcium', 'Magnesium'], pct: 80, src: 'ai', why: 'A drink mix of sodium, potassium, calcium and magnesium, each named on the label.' },
+  { name: 'Renew Marine Collagen & Vitamin C', parts: ['Marine Collagen', 'Vitamin C'], pct: 80, src: 'ai', why: 'Marine collagen with vitamin C, both stated on the label.' },
 ];
 /* who proposed each card's match in the window (ROWS), which is what its card says afterwards */
 SIX.forEach(p => { const r = ROWS.find(r => r.name === p.name); if (!r) throw new Error('the window lists no ' + p.name); p.src = r.src; });
-const sentence = n => n.length === 1 ? n[0] : n.slice(0, -1).join(', ') + ' and ' + n[n.length - 1]; // namesSentence, lib/catalogue/assistant-multi-match.ts 158
-const rowHtml = (r, ticked) => {
-  const composed = r.parts || [];
-  const tier = r.tier === 'ok' ? ['text-app-success', 'bg-app-success', 'Strong'] : ['text-app-warning', 'bg-app-warning', 'Worth a look'];
-  const head = composed.length > 1 ? (composed.length <= 3 ? composed.join(' + ') : 'Recorded as ' + composed.length + ' ingredients') : r.master;
-  const extra = composed.length - 1;
-  const box = composed.length > 1
-    ? '<span class="flex flex-col gap-0.5 rounded-sm border p-2 text-app-small border-app-line bg-app-panel"><span class="font-semibold text-app-ink">Recorded as ' + composed.length + ' ingredients</span><span class="text-app-muted">We recognised ' + sentence(r.found || composed) + ' in this product. ' + (extra === 1 ? 'Accepting this records both, as one product made of two ingredients.' : 'Accepting this records all ' + composed.length + ', as one product made of ' + composed.length + ' ingredients.') + '</span></span>'
-    : '';
-  return '<li class="flex items-start gap-3 p-3"><input type="checkbox" class="mt-1 h-4 w-4 shrink-0" aria-label="' + r.name + '"' + (ticked ? ' checked' : '') + '><span class="flex min-w-0 flex-1 flex-col gap-0.5">'
-    + '<span class="flex flex-wrap items-baseline gap-x-2 text-app-body text-app-ink"><span class="font-medium">' + r.name + '</span><span class="text-app-muted">→</span><span>' + head + '</span></span>'
-    + '<span class="flex flex-wrap items-center gap-2 text-app-small"><span class="flex items-center gap-1.5 ' + tier[0] + '"><span aria-hidden="true" class="h-2 w-2 rounded-full ' + tier[1] + '"></span>' + tier[2] + ' · ' + r.pct + '%</span><span class="text-app-muted">' + (r.src === 'ai' ? 'Blend AI chose this' : 'Exact scorer') + '</span></span>'
-    + (r.why ? '<span class="text-app-small italic text-app-muted">' + r.why + '</span>' : '') + box + '</span></li>';
+/* the rig does not draw a closed disclosure's own marker (freeze.js says so), so the triangle the browser draws before "Details" is drawn at its measured size */
+const rowHtml = r => {
+  const doubtful = !r.tick;
+  const contains = r.parts ? r.parts.join(', ') : r.master;
+  return '<li class="flex items-start gap-3 py-3 first:pt-0 last:pb-0"><label class="flex min-h-11 items-center gap-2 text-app-small text-app-ink"><input type="checkbox" aria-label="' + r.name + '" class="h-4 w-4 shrink-0 rounded border-app-line text-accent accent-accent"' + (r.tick ? ' checked' : '') + '></label>'
+    + '<span class="flex min-w-0 flex-1 flex-col gap-1 pt-2.5"><span class="text-app-body font-medium text-app-ink">' + r.name + '</span><span class="text-app-small text-app-muted">' + contains + '</span>'
+    + (doubtful ? '<span class="flex items-center gap-1.5 text-app-small text-app-warning"><span aria-hidden="true" class="h-2 w-2 rounded-full bg-app-warning"></span>' + r.pct + '% sure</span><span class="text-app-small text-app-ink">' + r.why + '</span>'
+      : '<details class="text-app-small text-app-muted"><summary class="w-fit cursor-pointer underline" style="list-style:none"><span aria-hidden="true" style="display:inline-block;width:0;height:0;margin-right:6px;border-left:7px solid currentColor;border-top:4.5px solid transparent;border-bottom:4.5px solid transparent;text-decoration:none"></span>Details</summary></details>')
+    + '</span></li>';
 };
+/** One section's card: copy.groups[section] (heading, note), the count, "Accept all", then its rows. */
+const sectionHtml = (heading, count, note, ticked, rows, more) =>
+  '<div><section class="rounded-md border border-app-line bg-app-surface shadow-app p-5 transition duration-150 motion-reduce:transition-none"><div class="flex items-start justify-between gap-4 mb-4"><div class="flex min-w-0 flex-col gap-1"><h2 class="text-app-card-title text-app-ink">' + heading + ' (' + count + ')</h2><p class="text-app-label text-app-muted">' + note + '</p></div>'
+  + '<span class="shrink-0"><label class="flex min-h-11 items-center gap-2 text-app-small text-app-ink"><input type="checkbox" aria-label="Accept all: ' + heading + ' (' + count + ')" class="h-4 w-4 shrink-0 rounded border-app-line text-accent accent-accent"' + (ticked ? ' checked' : '') + '>Accept all</label></span></div>'
+  + '<div class=""><ul class="flex flex-col divide-y divide-app-line">' + rows.join('') + '</ul>' + (more || '') + '</div></section></div>';
 
 /* the catalogue page as an import leaves it (or, matched, as Apply leaves it); r-catalogue.mjs frame b is the pattern */
 async function compose(page, mode, real) {
   const ok = await page.evaluate(([mode, shop, six, real, today]) => {
     const main = document.querySelector('main'), body = main.children[1], [store, engine] = body.children;
-    /* the store, connected by its address: tone success, c.shopify.publicConnect.connectedHeading */
-    const dot = store.querySelector('span.rounded-full'); dot.className = dot.className.replace('bg-app-muted', 'bg-ok');
-    store.querySelector('span.truncate').textContent = 'Connected by store address';
-    store.querySelector('p').textContent = shop + ' · imported 1 Dec 11:13';
+    /* the store, connected by its address (page.tsx, first bar): ConnectionName tone ok, c.shopify.publicConnect.connectedHeading,
+       "Synced <when> . <shop>", then the button that imports again and the bar's menu; the time is the machine's clock in the
+       product's own LocalTimestamp form */
+    const dot = store.querySelector('span.rounded-full'); dot.className = dot.className.replace('bg-app-muted', 'bg-app-success');
+    store.querySelector('span.text-base.font-semibold').textContent = 'Shopify connected';
+    const stampOf = d => { const part = o => new Intl.DateTimeFormat('en-GB', { timeZone: 'Europe/London', hour12: false, ...o }).format(d); return part({ day: 'numeric' }) + ' ' + part({ month: 'short' }) + ', ' + part({ hour: '2-digit', minute: '2-digit' }); };
+    const timeEl = text => { const t = engine.querySelector('time').cloneNode(true); t.textContent = text; t.removeAttribute('datetime'); return t; };
+    store.querySelector('p').replaceChildren('Synced ', timeEl(stampOf(new Date())), ' \u00b7 ' + shop);
     const act = store.querySelector('form').parentElement; store.querySelector('form').remove();
-    const imp = engine.querySelector('form').cloneNode(true); imp.querySelector('button').textContent = 'Import products'; act.appendChild(imp);
-    act.appendChild(engine.querySelector('div.relative.shrink-0').cloneNode(true));
+    const engineForm = engine.querySelector('form'), engineMenu = engine.querySelector('div.relative.shrink-0');
+    const imp = engineForm.cloneNode(true); imp.querySelector('button').textContent = 'Update from Shopify'; act.appendChild(imp);
+    const menu2 = engineMenu.cloneNode(true); menu2.querySelector('button').setAttribute('aria-label', 'Shopify options'); act.appendChild(menu2);
     const ai = [...main.querySelectorAll('section')].find(s => /Match my catalogue/.test(s.textContent));
     const count = main.querySelector('p.tabular-nums'); count.textContent = '51 products';
+    /* the "missing information" line under the count is about products the import has not read yet: left out */
+    [...main.querySelectorAll('p')].filter(p => /^\d+ products? (have|has) no /.test(p.textContent.trim())).forEach(p => p.remove());
     const ul = main.querySelector('ul.grid'), lis = [...ul.children];
     const tpl = lis.find(li => /Needs review/.test(li.textContent) && /Mark as other/.test(li.textContent));
-    const real0 = lis.find(li => /Product URL/.test(li.textContent) && /Description:/.test(li.textContent));
+    const real0 = lis.find(li => /Product URL/.test(li.textContent) && /Description/.test(li.textContent));
     if (!tpl || !real0) return 'no card to build from';
-    const th = (li, p) => { const t = li.querySelector('span.rounded-lg'), img = document.createElement('img'); img.className = 'shrink-0 rounded-lg border border-app-line object-cover h-12 w-12'; img.src = p.pic; img.alt = ''; img.setAttribute('data-fz-src', p.file); t.replaceWith(img); };
-    const nm = (li, p) => { const name = li.querySelector('p.line-clamp-2'); name.textContent = p.name; name.removeAttribute('title'); const price = document.createElement('span'); price.className = 'shrink-0 text-app-small tabular-nums text-app-muted'; price.textContent = p.price; name.after(price); };
+    const th = (li, p) => { const t = li.querySelector('div.flex.min-w-0.flex-1.items-start.gap-3 > span'), img = document.createElement('img'); /* ProductThumbnail with a picture: the tile's own shape */ img.className = 'shrink-0 border text-app-body border-app-line object-cover'; img.setAttribute('style', t.getAttribute('style')); img.src = p.pic; img.alt = ''; img.setAttribute('data-fz-src', p.file); t.replaceWith(img); };
+    const nm = (li, p) => { const name = li.querySelector('p.line-clamp-2'); name.textContent = p.name; name.removeAttribute('title'); li.setAttribute('aria-label', 'View details for ' + p.name); li.querySelector('button[aria-label^="Actions for"]')?.setAttribute('aria-label', 'Actions for ' + p.name); const price = document.createElement('span'); price.className = 'shrink-0 text-app-small tabular-nums leading-5 text-app-muted'; price.textContent = p.price; name.after(price); };
     let made;
     if (mode === 'unmatched') {
       /* six products as an import leaves them: not matched yet, so no tags */
-      const chip = real0.querySelector('div.mt-1 > span'), desc = [...real0.querySelectorAll('div.flex.flex-col.gap-1')].find(d => /^Description:/.test(d.textContent.trim())), link = [...real0.querySelectorAll('a')].find(a => a.textContent.trim() === 'Product URL');
+      const chip = real0.querySelector('div.mt-1 > span'), desc = [...real0.querySelectorAll('div.flex.flex-col.gap-1')].find(d => /^Description/.test(d.textContent.trim()) && d.querySelector('p')), link = [...real0.querySelectorAll('a')].find(a => a.textContent.trim() === 'Product URL');
       made = six.map((p, i) => {
         const li = tpl.cloneNode(true); th(li, p); nm(li, p);
         const c2 = chip.cloneNode(true); c2.textContent = p.category; li.querySelector('div.mt-1').appendChild(c2);
@@ -104,10 +116,12 @@ async function compose(page, mode, real) {
         li.querySelector('button[aria-label^="Actions for"]').setAttribute('aria-label', 'Actions for ' + p.name);
         const chip = li.querySelector('div.mt-1 > span'); chip.textContent = p.category;
         const dp = [...li.querySelectorAll('p.line-clamp-3')][0]; dp.textContent = p.text; dp.removeAttribute('title');
+        /* the facts line under the title (CatalogueCardModel.factsLine) names the serving form: the demo store's, not the reference's */
+        const facts = li.querySelector('div.flex.items-start.gap-3.pr-9')?.nextElementSibling; const fp = facts && facts.querySelector('p'); if (fp && p.form) fp.textContent = p.form;
         for (const dt of li.querySelectorAll('dt')) { const dd = dt.nextElementSibling; if (/^Serving form/.test(dt.textContent) && p.form) dd.textContent = p.form; if (/^Best taken/.test(dt.textContent) && p.taken) dd.textContent = p.taken; }
         /* what Apply writes is who proposed the match (assistant-actions.ts: matched_by = proposedBy; lib/catalogue/match-provenance.ts;
-           lib/copy.ts provenance): a row the window marked "Blend AI chose this" reads "Matched by Blend AI", an "Exact scorer" row "Matched automatically" */
-        li.querySelectorAll('span').forEach(x => { if (/^Matched (manually|automatically|by Blend AI)$/.test(x.textContent)) x.textContent = p.src === 'ai' ? 'Matched by Blend AI' : 'Matched automatically'; });
+           lib/copy.ts provenance): a row Blend AI proposed reads "Blend AI" after the master's name, an exact-scorer row "Automatic" (lib/copy.ts provenance) */
+        li.querySelectorAll('span').forEach(x => { if (/^(Manual|Automatic|Blend AI)$/.test(x.textContent.trim())) x.textContent = p.src === 'ai' ? 'Blend AI' : 'Automatic'; });
         li.querySelectorAll('a[href]').forEach(a => a.setAttribute('href', '#'));
         const w = document.createTreeWalker(li, NodeFilter.SHOW_TEXT); let n; const gone = [];
         while ((n = w.nextNode())) { const s = n.nodeValue.trim(); if (s in today) n.nodeValue = n.nodeValue.replace(s, today[s]); if (s === 'Lung Health') gone.push(n.parentElement); }
@@ -121,17 +135,22 @@ async function compose(page, mode, real) {
     if (mode === 'unmatched') { [...ai.querySelectorAll('span')].find(s => /^Check \d+ products$/.test(s.textContent.trim())).textContent = 'Check 51 products'; }
     else { /* showMatchAssistant(0, 0) is false: nothing left to match, so the band is gone (catalogue-actions-visible.ts 20) */ ai.remove(); }
     if (mode === 'synced') {
-      /* the engine, synced: tone success, c.storeConnection.syncedPrefix + the time; the button goes (showSyncNow, catalogue-actions-visible.ts 41) */
+      /* the engine, synced: engineTone success, c.storeConnection.engineUpToDate, "Synced <time>" (engine-bar.tsx); the
+         Sync button goes (showSyncNow: not behind, ever synced) and the menu stays */
       const ed = engine.querySelector('span.rounded-full'); ed.className = ed.className.replace(/bg-(app-muted|attn)/, 'bg-ok');
-      engine.querySelector('p').textContent = 'synced 1 Dec 12:05';
+      engine.querySelector('span.truncate').textContent = 'Catalogue synced';
+      engine.querySelector('p').replaceChildren('Synced ', timeEl(stampOf(new Date())));
       const f = engine.querySelector('form'); if (f) f.remove();
     } else {
+      /* never synced, products waiting: engineNeverStatus / engineNeverSyncedHint, the button publishCatalogue */
       const ed = engine.querySelector('span.rounded-full'); ed.className = ed.className.replace('bg-attn', 'bg-app-muted');
-      engine.querySelector('p').textContent = 'Your products have not reached the engine yet.';
+      engine.querySelector('span.truncate').textContent = 'Not synced';
+      engine.querySelector('p').textContent = 'Sync to enable recommendations';
+      engine.querySelector('form button').textContent = 'Sync catalogue';
     }
     store.setAttribute('data-fz', 'store'); engine.setAttribute('data-fz', 'engine'); count.setAttribute('data-fz', 'count'); ul.setAttribute('data-fz', 'grid');
     if (mode === 'unmatched') ai.setAttribute('data-fz', 'ai');
-    const sync = [...engine.querySelectorAll('button')].find(b => b.textContent.trim() === 'Sync now'); if (sync) sync.setAttribute('data-fz', 'sync');
+    const sync = [...engine.querySelectorAll('button')].find(b => /^Sync (now|catalogue)$/.test(b.textContent.trim())); if (sync) sync.setAttribute('data-fz', 'sync');
     return 'ok';
   }, [mode, DOMAIN, SIX, real, TODAY]);
   if (ok !== 'ok') console.log('  compose ' + mode + ': ' + ok);
@@ -161,7 +180,11 @@ const openWindow = async (page, h) => {
 
 /* the window's content, composed (state `st`), inside the real open window; each frame stays on the page */
 async function compose2(page, st) {
-  const rows = ROWS.map(r => rowHtml(r, !!r.tick));
+  const right = ROWS.filter(r => r.tick), look = ROWS.filter(r => !r.tick);
+  const rows = [
+    sectionHtml('Please check these', 13, 'Blend AI is less sure. Tick the ones that are right.', false, look.map(rowHtml)),
+    sectionHtml('These look right', 38, 'Accept them all at once, or open the list to check any.', true, right.map(rowHtml), '<button type="button" class="mt-3 min-h-11 text-app-small font-medium text-app-ink underline underline-offset-2">Show all 38</button>'),
+  ];
   const r = await page.evaluate(([st, rows]) => {
     const slot = document.querySelector('[data-fz="slot"]'); if (!slot) return 'no slot';
     const mk = h => { const t = document.createElement('template'); t.innerHTML = h; return t.content.firstElementChild; };
@@ -176,29 +199,27 @@ async function compose2(page, st) {
       d.prepend(markSvg); slot.replaceChildren(d); return 'ok';
     }
     if (st === 'applied') {
-      /* the result, match-assistant.tsx 1046-1062 (copy.applied, copy.tagsFilled); every row has left the list, so copy.nothingToDo (1180) */
-      slot.replaceChildren(mk('<p class="rounded-sm border border-app-line bg-app-panel px-3 py-2 text-app-body text-app-ink">51 applied.<span class="block text-app-muted">Goals and safety tags filled in from the master database.</span></p>'), mk('<p class="text-app-body text-app-ink">Every active product is already matched. Nothing to do.</p>'));
+      /* the result, match-assistant.tsx 1046-1062 (copy.applied, copy.tagsFilled); every row has left the list, so copy.nothingToDo */
+      slot.replaceChildren(mk('<p class="rounded-sm border border-app-line bg-app-panel px-3 py-2 text-app-body text-app-ink">51 applied.<span class="block text-app-muted">Goals and safety tags filled in from our database.</span></p>'), mk('<p class="text-app-body text-app-ink">Every active product is already matched. Nothing to do.</p>'));
       return 'ok';
     }
     const dis = '';
 
     const apply = 'Apply 38 matches';
-    /* match-assistant.tsx 1184-1222 (Select all / Clear, selectAllNote(9), readySplit(38, 13)), 1613-1634 (Apply, Scan again) */
-    const html = '<div class="flex flex-col gap-2"><div class="flex items-center gap-3 text-app-small"><button type="button" class="underline" data-fz="all">Select all</button><button type="button" class="underline text-app-muted">Clear</button></div>'
-      + '<p class="text-app-small text-app-muted">9 of these contain more than one ingredient. Accepting records all of their ingredients.</p>'
-      + '<p class="text-app-small text-app-muted">38 of these are ready and already ticked. The other 13 are worth a read.</p>'
-      + '<ul class="flex flex-col divide-y divide-app-line rounded-sm border border-app-line" data-fz="list">' + rows.join('') + '</ul></div>'
+    /* match-assistant.tsx 1163-1187 (Select all, Clear), the two cards (match-review.tsx), 1342-1358 (Apply, Scan again) */
+    const html = '<div class="flex flex-col gap-4"><div class="flex items-center gap-3 text-app-small"><button type="button" class="underline" data-fz="all">Select all</button><button type="button" class="underline text-app-muted">Clear</button></div>'
+      + rows.join('') + '</div>'
       + '<div class="flex flex-wrap items-center gap-3"><button type="button" class="inline-flex min-h-11 items-center justify-center gap-2 rounded-sm text-app-body font-medium transition-colors duration-150 disabled:cursor-not-allowed disabled:opacity-60 motion-reduce:transition-none bg-accentStrong px-4 py-2 text-onAccent px-4" data-fz="apply"' + dis + '>' + apply + '</button><button type="button" class="min-h-11 rounded-sm px-3 text-app-body text-app-muted underline disabled:opacity-50"' + dis + '>Scan again</button></div>';
     const w = document.createElement('div'); w.innerHTML = html; slot.replaceChildren(...w.children);
     slot.querySelectorAll('input[type="checkbox"]').forEach(c => { c.checked = c.hasAttribute('checked'); c.removeAttribute('checked'); });
-    /* Select all ticks the rest: a ticked box is drawn over each unticked one, named so the film can reveal it (the
-       list's pre-tick is match-assistant.tsx 745-757; Select all, 1198-1204) */
+    /* Select all ticks the rest: a ticked box is drawn over each unticked one (the look card's "Accept all" first, then its
+       rows), named so the film can reveal it. The pre-tick is isPreTicked (ready-to-apply.ts); Select all is match-assistant.tsx 1163 */
     let k = 0;
-    slot.querySelectorAll('ul > li').forEach(li => {
-      const c = li.querySelector('input[type="checkbox"]'); if (c.checked) return;
-      li.style.position = 'relative';
+    slot.querySelectorAll('input[type="checkbox"]').forEach(c => {
+      if (c.checked) return;
+      const lab = c.parentElement; lab.style.position = 'relative';
       const t = c.cloneNode(true); t.checked = true; t.setAttribute('aria-hidden', 'true'); t.tabIndex = -1;
-      t.style.cssText = 'position:absolute;left:12px;top:16px;margin:0'; t.setAttribute('data-fz', 't' + (++k)); li.appendChild(t);
+      t.style.cssText = 'position:absolute;left:0;top:50%;transform:translateY(-50%);margin:0'; t.setAttribute('data-fz', 't' + (++k)); lab.appendChild(t);
     });
     return 'ok';
   }, [st, rows]);
@@ -236,7 +257,7 @@ export default {
         await page.locator('input[name="productUrl"]').fill('https://' + DOMAIN + '/products/' + P.slug);
         await page.locator('input[name="imageUrl"]').fill(picUrl(P.slug));
         await page.locator('textarea[name="description"]').fill(P.text);
-        await page.locator('summary').filter({ hasText: 'Matching and recommendation' }).first().click(); await h.wait(500);
+        /* the form's sections are plain open cards now (FoldSection draws a CollapsiblePanel collapsible={false}), so there is nothing to unfold */
         /* the product is already "A compound" (Electrolyte Complex); the real clicks add its ingredients */
         let n = 2;
         for (const ing of ['Sodium (Mineral)', 'Potassium (Mineral)', 'Calcium (Mineral)', 'Magnesium (Mineral)']) {
@@ -245,12 +266,12 @@ export default {
         }
         await page.evaluate(() => { document.activeElement && document.activeElement.blur(); window.scrollTo(0, 0); });
       } },
-    { id: 'k', path: '/dashboard/catalogue?synced=51', root: 'body', cutY: 1250, prepare: async (page, h) => {
+    { id: 'k', path: '/dashboard/catalogue', root: 'body', cutY: 1250, prepare: async (page, h) => {
         REAL = REAL || await harvest(page, h);
-        await page.goto(h.base + '/dashboard/catalogue?synced=51', { waitUntil: 'networkidle' }); await h.wait(1200);
+        await page.goto(h.base + '/dashboard/catalogue', { waitUntil: 'networkidle' }); await h.wait(1200);
         await h.words(page, brandWords);
         await compose(page, 'synced', REAL);
-        await page.evaluate(() => { const b = [...document.querySelectorAll('main div')].find(d => /bg-app-success-surface/.test(d.className) && /^Synced 51 products/.test(d.textContent.trim())); if (b) b.setAttribute('data-fz', 'ban'); else console.log('no banner'); });
+        /* no confirmation banner: since the sync's banner is drawn only when products were held back (page.tsx, params.synced with skipped > 0), a clean sync shows in the engine bar alone */
       } },
   ],
 };
