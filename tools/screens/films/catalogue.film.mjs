@@ -15,7 +15,7 @@ store's own products and photographs (founder, 2026-12-02, of the invented brand
   6  back up to Add product
   7  its form: the product's name types itself
   8  a match is picked, what it fills in arrives, Save wakes and is pressed
-  9  back on the Catalogue, now 52: the ... menu, Import products
+  9  back on the Catalogue, now 52: the ... menu, Import from a file
  10  the CSV: a file is chosen, Upload and preview
  11  back out to the whole dashboard (founder: "entire dashboard to end too")
 Reduced motion holds beat 5. The ... menu leaves out Delete all, as it always has here.`,
@@ -44,11 +44,11 @@ ${S} .fz-fb [data-fz="below"]{transform:translateY(-140px);transition:transform 
     { ms: 2600, frame: 'a', shot: { on: 'store', s: 1.6 }, type: [['a:shop', DOMAIN.length, 1, 1]] },
     { ms: 2200, frame: 'b', swapAt: .6, shot: 'same', press: [['a:connect', .15]] },
     { ms: 3000, frame: 'b', shot: { on: [500, 104, 1072, 640], s: 1.42 }, show: [['b:ban1', .8], ['b:ban2', 1.05]], css: '& .fz-fb [data-fz="below"]{transform:none;transition-delay:.6s}' },
-    { ms: 3000, frame: 'b', shot: { on: [500, 846, 1072, 500], s: 1.76 }, show: [['b:count', .5], ['b:card1', .7], ['b:card2', .82], ['b:card3', .94], ['b:card4', 1.06], ['b:card5', 1.18], ['b:card6', 1.3]], css: '& .fz-fb [data-fz^="card"]{transform:none}' },
-    { ms: 1800, frame: 'b', shot: { on: [1130, 104, 442, 300], s: 1.76 }, press: [['b:add', 1.25]] },
+    { ms: 3000, frame: 'b', shot: { on: [500, 712, 1072, 639], s: 1.76 }, show: [['b:count', .5], ['b:card1', .7], ['b:card2', .82], ['b:card3', .94], ['b:card4', 1.06], ['b:card5', 1.18], ['b:card6', 1.3]], css: '& .fz-fb [data-fz^="card"]{transform:none}' },
+    { ms: 1800, frame: 'b', shot: { on: [1130, 104, 442, 300], s: 1.9 }, press: [['b:add', 1.25]] },
     { ms: 2400, frame: 'c', swapAt: .1, shot: { on: 'basics', s: 1.8 }, type: [['c:name', product('calm-magnesium-glycinate').name.length, 1, 1]], hide: [['b:ban1', .5], ['b:ban2', .5]], css: '& .fz-fb [data-fz="below"]{transform:translateY(-140px);transition-delay:.5s}' },
-    { ms: 2800, frame: 'c', shot: { on: [748, 600, 576, 625], s: 1.8, sy: 100 }, flip: [['c:match', .9]], show: [['c:filled', 1.15], ['c:more', 1.15]], press: [['c:save', 2.05]], css: '& .fz-fc [data-fz="save"]{opacity:1;transition-delay:1.15s}' },
-    { ms: 2600, frame: 'b', swapAt: .15, shot: { on: [1130, 104, 442, 300], s: 1.76 }, press: [['b:more', .75]], show: [['b:menu', .95]], css: '& .fz-fb [data-fz="menu"]{transform:none}\n& .fz-fb [data-fz="menu-import"]{animation:kx-pick .5s ease 1.7s forwards}' },
+    { ms: 2800, frame: 'c', shot: { on: [748, 590, 576, 625], s: 1.8, sy: 100 }, flip: [['c:match', .9]], show: [['c:filled', 1.15], ['c:more', 1.15]], press: [['c:save', 2.05]], css: '& .fz-fc [data-fz="save"]{opacity:1;transition-delay:1.15s}' },
+    { ms: 2600, frame: 'b', swapAt: .15, shot: { on: [1130, 104, 442, 300], s: 1.9 }, press: [['b:more', .75]], show: [['b:menu', .95]], css: '& .fz-fb [data-fz="menu"]{transform:none}\n& .fz-fb [data-fz="menu-import"]{animation:kx-pick .5s ease 1.7s forwards}' },
     { ms: 3000, frame: 'e', swapAt: .15, shot: { on: [748, 228, 576, 300], s: 1.9 }, press: [['e:upload', 2.0]], hide: [['b:menu', .5]], css: '& .fz-fe [data-fz="file"] .fz-fn{opacity:1;transition-delay:1s}' },
     { ms: 2200, frame: 'b', swapAt: .15, shot: 'full' },
   ],

@@ -3,10 +3,10 @@
 //   a  the Catalogue with nothing in it and no store connected
 //   b  the store connected by its address, 51 products imported, six of them in view, the page menu open
 //   c  Add product, filled in for one product and matched
-//   e  Import products, with a CSV chosen
+//   e  Import from a file, with a CSV chosen
 // States that would need a write are composed from the page's own parts, with the classes the source gives them
 // (apps/webapp/app/dashboard/catalogue/page.tsx, components/ui/status.tsx, empty-state.tsx, product-thumbnail.tsx).
-import { DOMAIN, brandWords, picUrl, picFile, product } from '../brand.mjs';
+import { DOMAIN, TODAY, brandWords, picUrl, picFile, product } from '../brand.mjs';
 
 const SIX = ['core-pure-vitamin-d3', 'core-vitamin-b-complex', 'peak-instant-bcaa', 'renew-daily-marine-collagen', 'calm-l-theanine', 'core-daily-omega-3'].map(product);
 const ONE = product('calm-magnesium-glycinate');
@@ -25,10 +25,15 @@ export default {
           const es = [...main.querySelectorAll('div')].find(d => /border-dashed/.test(d.className)); if (!es) return 'no empty state';
           es.querySelector('p').textContent = 'No products yet. Add one manually, or connect and sync your store above.';
           const add = main.querySelector('header a[href="/dashboard/catalogue/new"]').cloneNode(true); add.textContent = "Add from Blend's catalogue"; es.appendChild(add);
-          /* the engine has had nothing yet: tone neutral, c.storeConnection.engineNeverSyncedHint, no Sync now */
+          /* the engine has had nothing yet: engineTone neutral, c.storeConnection.engineNeverStatus and
+             engineNeverSyncedHint (components/dashboard/catalogue/engine-bar.tsx), no Sync now button (showSyncNow:
+             nothing to sync), the menu stays */
           const dot = engine.querySelector('span.rounded-full'); dot.className = dot.className.replace('bg-attn', 'bg-app-muted');
-          engine.querySelector('p').textContent = 'Your products have not reached the engine yet.';
+          engine.querySelector('span.truncate').textContent = 'Not synced';
+          engine.querySelector('p').textContent = 'Sync to enable recommendations';
           engine.querySelector('form')?.remove();
+          /* an empty catalogue has no count and no "missing information" lines (CatalogueCountLines) */
+          [...main.querySelectorAll('p')].filter(p => /^\d+ products? (have|has) no /.test(p.textContent.trim())).forEach(p => p.remove());
           const inp = main.querySelector('#shopify-public-shop'); inp.value = shop; inp.setAttribute('data-fz-ph', inp.getAttribute('placeholder') || '');
           store.setAttribute('data-fz', 'store'); inp.setAttribute('data-fz', 'shop');
           [...store.querySelectorAll('button')].find(b => b.textContent.trim() === 'Connect').setAttribute('data-fz', 'connect');
@@ -40,29 +45,43 @@ export default {
         await h.words(page, brandWords);
         const ok = await page.evaluate(([shop, six]) => {
           const main = document.querySelector('main'), body = main.children[1], [store, engine] = body.children;
-          /* the store, connected by its address: tone success, c.shopify.publicConnect.connectedHeading, the shop and
-             when it was imported, then Import products and the row's menu */
-          const dot = store.querySelector('span.rounded-full'); dot.className = dot.className.replace('bg-app-muted', 'bg-ok');
-          store.querySelector('span.truncate').textContent = 'Connected by store address';
-          store.querySelector('p').textContent = shop + ' · imported 1 Dec 11:13';
+          /* the store, connected by its address (page.tsx, the first bar): ConnectionName tone ok,
+             c.shopify.publicConnect.connectedHeading, "Synced <when> · <shop>" as the hint, then the button that
+             imports again (c.shopify.importProducts) and the bar's menu. The time is the machine's clock in the
+             product's own LocalTimestamp form, as the import would have stamped it. */
+          const dot = store.querySelector('span.rounded-full'); dot.className = dot.className.replace('bg-app-muted', 'bg-app-success');
+          store.querySelector('span.text-base.font-semibold').textContent = 'Shopify connected';
+          const when = new Date(), part = o => new Intl.DateTimeFormat('en-GB', { timeZone: 'Europe/London', hour12: false, ...o }).format(when);
+          const stamp = part({ day: 'numeric' }) + ' ' + part({ month: 'short' }) + ', ' + part({ hour: '2-digit', minute: '2-digit' });
+          const hint = store.querySelector('p'), tm = engine.querySelector('time').cloneNode(true); tm.textContent = stamp; tm.removeAttribute('datetime');
+          hint.replaceChildren('Synced ', tm, ' \u00b7 ' + shop);
           const act = store.querySelector('form').parentElement; store.querySelector('form').remove();
-          const imp = engine.querySelector('form').cloneNode(true); imp.querySelector('button').textContent = 'Import products'; act.appendChild(imp);
-          act.appendChild(engine.querySelector('div.relative.shrink-0').cloneNode(true));
+          /* what the engine bar does with an import it has not sent yet (showSyncNow: never synced, products waiting): the
+             title and hint of engineNeverStatus / engineNeverSyncedHint, the button publishCatalogue ("Sync catalogue") */
+          const edot = engine.querySelector('span.rounded-full'); edot.className = edot.className.replace('bg-attn', 'bg-app-muted');
+          engine.querySelector('span.truncate').textContent = 'Not synced';
+          engine.querySelector('p').textContent = 'Sync to enable recommendations';
+          engine.querySelector('form button').textContent = 'Sync catalogue';
+          const imp = engine.querySelector('form').cloneNode(true); imp.querySelector('button').textContent = 'Update from Shopify'; act.appendChild(imp);
+          const menu2 = engine.querySelector('div.relative.shrink-0').cloneNode(true); menu2.querySelector('button').setAttribute('aria-label', 'Shopify options'); act.appendChild(menu2);
           const ai = [...main.querySelectorAll('section')].find(s => /Match my catalogue/.test(s.textContent));
           [...ai.querySelectorAll('span')].find(s => /^Check \d+ products$/.test(s.textContent.trim())).textContent = 'Check 51 products';
           const count = main.querySelector('p.tabular-nums'); count.textContent = '51 products';
+          /* the line under the count is about the products the import has not read yet: nothing of it is known here, so it is left out */
+          [...main.querySelectorAll('p')].filter(p => /^\d+ products? (have|has) no /.test(p.textContent.trim())).forEach(p => p.remove());
           /* six products as an import leaves them: not matched yet, so no tags */
           const ul = main.querySelector('ul.grid'), lis = [...ul.children];
-          const tpl = lis.find(li => /Needs review/.test(li.textContent) && /Mark as other/.test(li.textContent)), real = lis.find(li => /Product URL/.test(li.textContent) && /Description:/.test(li.textContent));
+          const tpl = lis.find(li => /Needs review/.test(li.textContent) && /Mark as other/.test(li.textContent)), real = lis.find(li => /Product URL/.test(li.textContent) && /Description/.test(li.textContent));
           if (!tpl || !real) return 'no card to build from';
-          const chip = real.querySelector('div.mt-1 > span'), desc = [...real.querySelectorAll('div.flex.flex-col.gap-1')].find(d => /^Description:/.test(d.textContent.trim())), link = [...real.querySelectorAll('a')].find(a => a.textContent.trim() === 'Product URL');
+          const chip = real.querySelector('div.mt-1 > span'), desc = [...real.querySelectorAll('div.flex.flex-col.gap-1')].find(d => /^Description/.test(d.textContent.trim()) && d.querySelector('p')), link = [...real.querySelectorAll('a')].find(a => a.textContent.trim() === 'Product URL');
           if (!chip || !desc || !link) return 'a real card lacks a part: ' + [!!chip, !!desc, !!link];
           const made = six.map((p, i) => {
             const li = tpl.cloneNode(true);
-            const th = li.querySelector('span.rounded-lg'), img = document.createElement('img');
-            img.className = 'shrink-0 rounded-lg border border-app-line object-cover h-12 w-12'; img.src = p.pic; img.alt = ''; img.setAttribute('data-fz-src', p.file); th.replaceWith(img);
-            const name = li.querySelector('p.line-clamp-2'); name.textContent = p.name; name.removeAttribute('title');
-            const price = document.createElement('span'); price.className = 'shrink-0 text-app-small tabular-nums text-app-muted'; price.textContent = p.price; name.after(price);
+            const th = li.querySelector('div.flex.min-w-0.flex-1.items-start.gap-3 > span'), img = document.createElement('img');
+            /* ProductThumbnail with a picture: the tile's own shape, border-app-line, object-cover */
+            img.className = 'shrink-0 border text-app-body border-app-line object-cover'; img.setAttribute('style', th.getAttribute('style')); img.src = p.pic; img.alt = ''; img.setAttribute('data-fz-src', p.file); th.replaceWith(img);
+            const name = li.querySelector('p.line-clamp-2'); name.textContent = p.name; name.removeAttribute('title'); li.setAttribute('aria-label', 'View details for ' + p.name); li.querySelector('button[aria-label^="Actions for"]')?.setAttribute('aria-label', 'Actions for ' + p.name);
+            const price = document.createElement('span'); price.className = 'shrink-0 text-app-small tabular-nums leading-5 text-app-muted'; price.textContent = p.price; name.after(price);
             const c2 = chip.cloneNode(true); c2.textContent = p.category; li.querySelector('div.mt-1').appendChild(c2);
             const inner = li.querySelector('div.overflow-y-auto');
             const d2 = desc.cloneNode(true); const dp = d2.querySelector('p'); dp.textContent = p.text; dp.removeAttribute('title'); inner.appendChild(d2);
@@ -89,7 +108,7 @@ export default {
         const menu = await page.evaluate(() => {
           const btn = document.querySelector('main header button[data-fz="more"]'), wrap = btn.parentElement;
           const list = [...wrap.children].find(e => e !== btn); if (!list) return 'the menu did not open';
-          [...list.querySelectorAll('button, a')].forEach(i => { if (/^Delete all$/.test(i.textContent.trim())) (i.closest('form') || i).remove(); if (/^Import products$/.test(i.textContent.trim())) i.setAttribute('data-fz', 'menu-import'); });
+          [...list.querySelectorAll('button, a')].forEach(i => { if (/^Delete all$/.test(i.textContent.trim())) (i.closest('form') || i).remove(); if (/^Import from a file$/.test(i.textContent.trim())) i.setAttribute('data-fz', 'menu-import'); });
           list.setAttribute('data-fz', 'menu'); return 'ok ' + list.textContent.trim().replace(/\s+/g, ' ');
         });
         console.log('  page menu: ' + menu);
@@ -104,6 +123,9 @@ export default {
         const pick = opts.find(o => /^Magnesium Glycinate/.test(o)) || opts.find(o => /^Magnesium/.test(o));
         console.log('  matched to: ' + pick);
         await sel.selectOption({ label: pick }); await h.wait(1500);
+        /* the note a match leaves names a goal inside a sentence, so h.words (whole text nodes) cannot reach it: the
+           development database's stale goal names, as the product says them today (TODAY in brand.mjs) */
+        await page.evaluate(map => { const w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT); let n; while ((n = w.nextNode())) for (const [k, v] of Object.entries(map)) if (n.nodeValue.includes(k)) n.nodeValue = n.nodeValue.split(k).join(v); }, TODAY);
         await page.evaluate(file => { document.activeElement && document.activeElement.blur(); window.scrollTo(0, 0);
           const q = s => document.querySelector(s);
           q('input[name="displayName"]').setAttribute('data-fz', 'name'); q('input[name="displayName"]').setAttribute('data-fz-ph', '');
