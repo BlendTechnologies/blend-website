@@ -332,10 +332,28 @@ asked to remove.
 
 ## Prices
 
-`pricing.json` is where plan prices are written. `index.html` still carries
-its own copy in `data-price-*` attributes on each tier;
-`node tools/check-prices.mjs` refuses when the two disagree. Run it before
-merging anything that touches either.
+The site publishes no plan price. The founder, 18 December 2026: "Pricing
+should show how it's going to be. Free, but paid on submissions (or plan for
+certain types of brands). But you can show that already". The pricing section
+is two cards, pay as you go and a plan, and names no amount, no rate and no
+trial. The three tiers, the monthly and yearly toggle and the currency switch
+are gone, and so is every line elsewhere that named a plan (Starter, Pro,
+Enterprise) or the 15-day trial.
+
+- `pricing.json` lists no plan. With none listed,
+  `node tools/check-prices.mjs` refuses any `data-price-*` attribute left on
+  the homepage and any price typed into copy on any page. When the founder
+  sets a rate or a plan price, it goes into `pricing.json` first and the
+  check goes back to comparing the two.
+- Nothing on the site says what a submission costs until he gives the figure.
+  Do not write one, and do not write who the plan is for beyond his words.
+- The headline and the two cards' wording are his. Change them only on his
+  word, and carry a change through every page that repeats it: the hero
+  strip, the `/how-it-works` hero line, the FAQ answer on pricing, `/try`,
+  the use-case pages and the structured data.
+
+Run `check-prices.mjs` before merging anything that touches a price or the
+pricing section.
 
 ## The Science page
 
@@ -679,9 +697,11 @@ depending on their brand").
 The site says Blend works with Klaviyo in five places (founder, 2026-12-07:
 "a little logo showing we work with klaviyo", then "keep the pill, add the
 compare sentence"): the pill under the Contacts step of the homepage tour
-(`.tour-works`), the answer to "Can I export my contacts?", the Pro plan's
-list, the integrations answer on `use-cases/compare.html`, and its row in
-the integrations block on `/how-it-works` (next section).
+(`.tour-works`), the answer to "Can I export my contacts?", the integrations
+answer on `use-cases/compare.html`, its row in the integrations block on
+`/how-it-works` (next section), and the banner under the homepage opener.
+The fifth used to be the Pro plan's list, which went with the plans on
+18 December 2026.
 
 - **The pill is text, and stays text: the founder has not asked for it to
   change.** As read on 7 December 2026, Klaviyo's API terms allow its brand
@@ -798,7 +818,10 @@ customer choosing annual billing was returned to the top of the homepage
 with no card taken and nothing said. Every check passed through all of it,
 because the link is in the HTML, it looks right, and the end of the
 redirect chain is a 200. The check FOLLOWS each link the page can emit and
-passes only when it lands on Stripe. `check-prices.mjs` grew the same
+passes only when it lands on Stripe. Since 18 December 2026 the pricing
+section sells no plan and has no checkout link; the check then requires the
+sign-up link inside `#pricing` and follows it once, and it still follows
+every checkout link the day one comes back. `check-prices.mjs` grew the same
 instinct: it read only the homepage's tier attributes, so `$299` in a
 sentence on /use-cases/compare was invisible to it.
 
