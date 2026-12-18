@@ -134,7 +134,7 @@
     {
       "id": "governed-claims",
       "page": "index.html, use-cases/*.html",
-      "what": "The sentences that state what the engine scores and checks: 22 product attributes that drive a recommendation (35 recorded), 25 safety gates, up to 64 personalised inputs, 16 always asked. In the FAQ, the JSON-LD, the use-case articles.",
+      "what": "The sentences that state what the engine scores and checks: 22 product attributes that drive a recommendation (38 recorded), 25 safety gates, up to 64 personalised inputs, 16 always asked. In the FAQ, the JSON-LD, the use-case articles.",
       "ui": "none",
       "data": "copied",
       "anchors": [
@@ -155,7 +155,7 @@
       "last_refreshed": {
         "date": "2026-12-02",
         "workspace_commit": "dff6fce31623b85af69ee5dd24a19fa4e9c67804",
-        "note": "PRODUCT_FACTS.md re-counted on 2 December: 35 attributes recorded, 20 that drive a recommendation, 25 safety gates (were 33, 18 and 19). The exporter had said 27 safety checks; four were not, and blend-os #1877 corrected it before the pages moved. Nineteen sentences across four pages."
+        "note": "PRODUCT_FACTS.md re-counted on 2 December: 35 attributes recorded, 20 that drive a recommendation, 23 safety gates (were 33, 18 and 19). The exporter had said 27 safety checks; four were not, and blend-os #1877 corrected it before the pages moved. Nineteen sentences across four pages. Re-counted again on 18 December after the engine's batch 17: 38 recorded, 22 that drive a recommendation, 25 safety checks."
       },
       "commits_are_informational": "check-product-facts.mjs holds every page to product-facts.json in CI, and the product-facts piece says whether that copy still matches the markdown; a commit to PRODUCT_FACTS.md on its own is not a reason to touch the pages."
     },
