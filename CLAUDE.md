@@ -335,7 +335,8 @@ asked to remove.
 The site publishes no plan price. The founder, 18 December 2026: "Pricing
 should show how it's going to be. Free, but paid on submissions (or plan for
 certain types of brands). But you can show that already", and later the same
-day: "charge is per submission and commission". The pricing section
+day: "charge is per submission and commission", then "commission is a fixed
+percentage on sale + submission fixed cost". The pricing section
 is two cards, pay as you go and a plan, and names no amount, no rate and no
 trial. The three tiers, the monthly and yearly toggle and the currency switch
 are gone, and so is every line elsewhere that named a plan (Starter, Pro,
@@ -785,6 +786,9 @@ integrations"). It is `.connects` in `index.html`.
   a lazily loaded mark stayed blank until it had already slid into view.
 - **It arrives with the opener**, after the sub-line, and pauses under the
   pointer.
+- **The Shopify mark is a drawing made for the strip, not Shopify's own
+  file.** Asked on 18 December 2026 whether to fetch the official one, the
+  founder said "it's fine how it is now". Leave it unless he asks.
 
 ## Agreement between pages
 
