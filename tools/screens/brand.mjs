@@ -366,11 +366,12 @@ export const withTestRun = html => html.replace(/^(<div[^>]*>)/, '$1' + TEST_RUN
  * dot is bg-app-muted (components/ui/status.tsx); the improved-wording line only renders once changes wait.
  */
 export const quizNotLiveYet = page => page.evaluate(() => {
-  const sec = document.querySelector('main section'); if (!sec || !/Changes not live yet|Not live yet/.test(sec.textContent)) return 'no status row';
+  const sec = document.querySelector('main section'); if (!sec || !/Unpublished changes|Changes not live yet|Not live yet/.test(sec.textContent)) return 'no status row';
   const dot = sec.querySelector('span.rounded-full'), label = dot.nextElementSibling, hint = sec.querySelector('p.text-app-body.text-app-muted:not([data-testid])');
   sec.querySelector('[data-testid="improved-wording-notice"]')?.remove();
   dot.className = dot.className.replace(/bg-(attn|ok|app-muted)/, 'bg-app-muted');
-  label.textContent = 'Not live yet'; hint.textContent = "Publish when you're ready and your quiz goes live.";
+  /* describeQuizStatus(state "never"): copy.barNeverPublished "Draft", its hint, tone neutral; quizPublishLabel: "Publish quiz" (lib/quiz/quiz-status.ts) */
+  label.textContent = 'Draft'; hint.textContent = 'Publish to make your quiz available.';
   const pub = [...sec.querySelectorAll('button')].find(b => /^Publish/.test(b.textContent.trim())); if (pub) pub.textContent = 'Publish quiz';
   return 'ok';
 });

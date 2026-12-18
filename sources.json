@@ -721,8 +721,8 @@
       "refresh": "node tools/screens/build.mjs results, with the webapp running locally from the workspace (development database, its seeded test account, every write refused). Read every frame's difference figure and every beat (tools/screens/filmcap.mjs) before showing it. Its rules are in product-screens.css between the screen:results markers.",
       "checked_by": "tools/screens/capture.mjs compares each frame with the product's own picture when it is drawn (0.03% to 0.6% of pixels, the development server's indicator); nothing holds it to the product between runs; the tour's script names five parts of it (index.html, FROM and AT), and a part the capture no longer has leaves its card where it stands",
       "last_refreshed": {
-        "date": "2026-12-08",
-        "workspace_commit": "fab277ff9e4c9e7d4e7a40bb90f7664af8e7ba76",
+        "date": "2026-12-18",
+        "workspace_commit": "16eb6c97f3671d084447f2a79581c566b22249ef",
         "note": "Captured again on 3 December with the Recommend film: the demo's own wording of the top of its report (the first name beside the logo, regular headings, a grey sentence that counts the three products shown)."
       }
     },
@@ -810,8 +810,8 @@
       "refresh": "node tools/screens/build.mjs catalogue, with the webapp running locally from the workspace (development database, its seeded test account, every write refused). Read every frame's difference figure and every beat (tools/screens/filmcap.mjs) before showing it.",
       "checked_by": "tools/screens/capture.mjs compares each frame with the product's own picture when it is drawn (0.03% to 0.6% of pixels, the development server's indicator); nothing holds it to the product between runs",
       "last_refreshed": {
-        "date": "2026-12-08",
-        "workspace_commit": "fab277ff9e4c9e7d4e7a40bb90f7664af8e7ba76",
+        "date": "2026-12-18",
+        "workspace_commit": "16eb6c97f3671d084447f2a79581c566b22249ef",
         "note": "Captured again on 2 December, late, from workspace main after webapp #1897 to #1910. Next to nothing moved."
       }
     },
@@ -839,8 +839,8 @@
       "refresh": "node tools/screens/build.mjs match, with the webapp running locally from the workspace (development database, its seeded test account, every write refused). Read every frame's difference figure and every beat (tools/screens/filmcap.mjs) before showing it.",
       "checked_by": "tools/screens/capture.mjs compares each frame with the product's own picture when it is drawn (0.03% to 0.6% of pixels, the development server's indicator); nothing holds it to the product between runs",
       "last_refreshed": {
-        "date": "2026-12-08",
-        "workspace_commit": "fab277ff9e4c9e7d4e7a40bb90f7664af8e7ba76",
+        "date": "2026-12-18",
+        "workspace_commit": "16eb6c97f3671d084447f2a79581c566b22249ef",
         "note": "Captured again on 2 December, late, from workspace main after webapp #1897 to #1910. Next to nothing moved."
       }
     },
@@ -867,8 +867,8 @@
       "refresh": "node tools/screens/build.mjs design, with the webapp running locally from the workspace (development database, its seeded test account, every write refused). Read every frame's difference figure and every beat (tools/screens/filmcap.mjs) before showing it.",
       "checked_by": "tools/screens/capture.mjs compares each frame with the product's own picture when it is drawn (0.03% to 0.6% of pixels, the development server's indicator); nothing holds it to the product between runs",
       "last_refreshed": {
-        "date": "2026-12-08",
-        "workspace_commit": "fab277ff9e4c9e7d4e7a40bb90f7664af8e7ba76",
+        "date": "2026-12-18",
+        "workspace_commit": "16eb6c97f3671d084447f2a79581c566b22249ef",
         "note": "Captured again on 2 December, late (\"Last demo is now online, check it out and update\"), after webapp #1897 to #1910: Brand essentials opens on the new \"Start from\" control (Basic, then blank once a colour changes, as the product has it), and the Goals section takes the colour the live demo gives it, which the Content beat shows. The edits still end on the live demo quiz's theme, value for value (the card text aside, which the editor lifts where the demo stores black)."
       }
     },
@@ -895,8 +895,8 @@
       "refresh": "node tools/screens/build.mjs recommend, with the webapp running locally from the workspace (development database, its seeded test account, every write refused). Read every frame's difference figure and every beat (tools/screens/filmcap.mjs) before showing it.",
       "checked_by": "tools/screens/capture.mjs compares each frame with the product's own picture when it is drawn (0.03% to 0.6% of pixels, the development server's indicator); nothing holds it to the product between runs",
       "last_refreshed": {
-        "date": "2026-12-08",
-        "workspace_commit": "fab277ff9e4c9e7d4e7a40bb90f7664af8e7ba76",
+        "date": "2026-12-18",
+        "workspace_commit": "16eb6c97f3671d084447f2a79581c566b22249ef",
         "note": "Captured again on 3 December (founder, with two pictures: \"What it shows, what it should show\"). The demo's results page had been reworded hours after the capture of 2 December: its title is the customer's first name in a light italic beside the logo, its section headings regular weight, its sentence grey. demo-look.json now keeps that wording (read from the demo's rendered results page) and the capture sets it on the product's own elements; in the editor the name is the product's own preview person's, Alice since webapp #1922 of the same day (it was Sample that morning, and the film was captured a second time to follow it). The sentence counts the three products the plan shows, where it said four."
       }
     },
@@ -924,8 +924,8 @@
       "refresh": "node tools/screens/build.mjs launch, with the webapp running locally from the workspace (development database, its seeded test account, every write refused). Read every frame's difference figure and every beat (tools/screens/filmcap.mjs) before showing it.",
       "checked_by": "tools/screens/capture.mjs compares each frame with the product's own picture when it is drawn (0.03% to 0.6% of pixels, the development server's indicator); nothing holds it to the product between runs",
       "last_refreshed": {
-        "date": "2026-12-08",
-        "workspace_commit": "fab277ff9e4c9e7d4e7a40bb90f7664af8e7ba76",
+        "date": "2026-12-18",
+        "workspace_commit": "16eb6c97f3671d084447f2a79581c566b22249ef",
         "note": "Captured again on 2 December, late, from workspace main after webapp #1897 to #1910. Next to nothing moved."
       }
     },
