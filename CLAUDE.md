@@ -332,28 +332,30 @@ asked to remove.
 
 ## Prices
 
-The site publishes no plan price. The founder, 18 December 2026: "Pricing
-should show how it's going to be. Free, but paid on submissions (or plan for
-certain types of brands). But you can show that already", and later the same
-day: "charge is per submission and commission", then "commission is a fixed
-percentage on sale + submission fixed cost". The pricing section
-is two cards, pay as you go and a plan, and names no amount, no rate and no
-trial. The three tiers, the monthly and yearly toggle and the currency switch
-are gone, and so is every line elsewhere that named a plan (Starter, Pro,
-Enterprise) or the 15-day trial.
+There is no plan. The founder, 18 December 2026: "Pricing should show how it's
+going to be", "commission is a fixed percentage on sale + submission fixed
+cost", and, asked whether a plan exists at all: "No plan. But can build a
+custom thing." The pricing section is one statement: free to install and set
+up, a fee for each completed quiz after a free monthly allowance, and a share
+of the recommended products shoppers buy, with one link for a custom
+arrangement. The three tiers, the toggle, the currency switch, the plan card
+and the 15-day trial are gone.
 
-- `pricing.json` lists no plan. With none listed,
-  `node tools/check-prices.mjs` refuses any `data-price-*` attribute left on
-  the homepage and any price typed into copy on any page. When the founder
-  sets a rate or a plan price, it goes into `pricing.json` first and the
-  check goes back to comparing the two.
-- Nothing on the site says what a submission costs or what the commission is
-  until he gives the figures.
-  Do not write either, and do not write who the plan is for beyond his words.
-- The headline and the two cards' wording are his. Change them only on his
-  word, and carry a change through every page that repeats it: the hero
-  strip, the `/how-it-works` hero line, the FAQ answer on pricing, `/try`,
-  the use-case pages and the structured data.
+- `pricing.json` holds the rates under `rates`, once. `node
+  tools/check-prices.mjs` compares them with the `data-rate-*` attributes and
+  the figures in `#pricing`, and with every answer that begins "Blend is free
+  to start.", and refuses a percentage, an amount in cents or an allowance
+  that differs. A rate changes in `pricing.json` first, on the founder's word,
+  and only once the figure is in the workspace's product facts.
+- A sale is an order after a click on a recommended product, and the share is
+  taken on the recommended products only, before tax and delivery, less
+  refunds. A submission is a completed quiz that produces a recommendation;
+  test entries and previews are not counted. His answers, the same day. The
+  Terms' section 9 says the same, and the two change together.
+- The headline and the wording are his. Change them only on his word, and
+  carry a change through every page that repeats it: the hero strip, the
+  `/how-it-works` hero line, the FAQ answer on pricing, `/try`, the use-case
+  pages, the compare page and the structured data.
 
 Run `check-prices.mjs` before merging anything that touches a price or the
 pricing section.
