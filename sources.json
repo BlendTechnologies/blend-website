@@ -50,8 +50,8 @@
       "refresh": "node tools/refresh.mjs (runs export_science_facts.py in the workspace, copies the export in, runs sync-science-facts.mjs)",
       "checked_by": "node tools/sync-science-facts.mjs --check, in this repository's CI: refuses a page that disagrees with the export. Nothing in CI compares the export with the engine; that is what --report is for.",
       "last_refreshed": {
-        "date": "2026-12-02",
-        "workspace_commit": "605cf16907dad10e3225acbbb62fca50b10d7368",
+        "date": "2026-12-18",
+        "workspace_commit": "e2c50b206cb1498a8d501f56d16afdca9fb49489",
         "note": "website #105. The workspace commit the export was read at was not recorded; from now on it is."
       },
       "sanity": [
@@ -90,8 +90,8 @@
       "refresh": "node tools/refresh.mjs (runs export_engine_trace.py in the workspace, copies the export in, runs sync-science-facts.mjs)",
       "checked_by": "node tools/sync-science-facts.mjs --check, in this repository's CI.",
       "last_refreshed": {
-        "date": "2026-12-03",
-        "workspace_commit": "d7ace0b5ea7f318a6515f2e4fb51f63775c42e30",
+        "date": "2026-12-18",
+        "workspace_commit": "e2c50b206cb1498a8d501f56d16afdca9fb49489",
         "note": "website #101. A request to the algorithm lane for a regenerated run with the whole scored pool is open (workspace docs/algo-lane-engine-page-run-2026-11-14.md)."
       },
       "sanity": [
@@ -123,8 +123,8 @@
       "refresh": "node tools/refresh.mjs (runs sync-product-facts.mjs against the workspace)",
       "checked_by": "node tools/check-product-facts.mjs, in CI; it also compares the vendored copy with the markdown whenever the workspace is reachable.",
       "last_refreshed": {
-        "date": "2026-10-17",
-        "workspace_commit": null,
+        "date": "2026-12-18",
+        "workspace_commit": "e2c50b206cb1498a8d501f56d16afdca9fb49489",
         "note": "website #113."
       },
       "sanity": [
@@ -134,17 +134,17 @@
     {
       "id": "governed-claims",
       "page": "index.html, use-cases/*.html",
-      "what": "The sentences that state what the engine scores and checks: 20 product attributes that drive a recommendation (35 recorded), 23 safety gates, up to 64 personalised inputs, 16 always asked. In the FAQ, the JSON-LD, the use-case articles.",
+      "what": "The sentences that state what the engine scores and checks: 22 product attributes that drive a recommendation (38 recorded), 25 safety gates, up to 64 personalised inputs, 16 always asked. In the FAQ, the JSON-LD, the use-case articles.",
       "ui": "none",
       "data": "copied",
       "anchors": [
         {
           "page": "index.html",
-          "contains": "20 product attributes"
+          "contains": "22 product attributes"
         },
         {
           "page": "use-cases/supplement-brands.html",
-          "contains": "23 safety gates"
+          "contains": "25 safety gates"
         }
       ],
       "sources": [
@@ -155,7 +155,7 @@
       "last_refreshed": {
         "date": "2026-12-02",
         "workspace_commit": "dff6fce31623b85af69ee5dd24a19fa4e9c67804",
-        "note": "PRODUCT_FACTS.md re-counted on 2 December: 35 attributes recorded, 20 that drive a recommendation, 23 safety gates (were 33, 18 and 19). The exporter had said 27 safety checks; four were not, and blend-os #1877 corrected it before the pages moved. Nineteen sentences across four pages."
+        "note": "PRODUCT_FACTS.md re-counted on 2 December: 35 attributes recorded, 20 that drive a recommendation, 23 safety gates (were 33, 18 and 19). The exporter had said 27 safety checks; four were not, and blend-os #1877 corrected it before the pages moved. Nineteen sentences across four pages. Re-counted again on 18 December after the engine's batch 17: 38 recorded, 22 that drive a recommendation, 25 safety checks."
       },
       "commits_are_informational": "check-product-facts.mjs holds every page to product-facts.json in CI, and the product-facts piece says whether that copy still matches the markdown; a commit to PRODUCT_FACTS.md on its own is not a reason to touch the pages."
     },
@@ -236,9 +236,9 @@
       "refresh_note": "Replayed by tools/replay-sample-report.mjs: --plan says whether her 44 recorded answers still fit the live quiz, --extract reads her recorded submission's page again, --report replays and compares, --write replays, writes this file, redraws her report and transcript and stamps this entry. Each replay is a real submission on the demo tenant. --redraw draws the page from the file with no network, and CI refuses a page that is not what the files draw.",
       "checked_by": "node tools/check-sample-report.mjs (the page may show nothing the file does not) and node tools/replay-sample-report.mjs --redraw --check (the report is what the file draws), both in CI.",
       "last_refreshed": {
-        "date": "2026-12-07",
+        "date": "2026-12-18",
         "workspace_commit": null,
-        "note": "Submission d5f4fcc6-c80e-48ce-8516-240ae5b5aded."
+        "note": "Submission 5b876eb8-c9eb-4769-9971-adaf3f9b7f3a."
       }
     },
     {
@@ -271,9 +271,9 @@
       "refresh_note": "As for Alex: tools/replay-sample-report.mjs, with his 30 answers.",
       "checked_by": "node tools/check-sample-report.mjs (the page may show nothing the file does not) and node tools/replay-sample-report.mjs --redraw --check (the report is what the file draws), both in CI.",
       "last_refreshed": {
-        "date": "2026-12-07",
+        "date": "2026-12-18",
         "workspace_commit": null,
-        "note": "Submission f10873b1-3210-4bb7-a406-56887d25d657."
+        "note": "Submission b1a7aad1-b8ef-4bc9-91cd-26f436ae28d3."
       }
     },
     {
@@ -306,9 +306,9 @@
       "refresh_note": "As for Alex: tools/replay-sample-report.mjs, with her 51 answers.",
       "checked_by": "node tools/check-sample-report.mjs (the page may show nothing the file does not) and node tools/replay-sample-report.mjs --redraw --check (the report is what the file draws), both in CI.",
       "last_refreshed": {
-        "date": "2026-12-07",
+        "date": "2026-12-18",
         "workspace_commit": null,
-        "note": "Submission 42d6ae32-bdfe-43e6-9eb9-8c61dfe5215c."
+        "note": "Submission 483ae2ae-1de7-4afa-bb83-57e457ed28be."
       }
     },
     {
@@ -693,8 +693,8 @@
       "refresh": "Run the webapp locally from main against the development database, signed in as the seeded test account with every write refused, put the demo's look into an unsaved draft (tools/screens/brand.mjs, applyTheme), and measure: boxes, sizes, colours, icons and thumbnails come from the browser, never by eye. The rules are in product-screens.css under ‘01, redrawn’.",
       "checked_by": "the labels and the question are held to the product by the webapp-words piece; nothing holds the layout to the product between measurements",
       "last_refreshed": {
-        "date": "2026-12-08",
-        "workspace_commit": "fab277ff9e4c9e7d4e7a40bb90f7664af8e7ba76",
+        "date": "2026-12-18",
+        "workspace_commit": "60405ff10c972fd216007b1b9be5359e8e314a58",
         "note": "Checked on 2 December, late, against a fresh capture of the editor after webapp #1897 to #1910: nothing it draws has moved. The new \"Start from\" control sits at the top of Brand essentials, above the part of the panel this drawing shows, and the Design tab's canvas still shows the brand's own look, not a section's colour."
       }
     },
@@ -721,8 +721,8 @@
       "refresh": "node tools/screens/build.mjs results, with the webapp running locally from the workspace (development database, its seeded test account, every write refused). Read every frame's difference figure and every beat (tools/screens/filmcap.mjs) before showing it. Its rules are in product-screens.css between the screen:results markers.",
       "checked_by": "tools/screens/capture.mjs compares each frame with the product's own picture when it is drawn (0.03% to 0.6% of pixels, the development server's indicator); nothing holds it to the product between runs; the tour's script names five parts of it (index.html, FROM and AT), and a part the capture no longer has leaves its card where it stands",
       "last_refreshed": {
-        "date": "2026-12-08",
-        "workspace_commit": "fab277ff9e4c9e7d4e7a40bb90f7664af8e7ba76",
+        "date": "2026-12-18",
+        "workspace_commit": "16eb6c97f3671d084447f2a79581c566b22249ef",
         "note": "Captured again on 3 December with the Recommend film: the demo's own wording of the top of its report (the first name beside the logo, regular headings, a grey sentence that counts the three products shown)."
       }
     },
@@ -755,8 +755,8 @@
       "refresh": "By hand in index.html; product-screens.css under 03. Compare with the product run locally over a period that has data (the development seed has some between May and September 2026). Never fill in a figure the product cannot produce.",
       "checked_by": "as tour-quiz-builder",
       "last_refreshed": {
-        "date": "2026-12-01",
-        "workspace_commit": "46b0c9b579fc5f929f0f2a78e6674fc6cbd9f583",
+        "date": "2026-12-18",
+        "workspace_commit": "60405ff10c972fd216007b1b9be5359e8e314a58",
         "note": "Patched by hand to the product: Purchased gone, clicks and carts as a share of people who completed, sentence-case labels, the compare box unticked. Not redrawn."
       }
     },
@@ -782,8 +782,8 @@
       "refresh": "By hand in index.html; product-screens.css under 04. Compare its words with the Contacts page of the product run locally.",
       "checked_by": "as tour-quiz-builder",
       "last_refreshed": {
-        "date": "2026-12-07",
-        "workspace_commit": "88e10077b844aa1e6257a7afeea3cd7a7622fa5d",
+        "date": "2026-12-18",
+        "workspace_commit": "60405ff10c972fd216007b1b9be5359e8e314a58",
         "note": "Connect added to the left of Export CSV, from the product's code (connections-dialog.tsx, the secondary button in lib/ui/styles.ts, the label in lib/copy.ts), not from a local run. The page's other words were compared with lib/copy.ts: the same."
       }
     },
@@ -810,8 +810,8 @@
       "refresh": "node tools/screens/build.mjs catalogue, with the webapp running locally from the workspace (development database, its seeded test account, every write refused). Read every frame's difference figure and every beat (tools/screens/filmcap.mjs) before showing it.",
       "checked_by": "tools/screens/capture.mjs compares each frame with the product's own picture when it is drawn (0.03% to 0.6% of pixels, the development server's indicator); nothing holds it to the product between runs",
       "last_refreshed": {
-        "date": "2026-12-08",
-        "workspace_commit": "fab277ff9e4c9e7d4e7a40bb90f7664af8e7ba76",
+        "date": "2026-12-18",
+        "workspace_commit": "16eb6c97f3671d084447f2a79581c566b22249ef",
         "note": "Captured again on 2 December, late, from workspace main after webapp #1897 to #1910. Next to nothing moved."
       }
     },
@@ -839,8 +839,8 @@
       "refresh": "node tools/screens/build.mjs match, with the webapp running locally from the workspace (development database, its seeded test account, every write refused). Read every frame's difference figure and every beat (tools/screens/filmcap.mjs) before showing it.",
       "checked_by": "tools/screens/capture.mjs compares each frame with the product's own picture when it is drawn (0.03% to 0.6% of pixels, the development server's indicator); nothing holds it to the product between runs",
       "last_refreshed": {
-        "date": "2026-12-08",
-        "workspace_commit": "fab277ff9e4c9e7d4e7a40bb90f7664af8e7ba76",
+        "date": "2026-12-18",
+        "workspace_commit": "16eb6c97f3671d084447f2a79581c566b22249ef",
         "note": "Captured again on 2 December, late, from workspace main after webapp #1897 to #1910. Next to nothing moved."
       }
     },
@@ -867,8 +867,8 @@
       "refresh": "node tools/screens/build.mjs design, with the webapp running locally from the workspace (development database, its seeded test account, every write refused). Read every frame's difference figure and every beat (tools/screens/filmcap.mjs) before showing it.",
       "checked_by": "tools/screens/capture.mjs compares each frame with the product's own picture when it is drawn (0.03% to 0.6% of pixels, the development server's indicator); nothing holds it to the product between runs",
       "last_refreshed": {
-        "date": "2026-12-08",
-        "workspace_commit": "fab277ff9e4c9e7d4e7a40bb90f7664af8e7ba76",
+        "date": "2026-12-18",
+        "workspace_commit": "16eb6c97f3671d084447f2a79581c566b22249ef",
         "note": "Captured again on 2 December, late (\"Last demo is now online, check it out and update\"), after webapp #1897 to #1910: Brand essentials opens on the new \"Start from\" control (Basic, then blank once a colour changes, as the product has it), and the Goals section takes the colour the live demo gives it, which the Content beat shows. The edits still end on the live demo quiz's theme, value for value (the card text aside, which the editor lifts where the demo stores black)."
       }
     },
@@ -895,8 +895,8 @@
       "refresh": "node tools/screens/build.mjs recommend, with the webapp running locally from the workspace (development database, its seeded test account, every write refused). Read every frame's difference figure and every beat (tools/screens/filmcap.mjs) before showing it.",
       "checked_by": "tools/screens/capture.mjs compares each frame with the product's own picture when it is drawn (0.03% to 0.6% of pixels, the development server's indicator); nothing holds it to the product between runs",
       "last_refreshed": {
-        "date": "2026-12-08",
-        "workspace_commit": "fab277ff9e4c9e7d4e7a40bb90f7664af8e7ba76",
+        "date": "2026-12-18",
+        "workspace_commit": "16eb6c97f3671d084447f2a79581c566b22249ef",
         "note": "Captured again on 3 December (founder, with two pictures: \"What it shows, what it should show\"). The demo's results page had been reworded hours after the capture of 2 December: its title is the customer's first name in a light italic beside the logo, its section headings regular weight, its sentence grey. demo-look.json now keeps that wording (read from the demo's rendered results page) and the capture sets it on the product's own elements; in the editor the name is the product's own preview person's, Alice since webapp #1922 of the same day (it was Sample that morning, and the film was captured a second time to follow it). The sentence counts the three products the plan shows, where it said four."
       }
     },
@@ -924,8 +924,8 @@
       "refresh": "node tools/screens/build.mjs launch, with the webapp running locally from the workspace (development database, its seeded test account, every write refused). Read every frame's difference figure and every beat (tools/screens/filmcap.mjs) before showing it.",
       "checked_by": "tools/screens/capture.mjs compares each frame with the product's own picture when it is drawn (0.03% to 0.6% of pixels, the development server's indicator); nothing holds it to the product between runs",
       "last_refreshed": {
-        "date": "2026-12-08",
-        "workspace_commit": "fab277ff9e4c9e7d4e7a40bb90f7664af8e7ba76",
+        "date": "2026-12-18",
+        "workspace_commit": "16eb6c97f3671d084447f2a79581c566b22249ef",
         "note": "Captured again on 2 December, late, from workspace main after webapp #1897 to #1910. Next to nothing moved."
       }
     },
@@ -955,8 +955,8 @@
       "refresh": "Regenerate from the homepage's Analytics markup, then the film's states; films.css and films.js.",
       "checked_by": "nothing holds the film to the product",
       "last_refreshed": {
-        "date": "2026-12-02",
-        "workspace_commit": "0807f31fd30c045de77971887f802565d40ad42c",
+        "date": "2026-12-18",
+        "workspace_commit": "60405ff10c972fd216007b1b9be5359e8e314a58",
         "note": "The name in the dashboard's bar is Blend Demo again (2 December). Otherwise as patched by hand on 1 December; not redrawn."
       }
     },
@@ -980,8 +980,8 @@
       "refresh": "Redraw; the tiles' rules are in the homepage's own sheet.",
       "checked_by": "nothing",
       "last_refreshed": {
-        "date": "2026-10-09",
-        "workspace_commit": null,
+        "date": "2026-12-18",
+        "workspace_commit": "60405ff10c972fd216007b1b9be5359e8e314a58",
         "note": "website #87; moved to their own page and back since, the drawings unchanged."
       }
     },

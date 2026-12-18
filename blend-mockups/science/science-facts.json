@@ -23,18 +23,18 @@
           "basis": "the master table's activation column"
         },
         "product_attributes": {
-          "value": 35,
+          "value": 38,
           "label": "attributes recorded for every product in a brand's catalogue",
-          "basis": "fields on the catalogue product record. Of these, 20 drive matching, safety, ranking or plan structure and the rest are commerce and catalogue bookkeeping, so this is what is recorded rather than what is scored",
-          "site_claim": "35",
-          "agrees_with_site_claim": true
+          "basis": "fields on the catalogue product record. Of these, 22 drive matching, safety, ranking or plan structure and the rest are commerce and catalogue bookkeeping, so this is what is recorded rather than what is scored",
+          "site_claim": "36",
+          "agrees_with_site_claim": false
         },
         "safety_checks": {
-          "value": 23,
+          "value": 25,
           "label": "safety checks every product passes",
-          "basis": "gate functions in the engine's safety chain: 19 remove a product, 3 move it to the alternatives instead and 1 adds a warning without removing anything",
+          "basis": "gate functions in the engine's safety chain: 21 remove a product, 3 move it to the alternatives instead and 1 adds a warning without removing anything",
           "site_claim": "23",
-          "agrees_with_site_claim": true
+          "agrees_with_site_claim": false
         },
         "plan_checks": {
           "value": 10,
@@ -49,7 +49,7 @@
           "basis": "checks that demote a product presented against a health claim it does not hold. Counted separately from the two figures above, neither of which includes them"
         },
         "advisory_notices": {
-          "value": 16,
+          "value": 19,
           "label": "advisory notices the plan can carry",
           "basis": "checks that annotate a plan without changing what is in it"
         },
@@ -72,7 +72,7 @@
           "basis": "visible answers on the quiz's goal question"
         },
         "subgoals": {
-          "value": 240,
+          "value": 246,
           "label": "specific concerns under those goals",
           "basis": "answers across 39 subgoal questions"
         }
@@ -84,22 +84,23 @@
         "formula": "food rows x nutrient columns"
       },
       "product_attributes": {
-        "recorded": 35,
+        "recorded": 38,
         "by_role": {
           "catalogue": 7,
           "matching": 9,
-          "safety": 9,
+          "safety": 11,
           "ranking": 1,
           "commerce": 5,
           "plan": 1,
-          "claims": 3
+          "claims": 3,
+          "dormant": 1
         },
-        "drive_a_recommendation": 20
+        "drive_a_recommendation": 22
       },
       "products": {
         "note": "Selected products from the master table, with six of the attributes recorded for every product. Values are read from the table as they stand; an empty field is shown empty.",
         "attributes_shown": 6,
-        "attributes_recorded": 35,
+        "attributes_recorded": 38,
         "shown": 4,
         "more_in_table": 275,
         "items": [
@@ -182,7 +183,7 @@
               },
               {
                 "label": "Goals matched",
-                "value": "Heart Health, Cognitive Health, Bone & Joint Health, Mood & Emotions, Healthy Ageing & Longevity, Eye Health, Conception Support, Prenatal Support, Postnatal Support, Men's Fertility"
+                "value": "Heart Health, Cognitive Health, Eye Health, Prenatal Support, Postnatal Support"
               },
               {
                 "label": "Not suitable for",
@@ -251,6 +252,18 @@
           "group": "contraindications",
           "effect": "removes",
           "does": "Removes products that the product record says to avoid with a condition the customer has told us about."
+        },
+        {
+          "name": "Iron overload safety",
+          "group": "contraindications",
+          "effect": "removes",
+          "does": "If someone tells us they have haemochromatosis, we leave out any product whose label declares iron."
+        },
+        {
+          "name": "Retinoid medicine safety",
+          "group": "contraindications",
+          "effect": "removes",
+          "does": "If someone takes isotretinoin or another retinoid tablet, we leave out any product containing preformed vitamin A."
         },
         {
           "name": "Kidney disease safety",
@@ -363,7 +376,7 @@
       ],
       "safety_check_counts_by_group": {
         "medication conflicts": 3,
-        "contraindications": 12,
+        "contraindications": 14,
         "upper limits": 5,
         "interactions": 1,
         "diet": 2
@@ -460,12 +473,6 @@
             "does": "Adds a warning where a product and a medication carry an additive risk that is real but not absolute."
           },
           {
-            "name": "Zinc and copper balance",
-            "group": "advisory",
-            "effect": "warns",
-            "does": "Adds a warning when zinc is recommended at a level that can deplete copper without paired copper."
-          },
-          {
             "name": "Missing bone cofactors",
             "group": "advisory",
             "effect": "warns",
@@ -476,6 +483,18 @@
             "group": "advisory",
             "effect": "warns",
             "does": "Adds a note when a shortfall is found but the brand carries no product that could fill it at a safe dose."
+          },
+          {
+            "name": "Questions this quiz did not ask",
+            "group": "advisory",
+            "effect": "warns",
+            "does": "For a quiz that did not ask a newer health question, moves a product that answer could have ruled out to the other products, with a line naming the check, or prints the caution for everyone. Never removes a product. Switched off until approved."
+          },
+          {
+            "name": "Condition and medicine advice",
+            "group": "advisory",
+            "effect": "warns",
+            "does": "Moves a product to the other products, marks it Talk to an expert, or adds a caution, when a condition or medicine the customer told us about makes it a poor first choice. Never removes a product."
           },
           {
             "name": "Expert supervision advised",
@@ -548,6 +567,18 @@
             "group": "advisory",
             "effect": "warns",
             "does": "Refers vitamin E above the daily reference amount to a professional, with a caution, for a customer who smokes."
+          },
+          {
+            "name": "High-dose nicotinamide in pregnancy",
+            "group": "advisory",
+            "effect": "warns",
+            "does": "Refers a single-ingredient nicotinamide product of 500 mg or more to a professional, with a caution, while pregnant or breastfeeding."
+          },
+          {
+            "name": "Seaweed with no declared iodine",
+            "group": "advisory",
+            "effect": "warns",
+            "does": "Refers a kelp or seaweed product whose label gives no iodine amount to a professional, with a caution. In pregnancy, while breastfeeding and when trying to conceive it is withheld instead."
           }
         ]
       },
@@ -1198,7 +1229,13 @@
             "Sleep disruption",
             "Low energy",
             "Changes in skin or hair",
-            "None of the above."
+            "None of the above.",
+            "Brain fog or forgetfulness",
+            "Aching joints or muscles",
+            "Anxiety or irritability",
+            "Lower sex drive",
+            "Vaginal dryness or discomfort",
+            "Needing to pass urine more often"
           ]
         },
         {

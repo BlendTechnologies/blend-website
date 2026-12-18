@@ -121,7 +121,10 @@
 .sr-report .rp-chips{gap:8px;margin:0}
 .sr-report .rp-chip{height:auto;padding:4px 12px;font-size:14px;line-height:20px;background:var(--rp-card,#FFFFFF)}
 .sr-report .rp-chips-sub{gap:6px}
-.sr-report .rp-chips-sub .rp-chip{background:none;border-color:color-mix(in srgb,var(--rp-line,#C5BCAF) 50%,transparent);color:color-mix(in srgb,var(--rp-text,#403B34) 55%,transparent)}
+/* The profile's sub-goal chips: a faint fill (the chip's colour at 40%), the full edge and 85% text since webapp #1901
+   (2026-12-02: "subgoals are readable"; they were 55% text on half an edge, no fill, which is what this drew until
+   2026-12-18). Still plainly secondary to the filled goal chips above them. */
+.sr-report .rp-chips-sub .rp-chip{background:color-mix(in srgb,var(--rp-card,#FFFFFF) 40%,transparent);border-color:var(--rp-line,#C5BCAF);color:color-mix(in srgb,var(--rp-text,#403B34) 85%,transparent)}
 
 /* ---- the sections ------------------------------------------------------ */
 .sr-report .rp-sections{display:flex;flex-direction:column;gap:40px}
@@ -158,7 +161,14 @@
   .sr-report[data-layout="grid"] .sr-row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));padding-bottom:0;overflow:visible;scroll-snap-type:none}
   .sr-report[data-layout="grid"] .sr-row .rp-card{flex:none}
 }
-@container report (min-width:1000px){
+/* THREE ACROSS IS DECIDED BY THE ROW'S OWN WIDTH (the product, 2026-12-16, webapp #2193: "the cards are too wide, a
+   standard width should show 3 cards"). The product measures the card row's host against 720px, a plain length and not
+   rem, since rem follows the root size and that is 85% on a desktop. This report is drawn here at the product's
+   desktop proportions divided by 0.85 (a 1216px column where the product's is 1034), so the same 720 is 847 here
+   (measured: card 397 here, 338 there). The row's host, .sr-car, is the container, as .report-cards-host is there.
+   It was the report's width at 1000px until then, which is 936 for the row and agreed at one window width only. */
+.sr-car{container:srcar / inline-size}
+@container srcar (min-width:847px){
   .sr-row .rp-card{flex-basis:31%}
   .sr-report[data-layout="grid"] .sr-row{grid-template-columns:repeat(3,minmax(0,1fr))}
 }
@@ -221,8 +231,12 @@
 .sr-report .rp-tags span{height:20px;padding:0 8px;border:1px solid var(--rp-line,#D9D9D9);font-size:11px;font-weight:500;color:color-mix(in srgb,var(--rp-strong,#000) 60%,transparent)}
 .sr-report .rp-tags span.is-goal{border-color:color-mix(in srgb,var(--rp-accent,#96682A) 50%,transparent);color:var(--rp-accent,#96682A)}
 .sr-report .rp-sub{display:flex;flex-wrap:wrap;gap:4px}
-.sr-report .rp-sub span,.sr-report .rp-more-chip{display:inline-flex;align-items:center;height:20px;padding:0 8px;border:1px solid color-mix(in srgb,var(--rp-line,#D9D9D9) 50%,transparent);border-radius:999px;
-  font-size:11px;font-weight:500;color:color-mix(in srgb,var(--rp-strong,#000) 40%,transparent)}
+/* A sub-goal pill reads at 80% of the card's text on the card's own edge, and a "+N" chip at 60% (SubGoalPills,
+   MORE_CHIP in wellness-report.tsx). They were 40% on half an edge here until 2026-12-18; the product made them
+   readable on 2026-12-02 (webapp #1901: "subgoals are readable"), which this drawing missed. */
+.sr-report .rp-sub span,.sr-report .rp-more-chip{display:inline-flex;align-items:center;height:20px;padding:0 8px;border:1px solid var(--rp-line,#D9D9D9);border-radius:999px;
+  font-size:11px;font-weight:500;color:color-mix(in srgb,var(--rp-strong,#000) 80%,transparent)}
+.sr-report .rp-more-chip{color:color-mix(in srgb,var(--rp-strong,#000) 60%,transparent)}
 .sr-report .rp-caution{display:inline-flex;align-items:center;gap:4px;width:fit-content;height:20px;padding:0 8px;border:1px solid #FEDF89;border-radius:999px;
   background:#FFFAEB;font-size:11px;font-weight:500;line-height:14px;color:#B54708}
 .sr-report .rp-caution svg{flex:0 0 auto;width:12px;height:12px}

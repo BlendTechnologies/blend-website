@@ -32,7 +32,7 @@ ${S} ${SCROLL}{transition:transform .9s cubic-bezier(.65,0,.25,1)}`,
   beats: [
     { ms: 1600, frame: 'q0', shot: 'full' },
     { ms: 2000, frame: 'q0', shot: { on: [500, 380, 1072, 300], s: 1.8 }, press: [['q0:open', .95]] },
-    { ms: 2400, frame: 'e1', swapAt: .2, shot: { on: [304, 140, 1696, 985], s: 1.17 } },
+    { ms: 2400, frame: 'e1', swapAt: .2, shot: { on: [304, 118, 1696, 985], s: 1.17 } },
     { ms: 2600, frame: 'e2', swapAt: .1, shot: 'same', flip: [['e2:wash', .35]] },
     { ms: 3400, frame: 'e2', shot: 'same', type: [['e2:cbg', 7, 1.1, .6], ['e2:chead', 7, 1.7, .6], ['e2:cbtn', 7, 2.3, .6]], css: '& .fz-fe2 [data-fz="panel"] > .fz-s{transform:translateY(-700px)}' },
     { ms: 2800, frame: 'e3', swapAt: .1, shot: 'same', type: [['e3:hsize', 2, 1.0, .4]], press: [['e3:hbold', 1.8]] },

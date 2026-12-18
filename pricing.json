@@ -1,8 +1,5 @@
 {
-  "_comment": "The one place the plan prices are written. /how-it-works reads this at runtime; tools/check-prices.mjs fails if it and the homepage's tiers disagree.",
-  "currencies": ["usd", "eur", "gbp"],
-  "plans": [
-    { "id": "starter", "name": "Starter", "monthly": { "usd": 49,  "eur": 45,  "gbp": 39  }, "yearly": { "usd": 490,  "eur": 450,  "gbp": 390  } },
-    { "id": "pro",     "name": "Pro",     "monthly": { "usd": 189, "eur": 169, "gbp": 149 }, "yearly": { "usd": 1890, "eur": 1690, "gbp": 1490 } }
-  ]
+  "_comment": "The one place a published price is written. Since 18 December 2026 the site publishes none: Blend is free to start, then a fixed fee per submission and a fixed percentage of each sale, or a plan, and no rate has been given. tools/check-prices.mjs refuses a price typed into copy that is not in here, so with no plan listed it refuses every one.",
+  "currencies": [],
+  "plans": []
 }

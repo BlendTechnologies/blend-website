@@ -31,8 +31,10 @@ async function devCatalogue(page, h) {
   const o = {};
   const pages = await cataloguePages(page, h, async () => {
     const got = await page.evaluate(() => [...document.querySelectorAll('main ul.grid > li')].map(li => {
-      const d = li.querySelector('p.line-clamp-3'), dt = [...li.querySelectorAll('dt')].find(x => /^Serving form/.test(x.textContent.trim()));
-      return [li.querySelector('p.line-clamp-2')?.textContent || '', ((d && (d.getAttribute('title') || d.textContent)) || '').trim(), dt ? dt.nextElementSibling.textContent.trim().toLowerCase() : ''];
+      const d = li.querySelector('p.line-clamp-3');
+      /* the serving form is the first words of the card's facts line (CatalogueCardModel.factsLine: "Capsule"), the block under the title row; it was a "Serving form" row until December */
+      const facts = li.querySelector('div.flex.items-start.gap-3.pr-9')?.nextElementSibling, fp = facts && facts.querySelector('p');
+      return [li.querySelector('p.line-clamp-2')?.textContent || '', ((d && (d.getAttribute('title') || d.textContent)) || '').trim(), fp ? fp.textContent.trim().toLowerCase().split(/[^a-z]/)[0] : ''];
     }));
     for (const [n, text, form] of got) if (n) o[n] = { text, form };
   });

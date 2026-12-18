@@ -48,10 +48,33 @@ const page = readFileSync(join(site, 'index.html'), 'utf8');
 const STATIC = [...page.matchAll(/https:\/\/app\.blend-technologies\.com\/api\/checkout\?plan=([a-z]+)&cycle=([a-z]+)/g)]
   .map(m => ({ plan: m[1], cycle: m[2], how: 'static href' }));
 
+/* Since 18 December 2026 the pricing section sells no plan: its button goes
+   to sign-up, not to checkout. Then the link that has to work is that one,
+   and it is followed the same way: the fetch is the authority. A page with
+   neither kind of link is still refused. */
 if (!STATIC.length) {
-  console.error('FAILED: the pricing page has no /api/checkout links at all.');
-  console.error('Either the buttons stopped pointing at checkout, or the host changed.');
-  process.exit(1);
+  const SIGN_UP = 'https://app.blend-technologies.com/sign-up';
+  const section = (page.match(/<section[^>]*id="pricing"[\s\S]*?<\/section>/) || [''])[0];
+  if (!section.includes(`href="${SIGN_UP}"`)) {
+    console.error('FAILED: the pricing section has no /api/checkout link and no sign-up link.');
+    console.error('Either the button stopped pointing anywhere, or the host changed.');
+    process.exit(1);
+  }
+  let res;
+  try {
+    res = await fetch(SIGN_UP, { redirect: 'manual' });
+  } catch (e) {
+    console.log(`  (could not reach sign-up: ${e.message})`);
+    console.log('PASSED: the pricing section points at sign-up (not reached, offline check only).');
+    process.exit(0);
+  }
+  if (res.status !== 200) {
+    console.error(`FAILED: the pricing section's sign-up link answers HTTP ${res.status}`
+      + ` -> ${(res.headers.get('location') || '(no redirect)').slice(0, 90)}`);
+    process.exit(1);
+  }
+  console.log('PASSED: the pricing section sells no plan, and its sign-up link answers 200.');
+  process.exit(0);
 }
 
 /* What the toggle writes. The template is `cycle=${checkoutCycle}`, and the

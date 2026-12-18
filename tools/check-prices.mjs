@@ -77,5 +77,20 @@ if (problems.length) {
   console.error('REFUSED: pricing.json and the homepage disagree.\n  ' + problems.join('\n  '));
   process.exit(1);
 }
-console.log(`PASSED: ${data.plans.length} plan(s) match the homepage across ${data.currencies.join(', ')}, `
-  + `and every price in copy across ${pages.length} page(s) is one pricing.json publishes.`);
+/* ---- NO PLAN PUBLISHED: THEN NO PLAN PRICE ON THE HOMEPAGE EITHER --------
+   Since 18 December 2026 pricing.json lists no plan (the founder: "Free, but
+   paid on submissions (or plan for certain types of brands)", and no rate
+   yet). The loop above then has nothing to compare, and would pass a
+   homepage that still carried the old tiers' figures in its attributes. */
+if (!data.plans.length) {
+  const left = [...html.matchAll(/data-price-(?:monthly|yearly)-[a-z]+="\d+"/g)].length;
+  if (left) {
+    console.error(`REFUSED: pricing.json publishes no plan, and the homepage still carries ${left} plan price attribute(s).`);
+    process.exit(1);
+  }
+  console.log(`PASSED: pricing.json publishes no plan price, the homepage carries none, `
+    + `and no price is typed into copy across ${pages.length} page(s).`);
+} else {
+  console.log(`PASSED: ${data.plans.length} plan(s) match the homepage across ${data.currencies.join(', ')}, `
+    + `and every price in copy across ${pages.length} page(s) is one pricing.json publishes.`);
+}

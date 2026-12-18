@@ -1,6 +1,6 @@
 {
  "_": "The report /sample-report draws for Sam, from the engine's own output. tools/check-sample-report.mjs holds that report to this file.",
- "_how": "POST .../complete on the live demo (app.blend-technologies.com, the Blend Demo tenant, embed 928d8ad4333a4dc4b13e7d86f7557526, publication f8fe6e20-914b-498c-8c15-0661065f4643), 2026-12-07, replaying the request below through the public embed API exactly as the quiz runtime does: 30 answers by their stable ids, one PUT per question, then complete. Submission f10873b1-3210-4bb7-a406-56887d25d657, recommendation fe8b67ed-90bf-4bc4-9a25-36cab332b90d, HTTP 200, 5 products from the demo catalogue. The figures below were read from that submission's rendered results page by tools/replay-sample-report.mjs (a headless browser over the live page), and each macro's colour is the bar colour it drew. The submission's country is whatever the server read from the request's origin; the embed API does not return it. The results page showed a wellness score of 72, recorded as health_score. The brand's description for each product is the whole paragraph its expanded card shows, the serving and the ingredients included, as the live card draws it. The page's goal pills, sub-goal pills and \"Fits your answers\" dots are recorded for each product (tags, subtags, match) and the goal pills under the heading (goals, subgoals), with the lines of its note as drawn (note), the form its photograph shows (photo) and the id its buy control carries (pid; none where the catalogue gives the product no shop link), and drawn as the webapp draws them on 2026-12-02. The brand's other products are recorded in full under other_products (the heading the page gave them, the ten it showed, how many it showed before its \"Show more\") and drawn the same way. A breakdown row records the line that says where the nutrient is found in food (sources, \"Found in ...\" since 2026-12-02) and anything the row says under it (notes). Each macro and breakdown row that follows the cart records what the page wrote on its bar (cart: the diet's share, each product's share by id, each one's share of the safe upper limit, the words for a cart over it), and a breakdown row the page drew hidden because it is on track is recorded as hidden. To refresh: node tools/replay-sample-report.mjs --write sam.",
+ "_how": "POST .../complete on the live demo (app.blend-technologies.com, the Blend Demo tenant, embed 928d8ad4333a4dc4b13e7d86f7557526, publication f8fe6e20-914b-498c-8c15-0661065f4643), 2026-12-18, replaying the request below through the public embed API exactly as the quiz runtime does: 30 answers by their stable ids, one PUT per question, then complete. Submission b1a7aad1-b8ef-4bc9-91cd-26f436ae28d3, recommendation 3ae03e95-f475-4253-b95d-b0e843893b58, HTTP 200, 5 products from the demo catalogue. The figures below were read from that submission's rendered results page by tools/replay-sample-report.mjs (a headless browser over the live page), and each macro's colour is the bar colour it drew. The submission's country is whatever the server read from the request's origin; the embed API does not return it. The results page showed a wellness score of 79, recorded as health_score. The brand's description for each product is the whole paragraph its expanded card shows, the serving and the ingredients included, as the live card draws it. The page's goal pills, sub-goal pills and \"Fits your answers\" dots are recorded for each product (tags, subtags, match) and the goal pills under the heading (goals, subgoals), with the lines of its note as drawn (note), the form its photograph shows (photo) and the id its buy control carries (pid; none where the catalogue gives the product no shop link), and drawn as the webapp draws them on 2026-12-02. The brand's other products are recorded in full under other_products (the heading the page gave them, the ten it showed, how many it showed before its \"Show more\") and drawn the same way. A breakdown row records the line that says where the nutrient is found in food (sources, \"Found in ...\" since 2026-12-02) and anything the row says under it (notes). Each macro and breakdown row that follows the cart records what the page wrote on its bar (cart: the diet's share, each product's share by id, each one's share of the safe upper limit, the words for a cart over it), and a breakdown row the page drew hidden because it is on track is recorded as hidden. The demo's cards drew no buy control when this was read (its store links were removed on 2026-12-08, and a card draws one only where its product has a shop link and the brand has a store connected), so no product records an id (pid), the file records no_buy_controls, and the report draws no button and no bar that follows a cart. To refresh: node tools/replay-sample-report.mjs --write sam.",
  "_display": "Three changes for the site's rules, not the engine's: the profile chip 'Healthy Weight*' loses its asterisk (the webapp's BMI footnote is not drawn here); the 'Caution' tag the demo puts on Core Vitamin D is drawn as the card's caution line instead of a tag; and no price is shown, as before (the demo lists US dollar prices; the sample report has no price slot). The photographs on the cards are the site's own.",
  "persona": "sam",
  "request": {
@@ -199,10 +199,10 @@
   ]
  },
  "run": {
-  "submission_id": "f10873b1-3210-4bb7-a406-56887d25d657",
-  "recommendation_id": "fe8b67ed-90bf-4bc4-9a25-36cab332b90d",
+  "submission_id": "b1a7aad1-b8ef-4bc9-91cd-26f436ae28d3",
+  "recommendation_id": "3ae03e95-f475-4253-b95d-b0e843893b58",
   "publication_id": "f8fe6e20-914b-498c-8c15-0661065f4643",
-  "completed": "2026-12-07T21:52:58Z"
+  "completed": "2026-12-18T14:25:30Z"
  },
  "report": {
   "heading": "Your wellness plan",
@@ -252,7 +252,7 @@
      "of": 5
     },
     "photo": "softgel",
-    "pid": "283e7186-5fbb-41ff-87a4-3940097772f3",
+    "pid": null,
     "why_parts": [
      {
       "part": "you",
@@ -285,7 +285,7 @@
     }
    },
    {
-    "name": "Core Daily Omega 3",
+    "name": "Core Daily Vegan Omega 3",
     "tier": "Essential",
     "tags": [
      "Cognitive Health",
@@ -294,22 +294,22 @@
     "subtags": [
      "Maintaining vision with age"
     ],
-    "why": "We estimate your omega-3 intake is below your target.",
+    "why": "From your answers, your omega-3 intake looks lower than your target.",
     "form": "Softgel",
     "timing": "With meal",
-    "description": "The long chain fats EPA and DHA, concentrated from oily fish. The body converts very little of either from plant sources. EPA and DHA contribute to the normal function of the heart. The beneficial effect is obtained with a daily intake of 250mg of EPA and DHA.",
-    "price": "€13.90",
+    "description": "The long chain fats EPA and DHA from algae oil, the source fish get them from, in a plant based capsule with no fish and no gelatine. Suitable for vegans and vegetarians. EPA and DHA contribute to the normal function of the heart. The beneficial effect is obtained with a daily intake of 250mg of EPA and DHA. When to take it. With a meal. Serving size: 2 capsules a day. 60 capsules per pack. Supplement facts per daily serving (2 capsules): EPA 200 mg; DHA 300 mg. Ingredients. Algal Oil (providing EPA and DHA).",
+    "price": "€15.90",
     "match": {
      "score": 4,
      "of": 5
     },
-    "photo": "softgel",
-    "pid": "5038ec81-7133-4055-a1d9-b048f73f03d7",
+    "photo": "capsule",
+    "pid": null,
     "why_parts": [
      {
       "part": "you",
       "heading": "Why it's for you",
-      "text": "We estimate your omega-3 intake is below your target."
+      "text": "From your answers, your omega-3 intake looks lower than your target."
      },
      {
       "part": "does",
@@ -319,7 +319,7 @@
      {
       "part": "fits",
       "heading": "How it fits",
-      "text": "An omega-3 source."
+      "text": "It is the only product in your plan with omega-3."
      }
     ],
     "expanded": {
@@ -336,7 +336,9 @@
       "Second trimester",
       "Third trimester",
       "Breastfeeding nutrition"
-     ]
+     ],
+     "more_tags": 1,
+     "more_subtags": 3
     }
    },
    {
@@ -361,7 +363,7 @@
      "of": 5
     },
     "photo": "scoop",
-    "pid": "1bcce49f-cdff-4bab-a07c-ce4e590e45d0",
+    "pid": null,
     "why_parts": [
      {
       "part": "you",
@@ -399,7 +401,7 @@
      "of": 5
     },
     "photo": "tablet",
-    "pid": "489e6a9d-cdf8-4a9e-8748-55c6e15078a7",
+    "pid": null,
     "note": [
      "Note: This is included because of the long, hard training you told us about, which loses sodium in sweat. Your food already gives you plenty of sodium, so take it around your sessions rather than with meals."
     ],
@@ -428,7 +430,7 @@
      "Recovery & Repair"
     ],
     "subtags": [],
-    "why": "We chose this product for your goal of Recovery & Repair.",
+    "why": "You picked Recovery & Repair as a goal.",
     "form": "Scoop",
     "timing": "With meal",
     "description": "The most abundant amino acid in blood, and one the body makes for itself in ordinary conditions.",
@@ -438,12 +440,12 @@
      "of": 5
     },
     "photo": "scoop",
-    "pid": "77f8e700-2e0b-40aa-8399-8e639f4ed16b",
+    "pid": null,
     "why_parts": [
      {
       "part": "you",
       "heading": "Why it's for you",
-      "text": "We chose this product for your goal of Recovery & Repair."
+      "text": "You picked Recovery & Repair as a goal."
      },
      {
       "part": "fits",
@@ -456,36 +458,36 @@
   "macros": [
    {
     "label": "Calories",
-    "value": "4,243",
+    "value": "4,057",
     "unit": "kcal",
-    "target": "Range 3,530 to 3,890 kcal",
+    "target": "Range 3,040 to 3,390 kcal",
     "band": {
-     "low": 64,
-     "high": 70.52,
+     "low": 57.64,
+     "high": 64.28,
      "at": 76.92
     },
     "cls": "m-o",
     "info": {
      "label": "About your calories",
-     "distance": "353 kcal above your range",
+     "distance": "667 kcal above your range",
      "tip": "Have sweets, crisps, pastries and sugary drinks less often, and swap some for fruit, vegetables or plain yoghurt."
     }
    },
    {
     "label": "Protein",
-    "value": "241",
+    "value": "184",
     "unit": "g",
-    "target": "At least 133 g",
+    "target": "Range 133 to 183 g",
     "band": {
-     "low": 42.45,
-     "high": 58.41,
+     "low": 55.6,
+     "high": 76.51,
      "at": 76.92
     },
     "cls": "m-o",
     "info": {
      "label": "About your protein",
-     "distance": "58 g above the upper end of your range",
-     "tip": "Your protein from food is above the upper end of the range used in this report. Evidence on the safety of intakes above about twice the reference intake is limited (EFSA, 2012). If you are concerned, speak to your GP or a registered dietitian."
+     "distance": "1 g above the upper end of your range",
+     "tip": "Your protein from food is above the upper end of the range used in this report. Evidence on the safety of intakes above about twice the reference intake is limited (EFSA, 2012). If you are concerned, speak to your doctor or a registered dietitian."
     },
     "band_cart": {
      "shares": {
@@ -503,9 +505,9 @@
       ],
       "total": 49.400000000000006
      },
-     "current": 241,
+     "current": 184,
      "target": 166,
-     "scaleMax": 313.3,
+     "scaleMax": 239.20000000000002,
      "low": 133,
      "high": 183,
      "mBelow": 16.6,
@@ -517,54 +519,54 @@
    },
    {
     "label": "Carbs",
-    "value": "326",
+    "value": "433",
     "unit": "g",
-    "target": "Range 504 to 541 g",
+    "target": "Range 504 to 510 g",
     "band": {
-     "low": 71.66,
+     "low": 76.02,
      "high": 76.92,
-     "at": 46.35
+     "at": 65.31
     },
     "cls": "m-o",
     "info": {
      "label": "About your carbs",
-     "distance": "178 g below your range",
+     "distance": "71 g below your range",
      "tip": "Swap some fatty foods for starchy ones at meals and around training, such as oats, rice, potatoes or bread."
     }
    },
    {
     "label": "Fat",
-    "value": "204",
+    "value": "156",
     "unit": "g",
-    "target": "Range 79 to 138 g",
+    "target": "Range 75 to 131 g",
     "band": {
-     "low": 29.79,
-     "high": 52.04,
+     "low": 36.98,
+     "high": 64.6,
      "at": 76.92
     },
     "cls": "m-o",
     "info": {
      "label": "About your fat",
-     "distance": "66 g above your range",
+     "distance": "25 g above your range",
      "tip": "Eat fewer pastries, fried foods and fatty processed meats, and use a little vegetable oil instead of butter."
     }
    },
    {
     "label": "Water",
-    "value": "2,289",
+    "value": "2,420",
     "unit": "ml",
-    "target": "Need 3,395 ml",
-    "fill": 67,
+    "target": "Need 3,220 ml",
+    "fill": 75,
     "cls": "m-b",
     "suffix": "from food and drinks"
    },
    {
     "label": "Fibre",
-    "value": "30",
+    "value": "50",
     "unit": "g",
-    "target": "At least 30 g",
+    "target": "At least 38 g",
     "band": {
-     "low": 76.92,
+     "low": 58.46,
      "high": 100,
      "at": 76.92
     },
@@ -572,35 +574,35 @@
    },
    {
     "label": "Free sugars",
-    "value": "70",
+    "value": "56",
     "unit": "g",
-    "target": "Up to 44 g",
+    "target": "Up to 42 g",
     "band": {
      "low": 0,
-     "high": 48.35,
+     "high": 57.69,
      "at": 76.92
     },
     "cls": "m-o",
     "info": {
      "label": "About your free sugars",
-     "distance": "26 g over your limit",
+     "distance": "14 g over your limit",
      "tip": "Swap sugary drinks for water or sugar-free drinks, and have sweets, cakes and biscuits less often."
     }
    },
    {
     "label": "Saturated fat",
-    "value": "84",
+    "value": "58",
     "unit": "g",
-    "target": "Up to 40 g",
+    "target": "Up to 38 g",
     "band": {
      "low": 0,
-     "high": 36.63,
+     "high": 50.4,
      "at": 76.92
     },
     "cls": "m-o",
     "info": {
      "label": "About your saturated fat",
-     "distance": "44 g over your limit",
+     "distance": "20 g over your limit",
      "tip": "Have butter, cheese, pastries and fatty processed meats less often, and cook with a little vegetable oil."
     }
    }
@@ -611,24 +613,59 @@
     "rows": [
      {
       "name": "Vitamin D",
-      "pct": 54,
+      "pct": 51,
       "sources": "Found in eggs, vitamin-D-fortified foods and UV-exposed mushrooms. Food alone rarely covers vitamin D, particularly in winter.",
       "cls": "m-r",
       "cart": {
-       "food": 54,
+       "food": 51,
        "shares": {
         "ids": [
-         "283e7186-5fbb-41ff-87a4-3940097772f3"
+         "283e7186-5fbb-41ff-87a4-3940097772f3",
+         "a8f0ce57-90e5-48a8-9973-a1ac163a0983",
+         "d6b45dff-b81b-4b87-a6f4-80e0a667f59c"
         ],
         "pcts": [
-         250
+         166.7,
+         76.7,
+         33.3
         ],
-        "total": 250,
+        "total": 276.7,
         "ul": {
          "shares": [
-          25
+          25,
+          11.5,
+          5
          ],
-         "food": 5.5
+         "food": 7.8
+        }
+       },
+       "over": "Over limit"
+      }
+     },
+     {
+      "name": "Vitamin A",
+      "pct": 100,
+      "sources": "",
+      "cls": "m-gr",
+      "hidden": true,
+      "cart": {
+       "food": 100,
+       "shares": {
+        "ids": [
+         "a8f0ce57-90e5-48a8-9973-a1ac163a0983",
+         "d6b45dff-b81b-4b87-a6f4-80e0a667f59c"
+        ],
+        "pcts": [
+         184,
+         106.7
+        ],
+        "total": 290.7,
+        "ul": {
+         "shares": [
+          46,
+          26.7
+         ],
+         "food": 25.8
         }
        },
        "over": "Over limit"
@@ -647,14 +684,40 @@
          "1ae5bb51-00e5-4ffe-a3af-c8042f2c2968"
         ],
         "pcts": [
-         83.3
+         68.6
         ],
-        "total": 83.3,
+        "total": 68.6,
         "ul": {
          "shares": [
           11.7
          ],
-         "food": 30
+         "food": 27
+        }
+       },
+       "over": "Over limit"
+      }
+     },
+     {
+      "name": "Vitamin B9 (Folate)",
+      "pct": 100,
+      "sources": "",
+      "cls": "m-gr",
+      "hidden": true,
+      "cart": {
+       "food": 100,
+       "shares": {
+        "ids": [
+         "d6b45dff-b81b-4b87-a6f4-80e0a667f59c"
+        ],
+        "pcts": [
+         103
+        ],
+        "total": 103,
+        "ul": {
+         "shares": [
+          20
+         ],
+         "food": 0
         }
        },
        "over": "Over limit"
@@ -671,19 +734,22 @@
        "shares": {
         "ids": [
          "f9f48a69-c137-4ad9-98e5-9a84de0873a0",
-         "3b32592b-38fa-4e46-93c4-f580272433d6"
+         "3b32592b-38fa-4e46-93c4-f580272433d6",
+         "d6b45dff-b81b-4b87-a6f4-80e0a667f59c"
         ],
         "pcts": [
-         300,
-         200
+         109.1,
+         72.7,
+         72.7
         ],
-        "total": 500,
+        "total": 254.5,
         "ul": {
          "shares": [
           6,
+          4,
           4
          ],
-         "food": 6.4
+         "food": 9.5
         }
        },
        "over": "Over limit"
@@ -699,17 +765,20 @@
        "food": 100,
        "shares": {
         "ids": [
+         "d6b45dff-b81b-4b87-a6f4-80e0a667f59c",
          "1ae5bb51-00e5-4ffe-a3af-c8042f2c2968"
         ],
         "pcts": [
+         92.3,
          76.9
         ],
-        "total": 76.9,
+        "total": 169.2,
         "ul": {
          "shares": [
+          4,
           3.4
          ],
-         "food": 5.6
+         "food": 7.9
         }
        },
        "over": "Over limit"
@@ -722,23 +791,27 @@
     "rows": [
      {
       "name": "Omega 3",
-      "pct": 96,
-      "sources": "Found in omega-3-enriched eggs and seaweed.",
-      "cls": "m-o",
+      "pct": 44,
+      "sources": "Found in omega-3-enriched eggs. Walnuts, flaxseed and rapeseed oil give a different omega-3, which the body turns into EPA and DHA only in small amounts.",
+      "cls": "m-r",
       "cart": {
-       "food": 96,
+       "food": 44,
        "shares": {
         "ids": [
          "15d30e76-0a4f-4105-a699-6af54ae5b86e",
+         "5e9a2232-6a8e-4b32-8149-def85f7e739a",
          "5038ec81-7133-4055-a1d9-b048f73f03d7",
-         "5e9a2232-6a8e-4b32-8149-def85f7e739a"
+         "2931535e-995b-493a-bf6b-e90b688e64a7",
+         "a8f0ce57-90e5-48a8-9973-a1ac163a0983"
         ],
         "pcts": [
          560,
          440,
-         440
+         440,
+         200,
+         68
         ],
-        "total": 1440,
+        "total": 1708,
         "ul": null
        }
       }
@@ -764,12 +837,12 @@
          "8815b27b-b21e-4378-9a8d-df50a384ff3f"
         ],
         "pcts": [
-         28.6,
-         28.6,
-         28.6,
-         28.6
+         21.1,
+         21.1,
+         21.1,
+         21.1
         ],
-        "total": 114.4,
+        "total": 84.4,
         "ul": {
          "shares": [
           8,
@@ -777,7 +850,7 @@
           8,
           8
          ],
-         "food": 71.5
+         "food": 72.3
         }
        },
        "over": "Over limit"
@@ -798,11 +871,11 @@
          "3b32592b-38fa-4e46-93c4-f580272433d6"
         ],
         "pcts": [
-         72.5,
-         29,
-         29
+         62.1,
+         24.8,
+         24.8
         ],
-        "total": 130.5,
+        "total": 111.7,
         "ul": {
          "shares": [
           100,
@@ -835,10 +908,10 @@
         "total": 10.8,
         "ul": {
          "shares": [
-          2,
-          2
+          5.5,
+          5.5
          ],
-         "food": 55.6
+         "food": 0
         }
        },
        "over": "Over limit"
@@ -851,137 +924,16 @@
    {
     "title": "Health advisories",
     "lead": "",
-    "text": "Drinking regularly through the day matters, and thirst can be a poor guide. Sipping fluids at meals and between them can help. If you often feel dizzy, confused or pass little urine, speak to your GP or pharmacist.",
-    "source": {
-     "label": "Source",
-     "text": "NHS, Dehydration."
-    }
+    "text": "Drinking regularly through the day matters, and thirst can be a poor guide. Sipping fluids at meals and between them can help. If you often feel dizzy, confused or pass little urine, speak to your doctor or pharmacist."
    }
   ],
-  "disclaimer": "A varied and balanced diet and a healthy lifestyle are important. This is the brand's selection, not a health claim. The effectiveness and suitability of these recommendations depend on the accuracy of the information you submitted. Product information is supplied by the brand whose products appear in this report. Health claims shown are drawn from the authorised health claims registers and are subject to the dose and conditions of use for each claim. Dosages are based on publicly available clinical and nutritional data. This report is intended for general wellness guidance only and does not constitute medical advice, clinical diagnosis, or treatment guidance of any kind. Always consult a qualified healthcare professional before making changes to your supplement routine. Blend Technologies acts solely as a technology platform and accepts no liability for the accuracy of third-party product data or for any health outcomes resulting from its use.",
+  "disclaimer": "A varied and balanced diet and a healthy lifestyle are important. Goals are matched using the brand's own categories and our scoring. Only a claim shown on a card is an authorised health claim. The effectiveness and suitability of these recommendations depend on the accuracy of the information you submitted. Product information is supplied by the brand whose products appear in this report. Health claims shown are drawn from the authorised health claims registers and are subject to the dose and conditions of use for each claim. Dosages are based on publicly available clinical and nutritional data. This report is intended for general wellness guidance only and does not constitute medical advice, clinical diagnosis, or treatment guidance of any kind. Always consult a qualified healthcare professional before making changes to your supplement routine. Blend Technologies acts solely as a technology platform and accepts no liability for the accuracy of third-party product data or for any health outcomes resulting from its use.",
   "other_products": {
    "heading": "More from Blend Wellness",
    "first": 3,
    "more_label": "Show more",
    "count": 10,
    "items": [
-    {
-     "name": "Core Omega 3 Complex",
-     "tier": "Essential",
-     "tags": [
-      "Heart Health",
-      "Cognitive Health"
-     ],
-     "subtags": [
-      "Difficulty concentrating",
-      "Reduced mental clarity",
-      "Forgetfulness or memory lapses"
-     ],
-     "why": "From your answers, your omega-3 intake looks lower than your target.",
-     "form": "Softgel",
-     "timing": "With meal",
-     "description": "Fish oil standardised for EPA and DHA separately rather than for total omega 3, which is what varies most between brands. EPA and DHA contribute to the normal function of the heart. The beneficial effect is obtained with a daily intake of 250mg of EPA and DHA.",
-     "price": "€17.90",
-     "match": {
-      "score": 3,
-      "of": 5
-     },
-     "photo": "softgel",
-     "pid": "5e9a2232-6a8e-4b32-8149-def85f7e739a",
-     "note": [
-      "Note: Take this instead of Core Daily Omega 3, not alongside it."
-     ],
-     "why_parts": [
-      {
-       "part": "you",
-       "heading": "Why it's for you",
-       "text": "From your answers, your omega-3 intake looks lower than your target."
-      },
-      {
-       "part": "does",
-       "heading": "What it does",
-       "text": "It contains EPA and DHA, which contribute to the normal function of the heart. The beneficial effect is obtained with a daily intake of 250 mg of EPA and DHA."
-      },
-      {
-       "part": "fits",
-       "heading": "How it fits",
-       "text": "An omega-3 source."
-      }
-     ],
-     "expanded": {
-      "tags": [
-       "Heart Health",
-       "Cognitive Health",
-       "Eye Health"
-      ],
-      "subtags": [
-       "Difficulty concentrating",
-       "Reduced mental clarity",
-       "Forgetfulness or memory lapses",
-       "Brain fog",
-       "Dry or tired eyes"
-      ],
-      "more_subtags": 5
-     }
-    },
-    {
-     "name": "Core Super Strength Omega 3",
-     "tier": "Essential",
-     "tags": [
-      "Cognitive Health",
-      "Eye Health"
-     ],
-     "subtags": [
-      "Maintaining vision with age"
-     ],
-     "why": "Your omega-3 intake looks low against your target, based on your answers.",
-     "form": "Softgel",
-     "timing": "With meal",
-     "description": "Fish oil concentrated so fewer softgels are needed, with a tocopherol extract to stop the oil oxidising. EPA and DHA contribute to the normal function of the heart. The beneficial effect is obtained with a daily intake of 250mg of EPA and DHA.",
-     "price": "€19.90",
-     "match": {
-      "score": 3,
-      "of": 5
-     },
-     "photo": "softgel",
-     "pid": "15d30e76-0a4f-4105-a699-6af54ae5b86e",
-     "note": [
-      "Note: Take this instead of Core Daily Omega 3, not alongside it."
-     ],
-     "why_parts": [
-      {
-       "part": "you",
-       "heading": "Why it's for you",
-       "text": "Your omega-3 intake looks low against your target, based on your answers."
-      },
-      {
-       "part": "does",
-       "heading": "What it does",
-       "text": "It contains EPA and DHA, which contribute to the normal function of the heart. The beneficial effect is obtained with a daily intake of 250 mg of EPA and DHA."
-      },
-      {
-       "part": "fits",
-       "heading": "How it fits",
-       "text": "An omega-3 source."
-      }
-     ],
-     "expanded": {
-      "tags": [
-       "Cognitive Health",
-       "Eye Health",
-       "Heart Health",
-       "Prenatal Support",
-       "Postnatal Support"
-      ],
-      "subtags": [
-       "Maintaining vision with age",
-       "First trimester",
-       "Second trimester",
-       "Third trimester",
-       "Breastfeeding nutrition"
-      ]
-     }
-    },
     {
      "name": "Peak Electrolyte Complex",
      "tier": "Recommended",
@@ -1001,10 +953,10 @@
       "of": 5
      },
      "photo": "sachet",
-     "pid": "3b32592b-38fa-4e46-93c4-f580272433d6",
+     "pid": null,
      "note": [
-      "Note: This is included because of the long, hard training you told us about, which loses sodium in sweat. Your food already gives you plenty of sodium, so take it around your sessions rather than with meals.",
-      "Take this instead of Peak Endurance Electrolyte Complex, not alongside it."
+      "Note: Take this instead of Peak Endurance Electrolyte Complex, not alongside it.",
+      "This is included because of the long, hard training you told us about, which loses sodium in sweat. Your food already gives you plenty of sodium, so take it around your sessions rather than with meals."
      ],
      "why_parts": [
       {
@@ -1042,7 +994,7 @@
      "price": "€17.99",
      "match": null,
      "photo": "scoop",
-     "pid": "64c62a09-eef8-4d70-8414-d41780c1912b",
+     "pid": null,
      "note": [
       "Note: Your protein from food is already above the upper end of the range used in this report."
      ]
@@ -1061,7 +1013,7 @@
      "price": "€15.90",
      "match": null,
      "photo": "scoop",
-     "pid": "ff965264-4a78-4041-aed5-605510d9f2a4"
+     "pid": null
     },
     {
      "name": "Peak Whey Mass Gainer",
@@ -1077,11 +1029,49 @@
      "price": "€51.90",
      "match": null,
      "photo": "scoop",
-     "pid": "19ddc90c-ec4a-43a8-90d5-c128e6776f23",
+     "pid": null,
      "note": [
       "Note: This product is high in energy, and your answers suggest your food intake is already above your estimated energy target.",
       "Your protein from food is already above the upper end of the range used in this report."
      ]
+    },
+    {
+     "name": "Renew Multivitamins Complex",
+     "tier": "",
+     "tags": [
+      "Skin Health",
+      "Hair Health"
+     ],
+     "subtags": [],
+     "why": "",
+     "form": "Tablet",
+     "timing": "With meal",
+     "description": "A multivitamin built around what skin, hair and nails draw on: vitamins A and E, biotin and folate, alongside the everyday basics. Biotin contributes to the maintenance of normal hair and skin and to normal psychological function.",
+     "price": "€11.99",
+     "match": null,
+     "photo": "tablet",
+     "pid": null,
+     "note": [
+      "Note: This product contains vitamin A. Do not take it with multivitamins or other products that contain vitamin A, and do not take it if you eat liver or liver products, such as pâté, every week."
+     ],
+     "expanded": {
+      "tags": [
+       "Skin Health",
+       "Hair Health",
+       "Immunity",
+       "Nail Health",
+       "General Health Support"
+      ],
+      "subtags": [
+       "Ongoing tiredness",
+       "Run-down",
+       "Frequent colds or sniffles",
+       "Want complete daily nutrition",
+       "Concerned about common gaps"
+      ],
+      "more_tags": 4,
+      "more_subtags": 7
+     }
     },
     {
      "name": "Core Boron",
@@ -1102,7 +1092,47 @@
      "price": "€11.99",
      "match": null,
      "photo": "capsule",
-     "pid": "80be3ea4-a802-48d4-8d2c-e9af97afd724"
+     "pid": null
+    },
+    {
+     "name": "Core Cod Liver Oil Complex",
+     "tier": "",
+     "tags": [
+      "Heart Health",
+      "Cognitive Health"
+     ],
+     "subtags": [
+      "Difficulty concentrating",
+      "Reduced mental clarity",
+      "Forgetfulness or memory lapses"
+     ],
+     "why": "",
+     "form": "Softgel",
+     "timing": "With meal",
+     "description": "Pressed from the livers of cod, a Northern European winter staple long before anyone knew what was in it. EPA and DHA contribute to the normal function of the heart. The beneficial effect is obtained with a daily intake of 250mg of EPA and DHA.",
+     "price": "€21.90",
+     "match": null,
+     "photo": "capsule",
+     "pid": null,
+     "note": [
+      "Note: Fish liver oil is rich in vitamin A. Do not take it with multivitamins or other products that contain vitamin A, and do not take it if you eat liver or liver products, such as pâté, every week.",
+      "This is made from fish oil. If you avoid fish for reasons that include fish oil, choose an algae-based omega-3 instead."
+     ],
+     "expanded": {
+      "tags": [
+       "Heart Health",
+       "Cognitive Health",
+       "Eye Health"
+      ],
+      "subtags": [
+       "Difficulty concentrating",
+       "Reduced mental clarity",
+       "Forgetfulness or memory lapses",
+       "Brain fog",
+       "Dry or tired eyes"
+      ],
+      "more_subtags": 5
+     }
     },
     {
      "name": "Core Daily Magnesium",
@@ -1118,7 +1148,7 @@
      "price": "€11.99",
      "match": null,
      "photo": "tablet",
-     "pid": "d737446d-4bec-4177-bc6a-094760ae0244",
+     "pid": null,
      "note": [
       "Note: Taken with Peak Endurance Electrolyte Complex, this would take your magnesium from supplements above the daily upper limit. Choose one or the other, not both."
      ]
@@ -1140,7 +1170,7 @@
      "price": "€11.99",
      "match": null,
      "photo": "softgel",
-     "pid": "1ae5bb51-00e5-4ffe-a3af-c8042f2c2968",
+     "pid": null,
      "expanded": {
       "tags": [
        "Hormonal Balance",
@@ -1168,7 +1198,10 @@
      "price": "€23.90",
      "match": null,
      "photo": "capsule",
-     "pid": "27d4185b-4b24-48a0-acaa-b0eaf524a238",
+     "pid": null,
+     "note": [
+      "Note: Fenugreek is a legume, like peanuts and chickpeas. Please do not take it if you are allergic to peanuts, chickpeas or other legumes."
+     ],
      "expanded": {
       "tags": [
        "Testosterone Health",
@@ -1182,21 +1215,13 @@
     }
    ]
   },
+  "no_buy_controls": true,
   "macro_notices": [
-   "Your protein from food is above the upper end of the range used in this report. Evidence on the safety of intakes above about twice the reference intake is limited (EFSA, 2012). If you are concerned, speak to your GP or a registered dietitian."
+   "Your protein from food is above the upper end of the range used in this report. Evidence on the safety of intakes above about twice the reference intake is limited (EFSA, 2012). If you are concerned, speak to your doctor or a registered dietitian."
   ],
-  "safety_flags": {
-   "title": "Important safety notes",
-   "items": [
-    {
-     "lead": "Zinc",
-     "text": "Zinc from food alone is at or above the daily upper limit. Intakes this high over a long period may affect how the body absorbs copper. If you are concerned, speak to your GP, pharmacist or a registered dietitian."
-    }
-   ]
-  },
-  "health_score": 72,
+  "health_score": 79,
   "health_band": "Good",
   "health_text": "Your answers suggest a generally strong wellness profile, with a few areas where targeted support may help.",
-  "health_cls": "m-o"
+  "health_cls": "m-gr"
  }
 }

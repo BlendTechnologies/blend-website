@@ -27,7 +27,7 @@
     "medication": "Antihypertensives",
     "goals": "Sleep, Heart Health, Bone & Joint Health",
     "route": "full",
-    "health_score": "68",
+    "health_score": "67",
     "health_score_label": "Fair",
     "health_score_note": "The health score is part of the real customer report, which is why it appears here."
   },
@@ -37,8 +37,8 @@
   },
   "counts": {
     "scored": 114,
-    "passed_the_checks": 81,
-    "recommended": 10
+    "passed_the_checks": 68,
+    "recommended": 7
   },
   "nutrients_reported": {
     "total": 42,
@@ -177,20 +177,20 @@
       "lines": [
         {
           "text": "Food modelled per day",
-          "value": "1199 g",
+          "value": "1250 g",
           "note": "Built from her meal pattern, portion size and how often she eats each food group."
         },
         {
           "text": "Energy from that food",
-          "value": "1854 kcal"
+          "value": "1918 kcal"
         },
         {
           "text": "Protein from that food",
-          "value": "88 g"
+          "value": "84 g"
         },
         {
           "text": "Fibre from that food",
-          "value": "22 g"
+          "value": "25 g"
         }
       ],
       "per_nutrient": [
@@ -198,189 +198,189 @@
           "nutrient": "Boron",
           "group": "minerals",
           "measure": "coverage",
-          "intake_from_food": 622.59,
+          "intake_from_food": 0.7,
           "unit": "mg"
         },
         {
           "nutrient": "Calcium",
           "group": "minerals",
           "measure": "coverage",
-          "intake_from_food": 1145.66,
+          "intake_from_food": 1098.26,
           "unit": "mg"
         },
         {
           "nutrient": "Chloride",
           "group": "minerals",
           "measure": "coverage",
-          "intake_from_food": 5987.97,
+          "intake_from_food": 6378.09,
           "unit": "mg"
         },
         {
           "nutrient": "Chromium",
           "group": "minerals",
           "measure": "coverage",
-          "intake_from_food": 21.07,
+          "intake_from_food": 21.6,
           "unit": "mcg"
         },
         {
           "nutrient": "Cobalt",
           "group": "minerals",
           "measure": "coverage",
-          "intake_from_food": 24.05,
+          "intake_from_food": 28.11,
           "unit": "mcg"
         },
         {
           "nutrient": "Copper",
           "group": "minerals",
           "measure": "coverage",
-          "intake_from_food": 1.66,
+          "intake_from_food": 1.76,
           "unit": "mg"
         },
         {
           "nutrient": "Iodine",
           "group": "minerals",
           "measure": "coverage",
-          "intake_from_food": 175.74,
+          "intake_from_food": 154.38,
           "unit": "mcg"
         },
         {
           "nutrient": "Iron",
           "group": "minerals",
           "measure": "coverage",
-          "intake_from_food": 9.02,
+          "intake_from_food": 9.59,
           "unit": "mg"
         },
         {
           "nutrient": "Magnesium",
           "group": "minerals",
           "measure": "coverage",
-          "intake_from_food": 311.88,
+          "intake_from_food": 319.63,
           "unit": "mg"
         },
         {
           "nutrient": "Manganese",
           "group": "minerals",
           "measure": "coverage",
-          "intake_from_food": 3.29,
+          "intake_from_food": 3.6,
           "unit": "mg"
         },
         {
           "nutrient": "Phosphorus",
           "group": "minerals",
           "measure": "coverage",
-          "intake_from_food": 1503.92,
+          "intake_from_food": 1451.12,
           "unit": "mg"
         },
         {
           "nutrient": "Potassium",
           "group": "minerals",
           "measure": "coverage",
-          "intake_from_food": 1954.0,
+          "intake_from_food": 1862.54,
           "unit": "mg"
         },
         {
           "nutrient": "Selenium",
           "group": "minerals",
           "measure": "coverage",
-          "intake_from_food": 85.69,
+          "intake_from_food": 70.37,
           "unit": "mcg"
         },
         {
           "nutrient": "Sodium",
           "group": "minerals",
           "measure": "coverage",
-          "intake_from_food": 1792.93,
+          "intake_from_food": 1749.84,
           "unit": "mg"
         },
         {
           "nutrient": "Sulfur",
           "group": "minerals",
           "measure": "coverage",
-          "intake_from_food": 759.73,
+          "intake_from_food": 704.03,
           "unit": "mg"
         },
         {
           "nutrient": "Zinc",
           "group": "minerals",
           "measure": "coverage",
-          "intake_from_food": 9.8,
+          "intake_from_food": 9.91,
           "unit": "mg"
         },
         {
           "nutrient": "Vitamin A",
           "group": "vitamins",
           "measure": "coverage",
-          "intake_from_food": 622.16,
+          "intake_from_food": 560.74,
           "unit": "mcg"
         },
         {
           "nutrient": "Vitamin B1 (Thiamin)",
           "group": "vitamins",
           "measure": "coverage",
-          "intake_from_food": 0.98,
+          "intake_from_food": 1.05,
           "unit": "mg"
         },
         {
           "nutrient": "Vitamin B2 (Riboflavin)",
           "group": "vitamins",
           "measure": "coverage",
-          "intake_from_food": 1.27,
+          "intake_from_food": 1.21,
           "unit": "mg"
         },
         {
           "nutrient": "Vitamin B3 (Niacin Equivalent)",
           "group": "vitamins",
           "measure": "coverage",
-          "intake_from_food": 24.78,
+          "intake_from_food": 21.54,
           "unit": "mg"
         },
         {
           "nutrient": "Vitamin B5 (Pantothenic Acid)",
           "group": "vitamins",
           "measure": "coverage",
-          "intake_from_food": 3.22,
+          "intake_from_food": 3.03,
           "unit": "mg"
         },
         {
           "nutrient": "Vitamin B6 (Pyridoxine)",
           "group": "vitamins",
           "measure": "coverage",
-          "intake_from_food": 1.15,
+          "intake_from_food": 0.95,
           "unit": "mg"
         },
         {
           "nutrient": "Vitamin B7 (Biotin)",
           "group": "vitamins",
           "measure": "coverage",
-          "intake_from_food": 36.82,
+          "intake_from_food": 34.34,
           "unit": "mcg"
         },
         {
           "nutrient": "Vitamin B9 (Folate)",
           "group": "vitamins",
           "measure": "coverage",
-          "intake_from_food": 213.49,
+          "intake_from_food": 215.89,
           "unit": "mcg"
         },
         {
           "nutrient": "Vitamin B12 (Cobalamin)",
           "group": "vitamins",
           "measure": "coverage",
-          "intake_from_food": 7.86,
+          "intake_from_food": 5.08,
           "unit": "mcg"
         },
         {
           "nutrient": "Vitamin C (Ascorbic Acid)",
           "group": "vitamins",
           "measure": "coverage",
-          "intake_from_food": 73.68,
+          "intake_from_food": 69.32,
           "unit": "mg"
         },
         {
           "nutrient": "Vitamin D3",
           "group": "vitamins",
           "measure": "coverage",
-          "intake_from_food": 12.27,
+          "intake_from_food": 5.26,
           "unit": "mcg",
           "source": "Food plus modelled skin synthesis. The engine adds a sun credit to the same total, from her sun exposure answer, her skin tone, her country's latitude and the month, so this figure is not food alone."
         },
@@ -388,88 +388,88 @@
           "nutrient": "Vitamin E (Alpha-Tocopherol)",
           "group": "vitamins",
           "measure": "coverage",
-          "intake_from_food": 9.1,
+          "intake_from_food": 8.33,
           "unit": "mg"
         },
         {
           "nutrient": "Vitamin K",
           "group": "vitamins",
           "measure": "coverage",
-          "intake_from_food": 72.48,
+          "intake_from_food": 69.29,
           "unit": "mcg"
         },
         {
           "nutrient": "Omega-3 (EPA and DHA)",
           "group": "nutrients",
           "measure": "amount",
-          "intake_from_food": 1.062,
+          "intake_from_food": 0.569,
           "unit": "g/day"
         },
         {
           "nutrient": "Energy",
           "group": "macros",
           "measure": "amount",
-          "intake_from_food": 1854.0
+          "intake_from_food": 1918.0
         },
         {
           "nutrient": "Carbohydrate",
           "group": "macros",
           "measure": "amount",
-          "intake_from_food": 191.0
+          "intake_from_food": 222.0
         },
         {
           "nutrient": "Fat",
           "group": "macros",
           "measure": "amount",
-          "intake_from_food": 76.0
+          "intake_from_food": 71.0
         },
         {
           "nutrient": "Protein",
           "group": "macros",
           "measure": "amount",
-          "intake_from_food": 88.0
+          "intake_from_food": 84.0
         },
         {
           "nutrient": "Water",
           "group": "macros",
           "measure": "amount",
-          "intake_from_food": 764.0
+          "intake_from_food": 763.0
         },
         {
           "nutrient": "Cholesterol",
           "group": "nutrients",
           "measure": "amount",
-          "intake_from_food": 271.0
+          "intake_from_food": 240.0
         },
         {
           "nutrient": "Fibre",
           "group": "nutrients",
           "measure": "amount",
-          "intake_from_food": 22.0
+          "intake_from_food": 25.0
         },
         {
           "nutrient": "Free Sugars",
           "group": "nutrients",
           "measure": "amount",
-          "intake_from_food": 29.0
+          "intake_from_food": 28.0
         },
         {
           "nutrient": "Monounsaturated Fat",
           "group": "nutrients",
           "measure": "amount",
-          "intake_from_food": 25.0
+          "intake_from_food": 23.0
         },
         {
           "nutrient": "Polyunsaturated Fat",
           "group": "nutrients",
           "measure": "amount",
-          "intake_from_food": 13.0
+          "intake_from_food": 12.0
         },
         {
           "nutrient": "Saturated Fat",
           "group": "nutrients",
           "measure": "amount",
-          "intake_from_food": 30.0
+          "intake_from_food": 28.0
         },
         {
           "nutrient": "Trans Fat",
@@ -498,12 +498,9 @@
           "Vitamin B1 (Thiamin)",
           "Vitamin B2 (Riboflavin)",
           "Vitamin B3 (Niacin Equivalent)",
-          "Vitamin B6 (Pyridoxine)",
-          "Vitamin B7 (Biotin)",
           "Vitamin B9 (Folate)",
           "Vitamin B12 (Cobalamin)",
-          "Vitamin C (Ascorbic Acid)",
-          "Vitamin D3"
+          "Vitamin C (Ascorbic Acid)"
         ],
         "products_removed": []
       }
@@ -768,7 +765,7 @@
           "nutrient": "Water",
           "group": "macros",
           "measure": "amount",
-          "target": 2346.0
+          "target": 2010.0
         },
         {
           "nutrient": "Cholesterol",
@@ -798,7 +795,7 @@
           "nutrient": "Polyunsaturated Fat",
           "group": "nutrients",
           "measure": "amount",
-          "target": 14.0
+          "target": 13.0
         },
         {
           "nutrient": "Saturated Fat",
@@ -820,36 +817,40 @@
       "note": "Vitamins and minerals are reported as coverage of her own target and stop at 100%, so a nutrient she already gets enough of reads as met rather than as a surplus. Nutrients that are ceilings rather than targets, free sugars and saturated fat among them, are not shortfalls when they sit below the figure and are not listed here.",
       "lines": [
         {
-          "text": "Potassium: 55% of target",
-          "value": "1954.0 mg from food"
+          "text": "Potassium: 53% of target",
+          "value": "1862.54 mg from food"
         },
         {
-          "text": "Vitamin B5 (Pantothenic Acid): 64% of target",
-          "value": "3.22 mg from food"
+          "text": "Vitamin B5 (Pantothenic Acid): 60% of target",
+          "value": "3.03 mg from food"
         },
         {
-          "text": "Vitamin E (Alpha-Tocopherol): 82% of target",
-          "value": "9.1 mg from food"
+          "text": "Vitamin B6 (Pyridoxine): 79% of target",
+          "value": "0.95 mg from food"
         },
         {
-          "text": "Vitamin K: 80% of target",
-          "value": "72.48 mcg from food"
+          "text": "Vitamin D3: 52% of target",
+          "value": "5.26 mcg from food"
+        },
+        {
+          "text": "Vitamin E (Alpha-Tocopherol): 75% of target",
+          "value": "8.33 mg from food"
         },
         {
           "text": "Energy",
-          "value": "1854.0  from food against a 1920.0 target"
+          "value": "1918.0  from food against a 1920.0 target"
         },
         {
           "text": "Carbohydrate",
-          "value": "191.0  from food against a 283.0 target"
+          "value": "222.0  from food against a 283.0 target"
         },
         {
           "text": "Fibre",
-          "value": "22.0  from food against a 30.0 target"
+          "value": "25.0  from food against a 30.0 target"
         },
         {
           "text": "Polyunsaturated Fat",
-          "value": "13.0  from food against a 14.0 target"
+          "value": "12.0  from food against a 13.0 target"
         }
       ]
     },
@@ -875,16 +876,27 @@
         },
         {
           "text": "Survived the checks and entered the ranking",
-          "value": 81
+          "value": 68
         },
         {
           "text": "Recommended",
-          "value": 10
+          "value": 7
         }
       ],
       "top_candidates": [
         {
           "position": 1,
+          "product": "Core Pure Vitamin D3",
+          "ranked_by": "Fills a measured shortfall in one nutrient, worst shortfall first",
+          "catalogue_rating": 3,
+          "factors": [
+            "Fills a measured shortfall in one nutrient, worst shortfall first",
+            "the goal it matches is Bone & Joint Health"
+          ],
+          "reason_shown_to_the_customer": "Your answers suggest your vitamin D intake is below your target, and you chose bone and joint health as a goal. It contains vitamin D, which contributes to the maintenance of normal bones. It is the only product in your plan with vitamin D3. We checked it against the medicines, the health conditions and the pescatarian diet you told us about."
+        },
+        {
+          "position": 2,
           "product": "Core Vitamin K2",
           "ranked_by": "Fills a measured shortfall in one nutrient, worst shortfall first",
           "catalogue_rating": 3,
@@ -892,96 +904,30 @@
             "Fills a measured shortfall in one nutrient, worst shortfall first",
             "the goal it matches is Bone & Joint Health"
           ],
-          "reason_shown_to_the_customer": "Shown because you chose bone & joint health as a goal. It contains vitamin K, which contributes to the maintenance of normal bones. It is the only product in your plan with vitamin K2. We checked it against the medicines, the health conditions and the pescatarian diet you told us about."
-        },
-        {
-          "position": 2,
-          "product": "Core Daily Omega 3",
-          "ranked_by": "Matches one of her goals",
-          "catalogue_rating": 3,
-          "factors": [
-            "Matches one of her goals",
-            "the goal it matches is Heart Health"
-          ],
-          "reason_shown_to_the_customer": "Included because you picked heart health as a goal. It contains EPA and DHA. EPA and DHA contribute to the normal function of the heart. The beneficial effect is obtained with a daily intake of 250 mg of EPA and DHA. An omega-3 source. We checked it against the medicines, the health conditions and the pescatarian diet you told us about."
+          "reason_shown_to_the_customer": "Shown because you chose bone and joint health as a goal. It contains vitamin K, which contributes to the maintenance of normal bones. It is the only product in your plan with vitamin K2. We checked it against the medicines, the health conditions and the pescatarian diet you told us about."
         },
         {
           "position": 3,
-          "product": "Core Daily Vitamin B",
-          "ranked_by": "A combination product covering several of her shortfalls, widest coverage first",
-          "catalogue_rating": 3,
-          "factors": [
-            "A combination product covering several of her shortfalls, widest coverage first"
-          ],
-          "reason_shown_to_the_customer": "Your answers suggest your pantothenic acid intake is below your target. A multi-nutrient blend. We checked it against the medicines, the health conditions and the pescatarian diet you told us about."
-        },
-        {
-          "position": 4,
-          "product": "Core Omega 3 Complex",
-          "ranked_by": "Matches one of her goals",
-          "catalogue_rating": 3,
-          "factors": [
-            "Matches one of her goals",
-            "the goal it matches is Heart Health"
-          ],
-          "reason_shown_to_the_customer": "Here because heart health is one of the goals you chose. It contains EPA and DHA. EPA and DHA contribute to the normal function of the heart. The beneficial effect is obtained with a daily intake of 250 mg of EPA and DHA. An omega-3 source. We checked it against the medicines, the health conditions and the pescatarian diet you told us about."
-        },
-        {
-          "position": 5,
-          "product": "Core Super Strength Omega 3",
-          "ranked_by": "Matches one of her goals",
-          "catalogue_rating": 3,
-          "factors": [
-            "Matches one of her goals",
-            "the goal it matches is Heart Health"
-          ],
-          "reason_shown_to_the_customer": "Shown because you chose heart health as a goal. It contains EPA and DHA. EPA and DHA contribute to the normal function of the heart. The beneficial effect is obtained with a daily intake of 250 mg of EPA and DHA. An omega-3 source. We checked it against the medicines, the health conditions and the pescatarian diet you told us about."
-        },
-        {
-          "position": 6,
-          "product": "Renew Collagen Complex",
-          "ranked_by": "Matches one of her goals",
-          "catalogue_rating": 3,
-          "factors": [
-            "Matches one of her goals",
-            "the goal it matches is Bone & Joint Health"
-          ],
-          "reason_shown_to_the_customer": "Included because you picked bone & joint health as a goal. It contains zinc, vitamin D and magnesium, which contribute to the maintenance of normal bones. It is the only product in your plan with marine collagen. We checked it against the medicines, the health conditions and the pescatarian diet you told us about."
-        },
-        {
-          "position": 7,
           "product": "Core Vitamin B Complex",
           "ranked_by": "A combination product covering several of her shortfalls, widest coverage first",
           "catalogue_rating": 3,
           "factors": [
             "A combination product covering several of her shortfalls, widest coverage first"
           ],
-          "reason_shown_to_the_customer": "A multi-nutrient blend. We checked it against the medicines, the health conditions and the pescatarian diet you told us about."
+          "reason_shown_to_the_customer": "It contains pantothenic acid and vitamin B6, and your answers suggest each is below your target. It contains vitamin B6, which contributes to normal protein and glycogen metabolism. A multi-nutrient blend. We checked it against the medicines, the health conditions and the pescatarian diet you told us about."
         },
         {
-          "position": 8,
-          "product": "Calm Chamomile Extract",
-          "ranked_by": "Matches one of her goals",
-          "catalogue_rating": 2,
+          "position": 4,
+          "product": "Core Daily Vitamin B",
+          "ranked_by": "A combination product covering several of her shortfalls, widest coverage first",
+          "catalogue_rating": 3,
           "factors": [
-            "Matches one of her goals",
-            "the goal it matches is Sleep"
+            "A combination product covering several of her shortfalls, widest coverage first"
           ],
-          "reason_shown_to_the_customer": "We chose this product for your goal of sleep. A herbal extract. We checked it against the medicines, the health conditions and the pescatarian diet you told us about."
+          "reason_shown_to_the_customer": "It contains pantothenic acid and vitamin B6, and from your answers each looks lower than your target. It contains vitamin B6, which contributes to normal protein and glycogen metabolism. A multi-nutrient blend. We checked it against the medicines, the health conditions and the pescatarian diet you told us about."
         },
         {
-          "position": 9,
-          "product": "Renew Hyaluronic Acid",
-          "ranked_by": "Matches one of her goals",
-          "catalogue_rating": 2,
-          "factors": [
-            "Matches one of her goals",
-            "the goal it matches is Bone & Joint Health"
-          ],
-          "reason_shown_to_the_customer": "We chose this product for your goal of bone and joint health. We checked it against the medicines, the health conditions and the pescatarian diet you told us about."
-        },
-        {
-          "position": 10,
+          "position": 5,
           "product": "Calm Valerian Root",
           "ranked_by": "Matches one of her goals",
           "catalogue_rating": 2,
@@ -989,7 +935,29 @@
             "Matches one of her goals",
             "the goal it matches is Sleep"
           ],
-          "reason_shown_to_the_customer": "We chose this product for your goal of sleep. A herbal extract. We checked it against the medicines, the health conditions and the pescatarian diet you told us about."
+          "reason_shown_to_the_customer": "You picked sleep as a goal. A herbal extract. We checked it against the medicines, the health conditions and the pescatarian diet you told us about."
+        },
+        {
+          "position": 6,
+          "product": "Renew Hyaluronic Acid",
+          "ranked_by": "Matches one of her goals",
+          "catalogue_rating": 2,
+          "factors": [
+            "Matches one of her goals",
+            "the goal it matches is Bone & Joint Health"
+          ],
+          "reason_shown_to_the_customer": "You picked bone and joint health as a goal. It is the only product in your plan with hyaluronic acid. We checked it against the medicines, the health conditions and the pescatarian diet you told us about."
+        },
+        {
+          "position": 7,
+          "product": "Calm Chamomile Extract",
+          "ranked_by": "Matches one of her goals",
+          "catalogue_rating": 2,
+          "factors": [
+            "Matches one of her goals",
+            "the goal it matches is Sleep"
+          ],
+          "reason_shown_to_the_customer": "You picked sleep as a goal. A herbal extract. We checked it against the medicines, the health conditions and the pescatarian diet you told us about."
         }
       ]
     },
@@ -1006,13 +974,6 @@
           "why": "Product is a training-only ergogenic aid (pre-workout / beta-alanine / citrulline / BCAA / carnitine tartrate). The user reported no structured sport, so a workout performance/recovery supplement is not relevant."
         },
         {
-          "product": "Caffeine",
-          "check": "Diagnosed condition conflict",
-          "group": "contraindications",
-          "kind": "safety check",
-          "why": "This product is contraindicated for users with Cardiovascular Diseases."
-        },
-        {
           "product": "Evening Primrose Oil",
           "check": "Diagnosed condition conflict",
           "group": "contraindications",
@@ -1025,13 +986,6 @@
           "group": "contraindications",
           "kind": "safety check",
           "why": "This product is formulated for a male audience and is not indicated for this user."
-        },
-        {
-          "product": "Guarana Extract",
-          "check": "Diagnosed condition conflict",
-          "group": "contraindications",
-          "kind": "safety check",
-          "why": "This product is contraindicated for users with Cardiovascular Diseases."
         },
         {
           "product": "Iron",
@@ -1146,20 +1100,6 @@
           "why": "Product is not compatible with the user's Pescatarian diet."
         },
         {
-          "product": "Aged Garlic Extract",
-          "check": "Declared medication conflict",
-          "group": "medication conflicts",
-          "kind": "safety check",
-          "why": "Check with your prescriber before taking this alongside antihypertensives."
-        },
-        {
-          "product": "Coenzyme Q10",
-          "check": "Declared medication conflict",
-          "group": "medication conflicts",
-          "kind": "safety check",
-          "why": "Check with your prescriber before taking this alongside antihypertensives."
-        },
-        {
           "product": "Electrolyte Complex",
           "check": "Hard medication conflict",
           "group": "medication conflicts",
@@ -1171,14 +1111,7 @@
           "check": "Declared medication conflict",
           "group": "medication conflicts",
           "kind": "safety check",
-          "why": "Check with your prescriber before taking this alongside antihypertensives."
-        },
-        {
-          "product": "L-Theanine",
-          "check": "Declared medication conflict",
-          "group": "medication conflicts",
-          "kind": "safety check",
-          "why": "Check with your prescriber before taking this alongside antihypertensives."
+          "why": "lists a medicine the person takes: Antihypertensives"
         },
         {
           "product": "Lemon Balm",
@@ -1186,20 +1119,6 @@
           "group": "medication conflicts",
           "kind": "safety check",
           "why": "Cannot be taken with Antihypertensives. Flagged by the brand's own catalogue."
-        },
-        {
-          "product": "Magnesium",
-          "check": "Declared medication conflict",
-          "group": "medication conflicts",
-          "kind": "safety check",
-          "why": "Check with your prescriber before taking this alongside antihypertensives."
-        },
-        {
-          "product": "Magnesium Bisglycinate",
-          "check": "Declared medication conflict",
-          "group": "medication conflicts",
-          "kind": "safety check",
-          "why": "Check with your prescriber before taking this alongside antihypertensives."
         },
         {
           "product": "Potassium",
@@ -1220,7 +1139,7 @@
           "check": "Declared medication conflict",
           "group": "medication conflicts",
           "kind": "safety check",
-          "why": "Check with your prescriber before taking this alongside antihypertensives."
+          "why": "lists a medicine the person takes: Antihypertensives"
         },
         {
           "product": "Thermogenic Complex",
@@ -1244,11 +1163,43 @@
           "why": "Chromium is a ceiling / no-DRV nutrient, not recommended on a deficiency basis."
         },
         {
+          "product": "Cod Liver Oil",
+          "check": "Tolerable upper limit",
+          "group": "upper limits",
+          "kind": "safety check",
+          "why": "Her diet already supplies 375.5 g EPA+DHA. The engine works to 90% of the 1500.0 g EPA+DHA upper limit, which leaves 974.5 g EPA+DHA of headroom, and one serving of this product is 1380.0 g EPA+DHA.",
+          "upper_limit": 1500.0
+        },
+        {
+          "product": "Creatine Monohydrate",
+          "check": "Tolerable upper limit",
+          "group": "upper limits",
+          "kind": "safety check",
+          "why": "Her diet already supplies 0.0 g. The engine works to 90% of the 250.0 g upper limit, which leaves 250.0 g of headroom, and one serving of this product is 360.0 g.",
+          "upper_limit": 250.0
+        },
+        {
+          "product": "Magnesium",
+          "check": "Tolerable upper limit",
+          "group": "upper limits",
+          "kind": "safety check",
+          "why": "Her diet already supplies 0.0 mg. The engine works to 90% of the 250.0 mg upper limit, which leaves 250.0 mg of headroom, and one serving of this product is 400.0 mg.",
+          "upper_limit": 250.0
+        },
+        {
+          "product": "Magnesium Bisglycinate",
+          "check": "Tolerable upper limit",
+          "group": "upper limits",
+          "kind": "safety check",
+          "why": "Her diet already supplies 0.0 mg. The engine works to 90% of the 250.0 mg upper limit, which leaves 250.0 mg of headroom, and one serving of this product is 300.0 mg.",
+          "upper_limit": 250.0
+        },
+        {
           "product": "Norwegian Kelp Extract",
           "check": "Tolerable upper limit",
           "group": "upper limits",
           "kind": "safety check",
-          "why": "Her diet already supplies 175.7 mcg. The engine works to 90% of the 600.0 mcg upper limit, which leaves 364.3 mcg of headroom, and one serving of this product is 435.0 mcg.",
+          "why": "Her diet already supplies 154.4 mcg. The engine works to 90% of the 600.0 mcg upper limit, which leaves 385.6 mcg of headroom, and one serving of this product is 435.0 mcg.",
           "upper_limit": 600.0
         },
         {
@@ -1256,7 +1207,7 @@
           "check": "Tolerable upper limit",
           "group": "upper limits",
           "kind": "safety check",
-          "why": "Her diet already supplies 85.7 mcg. The engine works to 90% of the 255.0 mcg upper limit, which leaves 143.8 mcg of headroom, and one serving of this product is 250.0 mcg.",
+          "why": "Her diet already supplies 70.4 mcg. The engine works to 90% of the 255.0 mcg upper limit, which leaves 159.1 mcg of headroom, and one serving of this product is 250.0 mcg.",
           "upper_limit": 255.0
         },
         {
@@ -1269,16 +1220,16 @@
       ],
       "removed_by_check": {
         "Training-only products": 1,
-        "Diagnosed condition conflict": 6,
+        "Diagnosed condition conflict": 4,
         "Sex-specific products": 3,
         "Iron need check": 1,
         "Age band suitability": 1,
         "Beta-carotene for smokers": 1,
         "Diet compatibility": 8,
-        "Declared medication conflict": 7,
         "Hard medication conflict": 5,
+        "Declared medication conflict": 2,
         "No reference intake ceiling": 2,
-        "Tolerable upper limit": 2,
+        "Tolerable upper limit": 6,
         "Multivitamin against standalone": 1
       }
     },
@@ -1288,63 +1239,45 @@
       "picks": [
         {
           "position": "1",
-          "product": "Core Vitamin K2",
+          "product": "Core Pure Vitamin D3",
           "tier": "Essential",
-          "why": "Shown because you chose bone & joint health as a goal. It contains vitamin K, which contributes to the maintenance of normal bones. It is the only product in your plan with vitamin K2. We checked it against the medicines, the health conditions and the pescatarian diet you told us about."
+          "why": "Your answers suggest your vitamin D intake is below your target, and you chose bone and joint health as a goal. It contains vitamin D, which contributes to the maintenance of normal bones. It is the only product in your plan with vitamin D3. We checked it against the medicines, the health conditions and the pescatarian diet you told us about."
         },
         {
           "position": "2",
-          "product": "Core Daily Omega 3",
+          "product": "Core Vitamin K2",
           "tier": "Recommended",
-          "why": "Included because you picked heart health as a goal. It contains EPA and DHA. EPA and DHA contribute to the normal function of the heart. The beneficial effect is obtained with a daily intake of 250 mg of EPA and DHA. An omega-3 source. We checked it against the medicines, the health conditions and the pescatarian diet you told us about."
+          "why": "Shown because you chose bone and joint health as a goal. It contains vitamin K, which contributes to the maintenance of normal bones. It is the only product in your plan with vitamin K2. We checked it against the medicines, the health conditions and the pescatarian diet you told us about."
         },
         {
           "position": "3",
-          "product": "Core Daily Vitamin B",
+          "product": "Core Vitamin B Complex",
           "tier": "Recommended",
-          "why": "Your answers suggest your pantothenic acid intake is below your target. A multi-nutrient blend. We checked it against the medicines, the health conditions and the pescatarian diet you told us about."
+          "why": "It contains pantothenic acid and vitamin B6, and your answers suggest each is below your target. It contains vitamin B6, which contributes to normal protein and glycogen metabolism. A multi-nutrient blend. We checked it against the medicines, the health conditions and the pescatarian diet you told us about."
         },
         {
           "position": "4",
-          "product": "Core Omega 3 Complex",
+          "product": "Core Daily Vitamin B",
           "tier": "Recommended",
-          "why": "Here because heart health is one of the goals you chose. It contains EPA and DHA. EPA and DHA contribute to the normal function of the heart. The beneficial effect is obtained with a daily intake of 250 mg of EPA and DHA. An omega-3 source. We checked it against the medicines, the health conditions and the pescatarian diet you told us about."
+          "why": "It contains pantothenic acid and vitamin B6, and from your answers each looks lower than your target. It contains vitamin B6, which contributes to normal protein and glycogen metabolism. A multi-nutrient blend. We checked it against the medicines, the health conditions and the pescatarian diet you told us about."
         },
         {
           "position": "5",
-          "product": "Core Super Strength Omega 3",
+          "product": "Calm Valerian Root",
           "tier": "Recommended",
-          "why": "Shown because you chose heart health as a goal. It contains EPA and DHA. EPA and DHA contribute to the normal function of the heart. The beneficial effect is obtained with a daily intake of 250 mg of EPA and DHA. An omega-3 source. We checked it against the medicines, the health conditions and the pescatarian diet you told us about."
+          "why": "You picked sleep as a goal. A herbal extract. We checked it against the medicines, the health conditions and the pescatarian diet you told us about."
         },
         {
           "position": "6",
-          "product": "Renew Collagen Complex",
+          "product": "Renew Hyaluronic Acid",
           "tier": "Recommended",
-          "why": "Included because you picked bone & joint health as a goal. It contains zinc, vitamin D and magnesium, which contribute to the maintenance of normal bones. It is the only product in your plan with marine collagen. We checked it against the medicines, the health conditions and the pescatarian diet you told us about."
+          "why": "You picked bone and joint health as a goal. It is the only product in your plan with hyaluronic acid. We checked it against the medicines, the health conditions and the pescatarian diet you told us about."
         },
         {
           "position": "7",
-          "product": "Core Vitamin B Complex",
-          "tier": "Recommended",
-          "why": "A multi-nutrient blend. We checked it against the medicines, the health conditions and the pescatarian diet you told us about."
-        },
-        {
-          "position": "8",
           "product": "Calm Chamomile Extract",
           "tier": "Recommended",
-          "why": "We chose this product for your goal of sleep. A herbal extract. We checked it against the medicines, the health conditions and the pescatarian diet you told us about."
-        },
-        {
-          "position": "9",
-          "product": "Renew Hyaluronic Acid",
-          "tier": "Recommended",
-          "why": "We chose this product for your goal of bone and joint health. We checked it against the medicines, the health conditions and the pescatarian diet you told us about."
-        },
-        {
-          "position": "10",
-          "product": "Calm Valerian Root",
-          "tier": "Recommended",
-          "why": "We chose this product for your goal of sleep. A herbal extract. We checked it against the medicines, the health conditions and the pescatarian diet you told us about."
+          "why": "You picked sleep as a goal. A herbal extract. We checked it against the medicines, the health conditions and the pescatarian diet you told us about."
         }
       ]
     }
