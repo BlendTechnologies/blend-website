@@ -1,6 +1,6 @@
 {
  "_": "The report /sample-report draws for Sam, from the engine's own output. tools/check-sample-report.mjs holds that report to this file.",
- "_how": "POST .../complete on the live demo (app.blend-technologies.com, the Blend Demo tenant, embed 928d8ad4333a4dc4b13e7d86f7557526, publication f8fe6e20-914b-498c-8c15-0661065f4643), 2026-12-07, replaying the request below through the public embed API exactly as the quiz runtime does: 30 answers by their stable ids, one PUT per question, then complete. Submission f10873b1-3210-4bb7-a406-56887d25d657, recommendation fe8b67ed-90bf-4bc4-9a25-36cab332b90d, HTTP 200, 5 products from the demo catalogue. The figures below were read from that submission's rendered results page by tools/replay-sample-report.mjs (a headless browser over the live page), and each macro's colour is the bar colour it drew. The submission's country is whatever the server read from the request's origin; the embed API does not return it. The results page showed a wellness score of 72, recorded as health_score. The brand's description for each product is the whole paragraph its expanded card shows, the serving and the ingredients included, as the live card draws it. The page's goal pills, sub-goal pills and \"Fits your answers\" dots are recorded for each product (tags, subtags, match) and the goal pills under the heading (goals, subgoals), with the lines of its note as drawn (note), the form its photograph shows (photo) and the id its buy control carries (pid; none where the catalogue gives the product no shop link), and drawn as the webapp draws them on 2026-12-02. The brand's other products are recorded in full under other_products (the heading the page gave them, the ten it showed, how many it showed before its \"Show more\") and drawn the same way. A breakdown row records the line that says where the nutrient is found in food (sources, \"Found in ...\" since 2026-12-02) and anything the row says under it (notes). Each macro and breakdown row that follows the cart records what the page wrote on its bar (cart: the diet's share, each product's share by id, each one's share of the safe upper limit, the words for a cart over it), and a breakdown row the page drew hidden because it is on track is recorded as hidden. To refresh: node tools/replay-sample-report.mjs --write sam.",
+ "_how": "POST .../complete on the live demo (app.blend-technologies.com, the Blend Demo tenant, embed 928d8ad4333a4dc4b13e7d86f7557526, publication f8fe6e20-914b-498c-8c15-0661065f4643), 2026-12-07, replaying the request below through the public embed API exactly as the quiz runtime does: 30 answers by their stable ids, one PUT per question, then complete. Submission f10873b1-3210-4bb7-a406-56887d25d657, recommendation fe8b67ed-90bf-4bc4-9a25-36cab332b90d, HTTP 200, 5 products from the demo catalogue. The figures below were read from that submission's rendered results page by tools/replay-sample-report.mjs (a headless browser over the live page), and each macro's colour is the bar colour it drew. The submission's country is whatever the server read from the request's origin; the embed API does not return it. The results page showed a wellness score of 72, recorded as health_score. The brand's description for each product is the whole paragraph its expanded card shows, the serving and the ingredients included, as the live card draws it. The page's goal pills, sub-goal pills and \"Fits your answers\" dots are recorded for each product (tags, subtags, match) and the goal pills under the heading (goals, subgoals), with the lines of its note as drawn (note), the form its photograph shows (photo) and the id its buy control carries (pid; none where the catalogue gives the product no shop link), and drawn as the webapp draws them on 2026-12-02. The brand's other products are recorded in full under other_products (the heading the page gave them, the ten it showed, how many it showed before its \"Show more\") and drawn the same way. A breakdown row records the line that says where the nutrient is found in food (sources, \"Found in ...\" since 2026-12-02) and anything the row says under it (notes). Each macro and breakdown row that follows the cart records what the page wrote on its bar (cart: the diet's share, each product's share by id, each one's share of the safe upper limit, the words for a cart over it), and a breakdown row the page drew hidden because it is on track is recorded as hidden. The demo's cards drew no buy control when this was read (its store links were removed on 2026-12-08, and a card draws one only where its product has a shop link and the brand has a store connected), so no product records an id (pid), the file records no_buy_controls, and the report draws no button and no bar that follows a cart. To refresh: node tools/replay-sample-report.mjs --write sam.",
  "_display": "Three changes for the site's rules, not the engine's: the profile chip 'Healthy Weight*' loses its asterisk (the webapp's BMI footnote is not drawn here); the 'Caution' tag the demo puts on Core Vitamin D is drawn as the card's caution line instead of a tag; and no price is shown, as before (the demo lists US dollar prices; the sample report has no price slot). The photographs on the cards are the site's own.",
  "persona": "sam",
  "request": {
@@ -252,7 +252,7 @@
      "of": 5
     },
     "photo": "softgel",
-    "pid": "283e7186-5fbb-41ff-87a4-3940097772f3",
+    "pid": null,
     "why_parts": [
      {
       "part": "you",
@@ -304,7 +304,7 @@
      "of": 5
     },
     "photo": "softgel",
-    "pid": "5038ec81-7133-4055-a1d9-b048f73f03d7",
+    "pid": null,
     "why_parts": [
      {
       "part": "you",
@@ -361,7 +361,7 @@
      "of": 5
     },
     "photo": "scoop",
-    "pid": "1bcce49f-cdff-4bab-a07c-ce4e590e45d0",
+    "pid": null,
     "why_parts": [
      {
       "part": "you",
@@ -399,7 +399,7 @@
      "of": 5
     },
     "photo": "tablet",
-    "pid": "489e6a9d-cdf8-4a9e-8748-55c6e15078a7",
+    "pid": null,
     "note": [
      "Note: This is included because of the long, hard training you told us about, which loses sodium in sweat. Your food already gives you plenty of sodium, so take it around your sessions rather than with meals."
     ],
@@ -438,7 +438,7 @@
      "of": 5
     },
     "photo": "scoop",
-    "pid": "77f8e700-2e0b-40aa-8399-8e639f4ed16b",
+    "pid": null,
     "why_parts": [
      {
       "part": "you",
@@ -475,7 +475,7 @@
     "label": "Protein",
     "value": "241",
     "unit": "g",
-    "target": "At least 133 g",
+    "target": "Range 133 to 183 g",
     "band": {
      "low": 42.45,
      "high": 58.41,
@@ -858,7 +858,7 @@
     }
    }
   ],
-  "disclaimer": "A varied and balanced diet and a healthy lifestyle are important. This is the brand's selection, not a health claim. The effectiveness and suitability of these recommendations depend on the accuracy of the information you submitted. Product information is supplied by the brand whose products appear in this report. Health claims shown are drawn from the authorised health claims registers and are subject to the dose and conditions of use for each claim. Dosages are based on publicly available clinical and nutritional data. This report is intended for general wellness guidance only and does not constitute medical advice, clinical diagnosis, or treatment guidance of any kind. Always consult a qualified healthcare professional before making changes to your supplement routine. Blend Technologies acts solely as a technology platform and accepts no liability for the accuracy of third-party product data or for any health outcomes resulting from its use.",
+  "disclaimer": "A varied and balanced diet and a healthy lifestyle are important. Goals are matched using the brand's own categories and our scoring. Only a claim shown on a card is an authorised health claim. The effectiveness and suitability of these recommendations depend on the accuracy of the information you submitted. Product information is supplied by the brand whose products appear in this report. Health claims shown are drawn from the authorised health claims registers and are subject to the dose and conditions of use for each claim. Dosages are based on publicly available clinical and nutritional data. This report is intended for general wellness guidance only and does not constitute medical advice, clinical diagnosis, or treatment guidance of any kind. Always consult a qualified healthcare professional before making changes to your supplement routine. Blend Technologies acts solely as a technology platform and accepts no liability for the accuracy of third-party product data or for any health outcomes resulting from its use.",
   "other_products": {
    "heading": "More from Blend Wellness",
    "first": 3,
@@ -887,7 +887,7 @@
       "of": 5
      },
      "photo": "softgel",
-     "pid": "5e9a2232-6a8e-4b32-8149-def85f7e739a",
+     "pid": null,
      "note": [
       "Note: Take this instead of Core Daily Omega 3, not alongside it."
      ],
@@ -944,7 +944,7 @@
       "of": 5
      },
      "photo": "softgel",
-     "pid": "15d30e76-0a4f-4105-a699-6af54ae5b86e",
+     "pid": null,
      "note": [
       "Note: Take this instead of Core Daily Omega 3, not alongside it."
      ],
@@ -1001,7 +1001,7 @@
       "of": 5
      },
      "photo": "sachet",
-     "pid": "3b32592b-38fa-4e46-93c4-f580272433d6",
+     "pid": null,
      "note": [
       "Note: This is included because of the long, hard training you told us about, which loses sodium in sweat. Your food already gives you plenty of sodium, so take it around your sessions rather than with meals.",
       "Take this instead of Peak Endurance Electrolyte Complex, not alongside it."
@@ -1042,7 +1042,7 @@
      "price": "€17.99",
      "match": null,
      "photo": "scoop",
-     "pid": "64c62a09-eef8-4d70-8414-d41780c1912b",
+     "pid": null,
      "note": [
       "Note: Your protein from food is already above the upper end of the range used in this report."
      ]
@@ -1061,7 +1061,7 @@
      "price": "€15.90",
      "match": null,
      "photo": "scoop",
-     "pid": "ff965264-4a78-4041-aed5-605510d9f2a4"
+     "pid": null
     },
     {
      "name": "Peak Whey Mass Gainer",
@@ -1077,7 +1077,7 @@
      "price": "€51.90",
      "match": null,
      "photo": "scoop",
-     "pid": "19ddc90c-ec4a-43a8-90d5-c128e6776f23",
+     "pid": null,
      "note": [
       "Note: This product is high in energy, and your answers suggest your food intake is already above your estimated energy target.",
       "Your protein from food is already above the upper end of the range used in this report."
@@ -1102,7 +1102,7 @@
      "price": "€11.99",
      "match": null,
      "photo": "capsule",
-     "pid": "80be3ea4-a802-48d4-8d2c-e9af97afd724"
+     "pid": null
     },
     {
      "name": "Core Daily Magnesium",
@@ -1118,7 +1118,7 @@
      "price": "€11.99",
      "match": null,
      "photo": "tablet",
-     "pid": "d737446d-4bec-4177-bc6a-094760ae0244",
+     "pid": null,
      "note": [
       "Note: Taken with Peak Endurance Electrolyte Complex, this would take your magnesium from supplements above the daily upper limit. Choose one or the other, not both."
      ]
@@ -1140,7 +1140,7 @@
      "price": "€11.99",
      "match": null,
      "photo": "softgel",
-     "pid": "1ae5bb51-00e5-4ffe-a3af-c8042f2c2968",
+     "pid": null,
      "expanded": {
       "tags": [
        "Hormonal Balance",
@@ -1168,7 +1168,7 @@
      "price": "€23.90",
      "match": null,
      "photo": "capsule",
-     "pid": "27d4185b-4b24-48a0-acaa-b0eaf524a238",
+     "pid": null,
      "expanded": {
       "tags": [
        "Testosterone Health",
@@ -1182,6 +1182,7 @@
     }
    ]
   },
+  "no_buy_controls": true,
   "macro_notices": [
    "Your protein from food is above the upper end of the range used in this report. Evidence on the safety of intakes above about twice the reference intake is limited (EFSA, 2012). If you are concerned, speak to your GP or a registered dietitian."
   ],
@@ -1197,6 +1198,6 @@
   "health_score": 72,
   "health_band": "Good",
   "health_text": "Your answers suggest a generally strong wellness profile, with a few areas where targeted support may help.",
-  "health_cls": "m-o"
+  "health_cls": "m-gr"
  }
 }

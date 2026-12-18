@@ -1,6 +1,6 @@
 {
  "_": "The report /sample-report draws for Alex, from the engine's own output. tools/check-sample-report.mjs holds that report to this file.",
- "_how": "POST .../complete on the live demo (app.blend-technologies.com, the Blend Demo tenant, embed 928d8ad4333a4dc4b13e7d86f7557526, publication f8fe6e20-914b-498c-8c15-0661065f4643), 2026-12-07, replaying the request below through the public embed API exactly as the quiz runtime does: 44 answers by their stable ids, one PUT per question, then complete. Submission d5f4fcc6-c80e-48ce-8516-240ae5b5aded, recommendation b0a1c911-dacb-40c3-b2c6-55e93f517251, HTTP 200, 6 products from the demo catalogue. The figures below were read from that submission's rendered results page by tools/replay-sample-report.mjs (a headless browser over the live page), and each macro's colour is the bar colour it drew. The submission's country is whatever the server read from the request's origin; the embed API does not return it. The results page showed a wellness score of 83, recorded as health_score. The brand's description for each product is the whole paragraph its expanded card shows, the serving and the ingredients included, as the live card draws it. The page's goal pills, sub-goal pills and \"Fits your answers\" dots are recorded for each product (tags, subtags, match) and the goal pills under the heading (goals, subgoals), with the lines of its note as drawn (note), the form its photograph shows (photo) and the id its buy control carries (pid; none where the catalogue gives the product no shop link), and drawn as the webapp draws them on 2026-12-02. The brand's other products are recorded in full under other_products (the heading the page gave them, the ten it showed, how many it showed before its \"Show more\") and drawn the same way. A breakdown row records the line that says where the nutrient is found in food (sources, \"Found in ...\" since 2026-12-02) and anything the row says under it (notes). Each macro and breakdown row that follows the cart records what the page wrote on its bar (cart: the diet's share, each product's share by id, each one's share of the safe upper limit, the words for a cart over it), and a breakdown row the page drew hidden because it is on track is recorded as hidden. To refresh: node tools/replay-sample-report.mjs --write alex.",
+ "_how": "POST .../complete on the live demo (app.blend-technologies.com, the Blend Demo tenant, embed 928d8ad4333a4dc4b13e7d86f7557526, publication f8fe6e20-914b-498c-8c15-0661065f4643), 2026-12-07, replaying the request below through the public embed API exactly as the quiz runtime does: 44 answers by their stable ids, one PUT per question, then complete. Submission d5f4fcc6-c80e-48ce-8516-240ae5b5aded, recommendation b0a1c911-dacb-40c3-b2c6-55e93f517251, HTTP 200, 6 products from the demo catalogue. The figures below were read from that submission's rendered results page by tools/replay-sample-report.mjs (a headless browser over the live page), and each macro's colour is the bar colour it drew. The submission's country is whatever the server read from the request's origin; the embed API does not return it. The results page showed a wellness score of 83, recorded as health_score. The brand's description for each product is the whole paragraph its expanded card shows, the serving and the ingredients included, as the live card draws it. The page's goal pills, sub-goal pills and \"Fits your answers\" dots are recorded for each product (tags, subtags, match) and the goal pills under the heading (goals, subgoals), with the lines of its note as drawn (note), the form its photograph shows (photo) and the id its buy control carries (pid; none where the catalogue gives the product no shop link), and drawn as the webapp draws them on 2026-12-02. The brand's other products are recorded in full under other_products (the heading the page gave them, the ten it showed, how many it showed before its \"Show more\") and drawn the same way. A breakdown row records the line that says where the nutrient is found in food (sources, \"Found in ...\" since 2026-12-02) and anything the row says under it (notes). Each macro and breakdown row that follows the cart records what the page wrote on its bar (cart: the diet's share, each product's share by id, each one's share of the safe upper limit, the words for a cart over it), and a breakdown row the page drew hidden because it is on track is recorded as hidden. The demo's cards drew no buy control when this was read (its store links were removed on 2026-12-08, and a card draws one only where its product has a shop link and the brand has a store connected), so no product records an id (pid), the file records no_buy_controls, and the report draws no button and no bar that follows a cart. To refresh: node tools/replay-sample-report.mjs --write alex.",
  "_display": "Three changes for the site's rules, not the engine's: the profile chip 'Healthy Weight*' loses its asterisk (the webapp's BMI footnote is not drawn here); the 'Caution' tag the demo puts on Core Vitamin D is drawn as the card's caution line instead of a tag; and no price is shown, as before (the demo lists US dollar prices; the sample report has no price slot). The photographs on the cards are the site's own.",
  "persona": "alex",
  "request": {
@@ -331,7 +331,7 @@
      "of": 5
     },
     "photo": "softgel",
-    "pid": "82655ed7-c264-4972-b5cd-c31e6dfc33f9",
+    "pid": null,
     "why_parts": [
      {
       "part": "you",
@@ -369,7 +369,7 @@
      "of": 5
     },
     "photo": "capsule",
-    "pid": "2931535e-995b-493a-bf6b-e90b688e64a7",
+    "pid": null,
     "why_parts": [
      {
       "part": "you",
@@ -405,7 +405,7 @@
      "of": 5
     },
     "photo": "tablet",
-    "pid": "7910b67e-c4e5-4ed4-b080-b7c0645895e6",
+    "pid": null,
     "why_parts": [
      {
       "part": "you",
@@ -446,7 +446,7 @@
      "of": 5
     },
     "photo": "capsule",
-    "pid": "691df793-6f55-4de7-b6b5-f6409a0507f0",
+    "pid": null,
     "why_parts": [
      {
       "part": "you",
@@ -481,7 +481,7 @@
      "of": 5
     },
     "photo": "capsule",
-    "pid": "5e9add86-30e7-495a-be13-d759f2b49245",
+    "pid": null,
     "why_parts": [
      {
       "part": "you",
@@ -514,7 +514,7 @@
      "of": 5
     },
     "photo": "capsule",
-    "pid": "0ca1a116-e2bb-4c1d-8e58-e74309ec6365",
+    "pid": null,
     "why_parts": [
      {
       "part": "you",
@@ -1016,7 +1016,7 @@
     }
    }
   ],
-  "disclaimer": "A varied and balanced diet and a healthy lifestyle are important. This is the brand's selection, not a health claim. The effectiveness and suitability of these recommendations depend on the accuracy of the information you submitted. Product information is supplied by the brand whose products appear in this report. Health claims shown are drawn from the authorised health claims registers and are subject to the dose and conditions of use for each claim. Dosages are based on publicly available clinical and nutritional data. This report is intended for general wellness guidance only and does not constitute medical advice, clinical diagnosis, or treatment guidance of any kind. Always consult a qualified healthcare professional before making changes to your supplement routine. Blend Technologies acts solely as a technology platform and accepts no liability for the accuracy of third-party product data or for any health outcomes resulting from its use.",
+  "disclaimer": "A varied and balanced diet and a healthy lifestyle are important. Goals are matched using the brand's own categories and our scoring. Only a claim shown on a card is an authorised health claim. The effectiveness and suitability of these recommendations depend on the accuracy of the information you submitted. Product information is supplied by the brand whose products appear in this report. Health claims shown are drawn from the authorised health claims registers and are subject to the dose and conditions of use for each claim. Dosages are based on publicly available clinical and nutritional data. This report is intended for general wellness guidance only and does not constitute medical advice, clinical diagnosis, or treatment guidance of any kind. Always consult a qualified healthcare professional before making changes to your supplement routine. Blend Technologies acts solely as a technology platform and accepts no liability for the accuracy of third-party product data or for any health outcomes resulting from its use.",
   "other_products": {
    "heading": "More from Blend Wellness",
    "first": 3,
@@ -1040,7 +1040,7 @@
       "of": 5
      },
      "photo": "softgel",
-     "pid": "283e7186-5fbb-41ff-87a4-3940097772f3",
+     "pid": null,
      "note": [
       "Note: Take this instead of Core Vegan Vitamin D3, not alongside it. Both provide vitamin D."
      ],
@@ -1084,7 +1084,7 @@
       "of": 5
      },
      "photo": "tablet",
-     "pid": "d6b45dff-b81b-4b87-a6f4-80e0a667f59c",
+     "pid": null,
      "note": [
       "Note: Take this instead of Core Daily Multivitamin, not alongside it.",
       "Choose this or Core Daily Multivitamin, not both. This one does not contain iron, so if you switch, your plan no longer covers iron. Speak to your pharmacist before adding it separately."
@@ -1124,7 +1124,7 @@
       "of": 5
      },
      "photo": "capsule",
-     "pid": "eee1d4af-d199-42b2-881f-97e78faa342c",
+     "pid": null,
      "note": [
       "Note: Take this instead of Core Daily Multivitamin, not alongside it.",
       "This product contains zinc, and zinc from food and other supplements adds up. Do not take it with zinc supplements or other multivitamins that contain zinc, and do not exceed the stated dose. If you are unsure, ask a pharmacist or doctor."
@@ -1163,7 +1163,7 @@
       "of": 5
      },
      "photo": "capsule",
-     "pid": "fe7f91b8-d58f-41db-b138-e78466852d14",
+     "pid": null,
      "note": [
       "Note: Take this instead of Calm Chamomile Extract, not alongside it."
      ],
@@ -1196,7 +1196,7 @@
      "price": "€9.90",
      "match": null,
      "photo": "capsule",
-     "pid": "bf5831e4-2f9e-4549-970e-88934c546c29",
+     "pid": null,
      "note": [
       "Note: Biotin can affect some blood test results. If you are having a blood test, tell the doctor or nurse that you take it."
      ]
@@ -1217,7 +1217,7 @@
      "price": "€34.90",
      "match": null,
      "photo": "scoop",
-     "pid": "97de09c7-99fb-4313-a5f7-66571bdd88ce"
+     "pid": null
     },
     {
      "name": "Peak Brown Rice Protein",
@@ -1235,7 +1235,7 @@
      "price": "€18.99",
      "match": null,
      "photo": "scoop",
-     "pid": "2b913888-f045-4fc5-a299-377dacb9948d"
+     "pid": null
     },
     {
      "name": "Peak Mass Gainer",
@@ -1253,7 +1253,7 @@
      "price": "€35.90",
      "match": null,
      "photo": "scoop",
-     "pid": "686a376c-ae23-40b4-b14e-1debbbb999de"
+     "pid": null
     },
     {
      "name": "Peak Pea Protein Isolate",
@@ -1271,7 +1271,7 @@
      "price": "€9.90",
      "match": null,
      "photo": "scoop",
-     "pid": "e8de1812-1490-442c-92de-8f7071f71449"
+     "pid": null
     },
     {
      "name": "Peak Plant-Based Protein",
@@ -1289,10 +1289,11 @@
      "price": "€12.99",
      "match": null,
      "photo": "scoop",
-     "pid": "2a089425-6bea-4ace-a45c-241c277825ae"
+     "pid": null
     }
    ]
   },
+  "no_buy_controls": true,
   "health_score": 83,
   "health_band": "Good",
   "health_text": "Your answers suggest a generally strong wellness profile, with a few areas where targeted support may help.",

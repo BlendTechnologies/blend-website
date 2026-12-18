@@ -1,6 +1,6 @@
 {
  "_": "The report /sample-report draws for Helen, from the engine's own output. tools/check-sample-report.mjs holds that report to this file.",
- "_how": "POST .../complete on the live demo (app.blend-technologies.com, the Blend Demo tenant, embed 928d8ad4333a4dc4b13e7d86f7557526, publication f8fe6e20-914b-498c-8c15-0661065f4643), 2026-12-07, replaying the request below through the public embed API exactly as the quiz runtime does: 51 answers by their stable ids, one PUT per question, then complete. Submission 42d6ae32-bdfe-43e6-9eb9-8c61dfe5215c, recommendation 3262bf35-f854-4ca8-a2b1-52806bbe66a0, HTTP 200, 9 products from the demo catalogue. The figures below were read from that submission's rendered results page by tools/replay-sample-report.mjs (a headless browser over the live page), and each macro's colour is the bar colour it drew. The submission's country is whatever the server read from the request's origin; the embed API does not return it. The results page showed a wellness score of 98, recorded as health_score. The brand's description for each product is the whole paragraph its expanded card shows, the serving and the ingredients included, as the live card draws it. The page's goal pills, sub-goal pills and \"Fits your answers\" dots are recorded for each product (tags, subtags, match) and the goal pills under the heading (goals, subgoals), with the lines of its note as drawn (note), the form its photograph shows (photo) and the id its buy control carries (pid; none where the catalogue gives the product no shop link), and drawn as the webapp draws them on 2026-12-02. The brand's other products are recorded in full under other_products (the heading the page gave them, the ten it showed, how many it showed before its \"Show more\") and drawn the same way. A breakdown row records the line that says where the nutrient is found in food (sources, \"Found in ...\" since 2026-12-02) and anything the row says under it (notes). Each macro and breakdown row that follows the cart records what the page wrote on its bar (cart: the diet's share, each product's share by id, each one's share of the safe upper limit, the words for a cart over it), and a breakdown row the page drew hidden because it is on track is recorded as hidden. To refresh: node tools/replay-sample-report.mjs --write helen.",
+ "_how": "POST .../complete on the live demo (app.blend-technologies.com, the Blend Demo tenant, embed 928d8ad4333a4dc4b13e7d86f7557526, publication f8fe6e20-914b-498c-8c15-0661065f4643), 2026-12-07, replaying the request below through the public embed API exactly as the quiz runtime does: 51 answers by their stable ids, one PUT per question, then complete. Submission 42d6ae32-bdfe-43e6-9eb9-8c61dfe5215c, recommendation 3262bf35-f854-4ca8-a2b1-52806bbe66a0, HTTP 200, 9 products from the demo catalogue. The figures below were read from that submission's rendered results page by tools/replay-sample-report.mjs (a headless browser over the live page), and each macro's colour is the bar colour it drew. The submission's country is whatever the server read from the request's origin; the embed API does not return it. The results page showed a wellness score of 98, recorded as health_score. The brand's description for each product is the whole paragraph its expanded card shows, the serving and the ingredients included, as the live card draws it. The page's goal pills, sub-goal pills and \"Fits your answers\" dots are recorded for each product (tags, subtags, match) and the goal pills under the heading (goals, subgoals), with the lines of its note as drawn (note), the form its photograph shows (photo) and the id its buy control carries (pid; none where the catalogue gives the product no shop link), and drawn as the webapp draws them on 2026-12-02. The brand's other products are recorded in full under other_products (the heading the page gave them, the ten it showed, how many it showed before its \"Show more\") and drawn the same way. A breakdown row records the line that says where the nutrient is found in food (sources, \"Found in ...\" since 2026-12-02) and anything the row says under it (notes). Each macro and breakdown row that follows the cart records what the page wrote on its bar (cart: the diet's share, each product's share by id, each one's share of the safe upper limit, the words for a cart over it), and a breakdown row the page drew hidden because it is on track is recorded as hidden. The demo's cards drew no buy control when this was read (its store links were removed on 2026-12-08, and a card draws one only where its product has a shop link and the brand has a store connected), so no product records an id (pid), the file records no_buy_controls, and the report draws no button and no bar that follows a cart. To refresh: node tools/replay-sample-report.mjs --write helen.",
  "_display": "Three changes for the site's rules, not the engine's: the profile chip 'Healthy Weight*' loses its asterisk (the webapp's BMI footnote is not drawn here); the 'Caution' tag the demo puts on Core Vitamin D is drawn as the card's caution line instead of a tag; and no price is shown, as before (the demo lists US dollar prices; the sample report has no price slot). The photographs on the cards are the site's own.",
  "persona": "helen",
  "request": {
@@ -380,7 +380,7 @@
      "of": 5
     },
     "photo": "scoop",
-    "pid": "8ccaa20c-953b-43f4-90cb-59feb97dcb99",
+    "pid": null,
     "why_parts": [
      {
       "part": "you",
@@ -419,7 +419,7 @@
      "of": 5
     },
     "photo": "capsule",
-    "pid": "f7cc9a60-1905-4b08-b1ea-744d67f74c20",
+    "pid": null,
     "note": [
      "Note: Turmeric and curcumin supplements have, in rare cases, been linked to liver problems. If you have a liver condition, or take medicines that affect the liver, please check with your GP or pharmacist before taking this."
     ],
@@ -453,7 +453,7 @@
      "of": 5
     },
     "photo": "capsule",
-    "pid": "920a062c-a625-48b1-ac71-6b535faac778",
+    "pid": null,
     "why_parts": [
      {
       "part": "you",
@@ -484,7 +484,7 @@
      "of": 5
     },
     "photo": "softgel",
-    "pid": "f1a8c1f9-b891-4db3-a619-3efe8408f62d",
+    "pid": null,
     "why_parts": [
      {
       "part": "you",
@@ -517,7 +517,7 @@
      "of": 5
     },
     "photo": "tablet",
-    "pid": "d6b45dff-b81b-4b87-a6f4-80e0a667f59c",
+    "pid": null,
     "why_parts": [
      {
       "part": "you",
@@ -553,7 +553,7 @@
      "of": 5
     },
     "photo": "softgel",
-    "pid": "c3e28355-f07d-4473-a33d-9eb562b1851c",
+    "pid": null,
     "why_parts": [
      {
       "part": "you",
@@ -588,7 +588,7 @@
      "of": 5
     },
     "photo": "capsule",
-    "pid": "820686cf-6cff-4c6d-84ca-adf586af5d7d",
+    "pid": null,
     "why_parts": [
      {
       "part": "you",
@@ -622,7 +622,7 @@
      "of": 5
     },
     "photo": "capsule",
-    "pid": "e366b7e4-f106-4f76-8b72-d8f420e171a3",
+    "pid": null,
     "why_parts": [
      {
       "part": "you",
@@ -653,7 +653,7 @@
      "of": 5
     },
     "photo": "capsule",
-    "pid": "7f770efe-7d7e-4057-b6df-47729e3243b4",
+    "pid": null,
     "why_parts": [
      {
       "part": "you",
@@ -1130,7 +1130,7 @@
     "text": "Joint swelling with stiffness that lasts into the morning is worth seeing your GP about, as it can mean something other than ordinary wear. (If a joint is swollen or red, or stiffness lasts over an hour in the morning)"
    }
   ],
-  "disclaimer": "A varied and balanced diet and a healthy lifestyle are important. This is the brand's selection, not a health claim. The effectiveness and suitability of these recommendations depend on the accuracy of the information you submitted. Product information is supplied by the brand whose products appear in this report. Health claims shown are drawn from the authorised health claims registers and are subject to the dose and conditions of use for each claim. Dosages are based on publicly available clinical and nutritional data. This report is intended for general wellness guidance only and does not constitute medical advice, clinical diagnosis, or treatment guidance of any kind. Always consult a qualified healthcare professional before making changes to your supplement routine. Blend Technologies acts solely as a technology platform and accepts no liability for the accuracy of third-party product data or for any health outcomes resulting from its use.",
+  "disclaimer": "A varied and balanced diet and a healthy lifestyle are important. Goals are matched using the brand's own categories and our scoring. Only a claim shown on a card is an authorised health claim. The effectiveness and suitability of these recommendations depend on the accuracy of the information you submitted. Product information is supplied by the brand whose products appear in this report. Health claims shown are drawn from the authorised health claims registers and are subject to the dose and conditions of use for each claim. Dosages are based on publicly available clinical and nutritional data. This report is intended for general wellness guidance only and does not constitute medical advice, clinical diagnosis, or treatment guidance of any kind. Always consult a qualified healthcare professional before making changes to your supplement routine. Blend Technologies acts solely as a technology platform and accepts no liability for the accuracy of third-party product data or for any health outcomes resulting from its use.",
   "other_products": {
    "heading": "More from Blend Wellness",
    "first": 3,
@@ -1154,7 +1154,7 @@
       "of": 5
      },
      "photo": "scoop",
-     "pid": "209e4731-a158-411b-a951-ab05b59be85a",
+     "pid": null,
      "note": [
       "Note: Biotin can affect some blood test results. If you are having a blood test, tell the doctor or nurse that you take it.",
       "Take this instead of Renew Daily Marine Collagen, not alongside it.",
@@ -1193,7 +1193,7 @@
       "of": 5
      },
      "photo": "capsule",
-     "pid": "2b57a456-2fd4-4a63-88f5-60c3501662ee",
+     "pid": null,
      "note": [
       "Note: Turmeric and curcumin supplements have, in rare cases, been linked to liver problems. If you have a liver condition, or take medicines that affect the liver, please check with your GP or pharmacist before taking this.",
       "Take this instead of Renew Curcumin Complex, not alongside it."
@@ -1229,7 +1229,7 @@
       "of": 5
      },
      "photo": "capsule",
-     "pid": "e6086305-53a3-4d3f-9e00-f497590d1fc1",
+     "pid": null,
      "note": [
       "Note: Take this instead of Renew Daily Marine Collagen, not alongside it."
      ],
@@ -1264,7 +1264,7 @@
      "price": "€21.90",
      "match": null,
      "photo": "scoop",
-     "pid": "8e2aa4c4-b94f-4e00-a93c-b0eaff13faeb",
+     "pid": null,
      "note": [
       "Note: Taken with Renew Multivitamins Complex, this would take your vitamin A above the daily upper limit. Choose one or the other, not both."
      ],
@@ -1299,7 +1299,7 @@
      "price": "€7.90",
      "match": null,
      "photo": "softgel",
-     "pid": "283e7186-5fbb-41ff-87a4-3940097772f3",
+     "pid": null,
      "expanded": {
       "tags": [
        "Immunity",
@@ -1328,7 +1328,7 @@
      "price": "€23.90",
      "match": null,
      "photo": "capsule",
-     "pid": "4ad1bb08-18c2-4e80-b46a-3cd789d20132"
+     "pid": null
     },
     {
      "name": "Focus Mushroom Superblend Complex",
@@ -1346,7 +1346,7 @@
      "price": "€22.90",
      "match": null,
      "photo": "capsule",
-     "pid": "0ca1a116-e2bb-4c1d-8e58-e74309ec6365"
+     "pid": null
     },
     {
      "name": "Peak Brown Rice Protein",
@@ -1366,7 +1366,7 @@
      "price": "€18.99",
      "match": null,
      "photo": "scoop",
-     "pid": "2b913888-f045-4fc5-a299-377dacb9948d"
+     "pid": null
     },
     {
      "name": "Peak Pea Protein Isolate",
@@ -1386,7 +1386,7 @@
      "price": "€9.90",
      "match": null,
      "photo": "scoop",
-     "pid": "e8de1812-1490-442c-92de-8f7071f71449"
+     "pid": null
     },
     {
      "name": "Peak Plant-Based Protein",
@@ -1406,10 +1406,11 @@
      "price": "€12.99",
      "match": null,
      "photo": "scoop",
-     "pid": "2a089425-6bea-4ace-a45c-241c277825ae"
+     "pid": null
     }
    ]
   },
+  "no_buy_controls": true,
   "health_score": 98,
   "health_band": "Excellent",
   "health_text": "Your answers point to a strong wellness profile across the areas we asked about.",

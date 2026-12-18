@@ -890,6 +890,8 @@ function compare(a, b) {
     if (OA.length && OB.length) sets('other products', OA, OB);
   }
   if ((a.health_band ?? null) !== (b.health_band ?? null)) out.push(`wellness band: ${a.health_band ?? 'none'} -> ${b.health_band ?? 'none'}`);
+  /* the score's bar took its word's colour on 2026-12-08 (webapp #2026): Sam's 72 was amber and is green */
+  if ((a.health_cls ?? null) !== (b.health_cls ?? null)) out.push(`wellness score bar colour: ${a.health_cls ?? 'none'} -> ${b.health_cls ?? 'none'}`);
   if (a.heading !== b.heading) out.push(`the webapp's heading: ${JSON.stringify(a.heading)} -> ${JSON.stringify(b.heading)}`);
   if (a.intro !== b.intro) out.push(`the webapp's intro sentence: ${JSON.stringify(a.intro)} -> ${JSON.stringify(b.intro)}`);
   return out;
@@ -1278,6 +1280,7 @@ function how(w, n, run, rep) {
     + `The brand's other products are recorded in full under other_products (the heading the page gave them, the ten it showed, how many it showed before its "Show more") and drawn the same way. `
     + `A breakdown row records the line that says where the nutrient is found in food (sources, "Found in ..." since 2026-12-02) and anything the row says under it (notes). `
     + `Each macro and breakdown row that follows the cart records what the page wrote on its bar (cart: the diet's share, each product's share by id, each one's share of the safe upper limit, the words for a cart over it), and a breakdown row the page drew hidden because it is on track is recorded as hidden. `
+    + (rep.no_buy_controls ? `The demo's cards drew no buy control when this was read (its store links were removed on 2026-12-08, and a card draws one only where its product has a shop link and the brand has a store connected), so no product records an id (pid), the file records no_buy_controls, and the report draws no button and no bar that follows a cart. ` : '')
     + `To refresh: node tools/replay-sample-report.mjs --write ${w}.`;
 }
 
