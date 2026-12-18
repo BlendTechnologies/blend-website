@@ -231,7 +231,7 @@ button{font:inherit;border:0;cursor:pointer;background:none;color:inherit}
         <li>comply with legal obligations;</li>
         <li>enforce our Terms of Service.</li>
       </ul>
-      <p>A brand may show different versions of its quiz to different people to compare them. We count how many times each version was opened and finished. We do not record your answers for that comparison and we do not use the counts for our own purposes.</p>
+      <p>A brand may show different versions of its quiz to different people to compare them. For each version we count how many times it was opened and finished, and at which question people stopped. Where the brand sells through Shopify, we also show it how many orders, and how much order value, are linked to each version. The brand sees totals and rates only, never a single order or person, and only above minimum numbers. We do not use these figures for our own purposes.</p>
       <p>We do not sell personal data. We do not use personal data for automated decision-making that produces significant legal or similarly significant effects on individuals without appropriate human oversight.</p>
 
       <h2 id="legal-bases">5. Legal Bases for Processing (UK/EU GDPR)</h2>
@@ -261,6 +261,7 @@ button{font:inherit;border:0;cursor:pointer;background:none;color:inherit}
       <p>Data may be shared with:</p>
       <ul>
         <li>the client who owns the quiz (for end-user data collected through that client's quiz);</li>
+        <li>the client's own email or marketing tool, if the client connects one. For a quiz taker who ticked the client's marketing box: their email address, their first name if given, and that they completed the quiz. For one who also agreed to personalised offers: the products recommended to them, their goals, diet preference, age band, sex and activity level, and whether they open, click or buy those products. Products are filtered first, so that none sent can reveal a health condition, a pregnancy or the use of a medicine. The tool is the client's, used under the client's own terms;</li>
         <li>sub-processors acting on our behalf under written data processing agreements (listed below);</li>
         <li>law enforcement or regulatory authorities where required by law.</li>
       </ul>
@@ -269,12 +270,12 @@ button{font:inherit;border:0;cursor:pointer;background:none;color:inherit}
 
       <h2 id="shopify">7A. Shopify Integration (for merchants using our Shopify app)</h2>
 
-      <p>Merchants who install our Shopify app let Blend read their store's products, orders and checkouts. We use them to show the merchant, in their Blend dashboard, what shoppers bought after using the quiz. We also use them to break ties between equally suitable products in quiz results, using how often each product has sold in that store over the last 90 days.</p>
+      <p>Merchants who install our Shopify app let Blend read their store's products, orders and checkouts. We use them for that merchant only, in the ways listed under "How we use it" below.</p>
 
       <h3>What Shopify data we access</h3>
       <ul>
         <li>Products (<code>read_products</code>): titles, descriptions, variants, prices and stock, to build and update the quiz's product catalogue.</li>
-        <li>Orders and checkouts (<code>read_orders</code>, <code>read_checkouts</code>): each one's ID, time, currency and line items (product title, quantity, price). We also read the reference the quiz adds to a visit, from the order's notes, its landing page link or its referring site, only to tell whether the shopper came from the quiz.</li>
+        <li>Orders and checkouts (<code>read_orders</code>, <code>read_checkouts</code>): each one's ID, time, currency and line items (product, quantity, price). We also read the reference the quiz adds to a visit, from the order's notes, its landing page link or its referring site, only to tell whether the shopper came from the quiz.</li>
         <li>The store's own details: its name, contact email address and currency.</li>
         <li>The staff member who accepts our terms or publishes a quiz: their Shopify user ID, which is a number, and the time. We do not ask Shopify for their name or email address.</li>
       </ul>
@@ -283,17 +284,21 @@ button{font:inherit;border:0;cursor:pointer;background:none;color:inherit}
 
       <h3>How we use it</h3>
       <ul>
-        <li>In the merchant's dashboard: what shoppers bought after the quiz, and the store's commercial figures.</li>
+        <li>In the merchant's dashboard: what shoppers bought after the quiz, and the store's commercial figures. If the merchant compares versions of its quiz, the number and value of orders linked to each version, as totals and rates only.</li>
         <li>In quiz results: a store's total sales of each product over the last 90 days decide the order of products that fit a shopper equally well. A shopper's own purchases are never used to choose their products.</li>
+        <li>Smart suggestions, if the merchant switches them on: for shoppers who ticked a separate box in the quiz, how many chose each goal and bought each product. The merchant sees these counts only for groups of at least 30 shoppers, rounded down to fives, and uses them to choose which of its products its quiz suggests.</li>
+        <li>The merchant's own email or marketing tool, if the merchant connects one: when a shopper who agreed in the quiz to personalised offers from the merchant buys a product we recommended to them, we tell that tool the product, the order date and an estimated date the product will run out. Nothing else about the order is sent.</li>
         <li>To run the merchant's account: the store's details set up the account and tell us where to send the requests its customers make. The staff member's ID shows who accepted our terms.</li>
       </ul>
 
-      <p>Shopify data is used for nothing else, and it is not shared with other merchants. It is sent only to:</p>
+      <p>Shopify data is used for nothing else. It is not shared with other merchants, and it is never used for Blend's own marketing or to train AI. It is sent only to:</p>
       <ul>
         <li>the hosting, database and email providers on our <a href="sub-processors.html">Sub-Processors page</a>;</li>
         <li>our AI provider, also on that page, which receives product details only;</li>
-        <li>a marketing tool or other service the merchant connects itself.</li>
+        <li>a tool the merchant connects itself, as described above.</li>
       </ul>
+
+      <p><strong>The merchant's own tools.</strong> A tool the merchant connects is the merchant's, used under the merchant's own terms. Once we have sent it something, it keeps its own copy, and deleting data at Blend does not delete that copy. When the merchant forwards a customer's deletion request, we also ask each connected tool to delete that person.</p>
 
       <h3>Roles and legal basis</h3>
       <ul>
@@ -309,7 +314,7 @@ button{font:inherit;border:0;cursor:pointer;background:none;color:inherit}
 
       <p><strong>If you are a customer of a merchant using our app.</strong> To exercise your rights over your order data, contact the merchant directly: it is the data controller.</p>
       <ul>
-        <li><strong>Deletion requests.</strong> When the merchant forwards your deletion request, we delete within 30 days the quiz records held under your email address in that store, and the order lines of the orders named in the request. Checkout records are not linked to a customer, so they are deleted under the 90-day rule.</li>
+        <li><strong>Deletion requests.</strong> When the merchant forwards your deletion request, we delete within 30 days the quiz records held under your email address in that store, and the order lines of the orders named in the request. Checkout records are not linked to a customer, so they are deleted under the 90-day rule. We also ask each tool the merchant has connected to delete you.</li>
         <li><strong>Requests for your data.</strong> When the merchant forwards a request for your data, we send what we hold about you, including the order lines of the orders named in it, to the store's contact address. We never send it to you directly; the merchant answers you.</li>
       </ul>
 
@@ -333,6 +338,9 @@ button{font:inherit;border:0;cursor:pointer;background:none;color:inherit}
         <li><strong>End-user quiz data:</strong> retained for <strong>12 months</strong> from submission, then automatically deleted by a scheduled database function (migration 0039). Audit trail of deletions is kept for 7 years. Users may request earlier deletion at any time via <a href="mailto:contact@blend-technologies.com">contact@blend-technologies.com</a> (processed within 5 business days).</li>
         <li>Shopify order and checkout lines: kept for up to 90 days, then deleted (<a href="#shopify">section 7A</a>);</li>
         <li><strong>Human review requests:</strong> deleted with the quiz submission they belong to. We also log which member of the brand's staff opened a request and when. That log holds no message, name, email address or answers of the person who made the request. It is kept for <strong>24 months</strong> from the viewing, or until the brand's account is deleted if that is sooner;</li>
+        <li>Picks links (a page of a quiz taker's recommended products, sent to a client's marketing tool) and the records of opening it or clicking a product: 90 days;</li>
+        <li>The delivery history of a client's marketing connection: while the connection lasts and for 24 months after the client disconnects it. It holds no email address once a delivery is finished;</li>
+        <li>Data in a client's own marketing tool: kept by the client under its own terms. Our deletion does not reach it, except that when we erase a quiz taker's data we also ask each connected tool to delete them;</li>
         <li><strong>Pseudonymised quiz logs</strong> (for debugging and statistical improvement under section 3 above; <em>not currently active</em>): if enabled, retained for up to 90 days from submission, then auto-deleted; aggregated statistics (no individual records) may be retained for up to 2 years;</li>
         <li><strong>Billing records:</strong> retained for 7 years in accordance with UK financial record-keeping requirements;</li>
         <li><strong>Marketing and CRM data</strong> (business contacts and prospects): retained while there is an active or prospective business relationship, and deleted or anonymised within 24 months of the last meaningful contact, or sooner on request;</li>
