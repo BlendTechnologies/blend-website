@@ -3,12 +3,12 @@
   "_why": "The website is its own repository and PRODUCT_FACTS.md is not in it, so the governed figures are vendored here the same way pricing.json vendors prices. check-product-facts.mjs compares the site against this file, and additionally against PRODUCT_FACTS.md itself whenever that file is reachable.",
   "facts": {
     "Product attributes recorded per product": {
-      "value": 35,
-      "why": "Fields on the `ClientProduct` dataclass, re-counted 2026-12-02 on `main` at `c98fed08` (was 33 on 2026-11-20, 25 before). The two added since are the claimed-ingredients list (`algo_names_claimed`, #1"
+      "value": 36,
+      "why": "Fields on the `ClientProduct` dataclass, re-counted 2026-12-08 on `main` at `04d0400c` (was 35 on 2026-12-02 at `c98fed08`, 33 on 2026-11-20, 25 before). Added since 2 December: the label's minimum ag"
     },
     "Product attributes that drive a recommendation": {
       "value": 20,
-      "why": "Of the 35, the ones the role map in `tools/export_science_facts.py` marks matching (9), safety (9), ranking (1) or plan structure (1). Re-counted 2026-12-02 (was 18): both fields added since 2026-11-2"
+      "why": "Of the 36, the ones the role map in `tools/export_science_facts.py` marks matching (9), safety (10), ranking (1) or plan structure (1), LESS `label_min_age`. Re-checked 2026-12-08 by the algorithm lan"
     },
     "Safety gates that run on a recommendation": {
       "value": 23,

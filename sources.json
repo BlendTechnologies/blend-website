@@ -50,8 +50,8 @@
       "refresh": "node tools/refresh.mjs (runs export_science_facts.py in the workspace, copies the export in, runs sync-science-facts.mjs)",
       "checked_by": "node tools/sync-science-facts.mjs --check, in this repository's CI: refuses a page that disagrees with the export. Nothing in CI compares the export with the engine; that is what --report is for.",
       "last_refreshed": {
-        "date": "2026-12-02",
-        "workspace_commit": "605cf16907dad10e3225acbbb62fca50b10d7368",
+        "date": "2026-12-18",
+        "workspace_commit": "e2c50b206cb1498a8d501f56d16afdca9fb49489",
         "note": "website #105. The workspace commit the export was read at was not recorded; from now on it is."
       },
       "sanity": [
@@ -90,8 +90,8 @@
       "refresh": "node tools/refresh.mjs (runs export_engine_trace.py in the workspace, copies the export in, runs sync-science-facts.mjs)",
       "checked_by": "node tools/sync-science-facts.mjs --check, in this repository's CI.",
       "last_refreshed": {
-        "date": "2026-12-03",
-        "workspace_commit": "d7ace0b5ea7f318a6515f2e4fb51f63775c42e30",
+        "date": "2026-12-18",
+        "workspace_commit": "e2c50b206cb1498a8d501f56d16afdca9fb49489",
         "note": "website #101. A request to the algorithm lane for a regenerated run with the whole scored pool is open (workspace docs/algo-lane-engine-page-run-2026-11-14.md)."
       },
       "sanity": [
@@ -123,8 +123,8 @@
       "refresh": "node tools/refresh.mjs (runs sync-product-facts.mjs against the workspace)",
       "checked_by": "node tools/check-product-facts.mjs, in CI; it also compares the vendored copy with the markdown whenever the workspace is reachable.",
       "last_refreshed": {
-        "date": "2026-10-17",
-        "workspace_commit": null,
+        "date": "2026-12-18",
+        "workspace_commit": "e2c50b206cb1498a8d501f56d16afdca9fb49489",
         "note": "website #113."
       },
       "sanity": [
