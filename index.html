@@ -993,6 +993,9 @@ button{font:inherit;border:0;cursor:pointer;background:none;color:inherit}
 .pricing-foot details[open] summary{border-bottom-color:var(--line-strong)}
 .pricing-foot details p{margin-top:14px;color:var(--ink-80);max-width:560px;margin-left:auto;margin-right:auto;text-align:left;background:var(--surface);padding:16px;border:1px solid var(--line);border-radius:8px;font-size:14px}
 @media(max-width:860px){.pricing{grid-template-columns:1fr}}
+/* Two offers since 2026-12-18 (draft): pay as you go, and a plan. Desktop only so far. */
+@media(min-width:861px){.pricing-duo{grid-template-columns:repeat(2,minmax(0,1fr));max-width:740px}}
+#pricing .tier.tier-payg{border-color:var(--gold)}
 /* Three columns inside a viewport narrower than the 1100px the grid is
    drawn for leaves each card around 268px. It keeps three columns - seeing
    all three plans at once is the point of the section - and gives back the
@@ -3239,51 +3242,33 @@ a.vrow:hover,a.vrow:focus-visible{
 </section>
 <section class="section section-cream" id="pricing">
   <div class="wrap">
-    <div class="section-head"><h2 class="h2">Start personalising for <span id="pricing-from">$49/month</span>.</h2><p class="lead">Start free for 15 days, then choose the plan that fits your catalogue.</p></div>
-    <div class="pricing-controls">
-      <div class="billing-toggle">
-        <button id="billing-monthly" class="active" type="button">Monthly</button>
-        <button id="billing-yearly" type="button">Yearly</button>
-        <span id="billing-savings" class="billing-savings">2 months free</span>
-      </div>
-    </div>
-    <div class="pricing">
-      <div class="tier tier-starter" data-tier="starter">
-        <div class="tier-name">Starter</div>
+    <!-- DRAFT, 2026-12-18, the founder's word the same day: "Pricing should show how it's going to
+         be. Free, but paid on submissions (or plan for certain types of brands)." No figure: none is
+         in PRODUCT_FACTS.md yet. The monthly and yearly switch, the three plans and the trial line
+         are gone with the plans; the script below finds no switch and does nothing. -->
+    <div class="section-head"><h2 class="h2">Free to set up. Paid per submission.</h2><p class="lead">Or on a plan, if that suits your brand better.</p></div>
+    <div class="pricing pricing-duo">
+      <div class="tier tier-payg">
+        <div class="tier-name">Pay as you go</div>
         <div>
-          <span class="tier-price" data-price-monthly-usd="49" data-price-monthly-eur="45" data-price-monthly-gbp="39" data-price-yearly-usd="490" data-price-yearly-eur="450" data-price-yearly-gbp="390">$49</span>
-          <span class="tier-per"><span class="tier-period">/month</span> <span class="tier-vat">excl. VAT</span></span>
-          <span class="tier-annual" style="display:none;"></span>
+          <span class="tier-price">Free</span>
+          <span class="tier-per">to set up</span>
         </div>
-        <p class="tier-blurb">Everything you need to launch your first personalised shopping experience.</p>
-        <ul class="tier-list"><li>250 quiz responses <span class="hint">/ month</span></li><li>Up to 20 products</li><li>Basic analytics</li><li>Shopify + CSV sync</li><li>Personalised quiz</li><li>Dashboard access</li><li>Email support</li></ul>
-        <a href="https://app.blend-technologies.com/api/checkout?plan=starter&cycle=monthly" class="tier-cta outline" data-plan="starter">Start free trial</a>
+        <p class="tier-blurb">You pay for each submission your quiz receives.</p>
+        <a href="https://app.blend-technologies.com/sign-up" class="tier-cta gold">Get started</a>
       </div>
-      <div class="tier featured" data-tier="pro">
-        <div class="tier-name">Pro</div>
-        <div>
-          <span class="tier-price" data-price-monthly-usd="189" data-price-monthly-eur="169" data-price-monthly-gbp="149" data-price-yearly-usd="1890" data-price-yearly-eur="1690" data-price-yearly-gbp="1490">$189</span>
-          <span class="tier-per"><span class="tier-period">/month</span> <span class="tier-vat">excl. VAT</span></span>
-          <span class="tier-annual" style="display:none;"></span>
-        </div>
-        <p class="tier-blurb">More capacity, deeper customer insights and advanced tools for growing brands.</p>
-        <ul class="tier-list"><li>Everything in Starter</li><li>2,500 quiz responses <span class="hint">/ month</span></li><li>Up to 250 products</li><li>Your branding <span class="hint">no Blend badge</span></li><li>Klaviyo connection</li><li>User Analytics</li><li>Quiz Analytics</li><li>Product Analytics</li><li>Market Analytics</li></ul>
-        <a href="https://app.blend-technologies.com/api/checkout?plan=pro&cycle=monthly" class="tier-cta gold" data-plan="pro">Start free trial</a>
-      </div>
-      <div class="tier tier-enterprise" data-tier="enterprise">
-        <div class="tier-name">Enterprise</div>
+      <div class="tier tier-plan">
+        <div class="tier-name">Plan</div>
         <div class="tier-custom">
           <span class="tier-mark">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.8 2.6 7.9 12 13l9.4-5.1L12 2.8Z"/><path d="M2.6 12.4 12 17.5l9.4-5.1"/><path d="M2.6 16.6 12 21.7l9.4-5.1"/></svg>
             <span class="tier-mark-note">Custom pricing</span>
           </span>
         </div>
-        <p class="tier-blurb">Unlimited capacity, dedicated onboarding and tailored personalisation for established brands.</p>
-        <ul class="tier-list"><li>Everything in Pro</li><li>Unlimited quiz responses</li><li>Unlimited products</li><li>Dedicated onboarding</li><li>Priority support</li><li>Dedicated personalisation</li></ul>
+        <p class="tier-blurb">A fixed price, for brands that prefer one.</p>
         <a href="mailto:contact@blend-technologies.com" class="tier-cta outline">Talk to us</a>
       </div>
     </div>
-    <div class="pricing-foot">15-day free trial on every plan. Nothing is charged until it ends, and you can cancel any time before. VAT is added at checkout based on your country; business customers can enter a VAT number for reverse charge.<details><summary>What counts as a response?</summary><p>One response = one customer who completes a quiz end-to-end. Abandoned quizzes, partial submissions, and repeat responses from the same user within 24 hours do not count.</p></details></div>
   </div>
 </section>
 <section class="section section--tight section-cream" id="faq">
