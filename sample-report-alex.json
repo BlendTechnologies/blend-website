@@ -1,6 +1,6 @@
 {
  "_": "The report /sample-report draws for Alex, from the engine's own output. tools/check-sample-report.mjs holds that report to this file.",
- "_how": "POST .../complete on the live demo (app.blend-technologies.com, the Blend Demo tenant, embed 928d8ad4333a4dc4b13e7d86f7557526, publication f8fe6e20-914b-498c-8c15-0661065f4643), 2026-12-07, replaying the request below through the public embed API exactly as the quiz runtime does: 44 answers by their stable ids, one PUT per question, then complete. Submission d5f4fcc6-c80e-48ce-8516-240ae5b5aded, recommendation b0a1c911-dacb-40c3-b2c6-55e93f517251, HTTP 200, 6 products from the demo catalogue. The figures below were read from that submission's rendered results page by tools/replay-sample-report.mjs (a headless browser over the live page), and each macro's colour is the bar colour it drew. The submission's country is whatever the server read from the request's origin; the embed API does not return it. The results page showed a wellness score of 83, recorded as health_score. The brand's description for each product is the whole paragraph its expanded card shows, the serving and the ingredients included, as the live card draws it. The page's goal pills, sub-goal pills and \"Fits your answers\" dots are recorded for each product (tags, subtags, match) and the goal pills under the heading (goals, subgoals), with the lines of its note as drawn (note), the form its photograph shows (photo) and the id its buy control carries (pid; none where the catalogue gives the product no shop link), and drawn as the webapp draws them on 2026-12-02. The brand's other products are recorded in full under other_products (the heading the page gave them, the ten it showed, how many it showed before its \"Show more\") and drawn the same way. A breakdown row records the line that says where the nutrient is found in food (sources, \"Found in ...\" since 2026-12-02) and anything the row says under it (notes). Each macro and breakdown row that follows the cart records what the page wrote on its bar (cart: the diet's share, each product's share by id, each one's share of the safe upper limit, the words for a cart over it), and a breakdown row the page drew hidden because it is on track is recorded as hidden. To refresh: node tools/replay-sample-report.mjs --write alex.",
+ "_how": "POST .../complete on the live demo (app.blend-technologies.com, the Blend Demo tenant, embed 928d8ad4333a4dc4b13e7d86f7557526, publication f8fe6e20-914b-498c-8c15-0661065f4643), 2026-12-18, replaying the request below through the public embed API exactly as the quiz runtime does: 44 answers by their stable ids, one PUT per question, then complete. Submission 5b876eb8-c9eb-4769-9971-adaf3f9b7f3a, recommendation bbc52dd8-45c2-48c1-9b77-8fcd22007fe2, HTTP 200, 9 products from the demo catalogue. The figures below were read from that submission's rendered results page by tools/replay-sample-report.mjs (a headless browser over the live page), and each macro's colour is the bar colour it drew. The submission's country is whatever the server read from the request's origin; the embed API does not return it. The results page showed a wellness score of 81, recorded as health_score. The brand's description for each product is the whole paragraph its expanded card shows, the serving and the ingredients included, as the live card draws it. The page's goal pills, sub-goal pills and \"Fits your answers\" dots are recorded for each product (tags, subtags, match) and the goal pills under the heading (goals, subgoals), with the lines of its note as drawn (note), the form its photograph shows (photo) and the id its buy control carries (pid; none where the catalogue gives the product no shop link), and drawn as the webapp draws them on 2026-12-02. The brand's other products are recorded in full under other_products (the heading the page gave them, the ten it showed, how many it showed before its \"Show more\") and drawn the same way. A breakdown row records the line that says where the nutrient is found in food (sources, \"Found in ...\" since 2026-12-02) and anything the row says under it (notes). Each macro and breakdown row that follows the cart records what the page wrote on its bar (cart: the diet's share, each product's share by id, each one's share of the safe upper limit, the words for a cart over it), and a breakdown row the page drew hidden because it is on track is recorded as hidden. The demo's cards drew no buy control when this was read (its store links were removed on 2026-12-08, and a card draws one only where its product has a shop link and the brand has a store connected), so no product records an id (pid), the file records no_buy_controls, and the report draws no button and no bar that follows a cart. To refresh: node tools/replay-sample-report.mjs --write alex.",
  "_display": "Three changes for the site's rules, not the engine's: the profile chip 'Healthy Weight*' loses its asterisk (the webapp's BMI footnote is not drawn here); the 'Caution' tag the demo puts on Core Vitamin D is drawn as the card's caution line instead of a tag; and no price is shown, as before (the demo lists US dollar prices; the sample report has no price slot). The photographs on the cards are the site's own.",
  "persona": "alex",
  "request": {
@@ -281,16 +281,16 @@
   ]
  },
  "run": {
-  "submission_id": "d5f4fcc6-c80e-48ce-8516-240ae5b5aded",
-  "recommendation_id": "b0a1c911-dacb-40c3-b2c6-55e93f517251",
+  "submission_id": "5b876eb8-c9eb-4769-9971-adaf3f9b7f3a",
+  "recommendation_id": "bbc52dd8-45c2-48c1-9b77-8fcd22007fe2",
   "publication_id": "f8fe6e20-914b-498c-8c15-0661065f4643",
-  "completed": "2026-12-07T21:52:42Z"
+  "completed": "2026-12-18T14:25:11Z"
  },
  "report": {
   "heading": "Your wellness plan",
-  "intro": "Based on your answers, we have chosen 6 products for you. Your full plan is below.",
+  "intro": "Based on your answers, we have chosen 9 products for you. Your full plan is below.",
   "intro_accent": null,
-  "plan_count": 6,
+  "plan_count": 9,
   "profile": [
    "34 years old",
    "170 cm",
@@ -315,13 +315,99 @@
   ],
   "products": [
    {
+    "name": "Core Vitamin B12",
+    "tier": "Essential",
+    "tags": [
+     "Energy",
+     "Energy & Tiredness"
+    ],
+    "subtags": [
+     "Following a vegan or vegetarian diet"
+    ],
+    "why": "Your answers suggest your vitamin B12 intake is below your target, and you told us you follow a vegetarian diet. You chose energy and Plant-Based Nutrition as goals.",
+    "form": "Tablet",
+    "timing": "Morning",
+    "description": "Found almost nowhere outside animal foods, which is why it is the supplement most vegans take first. Methylcobalamin is the form the body uses directly. Vitamin B12 contributes to the reduction of tiredness and fatigue and to normal red blood cell formation.",
+    "price": "€8.90",
+    "match": {
+     "score": 5,
+     "of": 5
+    },
+    "photo": "tablet",
+    "pid": null,
+    "why_parts": [
+     {
+      "part": "you",
+      "heading": "Why it's for you",
+      "text": "Your answers suggest your vitamin B12 intake is below your target, and you told us you follow a vegetarian diet. You chose energy and Plant-Based Nutrition as goals."
+     },
+     {
+      "part": "does",
+      "heading": "What it does",
+      "text": "It contains vitamin B12, which contributes to the reduction of tiredness and fatigue. Vitamin B12 is found naturally in animal foods. This product contains vitamin B12. Vitamin B12 contributes to normal functioning of the nervous system."
+     },
+     {
+      "part": "fits",
+      "heading": "How it fits",
+      "text": "A vitamin. We checked it against the vegetarian diet you told us about."
+     }
+    ],
+    "expanded": {
+     "tags": [
+      "Energy",
+      "Energy & Tiredness",
+      "Plant-Based Nutrition"
+     ],
+     "subtags": [
+      "Following a vegan or vegetarian diet"
+     ]
+    }
+   },
+   {
+    "name": "Core Daily Iodine",
+    "tier": "Essential",
+    "tags": [
+     "Energy",
+     "Energy & Tiredness"
+    ],
+    "subtags": [],
+    "why": "Your answers suggest your iodine intake is below your target.",
+    "form": "Tablet",
+    "timing": "Morning",
+    "description": "A trace mineral concentrated in seaweed and white fish, and added to table salt in countries whose soil lacks it. Iodine contributes to normal thyroid function and to the normal production of thyroid hormones.",
+    "price": "€8.90",
+    "match": {
+     "score": 5,
+     "of": 5
+    },
+    "photo": "tablet",
+    "pid": null,
+    "why_parts": [
+     {
+      "part": "you",
+      "heading": "Why it's for you",
+      "text": "Your answers suggest your iodine intake is below your target."
+     },
+     {
+      "part": "does",
+      "heading": "What it does",
+      "text": "It contains iodine, which contributes to normal energy-yielding metabolism."
+     },
+     {
+      "part": "fits",
+      "heading": "How it fits",
+      "text": "A mineral, and the only product in your plan with iodine. We checked it against the vegetarian diet you told us about."
+     }
+    ]
+   },
+   {
     "name": "Core Vegan Vitamin D3",
     "tier": "Essential",
     "tags": [
      "Plant-Based Nutrition"
     ],
     "subtags": [],
-    "why": "Your answers suggest your vitamin D intake is below your target, and you told us you get little sun.",
+    "why": "From your answers, your vitamin D intake looks lower than your target, and you told us you get little sun.",
     "form": "Softgel",
     "timing": "With meal",
     "description": "Vitamin D3 made from lichen rather than sheep's wool, so it suits a vegan diet. D3 is the form skin makes in sunlight. Vitamin D contributes to the normal function of the immune system and to the maintenance of normal bones. When to take it. With a meal. Serving size: 1 softgel a day. 90 softgels per pack. Supplement facts per daily serving (1 softgel): Vitamin D3 25 µg, 500% NRV. Ingredients. Vitamin D3 (from lichen); Algal oil.",
@@ -331,12 +417,12 @@
      "of": 5
     },
     "photo": "softgel",
-    "pid": "82655ed7-c264-4972-b5cd-c31e6dfc33f9",
+    "pid": null,
     "why_parts": [
      {
       "part": "you",
       "heading": "Why it's for you",
-      "text": "Your answers suggest your vitamin D intake is below your target, and you told us you get little sun."
+      "text": "From your answers, your vitamin D intake looks lower than your target, and you told us you get little sun."
      },
      {
       "part": "does",
@@ -359,7 +445,7 @@
     "subtags": [
      "Following a vegan or vegetarian diet"
     ],
-    "why": "We estimate your omega-3 intake is below your target, and you told us you follow a vegetarian diet.",
+    "why": "Your omega-3 intake looks low against your target, based on your answers, and you told us you follow a vegetarian diet.",
     "form": "Softgel",
     "timing": "With meal",
     "description": "The long chain fats EPA and DHA from algae oil, the source fish get them from, in a plant based capsule with no fish and no gelatine. Suitable for vegans and vegetarians. EPA and DHA contribute to the normal function of the heart. The beneficial effect is obtained with a daily intake of 250mg of EPA and DHA. When to take it. With a meal. Serving size: 2 capsules a day. 60 capsules per pack. Supplement facts per daily serving (2 capsules): EPA 200 mg; DHA 300 mg. Ingredients. Algal Oil (providing EPA and DHA).",
@@ -369,12 +455,12 @@
      "of": 5
     },
     "photo": "capsule",
-    "pid": "2931535e-995b-493a-bf6b-e90b688e64a7",
+    "pid": null,
     "why_parts": [
      {
       "part": "you",
       "heading": "Why it's for you",
-      "text": "We estimate your omega-3 intake is below your target, and you told us you follow a vegetarian diet."
+      "text": "Your omega-3 intake looks low against your target, based on your answers, and you told us you follow a vegetarian diet."
      },
      {
       "part": "does",
@@ -392,10 +478,13 @@
     "name": "Core Daily Multivitamin",
     "tier": "Recommended",
     "tags": [
+     "Energy",
      "Energy & Tiredness"
     ],
-    "subtags": [],
-    "why": "From your answers, your iron intake looks lower than your target, and you told us you follow a vegetarian diet. You chose Energy & Tiredness as a goal.",
+    "subtags": [
+     "Ongoing tiredness"
+    ],
+    "why": "Your answers suggest your iron intake is below your target, and you told us you follow a vegetarian diet. You chose energy as a goal.",
     "form": "Tablet",
     "timing": "With meal",
     "description": "A broad spread of vitamins and minerals in a single tablet, for people who would rather not keep a shelf of bottles. Vitamin C contributes to the normal function of the immune system and to the reduction of tiredness and fatigue.",
@@ -405,12 +494,15 @@
      "of": 5
     },
     "photo": "tablet",
-    "pid": "7910b67e-c4e5-4ed4-b080-b7c0645895e6",
+    "pid": null,
+    "note": [
+     "Note: This product contains zinc, and zinc from food and supplements adds up. If you already take a supplement or multivitamin with zinc in it, ask a pharmacist before adding this one. Do not take more than the dose on the label."
+    ],
     "why_parts": [
      {
       "part": "you",
       "heading": "Why it's for you",
-      "text": "From your answers, your iron intake looks lower than your target, and you told us you follow a vegetarian diet. You chose Energy & Tiredness as a goal."
+      "text": "Your answers suggest your iron intake is below your target, and you told us you follow a vegetarian diet. You chose energy as a goal."
      },
      {
       "part": "does",
@@ -436,7 +528,7 @@
      "Racing mind at bedtime",
      "Trouble winding down"
     ],
-    "why": "We chose this product for your goal of Sleep.",
+    "why": "You picked Sleep as a goal.",
     "form": "Capsule",
     "timing": "Before bed",
     "description": "An amino acid found in green tea leaves, taken in the evening rather than with a morning brew.",
@@ -446,12 +538,12 @@
      "of": 5
     },
     "photo": "capsule",
-    "pid": "691df793-6f55-4de7-b6b5-f6409a0507f0",
+    "pid": null,
     "why_parts": [
      {
       "part": "you",
       "heading": "Why it's for you",
-      "text": "We chose this product for your goal of Sleep."
+      "text": "You picked Sleep as a goal."
      },
      {
       "part": "fits",
@@ -471,7 +563,7 @@
      "Trouble falling asleep",
      "Trouble winding down"
     ],
-    "why": "We chose this product for your goal of Sleep.",
+    "why": "You picked Sleep as a goal.",
     "form": "Capsule",
     "timing": "Before bed",
     "description": "The flower behind the evening tea, concentrated into a capsule so there is nothing to brew.",
@@ -481,12 +573,16 @@
      "of": 5
     },
     "photo": "capsule",
-    "pid": "5e9add86-30e7-495a-be13-d759f2b49245",
+    "pid": null,
+    "note": [
+     "Note: If you snore loudly or stop breathing in your sleep, please see your doctor before taking this.",
+     "Chamomile belongs to the daisy family. Do not take it if you are allergic to plants in that family, such as ragweed, chrysanthemums or marigolds."
+    ],
     "why_parts": [
      {
       "part": "you",
       "heading": "Why it's for you",
-      "text": "We chose this product for your goal of Sleep."
+      "text": "You picked Sleep as a goal."
      },
      {
       "part": "fits",
@@ -504,7 +600,7 @@
     "subtags": [
      "Low workout stamina"
     ],
-    "why": "We chose this product for your goal of Energy & Tiredness.",
+    "why": "You picked energy as a goal.",
     "form": "Capsule",
     "timing": "Morning",
     "description": "A blend of mushroom extracts used for centuries in East Asia, among them cordyceps and lion's mane.",
@@ -514,12 +610,12 @@
      "of": 5
     },
     "photo": "capsule",
-    "pid": "0ca1a116-e2bb-4c1d-8e58-e74309ec6365",
+    "pid": null,
     "why_parts": [
      {
       "part": "you",
       "heading": "Why it's for you",
-      "text": "We chose this product for your goal of Energy & Tiredness."
+      "text": "You picked energy as a goal."
      },
      {
       "part": "fits",
@@ -527,30 +623,66 @@
       "text": "A blend of mushroom extracts, and the only mushroom product in your plan. We checked it against the vegetarian diet you told us about."
      }
     ]
+   },
+   {
+    "name": "Peak L-Carnitine Complex",
+    "tier": "Recommended",
+    "tags": [
+     "Energy & Tiredness"
+    ],
+    "subtags": [
+     "Ongoing tiredness"
+    ],
+    "why": "You picked energy as a goal.",
+    "form": "Capsule",
+    "timing": "With meal",
+    "description": "Built from two amino acids and carried mostly in red meat. Its name comes from the Latin for flesh. Chromium contributes to normal macronutrient metabolism and to the maintenance of normal blood glucose levels.",
+    "price": "€9.90",
+    "match": {
+     "score": 4,
+     "of": 5
+    },
+    "photo": "capsule",
+    "pid": null,
+    "note": [
+     "Note: Biotin can affect some blood test results. If you are having a blood test, tell the doctor or nurse that you take it."
+    ],
+    "why_parts": [
+     {
+      "part": "you",
+      "heading": "Why it's for you",
+      "text": "You picked energy as a goal."
+     },
+     {
+      "part": "fits",
+      "heading": "How it fits",
+      "text": "An amino acid, and the only product in your plan with L-carnitine. We checked it against the vegetarian diet you told us about."
+     }
+    ]
    }
   ],
   "macros": [
    {
     "label": "Calories",
-    "value": "2,126",
+    "value": "2,111",
     "unit": "kcal",
     "target": "Range 2,140 to 2,360 kcal",
     "band": {
      "low": 69.75,
      "high": 76.92,
-     "at": 69.3
+     "at": 68.81
     },
     "cls": "m-gr"
    },
    {
     "label": "Protein",
-    "value": "84",
+    "value": "83",
     "unit": "g",
     "target": "At least 82 g",
     "band": {
      "low": 42.05,
      "high": 76.92,
-     "at": 43.08
+     "at": 42.56
     },
     "cls": "m-gr",
     "band_cart": {
@@ -573,7 +705,7 @@
       ],
       "total": 183.10000000000002
      },
-     "current": 84,
+     "current": 83,
      "target": 82,
      "scaleMax": 195,
      "low": 82,
@@ -587,13 +719,13 @@
    },
    {
     "label": "Carbs",
-    "value": "269",
+    "value": "266",
     "unit": "g",
     "target": "Range 242 to 322 g",
     "band": {
      "low": 57.81,
      "high": 76.92,
-     "at": 64.26
+     "at": 63.55
     },
     "cls": "m-gr"
    },
@@ -611,10 +743,10 @@
    },
    {
     "label": "Water",
-    "value": "1,339",
+    "value": "1,352",
     "unit": "ml",
     "target": "Need 2,126 ml",
-    "fill": 63,
+    "fill": 64,
     "cls": "m-b",
     "suffix": "from food and drinks"
    },
@@ -660,12 +792,39 @@
     "group": "Vitamins",
     "rows": [
      {
+      "name": "Vitamin B12",
+      "pct": 40,
+      "sources": "Found in eggs and dairy foods.",
+      "cls": "m-r",
+      "cart": {
+       "food": 40,
+       "shares": {
+        "ids": [
+         "48025e1a-4172-4682-bfb3-d4e9c805201d",
+         "dd38f039-90b4-45f7-844f-65c69a9968a2",
+         "067ec076-7f15-48f1-b400-64a284b4b7fb",
+         "eee1d4af-d199-42b2-881f-97e78faa342c",
+         "a9218658-8dd9-41d9-a590-0301b94c304f"
+        ],
+        "pcts": [
+         30000,
+         62.5,
+         62.5,
+         62.5,
+         62.5
+        ],
+        "total": 30250,
+        "ul": null
+       }
+      }
+     },
+     {
       "name": "Vitamin D",
-      "pct": 6,
+      "pct": 7,
       "sources": "Found in eggs, vitamin-D-fortified foods and UV-exposed mushrooms. Food alone rarely covers vitamin D, particularly in winter.",
       "cls": "m-r",
       "cart": {
-       "food": 6,
+       "food": 7,
        "shares": {
         "ids": [
          "82655ed7-c264-4972-b5cd-c31e6dfc33f9",
@@ -674,12 +833,12 @@
          "d6b45dff-b81b-4b87-a6f4-80e0a667f59c"
         ],
         "pcts": [
-         250,
-         250,
-         100,
-         50
+         166.7,
+         166.7,
+         66.7,
+         33.3
         ],
-        "total": 650,
+        "total": 433.4,
         "ul": {
          "shares": [
           25,
@@ -687,7 +846,7 @@
           10,
           5
          ],
-         "food": 0.7
+         "food": 1.2
         }
        },
        "over": "Over limit"
@@ -706,14 +865,14 @@
          "d6b45dff-b81b-4b87-a6f4-80e0a667f59c"
         ],
         "pcts": [
-         133.3
+         123.1
         ],
-        "total": 133.3,
+        "total": 123.1,
         "ul": {
          "shares": [
           26.7
          ],
-         "food": 10.9
+         "food": 10.2
         }
        },
        "over": "Over limit"
@@ -729,14 +888,20 @@
        "food": 100,
        "shares": {
         "ids": [
+         "dd38f039-90b4-45f7-844f-65c69a9968a2",
+         "067ec076-7f15-48f1-b400-64a284b4b7fb",
          "bf5831e4-2f9e-4549-970e-88934c546c29"
         ],
         "pcts": [
-         117
+         124.1,
+         124.1,
+         110.3
         ],
-        "total": 117,
+        "total": 358.5,
         "ul": {
          "shares": [
+          2,
+          2,
           1.8
          ],
          "food": 0
@@ -755,20 +920,26 @@
        "food": 100,
        "shares": {
         "ids": [
-         "eee1d4af-d199-42b2-881f-97e78faa342c",
-         "bf5831e4-2f9e-4549-970e-88934c546c29"
+         "dd38f039-90b4-45f7-844f-65c69a9968a2",
+         "067ec076-7f15-48f1-b400-64a284b4b7fb",
+         "bf5831e4-2f9e-4549-970e-88934c546c29",
+         "eee1d4af-d199-42b2-881f-97e78faa342c"
         ],
         "pcts": [
-         113.4,
-         113.4
+         121.5,
+         121.5,
+         85.1,
+         85.1
         ],
-        "total": 226.8,
+        "total": 413.20000000000005,
         "ul": {
          "shares": [
+          16.7,
+          16.7,
           11.7,
           11.7
          ],
-         "food": 13.1
+         "food": 13.2
         }
        },
        "over": "Over limit"
@@ -784,14 +955,20 @@
        "food": 100,
        "shares": {
         "ids": [
+         "dd38f039-90b4-45f7-844f-65c69a9968a2",
+         "067ec076-7f15-48f1-b400-64a284b4b7fb",
          "d6b45dff-b81b-4b87-a6f4-80e0a667f59c"
         ],
         "pcts": [
+         85,
+         85,
          85
         ],
-        "total": 85,
+        "total": 255,
         "ul": {
          "shares": [
+          20,
+          20,
           20
          ],
          "food": 0
@@ -811,22 +988,28 @@
        "shares": {
         "ids": [
          "f9f48a69-c137-4ad9-98e5-9a84de0873a0",
+         "dd38f039-90b4-45f7-844f-65c69a9968a2",
          "7910b67e-c4e5-4ed4-b080-b7c0645895e6",
-         "d6b45dff-b81b-4b87-a6f4-80e0a667f59c"
+         "d6b45dff-b81b-4b87-a6f4-80e0a667f59c",
+         "3b32592b-38fa-4e46-93c4-f580272433d6"
         ],
         "pcts": [
-         297.9,
-         198.6,
-         198.6
+         125.4,
+         83.6,
+         83.6,
+         83.6,
+         83.6
         ],
-        "total": 695.1,
+        "total": 459.80000000000007,
         "ul": {
          "shares": [
           6,
           4,
+          4,
+          4,
           4
          ],
-         "food": 8.6
+         "food": 8.8
         }
        },
        "over": "Over limit"
@@ -864,29 +1047,63 @@
     "group": "Minerals",
     "rows": [
      {
+      "name": "Iodine",
+      "pct": 71,
+      "sources": "Found in milk, yoghurt and eggs.",
+      "cls": "m-o",
+      "cart": {
+       "food": 71,
+       "shares": {
+        "ids": [
+         "bcfd36df-c195-46e9-b439-88221dcc14bf"
+        ],
+        "pcts": [
+         100
+        ],
+        "total": 100,
+        "ul": {
+         "shares": [
+          25
+         ],
+         "food": 17.9
+        }
+       },
+       "over": "Over limit"
+      }
+     },
+     {
       "name": "Iron",
-      "pct": 67,
+      "pct": 59,
       "sources": "Found in lentils, eggs and iron-fortified cereals.",
       "cls": "m-r",
       "cart": {
-       "food": 67,
+       "food": 59,
        "shares": {
         "ids": [
          "7910b67e-c4e5-4ed4-b080-b7c0645895e6"
         ],
         "pcts": [
-         61.3
+         56.7
         ],
-        "total": 61.3,
+        "total": 56.7,
         "ul": {
          "shares": [
           35
          ],
-         "food": 38.5
+         "food": 36.6
         }
        },
        "over": "Over limit"
       }
+     },
+     {
+      "name": "Selenium",
+      "pct": 68,
+      "sources": "Found in eggs and Brazil nuts. Selenium content varies more than tenfold with where the nuts were grown, so no fixed number reliably covers a day, and more than three or four is too many.",
+      "cls": "m-r",
+      "notes": [
+       "The products that cover this do not fit your diet."
+      ]
      },
      {
       "name": "Calcium",
@@ -900,21 +1117,27 @@
         "ids": [
          "7910b67e-c4e5-4ed4-b080-b7c0645895e6",
          "283e7186-5fbb-41ff-87a4-3940097772f3",
-         "8815b27b-b21e-4378-9a8d-df50a384ff3f"
+         "8815b27b-b21e-4378-9a8d-df50a384ff3f",
+         "489e6a9d-cdf8-4a9e-8748-55c6e15078a7",
+         "3b32592b-38fa-4e46-93c4-f580272433d6"
         ],
         "pcts": [
-         28.6,
-         28.6,
-         28.6
+         21.1,
+         21.1,
+         21.1,
+         21.1,
+         21.1
         ],
-        "total": 85.80000000000001,
+        "total": 105.5,
         "ul": {
          "shares": [
           8,
           8,
+          8,
+          8,
           8
          ],
-         "food": 50
+         "food": 45.7
         }
        },
        "over": "Over limit"
@@ -931,17 +1154,55 @@
        "shares": {
         "ids": [
          "d737446d-4bec-4177-bc6a-094760ae0244",
-         "7910b67e-c4e5-4ed4-b080-b7c0645895e6"
+         "a9218658-8dd9-41d9-a590-0301b94c304f",
+         "7910b67e-c4e5-4ed4-b080-b7c0645895e6",
+         "489e6a9d-cdf8-4a9e-8748-55c6e15078a7",
+         "3b32592b-38fa-4e46-93c4-f580272433d6"
         ],
         "pcts": [
-         90.7,
-         36.3
+         81.6,
+         61.2,
+         32.6,
+         32.6,
+         32.6
         ],
-        "total": 127,
+        "total": 240.6,
         "ul": {
          "shares": [
           100,
+          75,
+          40,
+          40,
           40
+         ],
+         "food": 0
+        }
+       },
+       "over": "Over limit"
+      }
+     },
+     {
+      "name": "Potassium",
+      "pct": 100,
+      "sources": "",
+      "cls": "m-gr",
+      "hidden": true,
+      "cart": {
+       "food": 100,
+       "shares": {
+        "ids": [
+         "489e6a9d-cdf8-4a9e-8748-55c6e15078a7",
+         "3b32592b-38fa-4e46-93c4-f580272433d6"
+        ],
+        "pcts": [
+         5.6,
+         5.6
+        ],
+        "total": 11.2,
+        "ul": {
+         "shares": [
+          5.5,
+          5.5
          ],
          "food": 0
         }
@@ -963,16 +1224,16 @@
          "eee1d4af-d199-42b2-881f-97e78faa342c"
         ],
         "pcts": [
-         137.9,
-         137.9
+         103.8,
+         103.8
         ],
-        "total": 275.8,
+        "total": 207.6,
         "ul": {
          "shares": [
           40,
           40
          ],
-         "food": 48.2
+         "food": 47.2
         }
        },
        "over": "Over limit"
@@ -986,7 +1247,7 @@
      {
       "name": "Omega 3",
       "pct": 8,
-      "sources": "Found in omega-3-enriched eggs and seaweed.",
+      "sources": "Found in omega-3-enriched eggs. Walnuts, flaxseed and rapeseed oil give a different omega-3, which the body turns into EPA and DHA only in small amounts.",
       "cls": "m-r",
       "cart": {
        "food": 8,
@@ -1012,11 +1273,11 @@
     "text": "Your answers suggest your iron intake may be on the low side. A product in your plan contains a standard daily amount of iron. Iron needs differ from person to person, and too much can be harmful, so please check with your pharmacist or doctor about an iron check before taking a separate iron supplement.",
     "source": {
      "label": "Source",
-     "text": "BSG guidelines for the management of iron deficiency anaemia in adults (Snook et al., Gut 2021;70:2030-2051); UK EVM 2003 (supplemental iron guidance level 17 mg/day); EFSA iron safe level 40 mg/day (EFSA Journal 2024;22(6):e8819)"
+     "text": "EFSA iron safe level 40 mg/day (EFSA Journal 2024;22(6):e8819)"
     }
    }
   ],
-  "disclaimer": "A varied and balanced diet and a healthy lifestyle are important. This is the brand's selection, not a health claim. The effectiveness and suitability of these recommendations depend on the accuracy of the information you submitted. Product information is supplied by the brand whose products appear in this report. Health claims shown are drawn from the authorised health claims registers and are subject to the dose and conditions of use for each claim. Dosages are based on publicly available clinical and nutritional data. This report is intended for general wellness guidance only and does not constitute medical advice, clinical diagnosis, or treatment guidance of any kind. Always consult a qualified healthcare professional before making changes to your supplement routine. Blend Technologies acts solely as a technology platform and accepts no liability for the accuracy of third-party product data or for any health outcomes resulting from its use.",
+  "disclaimer": "A varied and balanced diet and a healthy lifestyle are important. Goals are matched using the brand's own categories and our scoring. Only a claim shown on a card is an authorised health claim. The effectiveness and suitability of these recommendations depend on the accuracy of the information you submitted. Product information is supplied by the brand whose products appear in this report. Health claims shown are drawn from the authorised health claims registers and are subject to the dose and conditions of use for each claim. Dosages are based on publicly available clinical and nutritional data. This report is intended for general wellness guidance only and does not constitute medical advice, clinical diagnosis, or treatment guidance of any kind. Always consult a qualified healthcare professional before making changes to your supplement routine. Blend Technologies acts solely as a technology platform and accepts no liability for the accuracy of third-party product data or for any health outcomes resulting from its use.",
   "other_products": {
    "heading": "More from Blend Wellness",
    "first": 3,
@@ -1024,13 +1285,97 @@
    "count": 10,
    "items": [
     {
+     "name": "Core Vitamin B Complex",
+     "tier": "Recommended",
+     "tags": [
+      "Energy",
+      "Energy & Tiredness"
+     ],
+     "subtags": [
+      "Ongoing tiredness"
+     ],
+     "why": "From your answers, your vitamin B12 intake looks lower than your target, and you told us you follow a vegetarian diet. You chose energy as a goal.",
+     "form": "Tablet",
+     "timing": "With meal",
+     "description": "The eight B vitamins with vitamin C, which the body uses on the same energy pathways. Vitamin B12 contributes to normal energy-yielding metabolism and to the reduction of tiredness and fatigue.",
+     "price": "€12.90",
+     "match": {
+      "score": 4,
+      "of": 5
+     },
+     "photo": "tablet",
+     "pid": null,
+     "note": [
+      "Note: Take this instead of Core Vitamin B12, not alongside it. Both provide vitamin B12."
+     ],
+     "why_parts": [
+      {
+       "part": "you",
+       "heading": "Why it's for you",
+       "text": "From your answers, your vitamin B12 intake looks lower than your target, and you told us you follow a vegetarian diet. You chose energy as a goal."
+      },
+      {
+       "part": "does",
+       "heading": "What it does",
+       "text": "It contains riboflavin, vitamin B6 and vitamin B12, which contribute to the reduction of tiredness and fatigue."
+      },
+      {
+       "part": "fits",
+       "heading": "How it fits",
+       "text": "A multi-nutrient blend. We checked it against the vegetarian diet you told us about."
+      }
+     ]
+    },
+    {
+     "name": "Core Daily Vitamin B",
+     "tier": "Recommended",
+     "tags": [
+      "Energy",
+      "Energy & Tiredness"
+     ],
+     "subtags": [
+      "Ongoing tiredness"
+     ],
+     "why": "Your vitamin B12 intake looks low against your target, based on your answers, and you told us you follow a vegetarian diet. You chose energy as a goal.",
+     "form": "Tablet",
+     "timing": "With meal",
+     "description": "The eight B vitamins, a group that travels together in wholegrains, eggs, pulses and meat. Vitamin B12 contributes to normal energy-yielding metabolism and to the reduction of tiredness and fatigue.",
+     "price": "€9.90",
+     "match": {
+      "score": 5,
+      "of": 5
+     },
+     "photo": "tablet",
+     "pid": null,
+     "note": [
+      "Note: Take this instead of Core Vitamin B12, not alongside it. Both provide vitamin B12."
+     ],
+     "why_parts": [
+      {
+       "part": "you",
+       "heading": "Why it's for you",
+       "text": "Your vitamin B12 intake looks low against your target, based on your answers, and you told us you follow a vegetarian diet. You chose energy as a goal."
+      },
+      {
+       "part": "does",
+       "heading": "What it does",
+       "text": "It contains riboflavin, vitamin B6 and vitamin B12, which contribute to the reduction of tiredness and fatigue."
+      },
+      {
+       "part": "fits",
+       "heading": "How it fits",
+       "text": "A multi-nutrient blend. We checked it against the vegetarian diet you told us about."
+      }
+     ]
+    },
+    {
      "name": "Core Pure Vitamin D3",
      "tier": "Essential",
      "tags": [
       "Plant-Based Nutrition"
      ],
      "subtags": [],
-     "why": "Your vitamin D intake looks low against your target, based on your answers, and you told us you get little sun.",
+     "why": "From your answers, your vitamin D intake looks lower than your target, and you told us you get little sun.",
      "form": "Softgel",
      "timing": "With meal",
      "description": "Made in skin from sunlight, which is why northern winters are a problem for it. D3 is the form animals produce. Vitamin D contributes to the normal function of the immune system and to the maintenance of normal bones.",
@@ -1040,7 +1385,7 @@
       "of": 5
      },
      "photo": "softgel",
-     "pid": "283e7186-5fbb-41ff-87a4-3940097772f3",
+     "pid": null,
      "note": [
       "Note: Take this instead of Core Vegan Vitamin D3, not alongside it. Both provide vitamin D."
      ],
@@ -1048,7 +1393,7 @@
       {
        "part": "you",
        "heading": "Why it's for you",
-       "text": "Your vitamin D intake looks low against your target, based on your answers, and you told us you get little sun."
+       "text": "From your answers, your vitamin D intake looks lower than your target, and you told us you get little sun."
       },
       {
        "part": "does",
@@ -1063,86 +1408,6 @@
      ]
     },
     {
-     "name": "Renew Multivitamins Complex",
-     "tier": "Recommended",
-     "tags": [
-      "Energy & Tiredness",
-      "Plant-Based Nutrition"
-     ],
-     "subtags": [
-      "Want complete daily nutrition",
-      "Concerned about common gaps",
-      "New to plant-based"
-     ],
-     "why": "Shown because you chose Energy & Tiredness as a goal.",
-     "form": "Tablet",
-     "timing": "With meal",
-     "description": "A multivitamin built around what skin, hair and nails draw on: vitamins A and E, biotin and folate, alongside the everyday basics. Biotin contributes to the maintenance of normal hair and skin and to normal psychological function.",
-     "price": "€11.99",
-     "match": {
-      "score": 4,
-      "of": 5
-     },
-     "photo": "tablet",
-     "pid": "d6b45dff-b81b-4b87-a6f4-80e0a667f59c",
-     "note": [
-      "Note: Take this instead of Core Daily Multivitamin, not alongside it.",
-      "Choose this or Core Daily Multivitamin, not both. This one does not contain iron, so if you switch, your plan no longer covers iron. Speak to your pharmacist before adding it separately."
-     ],
-     "why_parts": [
-      {
-       "part": "you",
-       "heading": "Why it's for you",
-       "text": "Shown because you chose Energy & Tiredness as a goal."
-      },
-      {
-       "part": "does",
-       "heading": "What it does",
-       "text": "It contains biotin, which contributes to normal energy-yielding metabolism."
-      },
-      {
-       "part": "fits",
-       "heading": "How it fits",
-       "text": "A multi-nutrient blend. We checked it against the vegetarian diet you told us about."
-      }
-     ]
-    },
-    {
-     "name": "Core Maca Root Extract",
-     "tier": "Recommended",
-     "tags": [
-      "Energy & Tiredness"
-     ],
-     "subtags": [],
-     "why": "We chose this product for your goal of Energy & Tiredness.",
-     "form": "Capsule",
-     "timing": "Evening",
-     "description": "A root vegetable grown on the Peruvian altiplano, above four thousand metres where little else will.",
-     "price": "€19.99",
-     "match": {
-      "score": 4,
-      "of": 5
-     },
-     "photo": "capsule",
-     "pid": "eee1d4af-d199-42b2-881f-97e78faa342c",
-     "note": [
-      "Note: Take this instead of Core Daily Multivitamin, not alongside it.",
-      "This product contains zinc, and zinc from food and other supplements adds up. Do not take it with zinc supplements or other multivitamins that contain zinc, and do not exceed the stated dose. If you are unsure, ask a pharmacist or doctor."
-     ],
-     "why_parts": [
-      {
-       "part": "you",
-       "heading": "Why it's for you",
-       "text": "We chose this product for your goal of Energy & Tiredness."
-      },
-      {
-       "part": "fits",
-       "heading": "How it fits",
-       "text": "A blend of plant extracts with vitamin B6, vitamin B12 and zinc. We checked it against the vegetarian diet you told us about."
-      }
-     ]
-    },
-    {
      "name": "Calm Valerian Root",
      "tier": "Recommended",
      "tags": [
@@ -1153,7 +1418,7 @@
       "Trouble falling asleep",
       "Racing mind at bedtime"
      ],
-     "why": "We chose this product for your goal of Sleep.",
+     "why": "You picked Sleep as a goal.",
      "form": "Capsule",
      "timing": "With meal",
      "description": "A root from European herbal tradition, and one with a famously strong smell.",
@@ -1163,15 +1428,17 @@
       "of": 5
      },
      "photo": "capsule",
-     "pid": "fe7f91b8-d58f-41db-b138-e78466852d14",
+     "pid": null,
      "note": [
-      "Note: Take this instead of Calm Chamomile Extract, not alongside it."
+      "Note: If you snore loudly or stop breathing in your sleep, please see your doctor before taking this.",
+      "Take this instead of Calm Chamomile Extract, not alongside it.",
+      "Valerian can make you drowsy. If it does, do not drive or use machines."
      ],
      "why_parts": [
       {
        "part": "you",
        "heading": "Why it's for you",
-       "text": "We chose this product for your goal of Sleep."
+       "text": "You picked Sleep as a goal."
       },
       {
        "part": "fits",
@@ -1181,24 +1448,45 @@
      ]
     },
     {
-     "name": "Peak L-Carnitine Complex",
+     "name": "Core Maca Root Extract",
      "tier": "",
      "tags": [
       "Energy & Tiredness"
      ],
+     "subtags": [],
+     "why": "",
+     "form": "Capsule",
+     "timing": "Evening",
+     "description": "A root vegetable grown on the Peruvian altiplano, above four thousand metres where little else will.",
+     "price": "€19.99",
+     "match": null,
+     "photo": "capsule",
+     "pid": null,
+     "note": [
+      "Note: Taken with Core Daily Multivitamin, this would take your zinc above the daily upper limit. Choose one or the other, not both."
+     ]
+    },
+    {
+     "name": "Calm Night Complex",
+     "tier": "",
+     "tags": [
+      "Sleep",
+      "Stress"
+     ],
      "subtags": [
-      "Ongoing tiredness"
+      "Trouble falling asleep",
+      "Trouble winding down"
      ],
      "why": "",
      "form": "Capsule",
-     "timing": "With meal",
-     "description": "Built from two amino acids and carried mostly in red meat. Its name comes from the Latin for flesh. Chromium contributes to normal macronutrient metabolism and to the maintenance of normal blood glucose levels.",
-     "price": "€9.90",
+     "timing": "Before bed",
+     "description": "Lemon balm and magnesium with melatonin, taken as a drink in the hour before bed rather than swallowed dry.",
+     "price": "€23.90",
      "match": null,
-     "photo": "capsule",
-     "pid": "bf5831e4-2f9e-4549-970e-88934c546c29",
+     "photo": "sachet",
+     "pid": null,
      "note": [
-      "Note: Biotin can affect some blood test results. If you are having a blood test, tell the doctor or nurse that you take it."
+      "Caution: melatonin. This product contains melatonin, which can make you drowsy. Please check with your pharmacist or doctor before taking it, especially if you take other medicines. Do not drive or use machinery if you feel drowsy."
      ]
     },
     {
@@ -1217,7 +1505,7 @@
      "price": "€34.90",
      "match": null,
      "photo": "scoop",
-     "pid": "97de09c7-99fb-4313-a5f7-66571bdd88ce"
+     "pid": null
     },
     {
      "name": "Peak Brown Rice Protein",
@@ -1235,7 +1523,7 @@
      "price": "€18.99",
      "match": null,
      "photo": "scoop",
-     "pid": "2b913888-f045-4fc5-a299-377dacb9948d"
+     "pid": null
     },
     {
      "name": "Peak Mass Gainer",
@@ -1253,7 +1541,7 @@
      "price": "€35.90",
      "match": null,
      "photo": "scoop",
-     "pid": "686a376c-ae23-40b4-b14e-1debbbb999de"
+     "pid": null
     },
     {
      "name": "Peak Pea Protein Isolate",
@@ -1271,29 +1559,12 @@
      "price": "€9.90",
      "match": null,
      "photo": "scoop",
-     "pid": "e8de1812-1490-442c-92de-8f7071f71449"
-    },
-    {
-     "name": "Peak Plant-Based Protein",
-     "tier": "",
-     "tags": [
-      "Plant-Based Nutrition"
-     ],
-     "subtags": [
-      "Following a vegan or vegetarian diet"
-     ],
-     "why": "",
-     "form": "Scoop",
-     "timing": "With meal",
-     "description": "Pea, soya, pumpkin seed, quinoa and flaxseed protein blended, since no single plant covers all nine essential amino acids well. Protein contributes to a growth in muscle mass and to the maintenance of normal bones.",
-     "price": "€12.99",
-     "match": null,
-     "photo": "scoop",
-     "pid": "2a089425-6bea-4ace-a45c-241c277825ae"
+     "pid": null
     }
    ]
   },
-  "health_score": 83,
+  "no_buy_controls": true,
+  "health_score": 81,
   "health_band": "Good",
   "health_text": "Your answers suggest a generally strong wellness profile, with a few areas where targeted support may help.",
   "health_cls": "m-gr"
