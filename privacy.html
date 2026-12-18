@@ -269,30 +269,48 @@ button{font:inherit;border:0;cursor:pointer;background:none;color:inherit}
 
       <h2 id="shopify">7A. Shopify Integration (for merchants using our Shopify app)</h2>
 
-      <p>Merchants who install our Shopify app grant Blend Technologies access to their Shopify store data for the limited purpose of <strong>conversion funnel analytics</strong> displayed in the merchant's Blend dashboard. We use this data to show the merchant how many quiz completions resulted in product views, cart additions, and completed purchases.</p>
+      <p>Merchants who install our Shopify app let Blend read their store's products, orders and checkouts. We use them to show the merchant, in their Blend dashboard, what shoppers bought after using the quiz. We also use them to break ties between equally suitable products in quiz results, using how often each product has sold in that store over the last 90 days.</p>
 
       <h3>What Shopify data we access</h3>
       <ul>
-        <li><strong>Products</strong> (<code>read_products</code> scope): product catalogue (titles, SKUs, inventory status) to match quiz recommendations against the merchant's live Shopify inventory.</li>
-        <li><strong>Orders</strong> (<code>read_orders</code> scope): order metadata (order ID, timestamp, line items, cart abandonment events) to attribute purchases back to quiz submissions and calculate conversion rates.</li>
+        <li>Products (<code>read_products</code>): titles, descriptions, variants, prices and stock, to build and update the quiz's product catalogue.</li>
+        <li>Orders and checkouts (<code>read_orders</code>, <code>read_checkouts</code>): each one's ID, time, currency and line items (product title, quantity, price). We also read the reference the quiz adds to a visit, from the order's notes, its landing page link or its referring site, only to tell whether the shopper came from the quiz.</li>
+        <li>The store's own details: its name, contact email address and currency.</li>
+        <li>The staff member who accepts our terms or publishes a quiz: their Shopify user ID, which is a number, and the time. We do not ask Shopify for their name or email address.</li>
       </ul>
 
-      <h3>What Shopify data we do NOT access</h3>
-      <p>We <strong>explicitly do not request</strong> protected customer fields: no customer name, email, phone number, or shipping address. Order data is used only to count funnel steps (quiz → view → cart → purchase) and is stored in aggregate form. Individual order records are retained for up to <strong>90 days</strong> for analytics accuracy, then deleted or aggregated into anonymised statistics.</p>
+      <p><strong>What Shopify data we do not access.</strong> We do not request protected customer fields. We do not read or store customer names, email addresses, phone numbers or addresses from orders or checkouts.</p>
 
-      <h3>Legal basis</h3>
+      <h3>How we use it</h3>
       <ul>
-        <li><strong>For the merchant (data controller of their Shopify data):</strong> Contractual necessity (GDPR Article 6(1)(b)), the analytics feature is part of the service the merchant purchased.</li>
-        <li><strong>For end-customers whose orders appear in the merchant's Shopify store:</strong> Blend Technologies processes this data as a <strong>processor</strong> on behalf of the merchant (data controller). The merchant's own Shopify privacy policy (not Blend's) governs their collection and sharing of customer order data with apps. Blend does not use Shopify customer data for any purpose other than the merchant's conversion analytics.</li>
+        <li>In the merchant's dashboard: what shoppers bought after the quiz, and the store's commercial figures.</li>
+        <li>In quiz results: a store's total sales of each product over the last 90 days decide the order of products that fit a shopper equally well. A shopper's own purchases are never used to choose their products.</li>
+        <li>To run the merchant's account: the store's details set up the account and tell us where to send the requests its customers make. The staff member's ID shows who accepted our terms.</li>
       </ul>
 
-      <h3>Data sharing and storage</h3>
-      <p>Shopify order data is stored in Blend's database (Supabase, EU region eu-west-1) under row-level security scoped to the merchant's account. Order metadata is NOT shared with other merchants or third parties. It is NOT used to personalise quiz recommendations (recommendations are based solely on the end-user's quiz answers, not their purchase history).</p>
-
-      <h3>Merchant and customer rights</h3>
+      <p>Shopify data is used for nothing else, and it is not shared with other merchants. It is sent only to:</p>
       <ul>
-        <li><strong>Merchants:</strong> You may revoke Blend's access to your Shopify data at any time by uninstalling the app. We will delete your Shopify order data within <strong>30 days</strong> of receiving the <code>shop/redact</code> webhook from Shopify (GDPR compliance webhook, triggered 48 hours after uninstall).</li>
-        <li><strong>End-customers:</strong> If you are a customer of a merchant using our Shopify app and wish to exercise data subject rights (access, deletion, objection) regarding your order data, contact the merchant directly (they are the data controller). If the merchant forwards a <code>customers/redact</code> request to us (GDPR compliance webhook), we delete all records matching that customer ID within <strong>30 days</strong>.</li>
+        <li>the hosting, database and email providers on our <a href="sub-processors.html">Sub-Processors page</a>;</li>
+        <li>our AI provider, also on that page, which receives product details only;</li>
+        <li>a marketing tool or other service the merchant connects itself.</li>
+      </ul>
+
+      <h3>Roles and legal basis</h3>
+      <ul>
+        <li>The merchant is the data controller for its customers' order and checkout data. Blend processes that data as the merchant's processor, under our Data Processing Agreement.</li>
+        <li>The merchant's own privacy notice governs how it collects that data and shares it with apps.</li>
+        <li>For the merchant's own account and store data, we rely on our contract with the merchant (Article 6(1)(b)).</li>
+        <li>For the staff member's ID, Blend is the controller. We rely on our legitimate interest in being able to show who accepted our terms (Article 6(1)(f)).</li>
+      </ul>
+
+      <p><strong>Storage.</strong> Shopify data is stored in Blend's database (Supabase, EU region eu-west-1), under row-level security limited to the merchant's account.</p>
+
+      <p><strong>Retention.</strong> Order and checkout lines are kept for up to 90 days, then deleted, in every case. When a merchant uninstalls the app, we delete the store's Shopify data within 30 days of Shopify's notice, which Shopify sends 48 hours after the uninstall. The staff member's ID is deleted with it. We keep the record that our terms were accepted, without that ID.</p>
+
+      <p><strong>If you are a customer of a merchant using our app.</strong> To exercise your rights over your order data, contact the merchant directly: it is the data controller.</p>
+      <ul>
+        <li><strong>Deletion requests.</strong> When the merchant forwards your deletion request, we delete within 30 days the quiz records held under your email address in that store, and the order lines of the orders named in the request. Checkout records are not linked to a customer, so they are deleted under the 90-day rule.</li>
+        <li><strong>Requests for your data.</strong> When the merchant forwards a request for your data, we send what we hold about you, including the order lines of the orders named in it, to the store's contact address. We never send it to you directly; the merchant answers you.</li>
       </ul>
 
       <p>For Shopify's own data handling practices, see <a href="https://www.shopify.com/legal/privacy" target="_blank" rel="noopener">Shopify's Privacy Policy</a>.</p>
@@ -313,6 +331,7 @@ button{font:inherit;border:0;cursor:pointer;background:none;color:inherit}
       <ul>
         <li><strong>Client account data:</strong> retained for the duration of the contract and deleted within 90 days of account termination, unless retention is required for legal or regulatory purposes;</li>
         <li><strong>End-user quiz data:</strong> retained for <strong>12 months</strong> from submission, then automatically deleted by a scheduled database function (migration 0039). Audit trail of deletions is kept for 7 years. Users may request earlier deletion at any time via <a href="mailto:contact@blend-technologies.com">contact@blend-technologies.com</a> (processed within 5 business days).</li>
+        <li>Shopify order and checkout lines: kept for up to 90 days, then deleted (<a href="#shopify">section 7A</a>);</li>
         <li><strong>Human review requests:</strong> deleted with the quiz submission they belong to. We also log which member of the brand's staff opened a request and when. That log holds no message, name, email address or answers of the person who made the request. It is kept for <strong>24 months</strong> from the viewing, or until the brand's account is deleted if that is sooner;</li>
         <li><strong>Pseudonymised quiz logs</strong> (for debugging and statistical improvement under section 3 above; <em>not currently active</em>): if enabled, retained for up to 90 days from submission, then auto-deleted; aggregated statistics (no individual records) may be retained for up to 2 years;</li>
         <li><strong>Billing records:</strong> retained for 7 years in accordance with UK financial record-keeping requirements;</li>
@@ -345,6 +364,7 @@ button{font:inherit;border:0;cursor:pointer;background:none;color:inherit}
         <li>Your <strong>health profile</strong>: diagnosed conditions, current medicines, supplements you already take, pregnancy or breastfeeding status, your periods, symptoms you reported, and whether you are drug tested in sport;</li>
         <li><strong>Safety checks</strong>: contraindications for pregnancy or breastfeeding, upper-limit ceilings for each nutrient, and medication interactions where documented;</li>
         <li>The <strong>brand's product catalogue</strong>: ingredient profiles, dosages, and supplement forms.</li>
+        <li>Where the brand sells through Shopify, how often each product has sold in its store over the last 90 days, used only to order products that fit you equally well. Your own purchases are not used.</li>
       </ul>
       <p>Some answers also show fixed safety or signposting text, for example a suggestion to speak to a doctor. It is not a diagnosis and is not scored.</p>
       <p>For each recommendation you receive, you can view a plain-language breakdown of why each supplement was suggested by clicking "Why this recommendation?" on your results page. This shows the nutrient gaps identified in your profile and the safety checks applied to your specific answers.</p>
