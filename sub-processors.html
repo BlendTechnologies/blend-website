@@ -183,24 +183,24 @@ button{font:inherit;border:0;cursor:pointer;background:none;color:inherit}
           </tr>
           <tr>
             <td data-label="Processor"><strong>Resend</strong></td>
-            <td data-label="Purpose">Transactional email (auth, password resets, quiz results)</td>
-            <td data-label="Data categories">Email addresses, recipient names, email content</td>
+            <td data-label="Purpose">Transactional email (auth, password resets, quiz results, and answers to customer data requests sent to the store)</td>
+            <td data-label="Data categories">Email addresses, recipient names, email content. The answer to a data request may attach the customer's full quiz record, including health answers, and the order lines named in the request.</td>
             <td data-label="Region">US</td>
             <td data-label="Transfer mechanism">UK IDTA / EU SCCs 2021/914</td>
-            <td data-label="DPF-certified?">Yes per Resend DPA (verify on gov registry)</td>
+            <td data-label="DPF-certified?">Yes: EU-US DPF and UK Extension (checked December 2026)</td>
           </tr>
           <tr>
             <td data-label="Processor"><strong>Shopify</strong></td>
-            <td data-label="Purpose">Source of merchant catalogue and order data (analytics only, no customer PII)</td>
-            <td data-label="Data categories">Product catalogue, order IDs, timestamps, cart events</td>
+            <td data-label="Purpose">Source of the client's catalogue and order data (the app reads products, orders and checkouts for conversion analytics)</td>
+            <td data-label="Data categories">Product catalogue; order and checkout lines (product, quantity, value, currency, Shopify order or checkout ID, time), linked to a quiz submission where the shopper came from the quiz, and kept 90 days; the store's name, contact email address and currency; the Shopify user ID of the staff member who accepts our terms or publishes a quiz. Customer names, email addresses and addresses are not stored from orders or checkouts.</td>
             <td data-label="Region">Multi-region</td>
             <td data-label="Transfer mechanism">Per Shopify DPA</td>
             <td data-label="DPF-certified?">Per Shopify</td>
           </tr>
           <tr>
             <td data-label="Processor"><strong>Anthropic</strong></td>
-            <td data-label="Purpose">AI assistance in the merchant dashboard: drafting a quiz from a brand's template, and reviewing catalogue matches</td>
-            <td data-label="Data categories">A brand's own quiz content and product catalogue (names, descriptions, categories); never end-user quiz answers</td>
+            <td data-label="Purpose">AI assistance in the merchant dashboard: drafting a client's quiz from its staff's answers and its own public web pages, and matching, reviewing and tagging its product catalogue</td>
+            <td data-label="Data categories">A client's own quiz content, its staff's set-up answers, its public web pages and its product catalogue. Never end-user quiz answers, submissions, recommendations or order data. Not used to train Anthropic's models; deleted within 30 days, or kept up to 2 years if Anthropic's safety checks flag it.</td>
             <td data-label="Region">US</td>
             <td data-label="Transfer mechanism">EU Standard Contractual Clauses and UK Addendum (Anthropic's data processing addendum)</td>
             <td data-label="DPF-certified?">No</td>
