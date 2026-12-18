@@ -693,8 +693,8 @@
       "refresh": "Run the webapp locally from main against the development database, signed in as the seeded test account with every write refused, put the demo's look into an unsaved draft (tools/screens/brand.mjs, applyTheme), and measure: boxes, sizes, colours, icons and thumbnails come from the browser, never by eye. The rules are in product-screens.css under ‘01, redrawn’.",
       "checked_by": "the labels and the question are held to the product by the webapp-words piece; nothing holds the layout to the product between measurements",
       "last_refreshed": {
-        "date": "2026-12-08",
-        "workspace_commit": "fab277ff9e4c9e7d4e7a40bb90f7664af8e7ba76",
+        "date": "2026-12-18",
+        "workspace_commit": "60405ff10c972fd216007b1b9be5359e8e314a58",
         "note": "Checked on 2 December, late, against a fresh capture of the editor after webapp #1897 to #1910: nothing it draws has moved. The new \"Start from\" control sits at the top of Brand essentials, above the part of the panel this drawing shows, and the Design tab's canvas still shows the brand's own look, not a section's colour."
       }
     },
@@ -755,8 +755,8 @@
       "refresh": "By hand in index.html; product-screens.css under 03. Compare with the product run locally over a period that has data (the development seed has some between May and September 2026). Never fill in a figure the product cannot produce.",
       "checked_by": "as tour-quiz-builder",
       "last_refreshed": {
-        "date": "2026-12-01",
-        "workspace_commit": "46b0c9b579fc5f929f0f2a78e6674fc6cbd9f583",
+        "date": "2026-12-18",
+        "workspace_commit": "60405ff10c972fd216007b1b9be5359e8e314a58",
         "note": "Patched by hand to the product: Purchased gone, clicks and carts as a share of people who completed, sentence-case labels, the compare box unticked. Not redrawn."
       }
     },
@@ -782,8 +782,8 @@
       "refresh": "By hand in index.html; product-screens.css under 04. Compare its words with the Contacts page of the product run locally.",
       "checked_by": "as tour-quiz-builder",
       "last_refreshed": {
-        "date": "2026-12-07",
-        "workspace_commit": "88e10077b844aa1e6257a7afeea3cd7a7622fa5d",
+        "date": "2026-12-18",
+        "workspace_commit": "60405ff10c972fd216007b1b9be5359e8e314a58",
         "note": "Connect added to the left of Export CSV, from the product's code (connections-dialog.tsx, the secondary button in lib/ui/styles.ts, the label in lib/copy.ts), not from a local run. The page's other words were compared with lib/copy.ts: the same."
       }
     },
@@ -955,8 +955,8 @@
       "refresh": "Regenerate from the homepage's Analytics markup, then the film's states; films.css and films.js.",
       "checked_by": "nothing holds the film to the product",
       "last_refreshed": {
-        "date": "2026-12-02",
-        "workspace_commit": "0807f31fd30c045de77971887f802565d40ad42c",
+        "date": "2026-12-18",
+        "workspace_commit": "60405ff10c972fd216007b1b9be5359e8e314a58",
         "note": "The name in the dashboard's bar is Blend Demo again (2 December). Otherwise as patched by hand on 1 December; not redrawn."
       }
     },
@@ -980,8 +980,8 @@
       "refresh": "Redraw; the tiles' rules are in the homepage's own sheet.",
       "checked_by": "nothing",
       "last_refreshed": {
-        "date": "2026-10-09",
-        "workspace_commit": null,
+        "date": "2026-12-18",
+        "workspace_commit": "60405ff10c972fd216007b1b9be5359e8e314a58",
         "note": "website #87; moved to their own page and back since, the drawings unchanged."
       }
     },
