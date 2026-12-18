@@ -583,8 +583,19 @@ account, and nothing in this repository can see it go.
   set another), a section heading three quarters of it, the sentence 18px;
   four tiles across where the detail runs full width; the expand control has
   no border; the card's fade is a mask.
-- **In the UK, Melatonin is out.** The engine's legality gate removes it
-  (prescription-only) and Cordyceps takes its place.
+- **Melatonin shows on Alex's report since the replay of 18 December
+  2026.** The engine's legality gate removes it for a submission read as
+  coming from the UK (prescription-only there). That replay was read as
+  coming from France, where the gate lets it through, so Calm Night Complex
+  sits under Optional with its caution line. The founder, shown it the same
+  day: "its fine". The country is the hosting platform's reading of the
+  connection the replay ran from, so the next replay may differ again.
+- **The reports draw no buy button since 18 December 2026**, because the
+  demo's results page has none: its store links were removed on 8 December.
+  The reader records that as `no_buy_controls`, the check holds such a file
+  to drawing no button and no product id, and no bar follows a cart. A
+  replay after the demo's links come back brings the buttons and the moving
+  bars back with no change here.
 - **Two spellings are the site's, not the engine's**: the em dash in the
   algae oil's name is a comma, and "Healthy Aging" is "Healthy Ageing". The
   demo catalogue has had prices and photographs since it moved onto a shop
@@ -672,23 +683,33 @@ compare sentence"): the pill under the Contacts step of the homepage tour
 list, the integrations answer on `use-cases/compare.html`, and its row in
 the integrations block on `/how-it-works` (next section).
 
-- **The pill is text, not Klaviyo's logo, and not a drawing of it.** As
-  read on 7 December 2026, Klaviyo's API terms allow its brand only as its
-  newsroom sets out, and nothing that suggests Klaviyo is associated with
-  an integration without its written consent. Its logo files sit behind a
-  login on its brand portal. The real mark replaces the pill only when the
-  founder has that consent, or a partner listing, and supplies the file.
+- **The pill is text, and stays text: the founder has not asked for it to
+  change.** As read on 7 December 2026, Klaviyo's API terms allow its brand
+  only as its newsroom sets out, and nothing that suggests Klaviyo is
+  associated with an integration without its written consent. On 18
+  December the founder asked for the tools' logos in the homepage banner
+  and the integrations block, was told which companies ask for written
+  consent (Shopify, Klaviyo, Kit and HubSpot, by their own terms as read
+  that day) and answered "Keep them". That word covers those two places:
+  see "Integrations" and "The integrations banner" below.
 - **What the words may promise is what the connection does**, and the
-  webapp lane is the one to ask before changing them:
-  - only shoppers who tick the marketing opt-in, from the moment the brand
-    connects. Existing contacts are not sent, and it does not sync back;
+  webapp lane is the one to ask before changing them. As it told this lane
+  on 18 December 2026 (its reading of the code, not measured here), for
+  all eleven tools:
+  - only shoppers who tick the marketing opt-in, and of those only adults
+    with an email: under 18, an unknown age and test entries are skipped;
   - a profile (email, first name, the opt-in record) and one event named
-    "Completed Blend quiz". The homepage quotes that name;
-  - nobody is subscribed to a list, and nothing covers SMS;
-  - no products, goals, answers or results cross over;
-  - Pro and Enterprise only. Not Starter, not the trial.
+    "Completed Blend quiz", sent by a job every two minutes. The homepage
+    quotes that name;
+  - no phone number goes to any tool, so nothing covers SMS;
+  - products, goals, diet, age group, sex and activity go only for a
+    shopper who chose personalised emails, so the site promises the
+    contact and no more;
+  - whether a brand needs a plan to connect was not settled that day, so
+    the site names no plan beside a tool.
 - **Say "new contacts", never "every contact" or "your contacts".** A send
-  is best effort and there is no backfill.
+  is best effort. Do not write "no backfill" either: the webapp lane asked
+  for that on 18 December.
 - **The pill's height is set**, so the tour keeps its height and the
   step's questions stay where they are from 1024 wide up. A taller pill,
   or a fourth line in that step's description, pushes the step past the
@@ -703,21 +724,45 @@ block"). It sits after the six steps and before the closing card, on the
 steps' own grid: the words where a step's words are, a white hairline card
 where its screen is.
 
-- **A new integration is one more row; a new kind is one more group.** A
-  row is a name, one sentence and the plan it comes with. The groups say
-  which way the data goes: "Your catalogue, in", "Your contacts, out".
-- **Names in the site's type, no logos.** A logo is the other company's to
-  grant; see "Klaviyo" above for what that takes.
+- **A new integration is one more name in its row; a new kind is one more
+  row.** Since 18 December 2026 (founder: "Add those integrations to how it
+  works too") "Your contacts, out" has one row for each kind in the
+  product's own directory (`apps/webapp/lib/connections/directory.ts` in
+  the workspace): email marketing, CRM, automation, then the CSV export. A
+  row is the kind, the tools of that kind and one sentence. The email row
+  is not called "Email and SMS" as the product's is, because no phone
+  number is sent. No row names a plan.
+- **Each tool wears its mark in a small white tile beside its name**, as in
+  the product's directory, on the founder's word of 18 December ("Keep
+  them", see "Klaviyo" above). The files are in `images/integrations/`: the
+  company's own file, unaltered, never a redrawing. Webhook is not a
+  company and has a glyph drawn here.
 - **A row says only what is true in the product today**, in words another
-  page already uses where it can: the plans are the homepage's (Shopify and
-  CSV on every plan; Klaviyo and the CSV export on Pro and Enterprise). Ask
-  the webapp lane before adding or rewording one.
+  page already uses where it can. Ask the webapp lane before adding or
+  rewording one.
 - **"Next" is for what the site already says is coming** (WooCommerce and
   BigCommerce, from the catalogue answer in the homepage FAQ). It is not a
   date and not a roadmap: nothing goes in as "Next" because it is being
   built.
 - **Below 1180 wide a row stacks**: name and plan on one line, the
   sentence under them. Three columns at 1024 left the sentence 120px.
+
+## The integrations banner
+
+Under the opener's two lines on the homepage a strip of the eleven tools
+runs slowly from right to left (founder, 2026-12-18: "Add a banner under
+Build with AI. Recommend with an engine.", "with logos of all
+integrations"). It is `.connects` in `index.html`.
+
+- **The same eleven as the integrations block, in the same order.** A tool
+  added to one is added to the other.
+- **Two copies of the row, the second hidden from a screen reader**, each
+  sliding its own width, which is what makes the loop seamless. Under
+  reduced motion the second copy is gone and the first wraps, centred.
+- **The marks load with the page, not lazily.** The strip clips its row, and
+  a lazily loaded mark stayed blank until it had already slid into view.
+- **It arrives with the opener**, after the sub-line, and pauses under the
+  pointer.
 
 ## Agreement between pages
 
