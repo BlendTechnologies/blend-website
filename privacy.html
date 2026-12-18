@@ -124,7 +124,7 @@ button{font:inherit;border:0;cursor:pointer;background:none;color:inherit}
       <p class="eyebrow">Legal</p>
       <h1 class="h1">Privacy Policy</h1>
       <p class="lead">How Blend handles personal data: for the brands that use it, and for the people who take their quizzes.</p>
-      <p class="ph-meta">Effective 14 December 2026 <span class="ph-dot" aria-hidden="true"></span> Blend Technologies LTD (United Kingdom)</p>
+      <p class="ph-meta">Effective 18 December 2026 <span class="ph-dot" aria-hidden="true"></span> Blend Technologies LTD (United Kingdom)</p>
     </div>
     <nav class="ph-ix lg-ix" aria-label="Legal documents"><a class="ph-ix-item" href="/privacy" aria-current="page"><span class="ph-ix-line" aria-hidden="true"></span><span class="ph-ix-n">01</span><span class="ph-ix-name">Privacy</span></a><a class="ph-ix-item" href="/terms"><span class="ph-ix-line" aria-hidden="true"></span><span class="ph-ix-n">02</span><span class="ph-ix-name">Terms</span></a><a class="ph-ix-item" href="/sub-processors"><span class="ph-ix-line" aria-hidden="true"></span><span class="ph-ix-n">03</span><span class="ph-ix-name">Sub-processors</span></a></nav>
   </div>
@@ -274,9 +274,9 @@ button{font:inherit;border:0;cursor:pointer;background:none;color:inherit}
 
       <h3>What Shopify data we access</h3>
       <ul>
-        <li>Products (<code>read_products</code>): titles, descriptions, variants, prices and stock, to build and update the quiz's product catalogue.</li>
+        <li>Products (<code>read_products</code>): titles, descriptions, pictures, product types, brands, web addresses, variants, prices and availability, to build and update the quiz's product catalogue.</li>
         <li>Orders and checkouts (<code>read_orders</code>, <code>read_checkouts</code>): each one's ID, time, currency and line items (product, quantity, price). We also read the reference the quiz adds to a visit, from the order's notes, its landing page link or its referring site, only to tell whether the shopper came from the quiz.</li>
-        <li>The store's own details: its name, contact email address and currency.</li>
+        <li>The store's own details: its name, contact email address, currency and web address.</li>
         <li>The staff member who accepts our terms or publishes a quiz: their Shopify user ID, which is a number, and the time. We do not ask Shopify for their name or email address.</li>
       </ul>
 
@@ -286,7 +286,7 @@ button{font:inherit;border:0;cursor:pointer;background:none;color:inherit}
       <ul>
         <li>In the merchant's dashboard: what shoppers bought after the quiz, and the store's commercial figures. If the merchant compares versions of its quiz, the number and value of orders linked to each version, as totals and rates only.</li>
         <li>In quiz results: a store's total sales of each product over the last 90 days decide the order of products that fit a shopper equally well. A shopper's own purchases are never used to choose their products.</li>
-        <li>Smart suggestions, if the merchant switches them on: for shoppers who ticked a separate box in the quiz, how many chose each goal and bought each product. The merchant sees these counts only for groups of at least 30 shoppers, rounded down to fives, and uses them to choose which of its products its quiz suggests.</li>
+        <li>Smart suggestions, if the merchant switches them on: for shoppers who ticked a separate box in the quiz in the last 90 days, how many chose each goal and bought each product. The merchant sees a count only where at least 30 shoppers chose the goal and at least 5 bought, rounded down to fives, and uses it to choose which of its products its quiz suggests.</li>
         <li>The merchant's own email or marketing tool, if the merchant connects one: when a shopper who agreed in the quiz to personalised offers from the merchant buys a product we recommended to them, we tell that tool the product, the order date and an estimated date the product will run out. Nothing else about the order is sent.</li>
         <li>To run the merchant's account: the store's details set up the account and tell us where to send the requests its customers make. The staff member's ID shows who accepted our terms.</li>
       </ul>
@@ -295,7 +295,7 @@ button{font:inherit;border:0;cursor:pointer;background:none;color:inherit}
       <ul>
         <li>the hosting, database and email providers on our <a href="sub-processors.html">Sub-Processors page</a>;</li>
         <li>our AI provider, also on that page, which receives product details only;</li>
-        <li>a tool the merchant connects itself, as described above.</li>
+        <li>a tool the merchant connects itself: the purchase events described above and, if the merchant turns it on, its product catalogue.</li>
       </ul>
 
       <p><strong>The merchant's own tools.</strong> A tool the merchant connects is the merchant's, used under the merchant's own terms. Once we have sent it something, it keeps its own copy, and deleting data at Blend does not delete that copy. When the merchant forwards a customer's deletion request, we also ask each connected tool to delete that person.</p>
@@ -338,7 +338,7 @@ button{font:inherit;border:0;cursor:pointer;background:none;color:inherit}
         <li><strong>End-user quiz data:</strong> retained for <strong>12 months</strong> from submission, then automatically deleted by a scheduled database function (migration 0039). Audit trail of deletions is kept for 7 years. Users may request earlier deletion at any time via <a href="mailto:contact@blend-technologies.com">contact@blend-technologies.com</a> (processed within 5 business days).</li>
         <li>Shopify order and checkout lines: kept for up to 90 days, then deleted (<a href="#shopify">section 7A</a>);</li>
         <li><strong>Human review requests:</strong> deleted with the quiz submission they belong to. We also log which member of the brand's staff opened a request and when. That log holds no message, name, email address or answers of the person who made the request. It is kept for <strong>24 months</strong> from the viewing, or until the brand's account is deleted if that is sooner;</li>
-        <li>Picks links (a page of a quiz taker's recommended products, sent to a client's marketing tool) and the records of opening it or clicking a product: 90 days;</li>
+        <li>Picks links (a page of a quiz taker's recommended products, sent to a client's marketing tool): they work for up to 90 days and are deleted a week after they stop working. The records of opening the page or clicking a product: 90 days;</li>
         <li>The delivery history of a client's marketing connection: while the connection lasts and for 24 months after the client disconnects it. It holds no email address once a delivery is finished;</li>
         <li>Data in a client's own marketing tool: kept by the client under its own terms. Our deletion does not reach it, except that when we erase a quiz taker's data we also ask each connected tool to delete them;</li>
         <li><strong>Pseudonymised quiz logs</strong> (for debugging and statistical improvement under section 3 above; <em>not currently active</em>): if enabled, retained for up to 90 days from submission, then auto-deleted; aggregated statistics (no individual records) may be retained for up to 2 years;</li>
