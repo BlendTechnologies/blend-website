@@ -124,7 +124,7 @@ button{font:inherit;border:0;cursor:pointer;background:none;color:inherit}
       <p class="eyebrow">Legal</p>
       <h1 class="h1">Sub-processors</h1>
       <p class="lead">The services that help us run Blend, what each one processes, and where.</p>
-      <p class="ph-meta">Last updated 22 November 2026 <span class="ph-dot" aria-hidden="true"></span> Blend Technologies LTD (United Kingdom)</p>
+      <p class="ph-meta">Last updated 18 December 2026 <span class="ph-dot" aria-hidden="true"></span> Blend Technologies LTD (United Kingdom)</p>
     </div>
     <nav class="ph-ix lg-ix" aria-label="Legal documents"><a class="ph-ix-item" href="/privacy"><span class="ph-ix-line" aria-hidden="true"></span><span class="ph-ix-n">01</span><span class="ph-ix-name">Privacy</span></a><a class="ph-ix-item" href="/terms"><span class="ph-ix-line" aria-hidden="true"></span><span class="ph-ix-n">02</span><span class="ph-ix-name">Terms</span></a><a class="ph-ix-item" href="/sub-processors" aria-current="page"><span class="ph-ix-line" aria-hidden="true"></span><span class="ph-ix-n">03</span><span class="ph-ix-name">Sub-processors</span></a></nav>
   </div>
@@ -174,6 +174,14 @@ button{font:inherit;border:0;cursor:pointer;background:none;color:inherit}
             <td data-label="DPF-certified?">N/A</td>
           </tr>
           <tr>
+            <td data-label="Processor"><strong>Render</strong>: checkout</td>
+            <td data-label="Purpose">Billing service hosting</td>
+            <td data-label="Data categories">Merchant billing data only (not end-user data)</td>
+            <td data-label="Region">EU (Frankfurt)</td>
+            <td data-label="Transfer mechanism">N/A (EU processor)</td>
+            <td data-label="DPF-certified?">N/A</td>
+          </tr>
+          <tr>
             <td data-label="Processor"><strong>Stripe</strong></td>
             <td data-label="Purpose">Payment processing (merchant billing, not end-customer)</td>
             <td data-label="Data categories">Merchant billing data</td>
@@ -183,30 +191,32 @@ button{font:inherit;border:0;cursor:pointer;background:none;color:inherit}
           </tr>
           <tr>
             <td data-label="Processor"><strong>Resend</strong></td>
-            <td data-label="Purpose">Transactional email (auth, password resets, quiz results)</td>
-            <td data-label="Data categories">Email addresses, recipient names, email content</td>
+            <td data-label="Purpose">Transactional email (auth, password resets, quiz results, and answers to customer data requests sent to the store)</td>
+            <td data-label="Data categories">Email addresses, recipient names, email content. The answer to a data request may attach the customer's full quiz record, including health answers, and the order lines named in the request.</td>
             <td data-label="Region">US</td>
             <td data-label="Transfer mechanism">UK IDTA / EU SCCs 2021/914</td>
-            <td data-label="DPF-certified?">Yes per Resend DPA (verify on gov registry)</td>
+            <td data-label="DPF-certified?">Yes: EU-US DPF and UK Extension (checked December 2026)</td>
           </tr>
           <tr>
             <td data-label="Processor"><strong>Shopify</strong></td>
-            <td data-label="Purpose">Source of merchant catalogue and order data (analytics only, no customer PII)</td>
-            <td data-label="Data categories">Product catalogue, order IDs, timestamps, cart events</td>
+            <td data-label="Purpose">Source of the client's catalogue and order data (the app reads products, orders and checkouts for conversion analytics)</td>
+            <td data-label="Data categories">Product catalogue; order and checkout lines (product, quantity, value, currency, Shopify order or checkout ID, time), linked to a quiz submission where the shopper came from the quiz, and kept 90 days; the store's name, contact email address and currency; the Shopify user ID of the staff member who accepts our terms or publishes a quiz. Customer names, email addresses and addresses are not stored from orders or checkouts.</td>
             <td data-label="Region">Multi-region</td>
             <td data-label="Transfer mechanism">Per Shopify DPA</td>
             <td data-label="DPF-certified?">Per Shopify</td>
           </tr>
           <tr>
             <td data-label="Processor"><strong>Anthropic</strong></td>
-            <td data-label="Purpose">AI assistance in the merchant dashboard: drafting a quiz from a brand's template, and reviewing catalogue matches</td>
-            <td data-label="Data categories">A brand's own quiz content and product catalogue (names, descriptions, categories); never end-user quiz answers</td>
+            <td data-label="Purpose">AI assistance in the merchant dashboard: drafting a client's quiz from its staff's answers and its own public web pages, and matching, reviewing and tagging its product catalogue</td>
+            <td data-label="Data categories">A client's own quiz content, its staff's set-up answers, its public web pages and its product catalogue. Never end-user quiz answers, submissions, recommendations or order data. Not used to train Anthropic's models; deleted within 30 days, or kept up to 2 years if Anthropic's safety checks flag it.</td>
             <td data-label="Region">US</td>
             <td data-label="Transfer mechanism">EU Standard Contractual Clauses and UK Addendum (Anthropic's data processing addendum)</td>
             <td data-label="DPF-certified?">No</td>
           </tr>
         </tbody>
       </table>
+
+      <p style="margin-top:32px;">Tools a client connects itself, such as its email or marketing tool or a service reached through a webhook, are the client's own, not our sub-processors, and are not listed here. Our Privacy Policy, <a href="privacy.html#data-sharing">section 7</a>, says what they receive.</p>
 
       <p style="margin-top:32px;font-size:14px;color:var(--muted);">
         EU-US Data Privacy Framework certifications must be verified annually at <a href="https://www.dataprivacyframework.gov/s/" target="_blank" rel="noopener">dataprivacyframework.gov</a>. This list is reviewed quarterly.
