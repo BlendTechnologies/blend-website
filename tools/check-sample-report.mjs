@@ -65,6 +65,11 @@ reports.forEach((r, i) => {
   const rowsLayout = /^[^>]*data-presentation="rows"/.test(r);
   const cards = (r.match(/<div class="rp-card(?: rp-row)?">/g) || []).length;
   if (cards !== R.products.length) failures.push(`${who}'s report: the page draws ${cards} cards, the engine returned ${R.products.length}`);
+  /* A file that records no buy controls (the demo's cards drew none) holds no product id, and a report drawn from it
+     draws no button: a button or an id on one is a figure the product never showed. */
+  const noBuy = !!R.no_buy_controls;
+  if (noBuy && [...R.products, ...((R.other_products || {}).items || [])].some(p => p.pid)) failures.push(`${who}'s file records that no card drew a buy control, and a product in it carries an id`);
+  if (noBuy && (/class="rp-add"/.test(r) || /data-pid="/.test(r))) failures.push(`${who}'s report: its file records that no card drew a buy control, and the page draws one`);
   const card = (p, what) => {
     need(what, p.name);
     need(`${p.name}'s reason`, p.why);
