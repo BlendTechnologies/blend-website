@@ -166,8 +166,14 @@
 .ed-note{display:flex;gap:10px;margin-top:28px;padding:10px 13px;border:1px solid #E4E4E7;border-radius:12px;background:#FAFAFA;color:#96682B}
 .ed-note svg{width:14px;height:14px;margin-top:3px}
 .ed-note b{font-size:12px;line-height:19.5px;font-weight:600;color:#18181B}
-/* 0: Brand essentials, scrolled to its colours */
-.ed-p0{padding-top:14px}
+/* 0: Brand essentials, redrawn 2026-12-18 from the editor run locally: Start from, Logo (set: a preview chip and Remove;
+   the demo's wordmark is white, so its chip is drawn dark where the product's is white), Logo height, Corner rounding,
+   then Colours (theme-editor.tsx, lib/copy.ts themeEditor). */
+.ed-p0{padding-top:24px}
+.ed-lgs{display:flex;align-items:center;gap:12px;margin-top:8px}
+.bx .ed-lgs img{position:static;display:block;width:auto;box-sizing:border-box;width:auto;height:32px;padding:4px;border:1px solid #E4E4E7;border-radius:2px;background:#17181A}
+.ed-file{display:inline-grid;place-items:center;height:36px;margin-top:6px;padding:0 12px;border:1px solid #E4E4E7;border-radius:8px;font-size:12px;line-height:16px;font-weight:500;color:#18181B}
+.ed-leg-c{margin-top:2px}
 .ed-grp{margin-top:12px !important;padding-bottom:4px;font-size:13px;line-height:18px;font-weight:500;color:#52525B}
 .ed-sw{display:grid;grid-template-columns:44px minmax(0,1fr);column-gap:12px}
 .ed-sw + .ed-sw{margin-top:16px}
@@ -418,7 +424,6 @@
 .st-a{fill:rgba(180,127,57,.09)}.st-l{fill:none;stroke:rgba(180,127,57,.38);stroke-width:1.5}
 .cp-a{fill:rgba(180,127,57,.08)}.cp-l{fill:none;stroke:#B47F39;stroke-width:2;stroke-linejoin:round}
 .ax-tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:15px;margin-top:26px}
-.ax-tiles.is-3{grid-template-columns:repeat(3,minmax(0,1fr))}
 .ax-tile{position:relative;height:136px;padding:28px 22px 0;border:1px solid #E7E5E4;border-radius:12px;background:#FFFFFF}
 .ax-tile.is-on{border:2px solid #1C1917;padding:27px 21px 0}
 .ax-tile > span{font-size:14px;color:#44403C}
@@ -436,6 +441,9 @@
 .ax-br p + p{margin-top:7px !important}
 .ax-tr{position:relative;flex:1;height:8px;border-radius:999px;background:#F5F5F4;overflow:hidden}
 .ax-tr > i{position:absolute;left:0;top:0;bottom:0;border-radius:999px;background:rgba(180,127,57,.7)}
+.ax-tag{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:500 !important;color:#44403C}
+.ax-tag::before{content:"";width:7px;height:7px;border-radius:50%;background:#44403C}
+.ax-soon{margin-top:8px !important;font-size:13px;line-height:17px;color:#57534E}
 .ax-br em{font-style:normal;font-size:13px;color:#57534E;white-space:nowrap}
 .ax-pg-n{display:flex;align-items:center;justify-content:space-between;margin-top:24px;padding-top:18px;border-top:1px solid #E7E5E4;font-size:13px;color:#57534E}
 .ax-ch{display:flex;gap:30px;color:#1C1917}.ax-ch .is-off{color:#D6D3D1}
@@ -491,11 +499,15 @@
 .cx-btn.is-on{background:#7A5426;box-shadow:0 0 0 5px rgba(147,101,47,.16)}
 /* Connect sits to the left of Export CSV, as on the page since the Klaviyo connection (workspace #1996 and
    #1997, 2026-12-07): the product's secondary button, the same height as Export, 12px from it there. It never
-   names a tool; the tools are a list in the dialog it opens. Drawn as a brand sees it before connecting. */
+   names a tool; the tools are a list in the dialog it opens. Drawn as a brand sees it before connecting.
+   Redrawn 2026-12-18 from the page run locally: Connect is the filled button like Export CSV, and a three-dot menu
+   button (Erase someone's data) follows them. */
 .cx-acts{display:flex;flex:none;align-items:center;gap:13px;margin-top:6px}
 .cx-acts .cx-btn{margin-top:0}
-.cx-con{display:inline-flex;align-items:center;box-sizing:border-box;height:45px;padding:0 17px;border:1px solid #E7E5E4;border-radius:8px;
-  background:#FFFFFF;color:#1C1917;font-size:15px;font-weight:500}
+.cx-con{display:inline-flex;align-items:center;box-sizing:border-box;height:45px;padding:0 17px;border-radius:8px;
+  background:#93652F;color:#FFFFFF;font-size:15px;font-weight:500}
+.cx-more{display:inline-flex;align-items:center;justify-content:center;gap:3px;box-sizing:border-box;width:45px;height:45px;border:1px solid #E7E5E4;border-radius:8px;background:#FFFFFF}
+.cx-more i{width:4px;height:4px;border-radius:50%;background:#1C1917}
 .cx-tb{margin-top:40px;overflow:hidden;border:1px solid #E7E5E4;border-radius:12px;background:#FFFFFF;
   box-shadow:0 1px 2px rgba(28,25,23,.04),0 4px 14px rgba(28,25,23,.03)}
 .cx-h,.cx-r{display:grid;grid-template-columns:209px 521px minmax(0,1fr) auto;align-items:center;padding:0 21px 0 18px}
