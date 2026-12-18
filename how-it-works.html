@@ -1907,7 +1907,7 @@ div.hw-int-what p{margin:0}
 
 
 <main id="main">
-<section class="theme-dark ph ph--fill hero-card hc-journey"><div class="wrap"><div class="ph-inner"><h1 class="h1">Live in an afternoon.</h1><p class="lead">The plug and play solution for true personalisation.</p><p class="ph-meta" id="hw-price" data-plan="starter"><b id="hw-price-from">From $49/month</b> <span class="ph-dot" aria-hidden="true"></span> <span class="hw-price-trial">15-day free trial</span></p><div class="ph-ctas"><a href="/try" class="btn btn-primary btn-lg">Try the demo</a><a href="https://calendly.com/julien-blend-technologies/demo?background_color=1E1E21&text_color=F3F1ED&primary_color=B47F39" class="btn btn-ghost btn-lg" target="_blank" rel="noopener">Book a call</a></div></div><nav class="ph-ix" aria-label="The six steps"><a class="ph-ix-item" href="#connect"><span class="ph-ix-line" aria-hidden="true"></span><span class="ph-ix-n">01</span><span class="ph-ix-name">Connect</span></a><a class="ph-ix-item" href="#match"><span class="ph-ix-line" aria-hidden="true"></span><span class="ph-ix-n">02</span><span class="ph-ix-name">Match</span></a><a class="ph-ix-item" href="#design"><span class="ph-ix-line" aria-hidden="true"></span><span class="ph-ix-n">03</span><span class="ph-ix-name">Design</span></a><a class="ph-ix-item" href="#recommend"><span class="ph-ix-line" aria-hidden="true"></span><span class="ph-ix-n">04</span><span class="ph-ix-name">Recommend</span></a><a class="ph-ix-item" href="#launch"><span class="ph-ix-line" aria-hidden="true"></span><span class="ph-ix-n">05</span><span class="ph-ix-name">Launch</span></a><a class="ph-ix-item" href="#analyse"><span class="ph-ix-line" aria-hidden="true"></span><span class="ph-ix-n">06</span><span class="ph-ix-name">Analyse</span></a></nav></div></section>
+<section class="theme-dark ph ph--fill hero-card hc-journey"><div class="wrap"><div class="ph-inner"><h1 class="h1">Live in an afternoon.</h1><p class="lead">The plug and play solution for true personalisation.</p><p class="ph-meta" id="hw-price"><b>Free to set up</b> <span class="ph-dot" aria-hidden="true"></span> <span class="hw-price-trial">Paid per submission</span></p><div class="ph-ctas"><a href="/try" class="btn btn-primary btn-lg">Try the demo</a><a href="https://calendly.com/julien-blend-technologies/demo?background_color=1E1E21&text_color=F3F1ED&primary_color=B47F39" class="btn btn-ghost btn-lg" target="_blank" rel="noopener">Book a call</a></div></div><nav class="ph-ix" aria-label="The six steps"><a class="ph-ix-item" href="#connect"><span class="ph-ix-line" aria-hidden="true"></span><span class="ph-ix-n">01</span><span class="ph-ix-name">Connect</span></a><a class="ph-ix-item" href="#match"><span class="ph-ix-line" aria-hidden="true"></span><span class="ph-ix-n">02</span><span class="ph-ix-name">Match</span></a><a class="ph-ix-item" href="#design"><span class="ph-ix-line" aria-hidden="true"></span><span class="ph-ix-n">03</span><span class="ph-ix-name">Design</span></a><a class="ph-ix-item" href="#recommend"><span class="ph-ix-line" aria-hidden="true"></span><span class="ph-ix-n">04</span><span class="ph-ix-name">Recommend</span></a><a class="ph-ix-item" href="#launch"><span class="ph-ix-line" aria-hidden="true"></span><span class="ph-ix-n">05</span><span class="ph-ix-name">Launch</span></a><a class="ph-ix-item" href="#analyse"><span class="ph-ix-line" aria-hidden="true"></span><span class="ph-ix-n">06</span><span class="ph-ix-name">Analyse</span></a></nav></div></section>
 <!-- THE PINNED RUN. One sticky stage on the right, six zones of text
      scrolling past it on the left, the stage swapping to match. The
      founder asked for superpower.com/how-it-works, where
@@ -2234,35 +2234,6 @@ links.querySelectorAll('a').forEach(a => a.addEventListener('click', () => { nav
 </div>
 
 <script>
-/* The price line. The number is never written into this page: it comes from
-   pricing.json, which is the one place the plans' prices are recorded, and
-   the currency from the same /api/geo call the homepage's pricing section
-   makes. USD renders first and is corrected if geo answers, which is how
-   the homepage behaves too. tools/check-prices.mjs fails if pricing.json
-   and the homepage's own tiers ever disagree. */
-(function(){
-  var el = document.getElementById('hw-price-from');
-  if (!el) return;
-  var SYMBOLS = { usd: '$', eur: '€', gbp: '£' };
-  var plans = null, currency = 'usd';
-  function render(){
-    if (!plans) return;
-    var lowest = null;
-    for (var i = 0; i < plans.length; i++) {
-      var m = plans[i].monthly && plans[i].monthly[currency];
-      if (typeof m === 'number' && (lowest === null || m < lowest)) lowest = m;
-    }
-    if (lowest === null) return;
-    el.textContent = 'From ' + (SYMBOLS[currency] || '') + lowest + '/month';
-  }
-  fetch('/pricing.json').then(function(r){ return r.json(); }).then(function(d){
-    plans = d && d.plans; render();
-  }).catch(function(){});
-  fetch('/api/geo').then(function(r){ return r.json(); }).then(function(d){
-    if (d && d.currency && SYMBOLS[d.currency.toLowerCase()]) { currency = d.currency.toLowerCase(); render(); }
-  }).catch(function(){});
-})();
-
 /* One entrance per mockup, the first time it comes into view and never
    again. Reduced motion never arms it, and with no JS at all the mockups
    are simply there: the armed state is added by this script, so the end
