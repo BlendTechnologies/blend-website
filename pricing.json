@@ -1,5 +1,5 @@
 {
-  "_comment": "The one place a published price is written. Since 18 December 2026 the site publishes none: Blend is free to set up and paid per submission, or on a plan, and no rate has been given. tools/check-prices.mjs refuses a price typed into copy that is not in here, so with no plan listed it refuses every one.",
+  "_comment": "The one place a published price is written. Since 18 December 2026 the site publishes none: Blend is free to start, then a fee per submission and a commission, or a plan, and no rate has been given. tools/check-prices.mjs refuses a price typed into copy that is not in here, so with no plan listed it refuses every one.",
   "currencies": [],
   "plans": []
 }

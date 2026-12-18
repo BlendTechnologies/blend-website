@@ -334,7 +334,8 @@ asked to remove.
 
 The site publishes no plan price. The founder, 18 December 2026: "Pricing
 should show how it's going to be. Free, but paid on submissions (or plan for
-certain types of brands). But you can show that already". The pricing section
+certain types of brands). But you can show that already", and later the same
+day: "charge is per submission and commission". The pricing section
 is two cards, pay as you go and a plan, and names no amount, no rate and no
 trial. The three tiers, the monthly and yearly toggle and the currency switch
 are gone, and so is every line elsewhere that named a plan (Starter, Pro,
@@ -345,8 +346,9 @@ Enterprise) or the 15-day trial.
   the homepage and any price typed into copy on any page. When the founder
   sets a rate or a plan price, it goes into `pricing.json` first and the
   check goes back to comparing the two.
-- Nothing on the site says what a submission costs until he gives the figure.
-  Do not write one, and do not write who the plan is for beyond his words.
+- Nothing on the site says what a submission costs or what the commission is
+  until he gives the figures.
+  Do not write either, and do not write who the plan is for beyond his words.
 - The headline and the two cards' wording are his. Change them only on his
   word, and carry a change through every page that repeats it: the hero
   strip, the `/how-it-works` hero line, the FAQ answer on pricing, `/try`,
