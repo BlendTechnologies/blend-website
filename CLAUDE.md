@@ -332,26 +332,30 @@ asked to remove.
 
 ## Prices
 
-There is no plan. The founder, 18 December 2026: "Pricing should show how it's
-going to be", "commission is a fixed percentage on sale + submission fixed
-cost", and, asked whether a plan exists at all: "No plan. But can build a
-custom thing." The pricing section is one statement: free to install and set
-up, a fee for each completed quiz after a free monthly allowance, and a share
-of the recommended products shoppers buy, with one link for a custom
-arrangement. The three tiers, the toggle, the currency switch, the plan card
-and the 15-day trial are gone.
+One price and no plan. The founder, 18 December 2026, asked whether a plan
+exists: "No plan. But can build a custom thing." On 19 December: "a good
+starting point is 2.9% per success". So a brand pays 2.9% of the recommended
+products its shoppers buy, and nothing else: no fee per quiz, no free
+allowance, no cap. It is a starting point that he may change. The pricing
+section is one statement: free to install and set up, the share, and one link
+for a custom arrangement. The three tiers, the toggle, the currency switch,
+the plan card and the 15-day trial are gone.
 
-- `pricing.json` holds the rates under `rates`, once. `node
-  tools/check-prices.mjs` compares them with the `data-rate-*` attributes and
-  the figures in `#pricing`, and with every answer that begins "Blend is free
-  to start.", and refuses a percentage, an amount in cents or an allowance
-  that differs. A rate changes in `pricing.json` first, on the founder's word,
-  and only once the figure is in the workspace's product facts.
+- `pricing.json` holds the rate under `rates`, once. `node
+  tools/check-prices.mjs` compares it with the `data-rate-*` attribute and the
+  figure in `#pricing`, and with every answer that begins "Blend is free to
+  start.", and refuses a percentage that differs, or an amount in cents or an
+  allowance that `pricing.json` does not publish. A rate changes in
+  `pricing.json` first, on the founder's word, and only once the figure is in
+  the workspace's product facts.
 - A sale is an order after a click on a recommended product, and the share is
   taken on the recommended products only, before tax and delivery, less
-  refunds. A submission is a completed quiz that produces a recommendation;
-  test entries and previews are not counted. His answers, the same day. The
-  Terms' section 9 says the same, and the two change together.
+  refunds: his answer of 18 December. He also wants purchases by shoppers who
+  come back later to count, so do not describe how a sale is counted more
+  closely on the site than "recommended products your shoppers buy". The
+  Terms' section 9 carries the definition, and the two change together.
+- What a customer that does not sell pays is not decided. The site says only
+  "Something custom? Talk to us".
 - The headline and the wording are his. Change them only on his word, and
   carry a change through every page that repeats it: the hero strip, the
   `/how-it-works` hero line, the FAQ answer on pricing, `/try`, the use-case

@@ -1,10 +1,8 @@
 {
-  "_comment": "The one place a published price is written. Blend is free to start; a brand then pays a fee for each completed quiz after a free monthly allowance, and a share of the recommended products its shoppers buy. There is no plan. tools/check-prices.mjs refuses a rate on the site that is not in here.",
+  "_comment": "The one place a published price is written. Blend is free to start; a brand then pays a share of the recommended products its shoppers buy, and nothing else. There is no plan and no fee per quiz. tools/check-prices.mjs refuses a rate on the site that is not in here.",
   "currencies": [],
   "plans": [],
   "rates": {
-    "quiz_fee_us_cents": 1.5,
-    "free_quizzes_a_month": 100,
-    "share_of_sales_percent": 3
+    "share_of_sales_percent": 2.9
   }
 }
