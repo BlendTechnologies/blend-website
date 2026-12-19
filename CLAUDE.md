@@ -332,28 +332,37 @@ asked to remove.
 
 ## Prices
 
-The site publishes no plan price. The founder, 18 December 2026: "Pricing
-should show how it's going to be. Free, but paid on submissions (or plan for
-certain types of brands). But you can show that already", and later the same
-day: "charge is per submission and commission", then "commission is a fixed
-percentage on sale + submission fixed cost". The pricing section
-is two cards, pay as you go and a plan, and names no amount, no rate and no
-trial. The three tiers, the monthly and yearly toggle and the currency switch
-are gone, and so is every line elsewhere that named a plan (Starter, Pro,
-Enterprise) or the 15-day trial.
+One price and no plan. The founder, 18 December 2026, asked whether a plan
+exists: "No plan. But can build a custom thing." On 19 December: "a good
+starting point is 2.9% per success". So a brand pays 2.9% of the recommended
+products its shoppers buy, and nothing else: no fee per quiz, no free
+allowance, no cap. It is a starting point that he may change. The pricing
+section is one statement: free to install and set up, the share, and one link
+for a custom arrangement. The three tiers, the toggle, the currency switch,
+the plan card and the 15-day trial are gone.
 
-- `pricing.json` lists no plan. With none listed,
-  `node tools/check-prices.mjs` refuses any `data-price-*` attribute left on
-  the homepage and any price typed into copy on any page. When the founder
-  sets a rate or a plan price, it goes into `pricing.json` first and the
-  check goes back to comparing the two.
-- Nothing on the site says what a submission costs or what the commission is
-  until he gives the figures.
-  Do not write either, and do not write who the plan is for beyond his words.
-- The headline and the two cards' wording are his. Change them only on his
-  word, and carry a change through every page that repeats it: the hero
-  strip, the `/how-it-works` hero line, the FAQ answer on pricing, `/try`,
-  the use-case pages and the structured data.
+- `pricing.json` holds the rate under `rates`, once. `node
+  tools/check-prices.mjs` compares it with the `data-rate-*` attribute and the
+  figure in `#pricing`, and with every answer that begins "Blend is free to
+  start.", and refuses a percentage that differs, or an amount in cents or an
+  allowance that `pricing.json` does not publish. A rate changes in
+  `pricing.json` first, on the founder's word, and only once the figure is in
+  the workspace's product facts.
+- A sale is an order after a click on a recommended product, and the share is
+  taken on the recommended products only, before tax and delivery, less
+  refunds: his answer of 18 December. He also wants purchases by shoppers who
+  come back later to count, so do not describe how a sale is counted more
+  closely on the site than "recommended products your shoppers buy". The
+  Terms' section 9 carries the definition: a purchase of recommended products
+  that Blend's records tie to the shopper's quiz, within the period shown in
+  the brand's account. It names no click and no number of days, so it holds
+  when the ways of tying a purchase to a quiz widen.
+- What a customer that does not sell pays is not decided. The site says only
+  "Something custom? Talk to us".
+- The headline and the wording are his. Change them only on his word, and
+  carry a change through every page that repeats it: the hero strip, the
+  `/how-it-works` hero line, the FAQ answer on pricing, `/try`, the use-case
+  pages, the compare page and the structured data.
 
 Run `check-prices.mjs` before merging anything that touches a price or the
 pricing section.

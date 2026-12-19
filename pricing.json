@@ -1,5 +1,8 @@
 {
-  "_comment": "The one place a published price is written. Since 18 December 2026 the site publishes none: Blend is free to start, then a fixed fee per submission and a fixed percentage of each sale, or a plan, and no rate has been given. tools/check-prices.mjs refuses a price typed into copy that is not in here, so with no plan listed it refuses every one.",
+  "_comment": "The one place a published price is written. Blend is free to start; a brand then pays a share of the recommended products its shoppers buy, and nothing else. There is no plan and no fee per quiz. tools/check-prices.mjs refuses a rate on the site that is not in here.",
   "currencies": [],
-  "plans": []
+  "plans": [],
+  "rates": {
+    "share_of_sales_percent": 2.9
+  }
 }

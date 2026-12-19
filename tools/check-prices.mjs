@@ -82,6 +82,64 @@ if (problems.length) {
    paid on submissions (or plan for certain types of brands)", and no rate
    yet). The loop above then has nothing to compare, and would pass a
    homepage that still carried the old tiers' figures in its attributes. */
+/* ---- THE RATES: ONE SOURCE, AND EVERY PLACE THAT WORDS THEM ---------------
+   Since the plans went, the price is whatever pricing.json lists under
+   "rates": today one share of sales, and no fee per quiz or free allowance.
+   Each rate is written once, there, and the homepage carries it twice: as
+   data-rate-* attributes on the list in #pricing, and as the figures a reader
+   sees. Both are compared here. Then every place the price is worded (the
+   pricing section, and each answer that begins "Blend is free to start.") is
+   read for a percentage or an amount in cents, and one that pricing.json does
+   not publish is refused. */
+const rates = data.rates;
+const pricingSection = (html.match(/<section[^>]*id="pricing"[\s\S]*?<\/section>/) || [''])[0];
+if (rates) {
+  const rateProblems = [];
+  const attr = n => (pricingSection.match(new RegExp(`data-rate-${n}="([^"]+)"`)) || [])[1];
+  const pairs = [['quiz', rates.quiz_fee_us_cents], ['free', rates.free_quizzes_a_month], ['share', rates.share_of_sales_percent]];
+  for (const [name, value] of pairs) {
+    const want = value === undefined ? undefined : String(value);
+    if (attr(name) !== want) rateProblems.push(`#pricing data-rate-${name} is ${attr(name) ?? 'missing'}, pricing.json ${want === undefined ? 'publishes none' : 'says ' + want}`);
+  }
+  const allowed = { percent: rates.share_of_sales_percent, cents: rates.quiz_fee_us_cents, free: rates.free_quizzes_a_month };
+  const unit = { percent: '%', cents: ' cents', free: ' free a month' };
+  const worded = [];
+  for (const file of pages) {
+    const raw = await readFile(root + file, 'utf8');
+    const parts = [];
+    if (file === 'index.html') parts.push(pricingSection);
+    for (const m of raw.matchAll(/Blend is free to start\.[^<"]*/g)) parts.push(m[0]);
+    for (const part of parts) {
+      const text = part.replace(/<!--[\s\S]*?-->/g, ' ').replace(/<[^>]+>/g, ' ').replace(/&cent;/g, '¢');
+      worded.push({ file, text });
+    }
+  }
+  const seen = { percent: 0, cents: 0, free: 0 };
+  const finders = {
+    percent: /(\d+(?:\.\d+)?)\s*%/g,
+    cents: /(\d+(?:\.\d+)?)\s*(?:¢|cents?\b)/g,
+    free: /first\s+(\d[\d,]*)/gi,
+  };
+  for (const { file, text } of worded) {
+    for (const [kind, re] of Object.entries(finders)) {
+      for (const m of text.matchAll(re)) {
+        seen[kind]++;
+        const got = m[1].replace(/,/g, '');
+        if (allowed[kind] === undefined) rateProblems.push(`${file}: "${m[0].trim()}" is worded, and pricing.json publishes no such rate`);
+        else if (got !== String(allowed[kind])) rateProblems.push(`${file}: "${m[0].trim()}" is worded, pricing.json says ${allowed[kind]}${unit[kind]}`);
+      }
+    }
+  }
+  for (const k of Object.keys(seen)) if (allowed[k] !== undefined && !seen[k]) rateProblems.push(`pricing.json publishes a rate (${k}) that no page words: the reader would not find it`);
+  if (rateProblems.length) {
+    console.error('REFUSED: the rates on the site and pricing.json disagree.\n  ' + rateProblems.join('\n  '));
+    process.exit(1);
+  }
+  console.log(`PASSED: the rates in #pricing and in ${worded.length} place(s) that word the price are the ones pricing.json publishes.`);
+} else if (/data-rate-[a-z]+="/.test(pricingSection)) {
+  console.error('REFUSED: the homepage carries a rate and pricing.json publishes none.');
+  process.exit(1);
+}
 if (!data.plans.length) {
   const left = [...html.matchAll(/data-price-(?:monthly|yearly)-[a-z]+="\d+"/g)].length;
   if (left) {
