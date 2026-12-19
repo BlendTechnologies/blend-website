@@ -353,7 +353,10 @@ the plan card and the 15-day trial are gone.
   refunds: his answer of 18 December. He also wants purchases by shoppers who
   come back later to count, so do not describe how a sale is counted more
   closely on the site than "recommended products your shoppers buy". The
-  Terms' section 9 carries the definition, and the two change together.
+  Terms' section 9 carries the definition: a purchase of recommended products
+  that Blend's records tie to the shopper's quiz, within the period shown in
+  the brand's account. It names no click and no number of days, so it holds
+  when the ways of tying a purchase to a quiz widen.
 - What a customer that does not sell pays is not decided. The site says only
   "Something custom? Talk to us".
 - The headline and the wording are his. Change them only on his word, and
