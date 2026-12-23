@@ -950,6 +950,34 @@ live since the films were first captured and nothing here could see it.
   founder uses drew what Chromium did not (the hero's pair, 2026-10-22,
   below).
 
+## What search engines and AI tools read
+
+The founder, 23 December 2026: AI tools should recommend Blend when a brand
+asks about personalised quizzes and quiz builders. They answer from what
+search indexes hold, and on that day one index still returned "Starter from
+$49/month", the old engine figures, and two addresses that had been gone for
+months, while the site itself was correct. Four things keep the two in step.
+
+- **`sitemap.xml` carries each page's real date.** `node
+  tools/check-sitemap.mjs` refuses a `<lastmod>` more than a week behind the
+  last commit that touched the page; `--write` writes the dates from git.
+  Commit the pages, then run `--write`, then commit the sitemap.
+- **`llms.txt` says what Blend is, for whom and at what price,** in sentences
+  the pages already publish. Nothing goes in it that a page does not say.
+  `check-prices.mjs` and `check-product-facts.mjs` read it with the pages, so a
+  price or an engine figure in it cannot drift. Whether any AI tool reads the
+  file is not confirmed by any of them; it costs nothing to keep true.
+- **An address that leaves gets a redirect in `vercel.json`,** so the index
+  entry is replaced, not left pointing at a 404.
+- **`node tools/indexnow.mjs` asks Bing and the other IndexNow engines to fetch
+  the pages again.** By hand, after a deploy that changes what a page says.
+  Google does not take IndexNow: it reads the sitemap's dates, or is asked from
+  Search Console. The 32-character `.txt` file at the root is the key and is
+  public by design; do not delete it.
+
+The price is also in the home page's structured data, as an offer on the
+`SoftwareApplication`, in the FAQ's sentence. `check-prices.mjs` reads it there.
+
 ## Before merging
 
 - `node tools/check-prices.mjs`
@@ -966,6 +994,7 @@ live since the films were first captured and nothing here could see it.
 - `node tools/check-css-shape.mjs`
 - `node tools/check-dashes.mjs`
 - `node tools/check-product-facts.mjs`
+- `node tools/check-sitemap.mjs`
 - `node tools/refresh.mjs --check`
 - `python3 ../../tools/check_british_english.py`
 - or all of the above in one go, plus a fresh regeneration: `node tools/update.mjs` (see "One command")

@@ -39,8 +39,13 @@ for (const plan of data.plans) {
    is what makes 490 legal and 299 not. The point is not to parse the
    sentence, it is that a number nobody can source does not get to sit on a
    pricing page. */
+/* llms.txt is read with the pages. It states the price to the tools that
+   answer questions about Blend, in the FAQ's own sentence, and a file no
+   reader opens is the first to go stale: on 2026-12-23 a search index was
+   still returning "Starter from $49/month", plans the site had dropped. */
+const LLMS = 'llms.txt';
 const pages = (await readdir(root, { recursive: true }))
-  .filter(f => f.endsWith('.html') && !f.startsWith('node_modules') && !f.startsWith('blend-mockups'));
+  .filter(f => (f.endsWith('.html') || f === LLMS) && !f.startsWith('node_modules') && !f.startsWith('blend-mockups'));
 
 const legal = new Set();
 for (const plan of data.plans) {
@@ -108,6 +113,12 @@ if (rates) {
     const raw = await readFile(root + file, 'utf8');
     const parts = [];
     if (file === 'index.html') parts.push(pricingSection);
+    if (file === LLMS) {
+      /* Read whole, so a figure anywhere in it is compared, and it has to
+         word the price: a facts file with no price leaves the old one standing. */
+      parts.push(raw);
+      if (!raw.includes('Blend is free to start.')) rateProblems.push(`${LLMS}: no sentence that begins "Blend is free to start.", so it does not state the price`);
+    }
     for (const m of raw.matchAll(/Blend is free to start\.[^<"]*/g)) parts.push(m[0]);
     for (const part of parts) {
       const text = part.replace(/<!--[\s\S]*?-->/g, ' ').replace(/<[^>]+>/g, ' ').replace(/&cent;/g, '¢');

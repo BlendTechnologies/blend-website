@@ -127,7 +127,9 @@ function pages(dir, acc = []) {
   for (const e of readdirSync(dir, { withFileTypes: true })) {
     if (e.isDirectory() && !['node_modules', 'tools', 'blend-mockups', '.git'].includes(e.name)) {
       pages(join(dir, e.name), acc);
-    } else if (e.isFile() && e.name.endsWith('.html')) {
+    } else if (e.isFile() && (e.name.endsWith('.html') || e.name === 'llms.txt')) {
+      // llms.txt repeats the engine's figures for the tools that answer
+      // questions about Blend. It is held to the same rows as the pages.
       acc.push(join(dir, e.name));
     }
   }
