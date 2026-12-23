@@ -26,7 +26,7 @@ Blend is free to start. You pay 2.9% of the recommended products your shoppers b
 - [The scoring engine](https://www.blend-technologies.com/science): how a recommendation is scored, and the safety layer
 - [For Shopify supplement brands](https://www.blend-technologies.com/use-cases/shopify)
 - [For supplement brands](https://www.blend-technologies.com/use-cases/supplement-brands)
-- [Blend compared with tag-based quiz tools](https://www.blend-technologies.com/use-cases/compare)
+- [Blend compared with other quiz builders](https://www.blend-technologies.com/use-cases/compare)
 - [Try the live quiz](https://www.blend-technologies.com/try)
 - [A sample report](https://www.blend-technologies.com/sample-report): what a customer receives at the end of the quiz
 - [Privacy](https://www.blend-technologies.com/privacy)

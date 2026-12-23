@@ -97,6 +97,16 @@
 .ar-body td:not(:first-child),.ar-body th:not(:first-child){width:132px;white-space:nowrap}
 .ar-body td:first-child{white-space:normal}
 @media(max-width:760px){.ar-body td:not(:first-child){width:auto}}
+/* a table of sentences, tool by tool: the columns share the width */
+.ar-body table.ar-cmp td:not(:first-child),.ar-body table.ar-cmp th:not(:first-child){width:auto;white-space:normal}
+.ar-body table.ar-cmp td:first-child{font-weight:500}
+/* where each row was read: one line until it is opened */
+.ar-src{margin:0 0 30px;font-size:13px;line-height:1.6;color:var(--n-600)}
+.ar-src summary{width:max-content;cursor:pointer;color:var(--ink)}
+.ar-body .ar-src ul{list-style:none;margin:10px 0 0;padding:0}
+.ar-body .ar-src li{margin:0;padding:3px 0}
+.ar-src b{display:inline-block;min-width:104px;font-weight:500;color:var(--ink)}
+.ar-src a{color:var(--ink);text-decoration:underline;text-decoration-color:var(--line-strong);text-underline-offset:3px}
 
 /* the reading: numbered, like a paper's references */
 .ar-refs{list-style:none;margin:18px 0 0;padding:0;counter-reset:ref;border-bottom:1px solid var(--line)}
