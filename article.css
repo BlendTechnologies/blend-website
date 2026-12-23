@@ -113,13 +113,46 @@
 @media(min-width:761px){
   .ar-body table.ar-mx{table-layout:fixed}
   .ar-body table.ar-mx td{padding-top:13px;padding-bottom:13px;vertical-align:middle}
-  .ar-body table.ar-mx td:first-child{padding-right:8px}
+  .ar-body table.ar-mx td:first-child{padding-right:4px}
   .ar-body table.ar-mx td:not(:first-child),.ar-body table.ar-mx thead th{width:77px;padding-left:1px;padding-right:1px;text-align:center}
   .ar-body table.ar-mx thead th.ar-us{width:70px}
   .ar-body table.ar-mx thead th{font-size:11px;letter-spacing:0;text-transform:none;white-space:nowrap;vertical-align:middle;color:var(--n-600)}
   .ar-body table.ar-mx thead th.ar-us{font-size:14px;font-weight:600;letter-spacing:0;color:var(--ground)}
 }
-@media(max-width:760px){.ar-body .ar-mx tr.ar-grp td{display:none}}
+/* where the column is narrower than its full width, the labels keep one line and the six tools share the rest */
+@media(min-width:761px) and (max-width:1099px){
+  .ar-body table.ar-mx thead td:first-child{width:248px}
+  .ar-body table.ar-mx td:first-child{padding-right:2px}
+  .ar-body table.ar-mx thead th{width:auto;font-size:10.5px}
+  .ar-body table.ar-mx thead th.ar-us{width:64px;font-size:14px}
+}
+/* the narrowest the column gets beside the page's contents list */
+@media(min-width:1021px) and (max-width:1039px){.ar-body table.ar-mx thead th:not(.ar-us){font-size:10px}}
+/* on a phone the table keeps its columns: the names turn on their side, and the first row becomes six
+   labelled answers above them */
+@media(max-width:760px){
+  .ar-body table.ar-mx{display:flex;flex-direction:column}
+  .ar-body .ar-mx caption{order:-2;display:block}
+  .ar-body .ar-mx thead,.ar-body .ar-mx tbody{display:contents}
+  .ar-body .ar-mx tr{display:grid;grid-template-columns:minmax(104px,1fr) 36px repeat(5,minmax(22px,26px));margin:0;padding:0;border:0;border-radius:0;background:none}
+  .ar-body .ar-mx td,.ar-body .ar-mx th{display:flex;align-items:center;justify-content:center;min-width:0;padding:11px 0;border-bottom:1px solid var(--line)}
+  .ar-body .ar-mx td::before{content:none}
+  .ar-body .ar-mx td:first-child{justify-content:flex-start;padding:11px 8px 11px 0;font-size:13.5px;line-height:1.35}
+  .ar-body .ar-mx .ar-us{border-bottom-color:color-mix(in srgb,var(--ground) 14%,transparent)}
+  .ar-body .ar-mx thead th{width:auto;writing-mode:vertical-rl;transform:rotate(180deg);justify-content:flex-start;padding:10px 0;font-size:11px;letter-spacing:0;text-transform:none;white-space:nowrap;color:var(--n-600)}
+  .ar-body .ar-mx thead th.ar-us{border-radius:0 0 8px 8px;font-size:13px;font-weight:600;color:var(--ground)}
+  .ar-body .ar-mx tbody tr:last-child td.ar-us{border-bottom:0;border-radius:0 0 8px 8px}
+  .ar-body .ar-mx tr.ar-grp td{display:none}
+  .ar-body .ar-mx tr.ar-grp td.ar-us{display:flex;padding:0;border-bottom:0}
+  .ar-body .ar-mx tbody th{justify-content:flex-start;padding:16px 8px 3px 0;border-bottom:0}
+  .ar-body .ar-mx tr.ar-how{order:-1;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:0 0 16px}
+  .ar-body .ar-mx tr.ar-how td{flex-direction:column;align-items:flex-start;justify-content:flex-start;gap:1px;padding:8px 10px;border:1px solid var(--line);border-radius:10px;font-size:13px;color:var(--ink)}
+  .ar-body .ar-mx tr.ar-how td::before{content:attr(data-label);font-size:10.5px;font-weight:400;letter-spacing:0;color:var(--n-600)}
+  .ar-body .ar-mx tr.ar-how td.ar-us{border-color:var(--ink);color:var(--ground)}
+  .ar-body .ar-mx tr.ar-how td.ar-us::before{color:color-mix(in srgb,var(--ground) 72%,transparent)}
+  .ar-body .ar-mx tr.ar-how td:first-child{grid-column:1/-1;padding:0 0 2px;border:0;border-radius:0;font-size:14px;font-weight:500}
+  .ar-body .ar-mx tr.ar-how td:first-child::before{content:none}
+}
 /* where each row was read: one line until it is opened */
 .ar-src{margin:0 0 30px;font-size:13px;line-height:1.6;color:var(--n-600)}
 .ar-src summary{width:max-content;cursor:pointer;color:var(--ink)}
