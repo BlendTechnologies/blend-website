@@ -100,6 +100,7 @@
 /* a table of sentences, tool by tool: the columns share the width */
 .ar-body table.ar-cmp td:not(:first-child),.ar-body table.ar-cmp th:not(:first-child){width:auto;white-space:normal}
 .ar-body table.ar-cmp td:first-child{font-weight:500}
+.ar-body table.ar-cmp tr.ar-us td{color:var(--ink);font-weight:500}
 /* where each row was read: one line until it is opened */
 .ar-src{margin:0 0 30px;font-size:13px;line-height:1.6;color:var(--n-600)}
 .ar-src summary{width:max-content;cursor:pointer;color:var(--ink)}
