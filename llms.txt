@@ -5,7 +5,7 @@
 ## What it does
 
 - A personalised product quiz on the brand's own storefront, under the brand's own name, colours and typography.
-- Most quiz tools match products to answers with tags or point totals. Blend scores every product in the catalogue with an algorithm, applies health and safety checks, and returns the reason behind each recommendation. The same answers always produce the same plan.
+- Most quiz tools match products to answers with tags or point totals. Blend scores every product in the catalogue with an algorithm, applies health and safety checks, and returns the reason behind each recommendation. No step in choosing the products is random.
 - 22 product attributes drive each recommendation, and 25 safety checks run on it: interactions, contraindications, upper limits and synergies.
 - The catalogue comes from Shopify, which connects directly and re-syncs on a schedule, or from a CSV upload.
 - The quiz runs in Shopify, Squarespace, Wix, WordPress or anything that takes embed code.
