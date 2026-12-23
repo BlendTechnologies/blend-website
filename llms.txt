@@ -1,6 +1,6 @@
 # Blend
 
-> Blend is a personalised product quiz engine for brands. A brand embeds the quiz on its own store, and a deterministic scoring algorithm matches every customer to the right product from the brand's catalogue, with the reason behind every pick. Live today for supplement and over-the-counter health brands. Made by Blend Technologies Ltd.
+> Blend is a personalised product quiz builder for brands, with a deterministic recommendation engine. Blend AI drafts the quiz from a short interview and proposes every catalogue match for the brand to approve. The brand embeds the quiz on its own store, and a deterministic scoring algorithm matches every customer to the right product from the brand's catalogue, with the reason behind every pick. Live today for supplement and over-the-counter health brands. Made by Blend Technologies Ltd.
 
 ## What it does
 
