@@ -97,21 +97,29 @@
 .ar-body td:not(:first-child),.ar-body th:not(:first-child){width:132px;white-space:nowrap}
 .ar-body td:first-child{white-space:normal}
 @media(max-width:760px){.ar-body td:not(:first-child){width:auto}}
-/* a table of marks: one row a feature, one column a tool, Blend's column first and set apart */
+/* a table of marks: what picks the products, then what a brand gets, group by group. One column a tool,
+   Blend's first and dark from top to bottom */
 .ar-mx td span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .ar-mx td.ar-y::after,.ar-mx td.ar-n::after{content:"";display:inline-block;vertical-align:middle}
 .ar-mx td.ar-y::after{width:16px;height:16px;background:var(--n-500);-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M4.5 12.6l1.5-1.5 3.9 3.9 8.2-8.9 1.5 1.4-9.6 10.5z'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M4.5 12.6l1.5-1.5 3.9 3.9 8.2-8.9 1.5 1.4-9.6 10.5z'/%3E%3C/svg%3E") center/contain no-repeat}
-.ar-mx td.ar-us.ar-y::after{width:22px;height:22px;background:var(--ink);-webkit-mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill-rule='evenodd' d='M12 1a11 11 0 1 0 0 22 11 11 0 0 0 0-22zM6.4 12.5l1.3-1.3 2.7 2.7 5.9-6.4 1.3 1.2-7.2 7.8z'/%3E%3C/svg%3E");mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill-rule='evenodd' d='M12 1a11 11 0 1 0 0 22 11 11 0 0 0 0-22zM6.4 12.5l1.3-1.3 2.7 2.7 5.9-6.4 1.3 1.2-7.2 7.8z'/%3E%3C/svg%3E")}
+.ar-mx td.ar-us.ar-y::after{width:22px;height:22px;background:var(--ground);-webkit-mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill-rule='evenodd' d='M12 1a11 11 0 1 0 0 22 11 11 0 0 0 0-22zM6.4 12.5l1.3-1.3 2.7 2.7 5.9-6.4 1.3 1.2-7.2 7.8z'/%3E%3C/svg%3E");mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill-rule='evenodd' d='M12 1a11 11 0 1 0 0 22 11 11 0 0 0 0-22zM6.4 12.5l1.3-1.3 2.7 2.7 5.9-6.4 1.3 1.2-7.2 7.8z'/%3E%3C/svg%3E")}
 .ar-mx td.ar-n::after{width:12px;height:2px;border-radius:1px;background:var(--n-300)}
+.ar-body .ar-mx .ar-us{background:var(--ink);color:var(--ground);border-bottom-color:color-mix(in srgb,var(--ground) 14%,transparent)}
+.ar-body .ar-mx tbody th{padding:17px 16px 3px;border-bottom:0;font-size:11px;text-align:left}
+.ar-body .ar-mx tr.ar-grp td{padding-top:0;padding-bottom:0;border-bottom:0}
+.ar-body .ar-mx td.ar-t{font-size:12px;color:var(--n-600)}
+.ar-body .ar-mx td.ar-t.ar-us{font-weight:600;color:var(--ground)}
+.ar-body .ar-mx tr.ar-how td:first-child{font-weight:500}
 @media(min-width:761px){
   .ar-body table.ar-mx{table-layout:fixed}
   .ar-body table.ar-mx td{padding-top:13px;padding-bottom:13px;vertical-align:middle}
   .ar-body table.ar-mx td:first-child{padding-right:8px}
-  .ar-body table.ar-mx td:not(:first-child),.ar-body table.ar-mx th{width:76px;padding-left:1px;padding-right:1px;text-align:center}
-  .ar-body table.ar-mx th{font-size:11.5px;letter-spacing:-.01em;text-transform:none;white-space:nowrap;vertical-align:middle;color:var(--n-600)}
-  .ar-body table.ar-mx th span{display:inline-block;padding:5px 13px;border-radius:999px;font-size:13px;font-weight:600;color:var(--ground);background:var(--ink)}
-  .ar-body table.ar-mx .ar-us{background:color-mix(in srgb,var(--ink) 5%,transparent)}
+  .ar-body table.ar-mx td:not(:first-child),.ar-body table.ar-mx thead th{width:77px;padding-left:1px;padding-right:1px;text-align:center}
+  .ar-body table.ar-mx thead th.ar-us{width:70px}
+  .ar-body table.ar-mx thead th{font-size:11px;letter-spacing:0;text-transform:none;white-space:nowrap;vertical-align:middle;color:var(--n-600)}
+  .ar-body table.ar-mx thead th.ar-us{font-size:14px;font-weight:600;letter-spacing:0;color:var(--ground)}
 }
+@media(max-width:760px){.ar-body .ar-mx tr.ar-grp td{display:none}}
 /* where each row was read: one line until it is opened */
 .ar-src{margin:0 0 30px;font-size:13px;line-height:1.6;color:var(--n-600)}
 .ar-src summary{width:max-content;cursor:pointer;color:var(--ink)}
