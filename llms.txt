@@ -1,0 +1,33 @@
+# Blend
+
+> Blend is a personalised product quiz builder for brands, with a deterministic recommendation engine. Blend AI drafts the quiz from a short interview and proposes every catalogue match for the brand to approve. The brand embeds the quiz on its own store, and a deterministic scoring algorithm matches every customer to the right product from the brand's catalogue, with the reason behind every pick. Live today for supplement and over-the-counter health brands. Made by Blend Technologies Ltd.
+
+## What it does
+
+- A personalised product quiz on the brand's own storefront, under the brand's own name, colours and typography.
+- Most quiz tools match products to answers with tags or point totals. Blend scores every product in the catalogue with an algorithm, applies health and safety checks, and returns the reason behind each recommendation. The same answers always produce the same plan.
+- 22 product attributes drive each recommendation, and 25 safety checks run on it: interactions, contraindications, upper limits and synergies.
+- The catalogue comes from Shopify, which connects directly and re-syncs on a schedule, or from a CSV upload.
+- The quiz runs in Shopify, Squarespace, Wix, WordPress or anything that takes embed code.
+
+## Who it is for
+
+- Supplement and over-the-counter health brands. This is the live vertical.
+- Beauty and food are on the roadmap.
+
+## Price
+
+Blend is free to start. You pay 2.9% of the recommended products your shoppers buy.
+
+## Pages
+
+- [Home](https://www.blend-technologies.com/): what Blend is, the price, and the questions brands ask
+- [How it works](https://www.blend-technologies.com/how-it-works): six steps from a catalogue to a personalised plan for every customer
+- [The scoring engine](https://www.blend-technologies.com/science): how a recommendation is scored, and the safety layer
+- [For Shopify supplement brands](https://www.blend-technologies.com/use-cases/shopify)
+- [For supplement brands](https://www.blend-technologies.com/use-cases/supplement-brands)
+- [Blend compared with tag-based quiz tools](https://www.blend-technologies.com/use-cases/compare)
+- [Try the live quiz](https://www.blend-technologies.com/try)
+- [A sample report](https://www.blend-technologies.com/sample-report): what a customer receives at the end of the quiz
+- [Privacy](https://www.blend-technologies.com/privacy)
+- [Terms](https://www.blend-technologies.com/terms)

@@ -18,7 +18,11 @@ jobs:
   checks:
     runs-on: ubuntu-latest
     steps:
+      # The whole history, not the default single commit: the sitemap check
+      # asks git when each page last changed, and a shallow checkout cannot say.
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
       - uses: actions/setup-node@v4
         with:
           node-version: '20'
@@ -85,3 +89,9 @@ jobs:
       # same tool (--report) runs where the workspace is, not here.
       - name: The manifest of borrowed pieces agrees with the pages
         run: node tools/refresh.mjs --check
+
+      # A crawler reads the sitemap's dates to decide what to fetch again. They
+      # stood still from October to December 2026 while the price changed, and
+      # a search index went on returning the plans the site had dropped.
+      - name: The sitemap's dates are the pages' dates
+        run: node tools/check-sitemap.mjs
